@@ -36,21 +36,23 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #FFD
 .top a{font-family:var(--mono);font-weight:700;text-decoration:none;white-space:nowrap}
 
 /* hero */
-.hero{background:var(--orange);color:var(--black);padding:2.4rem 0 3rem;overflow:hidden}
+.hero{background:var(--black);color:#fff;padding:2.4rem 0 3rem;overflow:hidden}
 .hero .wrap{display:grid;gap:2rem;align-items:center}
 @media (min-width:820px){.hero .wrap{grid-template-columns:1.2fr .8fr}}
 .hero h1{font-size:clamp(3.2rem,12vw,6.6rem)}
-.hero h1 em{font-style:normal;color:#fff}
-.hero p{font-size:1.12rem;max-width:31rem;margin:1rem 0 1.5rem;font-weight:500}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{font-size:1.12rem;max-width:31rem;margin:1rem 0 1.5rem;font-weight:500;color:#D8D1C4}
+.hero .btn.dark{background:var(--orange);border-color:var(--orange);color:var(--black)}
+.hero .btn.line{color:#fff;border-color:#8A8276}
 .btns{display:flex;flex-wrap:wrap;gap:.6rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:0 1.25rem;font:700 1rem var(--body);text-decoration:none;border-radius:999px;border:2.5px solid var(--black);cursor:pointer}
 .btn.dark{background:var(--black);color:#fff}
 .btn.line{background:transparent;color:var(--black)}
 
 /* door hanger */
-.hanger{justify-self:center;position:relative;width:min(17.5rem,78vw);background:var(--card);color:var(--ink);border-radius:1.2rem 1.2rem .4rem .4rem;padding:6.4rem 1.2rem 1.3rem;transform:rotate(3deg);box-shadow:8px 10px 0 rgba(20,18,16,.85)}
-.hanger::before{content:"";position:absolute;top:1.3rem;left:50%;width:5.2rem;height:5.2rem;margin-left:-2.6rem;border-radius:50%;background:var(--orange)}
-.hanger::after{content:"";position:absolute;top:4.6rem;left:50%;width:.9rem;height:1.8rem;margin-left:-.45rem;background:var(--orange)}
+.hanger{justify-self:center;position:relative;width:min(17.5rem,78vw);background:var(--card);color:var(--ink);border-radius:1.2rem 1.2rem .4rem .4rem;padding:6.4rem 1.2rem 1.3rem;transform:rotate(3deg);box-shadow:8px 10px 0 #3A342D}
+.hanger::before{content:"";position:absolute;top:1.3rem;left:50%;width:5.2rem;height:5.2rem;margin-left:-2.6rem;border-radius:50%;background:var(--black)}
+.hanger::after{content:"";position:absolute;top:4.6rem;left:50%;width:.9rem;height:1.8rem;margin-left:-.45rem;background:var(--black)}
 .hanger .hd{font-family:var(--head);font-size:1.9rem;line-height:1;text-transform:uppercase;text-align:center}
 .hanger .hd span{color:var(--orange)}
 .hanger .ln{font-family:var(--mono);font-size:.8rem;border-top:1.5px dashed var(--line);margin-top:.8rem;padding-top:.7rem;display:grid;gap:.35rem}
@@ -82,12 +84,12 @@ h2{font-size:clamp(2.3rem,7vw,3.8rem)}
 .panel{background:var(--black-2);border:1px solid #3A342D;border-radius:1rem;padding:1.2rem}
 .panel label{display:block;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--steel);margin:0 0 .4rem}
 .panel select{width:100%;min-height:3rem;font:600 1rem var(--body);color:#fff;background:var(--black);border:1.5px solid #514940;border-radius:.6rem;padding:0 .8rem;margin-bottom:1rem}
-.verdict{border-radius:1rem;padding:1.2rem;background:var(--orange);color:var(--black)}
+.verdict{border-radius:1rem;padding:1.2rem;background:var(--card);color:var(--ink);border-top:6px solid var(--orange)}
 .verdict b{display:block;font-family:var(--head);font-size:2rem;line-height:1;text-transform:uppercase}
 .verdict p{margin:.5rem 0 0;font-weight:500}
-.verdict .msg{margin-top:.9rem;background:var(--card);border-radius:.6rem;padding:.8rem .9rem;font-family:var(--mono);font-size:.9rem;line-height:1.5;color:var(--ink)}
+.verdict .msg{margin-top:.9rem;background:var(--cream);border:1px solid var(--line);border-radius:.6rem;padding:.8rem .9rem;font-family:var(--mono);font-size:.9rem;line-height:1.5;color:var(--ink)}
 .verdict .btns{margin-top:1rem}
-.verdict.drop{background:#EEE8DD}
+.verdict.drop{background:#EEE8DD;border-top-color:var(--steel)}
 
 /* reviews */
 .revs{display:grid;gap:1rem;margin-top:1.8rem}
