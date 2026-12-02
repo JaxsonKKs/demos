@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>George's Small Engine Repair | Range Rd 42, near Wabamun</title>
+<meta name="description" content="George's Small Engine Repair, 54013 Range Rd 42, Lac Ste. Anne County, near Wabamun. Small engine and motorcycle repair. Call (780) 892-4507.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Special+Elite&family=Permanent+Marker&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the repair tag. The manila tag a shop ties to your machine at drop-off,
+   the carbon-copy work order, stencilled engine-red paint and a parts-bin drawer wall. */
+:root{
+  --oil:#16130F; --oil-2:#221E18; --steel:#8E9399; --steel-2:#C9CCD0; --steel-3:#E7E8EA;
+  --kraft:#D8B57A; --kraft-2:#C49A58; --kraft-ink:#3A2A12;
+  --red:#C8261B; --red-dk:#9E1C13; --carbon:#2F3E8C; --paper:#F3EFE6; --ink:#1B1915; --soft:#5E5850;
+  --stencil:'Big Shoulders Stencil Display',Impact,'Arial Narrow',sans-serif;
+  --typed:'Special Elite','Courier New',monospace;
+  --marker:'Permanent Marker','Comic Sans MS',cursive;
+  --body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--oil)}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background:var(--paper);padding-bottom:calc(4.4rem + env(safe-area-inset-bottom,0px))}
+@media (min-width:760px){body{padding-bottom:0}}
+a{color:inherit}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+h1,h2{font-family:var(--stencil);font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:.92;margin:0}
+
+/* top strip */
+.strip{background:var(--red);color:#fff}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.2rem}
+.strip b{font-family:var(--stencil);font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase}
+.strip a{font-weight:700;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{background:var(--oil);color:var(--steel-3);padding:2.6rem 0 3.4rem;overflow:hidden}
+.hero .wrap{display:grid;gap:2.4rem;align-items:center}
+@media (min-width:820px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
+.hero h1{font-size:clamp(3.1rem,11vw,6.4rem);color:#fff}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:1.1rem;max-width:32rem;margin:1.1rem 0 1.6rem;color:var(--steel-2)}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:0 1.25rem;font-weight:700;text-decoration:none;border-radius:.3rem;border:2px solid var(--red);font-size:1rem;cursor:pointer;font-family:var(--body)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:var(--steel)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #F2C14E;outline-offset:2px}
+
+/* the tag */
+.tagbox{display:flex;justify-content:center;padding-top:1.2rem}
+.tag{position:relative;width:min(19rem,82vw);background:var(--kraft);color:var(--kraft-ink);padding:3.6rem 1.3rem 1.5rem;
+  clip-path:polygon(22% 0,78% 0,100% 13%,100% 100%,0 100%,0 13%);transform:rotate(-4deg);transform-origin:50% 0}
+.tag::before{content:"";position:absolute;top:1.15rem;left:50%;width:1.5rem;height:1.5rem;margin-left:-.75rem;border-radius:50%;background:var(--oil);box-shadow:0 0 0 .45rem var(--kraft-2)}
+.string{position:absolute;left:50%;top:-1.2rem;width:2px;height:3.2rem;background:#E8E1D1;transform:rotate(-4deg);transform-origin:50% 100%}
+.tagwrap{position:relative;padding-top:2rem}
+.tag .shop{font-family:var(--stencil);font-weight:900;font-size:1.5rem;line-height:.95;text-transform:uppercase;text-align:center;border-bottom:2px solid var(--kraft-ink);padding-bottom:.6rem;margin-bottom:.8rem}
+.tag .no{font-family:var(--typed);font-size:.85rem;display:flex;justify-content:space-between;margin-bottom:.7rem}
+.tag .no b{color:var(--red);font-weight:400}
+.tag dl{margin:0;display:grid;gap:.45rem}
+.tag dt{font-family:var(--typed);font-size:.78rem;text-transform:uppercase}
+.tag dd{margin:0;border-bottom:1px solid rgba(58,42,18,.45);font-family:var(--marker);font-size:1.3rem;line-height:1.35;color:#1D2B6B;min-height:1.8rem}
+.stamp{position:absolute;right:.7rem;bottom:2.3rem;font-family:var(--stencil);font-weight:900;font-size:1.6rem;color:var(--red);border:3px solid var(--red);padding:.05rem .5rem;transform:rotate(-14deg);opacity:.88;letter-spacing:.05em}
+
+/* sections */
+section{padding:3.2rem 0}
+.kicker{font-family:var(--typed);font-size:.9rem;color:var(--red);margin:0 0 .5rem}
+h2{font-size:clamp(2.2rem,7vw,3.6rem)}
+.lede{max-width:38rem;color:var(--soft);margin:.9rem 0 0}
+
+/* parts drawers */
+.bins{background:var(--steel-3);border-top:6px solid var(--steel)}
+.drawers{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:1.8rem;background:#6F757C;padding:.5rem;border-radius:.25rem}
+@media (min-width:700px){.drawers{grid-template-columns:repeat(3,1fr)}}
+.drawer{background:#B9BDC2;border:1px solid #5E636A;border-radius:.15rem;padding:.9rem .7rem 1.4rem;position:relative;min-height:6.2rem}
+.drawer .card{background:#FBF8F0;border:1px solid #8A8172;padding:.35rem .5rem;font-family:var(--typed);font-size:.95rem;line-height:1.25}
+.drawer .card small{display:block;font-size:.72rem;color:var(--soft)}
+.drawer::after{content:"";position:absolute;left:50%;bottom:.45rem;width:2.6rem;height:.45rem;margin-left:-1.3rem;border-radius:0 0 .4rem .4rem;background:#5E636A}
+.drawer.big .card{font-family:var(--stencil);font-weight:700;font-size:1.25rem;text-transform:uppercase}
+.note{font-size:.88rem;color:var(--soft);margin-top:.9rem}
+
+/* work order */
+.wo-sec{background:var(--oil-2);color:var(--steel-3)}
+.wo-sec .lede{color:var(--steel-2)}
+.wo{margin-top:1.8rem;display:grid;gap:1.2rem}
+@media (min-width:820px){.wo{grid-template-columns:1fr 1fr;align-items:start}}
+.form{background:var(--paper);color:var(--ink);padding:1.2rem 1.2rem 1.4rem;border-top:8px solid var(--red)}
+.form h3{font-family:var(--typed);font-weight:400;font-size:1rem;margin:0 0 .3rem;text-transform:uppercase}
+.form fieldset{border:0;padding:0;margin:0 0 1.1rem}
+.form legend{font-family:var(--typed);font-size:.85rem;text-transform:uppercase;margin-bottom:.45rem;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips button{font:600 .92rem var(--body);min-height:2.7rem;padding:0 .85rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:.2rem;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.form input{font:500 1rem var(--body);width:100%;min-height:2.9rem;padding:0 .75rem;border:1.5px solid var(--ink);border-radius:.2rem;background:#fff;color:var(--ink)}
+.copy{background:#E9ECF6;color:var(--carbon);font-family:var(--typed);padding:1.2rem;position:relative;border:1px dashed #9AA3CC}
+.copy .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:#6E78A8;margin-bottom:.6rem}
+.copy p{margin:0;font-size:1.05rem;line-height:1.55;white-space:pre-wrap;min-height:6.5rem}
+.copy .btns{margin-top:1.1rem}
+.copy .btn.red{border-color:var(--red)}
+.copy .btn.ghost{color:var(--carbon);border-color:var(--carbon)}
+
+/* reviews */
+.slips{display:grid;gap:1rem;margin-top:1.8rem}
+@media (min-width:820px){.slips{grid-template-columns:1.2fr 1fr 1fr}}
+.slip{background:#fff;border:1px solid #D8D1C2;padding:1.1rem 1.1rem 1rem;position:relative}
+.slip::before{content:"";position:absolute;top:-.55rem;left:1.1rem;width:2.6rem;height:1.1rem;background:var(--steel);border-radius:.15rem}
+.slip q{display:block;font-family:var(--marker);font-size:1.4rem;line-height:1.3;quotes:none;color:var(--ink)}
+.slip .who{margin-top:.8rem;font-size:.88rem;color:var(--soft)}
+.slip .who b{color:var(--ink)}
+.stars{color:var(--red);letter-spacing:.1em}
+
+/* find */
+.find{background:var(--kraft);color:var(--kraft-ink)}
+.find .grid{display:grid;gap:1.6rem;margin-top:1.4rem}
+@media (min-width:820px){.find .grid{grid-template-columns:1fr 1fr}}
+.find address{font-style:normal;font-family:var(--typed);font-size:1.15rem;line-height:1.5}
+.find .phone{font-family:var(--stencil);font-weight:900;font-size:2.6rem;text-decoration:none;display:inline-block;margin-top:.4rem}
+.find .hrs{font-size:1rem;border-left:4px solid var(--red);padding-left:.8rem}
+.find .btn.ghost{color:var(--kraft-ink);border-color:var(--kraft-ink)}
+
+footer{background:var(--oil);color:var(--steel);font-size:.85rem;padding:1.4rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+
+/* phone bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1.3fr 1fr 1fr;background:var(--oil);border-top:3px solid var(--red);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:4.1rem;color:#fff;text-decoration:none;font-weight:700;font-size:.98rem}
+.bar a:first-child{background:var(--red)}
+.bar a+a{border-left:1px solid #3A342C}
+@media (min-width:760px){.bar{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap"><b>George's</b><a href="tel:+17808924507">(780) 892-4507</a></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Won't start?<br><span>Bring it to George.</span></h1>
+      <p>Small engine and motorcycle repair on Range Road 42, near Wabamun in Lac Ste.&nbsp;Anne County.</p>
+      <div class="btns">
+        <a class="btn red" href="tel:+17808924507">Call (780) 892-4507</a>
+        <a class="btn ghost" href="#ticket">Write up a ticket</a>
+      </div>
+    </div>
+    <div class="tagbox">
+      <div class="tagwrap">
+        <span class="string" aria-hidden="true"></span>
+        <div class="tag" role="img" aria-label="Repair tag from George's Small Engine Repair">
+          <div class="shop">George's<br>Small Engine Repair</div>
+          <div class="no"><span>WORK ORDER</span><b>No. 4507</b></div>
+          <dl>
+            <dt>Machine</dt><dd id="tMachine">Snowblower</dd>
+            <dt>Problem</dt><dd id="tProblem">Won't start</dd>
+            <dt>Customer</dt><dd id="tCust">You</dd>
+          </dl>
+          <div class="stamp">FIXED</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="bins">
+  <div class="wrap">
+    <p class="kicker">// what comes through the door</p>
+    <h2>Small engines.<br>Motorcycles.</h2>
+    <p class="lede" id="season">If it has a pull cord or a kickstand, call George and ask.</p>
+    <div class="drawers">
+      <div class="drawer big"><div class="card">Small engines</div></div>
+      <div class="drawer big"><div class="card">Motorcycles</div></div>
+      <div class="drawer"><div class="card">Lawn mowers<small>push &amp; ride-on</small></div></div>
+      <div class="drawer"><div class="card">Snowblowers</div></div>
+      <div class="drawer"><div class="card">Chainsaws</div></div>
+      <div class="drawer"><div class="card">Trimmers</div></div>
+    </div>
+    <p class="note">Not sure if he works on yours? A quick call is the fastest way to find out.</p>
+  </div>
+</section>
+
+<section class="wo-sec" id="ticket">
+  <div class="wrap">
+    <p class="kicker">// fill out a ticket</p>
+    <h2>Tell George what's wrong</h2>
+    <p class="lede">Tap what you've got. It writes the message for you, and you send it as a text from your own phone.</p>
+    <div class="wo">
+      <div class="form">
+        <fieldset>
+          <legend>Machine</legend>
+          <div class="chips" id="cMachine">
+            <button type="button" aria-pressed="false">Lawn mower</button>
+            <button type="button" aria-pressed="false">Snowblower</button>
+            <button type="button" aria-pressed="false">Chainsaw</button>
+            <button type="button" aria-pressed="false">Trimmer</button>
+            <button type="button" aria-pressed="false">Motorcycle</button>
+            <button type="button" aria-pressed="false">Something else</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What's it doing?</legend>
+          <div class="chips" id="cProblem">
+            <button type="button" aria-pressed="false">Won't start</button>
+            <button type="button" aria-pressed="false">Starts, then dies</button>
+            <button type="button" aria-pressed="false">Runs rough</button>
+            <button type="button" aria-pressed="false">Smoking</button>
+            <button type="button" aria-pressed="false">Needs a tune-up</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><label for="nm">Your name</label></legend>
+          <input id="nm" type="text" autocomplete="given-name" placeholder="First name">
+        </fieldset>
+      </div>
+      <div class="copy" aria-live="polite">
+        <div class="lbl">Customer copy</div>
+        <p id="msg"></p>
+        <div class="btns">
+          <a class="btn red" id="sms" href="sms:+17808924507">Text it to George</a>
+          <a class="btn ghost" href="tel:+17808924507">Call instead</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">// clipped to the counter</p>
+    <h2>What customers say</h2>
+    <p class="lede">5 out of 5 on Google and on Yellow Pages.</p>
+    <div class="slips">
+      <div class="slip"><q>Very friendly guy, helpful and fast. I would certainly recommend him.</q><div class="who"><span class="stars" aria-label="5 stars">★★★★★</span><br>Yellow Pages review · Nov 2022</div></div>
+      <div class="slip"><q>Great to deal with.</q><div class="who"><span class="stars" aria-label="5 stars">★★★★★</span><br><b>Paul Gaudet</b> · Google review</div></div>
+      <div class="slip"><q>George does great work I give him 10outa 10</q><div class="who"><span class="stars" aria-label="5 stars">★★★★★</span><br>Yellow Pages review · May 2019</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="find">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--red-dk)">// drop-off</p>
+    <h2>Find the shop</h2>
+    <div class="grid">
+      <div>
+        <address>George's Small Engine Repair<br>54013 Range Rd 42<br>Lac Ste. Anne County, AB T0E 0L0</address>
+        <a class="phone" href="tel:+17808924507">(780) 892-4507</a>
+      </div>
+      <div>
+        <p class="hrs">Hours aren't posted, so call before you drop something off and George will tell you when to bring it.</p>
+        <div class="btns">
+          <a class="btn red" href="tel:+17808924507">Call George</a>
+          <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=54013+Range+Rd+42,+Lac+Ste.+Anne+County,+AB+T0E+0L0" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>George's Small Engine Repair · 54013 Range Rd 42, Lac Ste. Anne County</span><span>Site by Mainfront · (825) 977-2662</span></div></footer>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+17808924507">Call George</a>
+  <a href="#ticket">Text</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=54013+Range+Rd+42,+Lac+Ste.+Anne+County,+AB+T0E+0L0" target="_blank" rel="noopener">Directions</a>
+</nav>
+
+<script>
+(function(){
+  /* The tag and the bins line follow the season: what's most likely sitting in someone's shed broken right now. */
+  var m=new Date().getMonth(),S;
+  if(m===11||m<=1)S=['Snowblower',"Won't start",'Snowblower quit on the first big dump? Get it looked at before the next one.'];
+  else if(m<=4)S=['Lawn mower','Needs a tune-up','Mower sat all winter? Get it running before the grass gets ahead of you.'];
+  else if(m<=7)S=['Lawn mower','Starts, then dies','Mower quit halfway through the yard? Call George.'];
+  else S=['Chainsaw','Runs rough','Firewood season. Saw running rough? Get it sorted before the cold sets in.'];
+  document.getElementById('tMachine').textContent=S[0];
+  document.getElementById('tProblem').textContent=S[1];
+  document.getElementById('season').textContent=S[2];
+
+  var sel={m:'',p:''},nm=document.getElementById('nm'),msg=document.getElementById('msg'),sms=document.getElementById('sms');
+  var sep=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)?'&':'?';
+  function pick(id,key){
+    var bs=document.querySelectorAll('#'+id+' button');
+    Array.prototype.forEach.call(bs,function(b){b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')!=='true';
+      Array.prototype.forEach.call(bs,function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed',on?'true':'false');sel[key]=on?b.textContent:'';draw();});});
+  }
+  function draw(){
+    var n=nm.value.trim(),mc=sel.m&&sel.m!=='Something else'?sel.m.toLowerCase():'machine',t;
+    t='Hi George'+(n?', it’s '+n:'')+'. ';
+    var V={"Won't start":"won’t start","Starts, then dies":"starts, then dies","Runs rough":"is running rough","Smoking":"is smoking","Needs a tune-up":"needs a tune-up"};
+    t+=sel.p?'My '+mc+' '+V[sel.p]+'.':'I’ve got a '+mc+' that needs looking at.';
+    t+=' When could I bring it by?';
+    msg.textContent=t;
+    sms.href='sms:+17808924507'+sep+'body='+encodeURIComponent(t);
+    var c=document.getElementById('tCust');if(n)c.textContent=n;
+  }
+  pick('cMachine','m');pick('cProblem','p');nm.addEventListener('input',draw);draw();
+})();
+</script>
+</body>
+</html>

@@ -9,6 +9,7 @@ Every site is built around one real object from its trade (a barber's shop windo
 | Site | Trade | Type |
 |---|---|---|
 | [Barber C.A.R.E.](https://jaxsonkks.github.io/demos/barber-care/) | Barber, Stony Plain | Free sample for a real shop |
+| [George's Small Engine Repair](https://jaxsonkks.github.io/demos/georges-small-engine-repair/) | Small engine repair, near Wabamun | Free sample for a real shop |
 | [Copper & Flux](https://jaxsonkks.github.io/demos/copper-flux-plumbing/) | Plumbing & heating | Concept |
 | [Panel Line Electric](https://jaxsonkks.github.io/demos/panel-line-electric/) | Electrician | Concept |
 | [Bay Two Auto](https://jaxsonkks.github.io/demos/bay-two-auto/) | Auto repair | Concept |
