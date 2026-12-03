@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Taste of China · Chinese food on Athabasca Ave, Devon</title>
+<meta name="description" content="Taste of China, 34 Athabasca Ave, Devon. Combo plates, ginger beef, green onion cakes. Free delivery over $45. Call 780-987-9100.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Concept: the paper zodiac placemat that sits under every plate in a small-town Chinese restaurant.
+   Red ink on cream newsprint, the ring of twelve animals, scalloped border, and a tear-off order slip
+   that adds up your takeout and tells you which deal you've hit. */
+:root{
+  --paper:#FBF3E2; --paper-2:#F3E6CB; --red:#C21F1A; --red-2:#8F1410; --gold:#D9A23A; --ink:#2A1712; --soft:#6E5348;
+  --tea:#3E5C3A;
+  --head:'Zen Antique',Georgia,serif;
+  --body:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--red-2)}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(rgba(194,31,26,.05) 1px,transparent 1px);background-size:6px 6px;
+  padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+a{color:var(--red)}
+.concept{background:#000;color:#D9C8B4;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.mat{max-width:66rem;margin:1rem auto;border:3px solid var(--red);outline:2px solid var(--red);outline-offset:5px;
+  background:var(--paper)}
+.scallop{height:14px;background:radial-gradient(circle at 7px -2px,transparent 8px,var(--red) 9px) 0 0/14px 14px repeat-x}
+.scallop.b{transform:scaleY(-1)}
+.inner{padding:1.6rem 1.2rem 2rem}
+
+/* placemat header with zodiac ring */
+.top{display:grid;gap:1.4rem;align-items:center}
+@media(min-width:52rem){.top{grid-template-columns:1.1fr .9fr}}
+.eyebrow{font:700 .78rem var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+h1{font:400 clamp(3rem,12vw,5.4rem)/.95 var(--head);color:var(--red);margin:.4rem 0 .6rem}
+.tag{font-size:1.08rem;max-width:30rem;margin:0}
+.status{display:inline-flex;gap:.6rem;align-items:center;margin-top:1rem;padding:.5rem .8rem;border:2px solid var(--red);
+  border-radius:999px;font-weight:700;font-size:.95rem;background:#fff}
+.status i{width:.7rem;height:.7rem;border-radius:50%;background:#999}
+.status.open i{background:var(--tea);box-shadow:0 0 0 3px rgba(62,92,58,.2)}
+.smorg{margin-top:.6rem;font-size:.92rem;color:var(--soft)}
+.smorg b{color:var(--red)}
+.ring{width:min(100%,22rem);aspect-ratio:1;margin:0 auto;position:relative}
+.ring svg{width:100%;height:100%}
+
+h2{font:400 2.3rem/1 var(--head);color:var(--red);margin:0 0 .4rem}
+.sec{border-top:2px dashed var(--red);margin-top:2rem;padding-top:1.6rem}
+.lede{color:var(--soft);margin:0 0 1.2rem}
+
+/* deals as stamped seals */
+.deals{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+.seal{border:2px solid var(--red);border-radius:.4rem;padding:.8rem 1rem;background:#fff;position:relative}
+.seal b{display:block;font:400 1.6rem/1 var(--head);color:var(--red)}
+.seal span{font-size:.9rem;color:var(--soft)}
+.seal.hit{background:var(--red);color:#fff}.seal.hit b,.seal.hit span{color:#fff}
+.seal.hit::after{content:"✓ unlocked";position:absolute;top:.6rem;right:.7rem;font:800 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase}
+
+/* menu + order slip */
+.order{display:grid;gap:1.4rem}
+@media(min-width:52rem){.order{grid-template-columns:1.3fr .7fr;align-items:start}}
+.cat{margin-bottom:1.2rem}
+.cat h3{font:400 1.35rem var(--head);margin:0 0 .3rem;color:var(--red-2)}
+.it{display:grid;grid-template-columns:1fr auto auto;gap:.6rem;align-items:center;padding:.45rem 0;border-bottom:1px dotted #CDB48E}
+.it small{display:block;color:var(--soft);font-size:.82rem}
+.it .p{font-variant-numeric:tabular-nums;font-weight:700}
+.it button{font:inherit;font-weight:800;width:2.3rem;height:2.3rem;border-radius:50%;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.it button:active{background:var(--red);color:#fff}
+.slip{background:#fff;border:1px solid #D9C4A0;padding:1rem 1.1rem;position:sticky;top:1rem;
+  background-image:repeating-linear-gradient(#fff 0 27px,#E7EEF2 27px 28px);font-family:'Courier New',monospace}
+.slip h3{font:400 1.4rem var(--head);color:var(--red);margin:0 0 .4rem;font-family:var(--head)}
+.slip ul{list-style:none;margin:0;padding:0;min-height:3rem;font-size:.9rem}
+.slip li{display:flex;justify-content:space-between;gap:.5rem}
+.slip .tot{border-top:2px solid var(--ink);margin-top:.5rem;padding-top:.4rem;display:flex;justify-content:space-between;font-weight:700}
+.slip .next{margin:.6rem 0 .8rem;font-size:.85rem;color:var(--tea);font-family:var(--body);font-weight:600}
+.slip a,.slip button.clr{display:block;text-align:center;text-decoration:none;font:700 1rem var(--body);padding:.75rem;border-radius:.3rem}
+.slip a{background:var(--red);color:#fff}
+.slip button.clr{width:100%;margin-top:.4rem;background:none;border:0;color:var(--soft);cursor:pointer;text-decoration:underline}
+.fine{font-size:.8rem;color:var(--soft);margin-top:.4rem;font-family:var(--body)}
+
+.rev{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.fortune{background:#fff;border:1px solid #E0CBA6;padding:.9rem 1rem;box-shadow:2px 3px 0 rgba(143,20,16,.15)}
+.fortune q{quotes:none;display:block;font-size:.95rem}
+.fortune cite{display:block;margin-top:.6rem;font-style:normal;font-weight:700;color:var(--red-2);font-size:.88rem}
+.score{font:400 1.2rem var(--head)}
+.score b{font-size:2.6rem;color:var(--red)}
+
+.info{display:grid;gap:1.4rem}
+@media(min-width:48rem){.info{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse}
+td{padding:.45rem 0;border-bottom:1px dotted #CDB48E}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.today td{color:var(--red);font-weight:800}
+.big{font:400 1.7rem/1.15 var(--head);margin:.2rem 0 .8rem}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:.75rem 1.1rem;border-radius:.3rem;border:2px solid var(--red);margin:0 .4rem .4rem 0}
+.btn.f{background:var(--red);color:#fff}
+footer{text-align:center;color:#F3D8C8;background:var(--red-2);padding:1.3rem 1rem;font-size:.85rem}
+footer a{color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--red-2)}
+.bar a{text-align:center;text-decoration:none;font-weight:800;padding:.8rem;border-radius:.35rem}
+.bar .c{background:var(--gold);color:var(--ink)}.bar .d{background:var(--paper);color:var(--red-2)}
+@media(min-width:56rem){.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for Taste of China by <a href="tel:+18259772662">Mainfront</a>. Prices are copied from your current menu.</div>
+
+<div class="mat">
+<div class="scallop" aria-hidden="true"></div>
+<div class="inner">
+  <div class="top">
+    <div>
+      <div class="eyebrow">34 Athabasca Ave · Devon, Alberta</div>
+      <h1>Taste of China</h1>
+      <p class="tag">Good &amp; healthy Chinese food. Combo plates, ginger beef, sizzling hot pots, and free delivery on orders over $45.</p>
+      <div class="status" id="status" aria-live="polite"><i></i><span id="st">Checking hours…</span></div>
+      <div class="smorg" id="smorg"></div>
+    </div>
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 300 300" id="zod"></svg>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Takeout deals</h2>
+    <p class="lede">Add dishes below. The slip tells you when you've hit one.</p>
+    <div class="deals">
+      <div class="seal" id="d45"><b>Free delivery</b><span>On orders over $45 before tax</span></div>
+      <div class="seal" id="d50"><b>10% off</b><span>Pick-up orders over $50 before tax</span></div>
+      <div class="seal" id="d75"><b>Free dry ribs</b><span>Pick-up &amp; delivery over $75 before tax</span></div>
+    </div>
+  </div>
+
+  <div class="sec order">
+    <div id="menu"></div>
+    <aside class="slip" aria-live="polite">
+      <h3>Your order</h3>
+      <ul id="lines"><li style="color:#8a7a70">Nothing yet. Tap + on a dish.</li></ul>
+      <div class="tot"><span>Subtotal</span><span id="sub">$0.00</span></div>
+      <div class="next" id="next">$45.00 more for free delivery</div>
+      <a href="tel:+17809879100">Call it in · 780-987-9100</a>
+      <button class="clr" type="button" id="clr">Clear slip</button>
+      <p class="fine">Before tax. Read your order to us on the phone. This slip doesn't send anything.</p>
+    </aside>
+  </div>
+
+  <div class="sec">
+    <p class="score"><b>4.2</b> ★ on Google · 104 reviews</p>
+    <div class="rev">
+      <figure class="fortune" style="margin:0"><q>Portion sizes are great value and the staff are very kind! The green onion cake and sweet and sour pork is our favourite.</q><cite>Eve Blackie</cite></figure>
+      <figure class="fortune" style="margin:0"><q>Hubby and I shared the "B Combo" meal for one and also ordered spring rolls. Price and food quantity in the 1 meal was great for a meal for two.</q><cite>Dallas Will</cite></figure>
+      <figure class="fortune" style="margin:0"><q>Flavorful, fresh, and beautifully prepared, with authentic Chinese tastes that remind you of traditional home-style cooking.</q><cite>Damitha Bhante</cite></figure>
+    </div>
+  </div>
+
+  <div class="sec info">
+    <div><h2>Hours</h2><table id="hours"></table></div>
+    <div>
+      <h2>Visit or call</h2>
+      <p class="big">34 Athabasca Ave<br>Devon, AB T9G 1G2</p>
+      <a class="btn f" href="tel:+17809879100">780-987-9100</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Taste+of+China+34+Athabasca+Ave+Devon+AB">Directions</a>
+      <p class="fine" style="font-family:var(--body)">Catering available. Ask when you call.</p>
+    </div>
+  </div>
+</div>
+<div class="scallop b" aria-hidden="true"></div>
+</div>
+
+<footer>Taste of China · 34 Athabasca Ave, Devon · <a href="tel:+17809879100">780-987-9100</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="bar" aria-label="Quick actions"><a class="c" href="tel:+17809879100">Call to order</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=Taste+of+China+34+Athabasca+Ave+Devon+AB">Directions</a></nav>
+
+<script>
+(function(){
+  // zodiac ring (names only, drawn in red ink)
+  var z=['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'],g=document.getElementById('zod'),s='';
+  s+='<circle cx="150" cy="150" r="140" fill="none" stroke="#C21F1A" stroke-width="3"/><circle cx="150" cy="150" r="96" fill="none" stroke="#C21F1A" stroke-width="2"/><circle cx="150" cy="150" r="58" fill="#C21F1A"/>';
+  s+='<text x="150" y="145" text-anchor="middle" font-family="Zen Antique,serif" font-size="22" fill="#FBF3E2">Taste</text><text x="150" y="170" text-anchor="middle" font-family="Zen Antique,serif" font-size="16" fill="#FBF3E2">of China</text>';
+  z.forEach(function(n,i){var a=(i/12)*Math.PI*2-Math.PI/2,x=150+118*Math.cos(a),y=150+118*Math.sin(a),x1=150+96*Math.cos(a+Math.PI/12),y1=150+96*Math.sin(a+Math.PI/12),x2=150+140*Math.cos(a+Math.PI/12),y2=150+140*Math.sin(a+Math.PI/12);
+    s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#C21F1A" stroke-width="1.5"/>';
+    s+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="Zen Antique,serif" font-size="12.5" fill="#8F1410">'+n+'</text>';});
+  g.innerHTML=s;
+
+  // real menu items and prices from tasteofchinadevon.ca
+  var M=[
+    ['Combination plates · for one',[['Combo A','Spring roll, deep fried shrimp, S&S pork, chicken chow mein',18.99],['Combo B','Chicken fried rice, dry garlic ribs, beef mixed greens, S&S chicken balls',18.99],['Combo D','Spring roll, chicken fried rice, S&S chicken balls, ginger beef',18.99]]],
+    ['Appetizers',[['Green Onion Cake (1)','',4.99],['Pork Spring Rolls (4)','',8.99],['Pork Dumplings (10)','',14.99],['Deep Fried Chicken Wings (10)','',16.99]]],
+    ['Soups',[['Wonton Soup (L)','Wontons, BBQ pork and veggies',13.99],['Pho Noodle Soup','Sliced beef, beef balls, sprouts, onions, basil',18.99]]],
+    ['From the wok',[['Ginger Beef','',18.99],['Kung Pao Chicken w/ Cashew','',18.99],['Lemon Chicken','',18.99],['Chicken Balls (12)','Sweet & sour or pineapple sauce',17.99],['Cantonese Chow Mein','',18.99],['Chicken Fried Rice','',15.99]]]
+  ];
+  var menu=document.getElementById('menu'),cart=[];
+  M.forEach(function(c){var d=document.createElement('div');d.className='cat';d.innerHTML='<h3>'+c[0]+'</h3>';
+    c[1].forEach(function(it){var r=document.createElement('div');r.className='it';
+      r.innerHTML='<span>'+it[0]+(it[1]?'<small>'+it[1]+'</small>':'')+'</span><span class="p">$'+it[2].toFixed(2)+'</span><button type="button" aria-label="Add '+it[0]+'">+</button>';
+      r.querySelector('button').onclick=function(){cart.push(it);draw();};d.appendChild(r);});
+    menu.appendChild(d);});
+  function draw(){var ul=document.getElementById('lines'),t=0;ul.innerHTML='';
+    if(!cart.length)ul.innerHTML='<li style="color:#8a7a70">Nothing yet. Tap + on a dish.</li>';
+    var counts={};cart.forEach(function(i){counts[i[0]]=(counts[i[0]]||0)+1;t+=i[2];});
+    Object.keys(counts).forEach(function(k){var p=cart.find(function(i){return i[0]===k})[2];var li=document.createElement('li');li.innerHTML='<span>'+counts[k]+' × '+k+'</span><span>$'+(p*counts[k]).toFixed(2)+'</span>';ul.appendChild(li);});
+    document.getElementById('sub').textContent='$'+t.toFixed(2);
+    [[45,'d45'],[50,'d50'],[75,'d75']].forEach(function(d){document.getElementById(d[1]).classList.toggle('hit',t>d[0]);});
+    var nx=document.getElementById('next');
+    nx.textContent=t<=45?('$'+(45.01-t).toFixed(2)+' more for free delivery'):t<=50?('$'+(50.01-t).toFixed(2)+' more for 10% off pick-up'):t<=75?('$'+(75.01-t).toFixed(2)+' more for free dry ribs'):'Every deal unlocked. Mention it when you call.';}
+  document.getElementById('clr').onclick=function(){cart=[];draw();};
+
+  // hours: Mon 3–9, Tue–Sun 11–9 ; Smorg Fri & Sat 5:00–7:30
+  var H=[[660,1260],[900,1260],[660,1260],[660,1260],[660,1260],[660,1260],[660,1260]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute,t=H[d];
+  var st=document.getElementById('status'),sp=document.getElementById('st');
+  if(m>=t[0]&&m<t[1]){st.classList.add('open');sp.textContent='Open now · until '+f(t[1]);}
+  else{var nd=m<t[0]?d:(d+1)%7;sp.textContent='Closed · opens '+(nd===d?'today':nd===(d+1)%7?'tomorrow':D[nd])+' at '+f(H[nd][0]);}
+  var sm=document.getElementById('smorg');
+  if((d===5||d===6)&&m<1170){sm.innerHTML='<b>Smorg tonight</b>, all-you-can-eat supper buffet, 5:00 to 7:30 pm.';}
+  else{sm.innerHTML='All-you-can-eat <b>Smorg</b> every Friday &amp; Saturday, 5:00 to 7:30 pm.';}
+  var tb=document.getElementById('hours');[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];r.insertCell().textContent=f(H[i][0])+' – '+f(H[i][1]);});
+})();
+</script>
+</body>
+</html>

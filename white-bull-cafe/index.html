@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The White Bull Café · Drayton Valley since 1956</title>
+<meta name="description" content="The White Bull Café, 5105 51 Street, Drayton Valley. 1950s diner: all-day breakfast and lunch, Saturday brunch, catering. Mon to Sat 7 am to 3 pm. (780) 542-5695.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Righteous&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the tabletop jukebox selector at every White Bull booth, open since 1956.
+   Chrome bezel, the flip-through title strips (A1, B2…) used for each part of the page,
+   cherry-red vinyl booths, mint formica and the black-and-white floor. */
+:root{
+  --cherry:#C8102E; --cherry-2:#8E0B20; --mint:#A8DCCB; --mint-2:#D9F0E7; --cream:#FFF8EA; --ink:#1B1A1C; --soft:#5C5A60;
+  --chrome-1:#F4F6F8; --chrome-2:#B9C0C7; --chrome-3:#7C858E;
+  --logo:'Yellowtail',cursive; --head:'Righteous','Arial Rounded MT Bold',sans-serif;
+  --body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:#111}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background:var(--mint-2);
+  padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+a{color:var(--cherry-2)}
+.concept{background:#000;color:#cfcfcf;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.floor{height:26px;background:conic-gradient(#111 25%,#f4f4f4 0 50%,#111 0 75%,#f4f4f4 0) 0 0/26px 26px}
+
+/* ---------- THE SELECTOR ---------- */
+.booth{background:var(--cherry);padding:2rem 1rem 2.4rem;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 64px)}
+.box{max-width:58rem;margin:0 auto;border-radius:2.2rem 2.2rem 1rem 1rem;padding:16px;
+  background:linear-gradient(160deg,var(--chrome-1),var(--chrome-2) 40%,var(--chrome-1) 55%,var(--chrome-3));
+  box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 2px 0 #fff}
+.glass{border-radius:1.6rem 1.6rem .6rem .6rem;background:#20262B;padding:1.4rem 1.2rem 1.2rem;color:#fff;
+  background-image:linear-gradient(120deg,rgba(255,255,255,.12) 0 22%,transparent 22% 30%,rgba(255,255,255,.06) 30% 34%,transparent 34%)}
+.est{font:400 .9rem var(--head);letter-spacing:.3em;color:var(--mint);text-align:center}
+h1{font:400 clamp(3.4rem,15vw,6.2rem)/.9 var(--logo);text-align:center;margin:.2rem 0 .3rem;color:#fff;
+  text-shadow:3px 3px 0 var(--cherry)}
+.lead{text-align:center;max-width:32rem;margin:0 auto 1.2rem;color:#E9ECEF}
+.now{display:flex;justify-content:center;gap:.6rem;align-items:center;flex-wrap:wrap}
+.lamp{font:400 1rem var(--head);padding:.4rem .9rem;border-radius:999px;background:#3A4046;color:#9AA3AB}
+.lamp.on{background:var(--mint);color:var(--ink);box-shadow:0 0 14px rgba(168,220,203,.8)}
+#st2{color:#D2D7DB;font-size:.95rem}
+.strips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:1.3rem}
+@media(min-width:40rem){.strips{grid-template-columns:repeat(4,1fr)}}
+.strip{display:flex;align-items:stretch;text-decoration:none;color:var(--ink);background:var(--cream);border-radius:.25rem;overflow:hidden;
+  border-top:4px solid var(--cherry);border-bottom:4px solid var(--cherry)}
+.strip b{background:var(--ink);color:#fff;font:400 1rem var(--head);display:grid;place-items:center;padding:0 .55rem}
+.strip span{padding:.5rem .6rem;font:400 .95rem var(--head);line-height:1.15}
+.strip:hover span{background:#fff}
+.keys{display:flex;justify-content:center;gap:6px;margin-top:1rem}
+.keys i{width:2.1rem;height:1.5rem;border-radius:.3rem;background:linear-gradient(#fff,#cfd5da);box-shadow:0 3px 0 var(--chrome-3)}
+.keys i:nth-child(3n){background:linear-gradient(#ff6b7d,var(--cherry))}
+
+/* ---------- SECTIONS AS TITLE STRIPS ---------- */
+.sec{max-width:58rem;margin:0 auto;padding:3rem 1.2rem}
+.label{display:inline-flex;align-items:stretch;border-top:5px solid var(--cherry);border-bottom:5px solid var(--cherry);background:var(--cream);margin-bottom:1rem}
+.label b{background:var(--ink);color:#fff;font:400 1.3rem var(--head);padding:.35rem .7rem;display:grid;place-items:center}
+.label h2{margin:0;font:400 clamp(1.5rem,5vw,2.1rem)/1.1 var(--head);padding:.35rem .9rem}
+.facts{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.fact{background:#fff;border-radius:.6rem;padding:1rem 1.1rem;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--cherry)}
+.fact strong{display:block;font:400 1.25rem var(--head);margin-bottom:.2rem}
+.fact p{margin:0;color:var(--soft)}
+.menus{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.pdf{text-decoration:none;font:400 1.05rem var(--head);background:var(--cherry);color:#fff;padding:.8rem 1.1rem;border-radius:.5rem;box-shadow:0 4px 0 var(--cherry-2)}
+.pdf.alt{background:var(--ink);box-shadow:0 4px 0 #000}
+
+.cater{background:var(--cherry);color:#fff}
+.cater .label{background:#fff;color:var(--ink)}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--cream);color:var(--ink);border-radius:.6rem;padding:1rem 1.1rem;position:relative}
+.card q{display:block;quotes:none}
+.card cite{display:block;margin-top:.7rem;font:400 1rem var(--head);font-style:normal;color:var(--cherry-2)}
+.card cite small{font:500 .8rem var(--body);color:var(--soft);margin-left:.3rem}
+.rating{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.rating b{font:400 3rem/1 var(--head)}
+
+.visit{display:grid;gap:1.6rem}
+@media(min-width:48rem){.visit{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink)}
+td{padding:.55rem .8rem;border-bottom:1px solid #ddd}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.today td{background:var(--mint);font-weight:700}
+.addr{font:400 1.7rem/1.15 var(--head);margin:.2rem 0 1rem}
+.btn{display:inline-block;text-decoration:none;font:400 1.05rem var(--head);padding:.75rem 1.1rem;border-radius:.5rem;border:2px solid var(--ink);margin:0 .4rem .5rem 0;color:var(--ink);background:#fff}
+.btn.f{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.small{font-size:.88rem;color:var(--soft)}
+footer{background:#111;color:#aaa;text-align:center;padding:1.3rem 1rem;font-size:.85rem}
+footer a{color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:#111}
+.bar a{text-align:center;text-decoration:none;font:400 1.05rem var(--head);padding:.8rem;border-radius:.4rem}
+.bar .c{background:var(--cherry);color:#fff}.bar .d{background:var(--mint);color:var(--ink)}
+@media(min-width:56rem){.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for The White Bull Café by <a href="tel:+18259772662">Mainfront</a>. Your own photos and menu go in here.</div>
+<div class="floor" aria-hidden="true"></div>
+
+<header class="booth">
+  <div class="box">
+    <div class="glass">
+      <div class="est">EST. 1956 · DRAYTON VALLEY</div>
+      <h1>The White Bull Café</h1>
+      <p class="lead">A 1950s diner, three generations in. Breakfast and lunch all day, Saturday brunch, and award-winning catering.</p>
+      <div class="now" aria-live="polite"><span class="lamp" id="lamp">Open</span><span id="st2">Checking today's hours…</span></div>
+      <nav class="strips" aria-label="Sections">
+        <a class="strip" href="#menu"><b>A1</b><span>The menu</span></a>
+        <a class="strip" href="#catering"><b>B2</b><span>Catering</span></a>
+        <a class="strip" href="#reviews"><b>C3</b><span>What folks say</span></a>
+        <a class="strip" href="#visit"><b>D4</b><span>Hours &amp; booth</span></a>
+      </nav>
+      <div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</header>
+<div class="floor" aria-hidden="true"></div>
+
+<section class="sec" id="menu">
+  <div class="label"><b>A1</b><h2>Breakfast &amp; lunch, all day</h2></div>
+  <div class="facts">
+    <div class="fact"><strong>All-day breakfast</strong><p>From the first coffee at 7 am right up to close at 3 pm.</p></div>
+    <div class="fact"><strong>Saturday brunch</strong><p>The weekend version, every Saturday.</p></div>
+    <div class="fact"><strong>Homestyle daily specials</strong><p>Something new on the board every day.</p></div>
+    <div class="fact"><strong>Gluten-free menu</strong><p>A full menu of its own, and a kids' menu too.</p></div>
+  </div>
+  <div class="menus">
+    <a class="pdf" href="https://www.thewhitebullcafe.com/s/White-Bull-Main-Menu-2026-efile-ml85.pdf">Main menu</a>
+    <a class="pdf alt" href="https://www.thewhitebullcafe.com/s/White-Bull-Gluten-Free-Menu-2025efile.pdf">Gluten-free</a>
+    <a class="pdf alt" href="https://www.thewhitebullcafe.com/s/White-Bull-Kids-Menu-color-Mar2025-EFILE.pdf">Kids</a>
+  </div>
+  <p class="small">Menus open as your current PDFs. On the finished site they'd be readable right on the page.</p>
+</section>
+
+<section class="cater" id="catering">
+  <div class="sec">
+    <div class="label"><b>B2</b><h2>Catering, weddings and more</h2></div>
+    <p style="max-width:36rem;margin:0 0 1.4rem">Award-winning catering from the same kitchen. Buffets, a separate gluten-free table when you need one, and staff who walk the room offering seconds.</p>
+    <div class="cards">
+      <figure class="card" style="margin:0"><q>Staff were incredible and professional, and I loved how they walked around the tables offering extra helpings! Gluten free table provided, and the food was phenomenal.</q><cite>Krista Petrie <small>Google</small></cite></figure>
+      <figure class="card" style="margin:0"><q>Sam did a fantastic job with the food, setting up in an outdoor space, and making our guests feel welcome.</q><cite>Dani Elephant <small>Google</small></cite></figure>
+      <figure class="card" style="margin:0"><q>The buffet was so good, perfectly seasoned, cooked just right… They even provided special plates for our guests with dietary restrictions.</q><cite>Maria Howatt <small>Google</small></cite></figure>
+    </div>
+    <p style="margin-top:1.4rem"><a class="btn" href="tel:+17805425695">Call about catering</a></p>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="label"><b>C3</b><h2>What folks say</h2></div>
+  <div class="rating"><b>4.8</b><span><strong>★ on Google</strong> · 728 reviews · TripAdvisor Travellers' Choice for the past decade</span></div>
+  <div class="cards">
+    <figure class="card" style="margin:0;background:#fff;border:2px solid var(--ink)"><q>Drove all night, arrived early this morning. Napped for a few hours and started the day with this. Some of the best food I've eaten in Drayton!</q><cite>Matt Hill <small>Google</small></cite></figure>
+    <figure class="card" style="margin:0;background:#fff;border:2px solid var(--ink)"><q>They came up to me at a wedding to let me know they made me and one other person a gluten free table. They really went out of the way!</q><cite>Savanna Bala <small>Google</small></cite></figure>
+  </div>
+</section>
+
+<section class="sec" id="visit">
+  <div class="label"><b>D4</b><h2>Hours &amp; your booth</h2></div>
+  <div class="visit">
+    <div><table id="hours"></table><p class="small">Closed Sundays and posted stat holidays.</p></div>
+    <div>
+      <p class="addr">5105 51 Street<br>Drayton Valley, AB</p>
+      <a class="btn f" href="tel:+17805425695">(780) 542-5695</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+White+Bull+Cafe+5105+51+St+Drayton+Valley+AB">Directions</a>
+    </div>
+  </div>
+</section>
+
+<div class="floor" aria-hidden="true"></div>
+<footer>The White Bull Café · 5105 51 St, Drayton Valley · <a href="tel:+17805425695">(780) 542-5695</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="bar" aria-label="Quick actions"><a class="c" href="tel:+17805425695">Call</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=The+White+Bull+Cafe+5105+51+St+Drayton+Valley+AB">Directions</a></nav>
+
+<script>
+(function(){
+  var H=[null,[420,900],[420,900],[420,900],[420,900],[420,900],[420,900]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute,t=H[d];
+  var lamp=document.getElementById('lamp'),s=document.getElementById('st2');
+  if(t&&m>=t[0]&&m<t[1]){lamp.classList.add('on');lamp.textContent='Now serving';s.textContent=(d===6?'Saturday brunch · ':'Breakfast & lunch · ')+'until '+f(t[1]);}
+  else{lamp.textContent='Closed';var nd=d;do{nd=(nd+(t&&m<t[0]&&nd===d?0:1))%7;if(H[nd]&&!(nd===d&&m>=H[nd][0]))break;}while(true);
+    s.textContent='Back '+(nd===d?'today':nd===(d+1)%7?'tomorrow':D[nd])+' at '+f(H[nd][0]);}
+  var tb=document.getElementById('hours');[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];r.insertCell().textContent=H[i]?f(H[i][0])+' – '+f(H[i][1]):'Closed';});
+})();
+</script>
+</body>
+</html>

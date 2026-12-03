@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Saigon Delights · Vietnamese kitchen on 50 Street, Beaumont</title>
+<meta name="description" content="Saigon Delights, 5802 50 St, Beaumont. Pho, vermicelli, lemongrass grills and hot pots. Open daily. Call (780) 929-6828 to order.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Concept: the backlit menu board over the counter of every Vietnamese noodle house.
+   Numbered light-box panels, a lit "OPEN" bar, the condiment caddy colours
+   (sriracha red, hoisin brown, Thai basil green, lime), and the paper chopstick sleeve. */
+:root{
+  --night:#16120F; --panel:#FFF8EC; --panel-2:#F3E7D2; --ink:#1E1712; --soft:#6B5E52;
+  --chili:#D7261E; --hoisin:#4A2A1C; --basil:#2F6B35; --lime:#C9D94A; --broth:#E9B44C;
+  --head:'Barlow Condensed','Arial Narrow',sans-serif;
+  --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background:var(--night);
+  padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+a{color:inherit}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#CDBFAE;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+
+/* ---------- THE BOARD ---------- */
+.counter{max-width:68rem;margin:0 auto;padding:1.4rem 1rem 0}
+.openbar{display:flex;align-items:center;gap:.7rem;justify-content:center;flex-wrap:wrap;
+  font:800 1rem/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#6d6156;margin-bottom:1rem}
+.neon{padding:.45rem .9rem;border:2px solid currentColor;border-radius:.4rem;color:#5b5148}
+.neon.on{color:#FF5A4F;text-shadow:0 0 6px rgba(255,90,79,.9),0 0 18px rgba(255,90,79,.5);
+  box-shadow:0 0 10px rgba(255,90,79,.5),inset 0 0 8px rgba(255,90,79,.35)}
+#st2{color:#BFB1A2;letter-spacing:.05em;text-transform:none;font:500 .92rem var(--body)}
+
+.board{background:#0C0A08;border:10px solid #2B2621;border-radius:.6rem;padding:10px;display:grid;gap:10px;
+  box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.title{background:var(--chili);color:#FFF5E6;text-align:center;padding:1.1rem 1rem 1rem;border-radius:.2rem;
+  background-image:radial-gradient(120% 140% at 50% -20%,rgba(255,255,255,.28),transparent 60%)}
+.title small{display:block;font:700 .8rem var(--head);letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.title h1{margin:.2rem 0 .1rem;font:800 clamp(3rem,13vw,6rem)/.9 var(--head);text-transform:uppercase;letter-spacing:.01em}
+.title p{margin:.35rem 0 0;font-weight:500}
+.lights{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:44rem){.lights{grid-template-columns:repeat(3,1fr)}}
+.lb{position:relative;background:var(--panel);border-radius:.2rem;overflow:hidden;
+  background-image:radial-gradient(130% 90% at 50% 0%,#fff,var(--panel) 55%,var(--panel-2))}
+.lb .no{position:absolute;top:.5rem;left:.5rem;background:var(--hoisin);color:var(--panel);font:800 1.4rem/1 var(--head);
+  padding:.35rem .55rem;border-radius:.2rem}
+.lb .bowl{height:9.5rem;display:grid;place-items:center}
+.lb h3{margin:0;padding:.6rem .9rem 0;font:800 1.45rem/1.05 var(--head);text-transform:uppercase}
+.lb h3 em{display:block;font:500 .82rem var(--body);font-style:normal;color:var(--soft);text-transform:none;margin-top:.15rem}
+.lb p{margin:.4rem .9rem .9rem;font-size:.9rem;color:var(--soft)}
+.callorder{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;
+  background:var(--hoisin);color:var(--panel);padding:.9rem 1.1rem;border-radius:.2rem}
+.callorder b{font:800 1.5rem/1 var(--head);letter-spacing:.03em}
+.callorder a{background:var(--lime);color:var(--ink);text-decoration:none;font:800 1.1rem var(--head);
+  letter-spacing:.06em;text-transform:uppercase;padding:.7rem 1.1rem;border-radius:.3rem}
+
+/* ---------- PAPER PARTS ---------- */
+.paper{background:var(--panel);color:var(--ink)}
+.wrap{max-width:62rem;margin:0 auto;padding:3rem 1.2rem}
+h2{font:800 2.2rem/1 var(--head);text-transform:uppercase;margin:0 0 .3rem}
+.lead{color:var(--soft);margin:0 0 1.6rem;max-width:36rem}
+.sections{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+@media(min-width:44rem){.sections{grid-template-columns:1fr 1fr}}
+.sections li{display:flex;gap:.8rem;align-items:baseline;border-bottom:2px dotted #CDBDA4;padding:.55rem 0}
+.sections b{font:800 1.3rem var(--head);color:var(--chili);min-width:1.4rem}
+.sections span{font-weight:500}
+.note{margin-top:1.2rem;font-size:.9rem;color:var(--soft)}
+.note a{color:var(--chili);font-weight:700}
+
+/* chopstick-sleeve reviews */
+.sleeves{display:grid;gap:1rem;margin-top:1.5rem}
+@media(min-width:56rem){.sleeves{grid-template-columns:repeat(3,1fr)}}
+.sleeve{background:#FFFDF7;border:1px solid #E6D7BE;border-radius:.2rem;padding:1.1rem 1.1rem 1rem;position:relative;
+  border-top:6px solid var(--chili)}
+.sleeve::after{content:"";position:absolute;left:1.1rem;right:1.1rem;bottom:.45rem;height:2px;
+  background:repeating-linear-gradient(90deg,var(--basil) 0 8px,transparent 8px 14px)}
+.sleeve q{display:block;quotes:none;font-size:.95rem}
+.sleeve cite{display:block;margin-top:.8rem;padding-bottom:.6rem;font:700 .95rem var(--head);letter-spacing:.06em;text-transform:uppercase;font-style:normal}
+.sleeve cite small{color:var(--soft);font:500 .78rem var(--body);text-transform:none;letter-spacing:0;margin-left:.3rem}
+.score{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.score b{font:800 3.2rem/1 var(--head);color:var(--chili)}
+
+/* hours + find us */
+.dark{background:var(--night);color:#F2E8DA}
+.grid2{display:grid;gap:2rem}
+@media(min-width:48rem){.grid2{grid-template-columns:1fr 1fr}}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+td{padding:.5rem 0;border-bottom:1px solid #3A322B}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.today td{color:var(--lime);font-weight:700}
+.addr{font:800 1.8rem/1.1 var(--head);text-transform:uppercase;margin:.3rem 0 .8rem}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-block;text-decoration:none;font:800 1.05rem var(--head);letter-spacing:.06em;text-transform:uppercase;
+  padding:.75rem 1.1rem;border-radius:.3rem;border:2px solid #F2E8DA}
+.btn.fill{background:var(--chili);border-color:var(--chili);color:#fff}
+footer{background:#0B0907;color:#8D7F71;text-align:center;font-size:.85rem;padding:1.4rem 1rem}
+footer a{color:#D8CBBB}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:rgba(22,18,15,.96);border-top:1px solid #3A322B}
+.bar a{text-align:center;text-decoration:none;font:800 1.05rem var(--head);letter-spacing:.06em;text-transform:uppercase;padding:.8rem;border-radius:.35rem}
+.bar .c{background:var(--chili);color:#fff}.bar .d{background:#F2E8DA;color:var(--ink)}
+@media(min-width:56rem){.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for Saigon Delights by <a href="tel:+18259772662">Mainfront</a>. Your own photos go on the light boxes.</div>
+
+<div class="counter">
+  <div class="openbar" aria-live="polite"><span class="neon" id="neon">Open</span><span id="st2">Checking today's hours…</span></div>
+  <div class="board">
+    <div class="title">
+      <small>Authentic Vietnamese · Beaumont</small>
+      <h1>Saigon Delights</h1>
+      <p>Pho, vermicelli and lemongrass grills on 50 Street.</p>
+    </div>
+    <div class="lights">
+      <article class="lb">
+        <span class="no">01</span>
+        <div class="bowl" aria-hidden="true">
+          <svg width="150" height="120" viewBox="0 0 150 120"><ellipse cx="75" cy="44" rx="66" ry="16" fill="#E9B44C"/><path d="M9 44 Q12 108 75 110 Q138 108 141 44Z" fill="#fff" stroke="#4A2A1C" stroke-width="3"/><path d="M20 62 H130" stroke="#D7261E" stroke-width="5"/><ellipse cx="55" cy="42" rx="14" ry="5" fill="#8C4A2F"/><ellipse cx="88" cy="40" rx="16" ry="5" fill="#A0563A"/><path d="M98 36 q10-12 22-6" stroke="#2F6B35" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 8 L70 46 M126 12 L78 48" stroke="#4A2A1C" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Special Beef Noodle Soup<em>Phở đặc biệt</em></h3>
+        <p>Medium-rare beef, well-done beef and beef balls in clear broth, with sprouts, Thai basil and lemon on the side.</p>
+      </article>
+      <article class="lb">
+        <span class="no">02</span>
+        <div class="bowl" aria-hidden="true">
+          <svg width="150" height="120" viewBox="0 0 150 120"><ellipse cx="75" cy="46" rx="66" ry="17" fill="#F7F1E3"/><path d="M9 46 Q14 106 75 108 Q136 106 141 46Z" fill="#fff" stroke="#4A2A1C" stroke-width="3"/><path d="M30 44 q8-6 16 0 t16 0 t16 0 t16 0 t16 0" stroke="#E8DDC7" stroke-width="4" fill="none"/><rect x="40" y="32" width="34" height="12" rx="5" fill="#B5652F"/><rect x="78" y="30" width="30" height="12" rx="5" fill="#9E5527"/><circle cx="114" cy="40" r="7" fill="#C9D94A"/><path d="M30 38 l10 -6" stroke="#2F6B35" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Lemongrass Chicken<em>Gà xả</em></h3>
+        <p>The dish one regular drove years to find again. Grilled, on rice or vermicelli.</p>
+      </article>
+      <article class="lb">
+        <span class="no">03</span>
+        <div class="bowl" aria-hidden="true">
+          <svg width="150" height="120" viewBox="0 0 150 120"><circle cx="75" cy="64" r="48" fill="#F7E2B4" stroke="#4A2A1C" stroke-width="3"/><path d="M45 64 a30 30 0 0 1 60 0" stroke="#E9B44C" stroke-width="10" fill="none"/><path d="M52 54 l12 10 M70 48 l6 16 M90 52 l-8 12" stroke="#2F6B35" stroke-width="4" stroke-linecap="round"/><path d="M38 80 H112" stroke="#D7261E" stroke-width="3" stroke-dasharray="6 6"/></svg>
+        </div>
+        <h3>Green Onion Cakes<em>The starter everyone orders</em></h3>
+        <p>"Came out fast and was fresh, delicious and hot," as one guest put it.</p>
+      </article>
+    </div>
+    <div class="callorder">
+      <b>To order, call (780) 929-6828</b>
+      <a href="tel:+17809296828">Call the counter</a>
+    </div>
+  </div>
+</div>
+
+<section class="paper">
+  <div class="wrap">
+    <h2>The full menu</h2>
+    <p class="lead">Seven pages, from rice noodle soups to hot plates. Tell us about food allergies when you order.</p>
+    <ul class="sections">
+      <li><b>1</b><span>Appetizers &amp; rice noodle soup</span></li>
+      <li><b>2</b><span>Pho, vermicelli &amp; grilled dishes</span></li>
+      <li><b>3</b><span>Rice &amp; stir-fried dishes</span></li>
+      <li><b>4</b><span>Stir-fried, hot pot &amp; pan-fried dishes</span></li>
+      <li><b>5</b><span>Pan-fried &amp; hot plate dishes</span></li>
+      <li><b>6</b><span>Tofu dishes &amp; combinations</span></li>
+      <li><b>7</b><span>Desserts, drinks &amp; beverages</span></li>
+    </ul>
+    <p class="note">Prices and dish photos go here once we have your current menu. <a href="https://saigon-delights.com/menu.html">See today's menu pages</a></p>
+  </div>
+</section>
+
+<section class="paper" style="background:var(--panel-2)">
+  <div class="wrap">
+    <div class="score"><b>4.1</b><span><strong>★ on Google</strong> · 178 reviews</span></div>
+    <h2 style="margin-top:.6rem">From the table</h2>
+    <div class="sleeves">
+      <figure class="sleeve" style="margin:0">
+        <q>After years of searching for a place who made lemongrass chicken as good as Doan's, we finally found it here. If you're looking for great tasting food without a server hovering, this is the place to be.</q>
+        <cite>Roni <small>Google review</small></cite>
+      </figure>
+      <figure class="sleeve" style="margin:0">
+        <q>The decor inside had a nostalgic vibe… still clean and tidy. We could not believe how clear the broth was.</q>
+        <cite>Kim Ga <small>Google review</small></cite>
+      </figure>
+      <figure class="sleeve" style="margin:0">
+        <q>Our appetizer, Green Onion Cakes, came out fast and was fresh, delicious and hot!</q>
+        <cite>Sincere Williams <small>Google review</small></cite>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap grid2">
+    <div>
+      <h2>Hours</h2>
+      <table id="hours"></table>
+    </div>
+    <div>
+      <h2>Find us</h2>
+      <p class="addr">5802 50 Street<br>Beaumont, AB T4X 1T8</p>
+      <div class="btns">
+        <a class="btn fill" href="tel:+17809296828">(780) 929-6828</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Saigon+Delights+5802+50+St+Beaumont+AB">Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Saigon Delights · 5802 50 St, Beaumont · <a href="tel:+17809296828">(780) 929-6828</a><br>Site by Mainfront · (825) 977-2662</footer>
+
+<nav class="bar" aria-label="Quick actions"><a class="c" href="tel:+17809296828">Call to order</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=Saigon+Delights+5802+50+St+Beaumont+AB">Directions</a></nav>
+
+<script>
+(function(){
+  // [open, close] in minutes; index 0 = Sunday
+  var H=[[720,1200],[660,1200],[660,1200],[660,1200],[660,1200],[660,1200],[720,1200]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  function now(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value});return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m:(+o.hour%24)*60+ +o.minute}}
+  var n=now(),t=H[n.d],neon=document.getElementById('neon'),s=document.getElementById('st2');
+  if(n.m>=t[0]&&n.m<t[1]){neon.classList.add('on');neon.textContent='Open';s.textContent='Kitchen open until '+f(t[1])+' tonight';}
+  else{neon.textContent='Closed';var nd=n.m<t[0]?n.d:(n.d+1)%7;s.textContent='Opens '+(nd===n.d?'today':nd===(n.d+1)%7?'tomorrow':D[nd])+' at '+f(H[nd][0]);}
+  var tb=document.getElementById('hours'),order=[1,2,3,4,5,6,0];
+  order.forEach(function(i){var r=tb.insertRow();if(i===n.d)r.className='today';r.insertCell().textContent=D[i];r.insertCell().textContent=f(H[i][0])+' – '+f(H[i][1]);});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bistro Di Madre Piccola · Morinville</title>
+<meta name="description" content="Bistro Di Madre Piccola, 10015 100 Ave, Morinville. International bistro with an Italian flair, daily specials and a Sunday buffet. (780) 572-5545.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,700;1,400&family=Caveat+Brush&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Concept: the bistro's sidewalk easel. A slate chalkboard with today's specials and the Sunday buffet,
+   leaning on a printed linen menu card with dot leaders. Tomato, olive oil, basil and chalk white. */
+:root{
+  --slate:#23282A; --slate-2:#2E3437; --chalk:#F1EFE8; --chalk-dim:#C9C6BC;
+  --linen:#F6F0E3; --linen-2:#ECE3D0; --tomato:#B5321F; --olive:#5E6B2E; --ink:#211C17; --soft:#6A6055; --wood:#6B4A2E;
+  --serif:'Libre Bodoni',Georgia,serif; --chalkf:'Caveat Brush',cursive;
+  --body:'Work Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--slate)}
+body{margin:0;font:16px/1.6 var(--body);color:var(--ink);background:var(--linen);
+  background-image:repeating-linear-gradient(0deg,rgba(120,100,70,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,100,70,.04) 0 1px,transparent 1px 3px);
+  padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+a{color:var(--tomato)}
+.concept{background:#000;color:#cfc9bd;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+
+/* ---------- THE EASEL ---------- */
+.street{background:linear-gradient(#3B3F3F,#2A2D2D);padding:2rem 1rem 0}
+.easel{max-width:44rem;margin:0 auto;position:relative}
+.board{border:16px solid var(--wood);border-radius:.4rem;background:var(--slate);color:var(--chalk);padding:1.6rem 1.4rem 1.8rem;
+  background-image:radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.06),transparent 60%),radial-gradient(90% 60% at 80% 90%,rgba(255,255,255,.04),transparent 60%);
+  box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 0 40px rgba(0,0,0,.4)}
+.legs{display:flex;justify-content:space-between;padding:0 12%;height:2.4rem}
+.legs i{width:14px;background:var(--wood);transform:skewX(-8deg)}.legs i:last-child{transform:skewX(8deg)}
+.board small{font:400 1.2rem var(--chalkf);color:var(--chalk-dim);display:block;text-align:center}
+.board h1{font:400 clamp(2.8rem,11vw,4.6rem)/1 var(--serif);font-style:italic;text-align:center;margin:.2rem 0 .3rem;color:#fff}
+.board .town{text-align:center;font:400 1.4rem var(--chalkf);color:var(--chalk-dim);margin:0}
+.rule{height:2px;margin:1.1rem auto;width:70%;background:repeating-linear-gradient(90deg,var(--chalk-dim) 0 10px,transparent 10px 16px);opacity:.6}
+.chalk{font:400 1.55rem/1.3 var(--chalkf);text-align:center;margin:.2rem 0}
+.chalk .hl{color:#F4C46A}
+.status{text-align:center;font:400 1.35rem var(--chalkf);margin-top:.8rem}
+.status .o{color:#A8D28A}.status .c{color:#F19A8A}
+
+/* ---------- LINEN MENU ---------- */
+.wrap{max-width:56rem;margin:0 auto;padding:3rem 1.2rem}
+.card{background:#fff;border:1px solid #DED3BE;padding:2rem 1.4rem;box-shadow:0 2px 0 var(--linen-2),0 12px 30px rgba(60,40,20,.08)}
+@media(min-width:40rem){.card{padding:2.4rem 2.6rem}}
+h2{font:400 2.3rem/1.05 var(--serif);font-style:italic;margin:0 0 .3rem;text-align:center}
+.sub{text-align:center;color:var(--soft);margin:0 0 1.8rem}
+.cols{display:grid;gap:2rem}
+@media(min-width:44rem){.cols{grid-template-columns:1fr 1fr}}
+h3{font:700 .8rem var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--olive);margin:0 0 .6rem;border-bottom:1px solid #E5DCCB;padding-bottom:.4rem}
+.dish{margin:0 0 .9rem}
+.dish .l{display:flex;align-items:baseline;gap:.4rem;font:700 1.05rem var(--serif)}
+.dish .l::after{content:"";order:2;flex:1;border-bottom:2px dotted #C9BDA7;transform:translateY(-.25rem)}
+.dish .l span{order:3;font-variant-numeric:tabular-nums}
+.dish p{margin:.1rem 0 0;font-size:.88rem;color:var(--soft)}
+.more{text-align:center;margin-top:1rem}
+.btn{display:inline-block;text-decoration:none;font:600 1rem var(--body);padding:.75rem 1.2rem;border-radius:.2rem;border:2px solid var(--ink);color:var(--ink);margin:.3rem .3rem}
+.btn.f{background:var(--tomato);border-color:var(--tomato);color:#fff}
+
+.notes{display:grid;gap:1.1rem}
+@media(min-width:48rem){.notes{grid-template-columns:repeat(2,1fr)}}
+.note{background:var(--linen);border-left:4px solid var(--tomato);padding:1rem 1.2rem}
+.note q{quotes:none;font:400 1.08rem/1.5 var(--serif);font-style:italic;display:block}
+.note cite{display:block;margin-top:.6rem;font-style:normal;font-weight:600;font-size:.9rem}
+.score{text-align:center;margin-bottom:1.6rem;font:400 1.1rem var(--serif)}
+.score b{font-size:2.8rem;color:var(--tomato);font-weight:400}
+
+.visit{display:grid;gap:1.6rem}
+@media(min-width:48rem){.visit{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse}
+td{padding:.45rem 0;border-bottom:1px solid #E5DCCB}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.today td{color:var(--tomato);font-weight:600}
+.addr{font:400 1.7rem/1.2 var(--serif);margin:.2rem 0 1rem}
+footer{background:var(--slate);color:var(--chalk-dim);text-align:center;padding:1.3rem 1rem;font-size:.85rem}
+footer a{color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--slate)}
+.bar a{text-align:center;text-decoration:none;font:600 1rem var(--body);padding:.8rem;border-radius:.3rem}
+.bar .c{background:var(--tomato);color:#fff}.bar .d{background:var(--chalk);color:var(--ink)}
+@media(min-width:56rem){.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for Bistro Di Madre Piccola by <a href="tel:+18259772662">Mainfront</a>. The specials board would be yours to update.</div>
+
+<header class="street">
+  <div class="easel">
+    <div class="board">
+      <small>Welcome to the</small>
+      <h1>Bistro Di Madre Piccola</h1>
+      <p class="town">on 100th Avenue, Morinville</p>
+      <div class="rule"></div>
+      <p class="chalk">International plates with an <span class="hl">Italian flair</span></p>
+      <p class="chalk">Daily specials · Sunday buffet</p>
+      <p class="chalk" id="buffet">Sunday buffet</p>
+      <div class="rule"></div>
+      <p class="status" id="status" aria-live="polite">Checking the door…</p>
+    </div>
+    <div class="legs" aria-hidden="true"><i></i><i></i></div>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="card">
+    <h2>From the menu</h2>
+    <p class="sub">A few favourites. Ask your server about today's soup and specials.</p>
+    <div class="cols">
+      <div>
+        <h3>To start</h3>
+        <div class="dish"><div class="l">French Onion Soup<span>8.95</span></div><p>Beef broth, caramelized onion, crostini, mozzarella</p></div>
+        <div class="dish"><div class="l">Crispy Calamari<span>14.95</span></div><p>With cucumber basil yogurt dip</p></div>
+        <div class="dish"><div class="l">Escargot<span>12.95</span></div><p>Mushroom, garlic butter and white wine sauce</p></div>
+        <div class="dish"><div class="l">Caprese Salad<span>13.95</span></div><p>Buffalo mozzarella, roma tomatoes, balsamic reduction</p></div>
+        <h3 style="margin-top:1.4rem">Pasta &amp; pizza</h3>
+        <div class="dish"><div class="l">Seafood Aglio e Olio<span>20.95</span></div><p>Mixed seafood, linguini, garlic, olive oil, chili</p></div>
+        <div class="dish"><div class="l">Gnocchi with Clams<span>18.95</span></div><p>Potato dumplings, white clam sauce, white wine</p></div>
+        <div class="dish"><div class="l">Margherita 12"<span>16.95</span></div><p>Fresh mozzarella and Italian herbs</p></div>
+      </div>
+      <div>
+        <h3>Entrées</h3>
+        <p style="margin:-.2rem 0 .8rem;font-size:.85rem;color:var(--soft)">With seasonal vegetables and one side.</p>
+        <div class="dish"><div class="l">Chicken Cordon Bleu<span>29.95</span></div><p>Chicken breast, ham, cheese, Hunter's Valley sauce</p></div>
+        <div class="dish"><div class="l">Lamb Chops<span>39.95</span></div><p>Herb crust, creamy mash, ratatouille, mint jus</p></div>
+        <div class="dish"><div class="l">Pork Scaloppini<span>29.95</span></div><p>Pork tenderloin, onions, mushrooms, Marsala</p></div>
+        <div class="dish"><div class="l">Slow Poached Salmon<span>29.95</span></div><p>Sweet bell peppers, mushroom cream sauce</p></div>
+        <div class="dish"><div class="l">10 oz Ribeye<span>43.95</span></div><p>Truffle fries and steamed vegetables</p></div>
+        <div class="dish"><div class="l">Chicken Toscana<span>29.95</span></div><p>Sundried tomato, parmesan, cream sauce</p></div>
+      </div>
+    </div>
+    <div class="more">
+      <a class="btn f" href="https://eat.theorderguys.com/bistro-di-madre-piccola">Order for pickup</a>
+      <a class="btn" href="tel:+17805725545">Reserve a table</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <p class="score"><b>4.6</b> ★ on Google · 394 reviews</p>
+  <div class="notes">
+    <figure class="note" style="margin:0"><q>We love the Bistro! It is always tasty, fresh and full of flavour. They have daily specials and a Sunday buffet too. If you live out of town, it is worth the drive in.</q><cite>Sarah Mason</cite></figure>
+    <figure class="note" style="margin:0"><q>I had the chicken cordon bleu and every single bite of it was filled with so much flavour! I have just landed a permanent spot for our date nights!</q><cite>Karine M.</cite></figure>
+    <figure class="note" style="margin:0"><q>Discovered the Sunday brunch spread… traditional breakfast items and a range of wonderful savory items. A great place to sit and catch up.</q><cite>Kellie Stocker</cite></figure>
+    <figure class="note" style="margin:0"><q>Even though the restaurant was to close in less than half an hour, they welcomed us in and created and served us an incredible meal!</q><cite>Katherine Goertz Thompson</cite></figure>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <div class="card visit">
+    <div><h3>Hours</h3><table id="hours"></table></div>
+    <div>
+      <h3>Find us</h3>
+      <p class="addr">10015 100 Avenue<br>Morinville, AB T8R 1P7</p>
+      <a class="btn f" href="tel:+17805725545">(780) 572-5545</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Bistro+Di+Madre+Piccola+10015+100+Ave+Morinville+AB">Directions</a>
+    </div>
+  </div>
+</section>
+
+<footer>Bistro Di Madre Piccola · 10015 100 Ave, Morinville · <a href="tel:+17805725545">(780) 572-5545</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="bar" aria-label="Quick actions"><a class="c" href="tel:+17805725545">Call</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=Bistro+Di+Madre+Piccola+10015+100+Ave+Morinville+AB">Directions</a></nav>
+
+<script>
+(function(){
+  var H=[[600,1260],[660,1260],[660,1260],[660,1260],[660,1260],[660,1260],[660,1260]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false,month:'long',day:'numeric'}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute,t=H[d];
+  var s=document.getElementById('status');
+  if(m>=t[0]&&m<t[1])s.innerHTML='<span class="o">Come on in</span> · open until '+f(t[1]);
+  else{var nd=m<t[0]?d:(d+1)%7;s.innerHTML='<span class="c">Closed for now</span> · back '+(nd===d?'today':nd===(d+1)%7?'tomorrow':D[nd])+' at '+f(H[nd][0]);}
+  var b=document.getElementById('buffet');
+  if(d===0)b.innerHTML='<span class="hl">Sunday buffet is on today</span>';
+  else{var ahead=7-d,dt=new Date(Date.now()+ahead*864e5);b.textContent='Next Sunday buffet: '+dt.toLocaleDateString('en-CA',{timeZone:'America/Edmonton',month:'long',day:'numeric'});}
+  var tb=document.getElementById('hours');[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];r.insertCell().textContent=f(H[i][0])+' – '+f(H[i][1]);});
+})();
+</script>
+</body>
+</html>
