@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Five-0 Bar & Grill · Beaumont</title>
+<meta name="description" content="Five-0 Bar & Grill, 5017 50 St, Beaumont. Breakfast, grill classics and a full Chinese menu, with a bar side and a restaurant side. (780) 929-0970.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the two-sided laminated menu: grill and breakfast on one side, the Chinese menu on the flip side. Glossy card, corner rivet, a flip to turn it over. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--cream:#FBF4E4;--tom:#C8371D;--jade:#0F6B52;--ink:#1B1A17;--gold:#E2B33C;--rule:#e2d6bd;--today:#C8371D;--barbg:#1B1A17;--barc:#C8371D;--barct:#fff;--bard:#FBF4E4;--bardt:#1B1A17;--footbg:#1B1A17;--footc:#d8cfbb}
+body{font:16px/1.55 Archivo,system-ui,sans-serif;color:var(--ink);background:#2a2622;background-image:radial-gradient(#332e29 1px,transparent 1px);background-size:6px 6px}
+.table{padding:1.6rem 1rem 2.2rem}
+.menu{max-width:44rem;margin:0 auto;perspective:1600px}
+.card{position:relative;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;min-height:34rem}
+.card.flip{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;border-radius:1rem;padding:1.6rem 1.4rem;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+.side:after{content:'';position:absolute;inset:0;border-radius:1rem;background:linear-gradient(120deg,rgba(255,255,255,.22),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12));pointer-events:none}
+.a{background:var(--cream);border:6px solid var(--tom)}
+.b{background:var(--jade);color:var(--cream);border:6px solid var(--gold);transform:rotateY(180deg)}
+.rivet{position:absolute;top:.8rem;left:.8rem;width:.9rem;height:.9rem;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9a9a9a 60%,#555)}
+.tag{font:800 .78rem Archivo;letter-spacing:.18em;text-transform:uppercase;margin:0 0 .3rem 1.4rem}
+.a .tag{color:var(--tom)}.b .tag{color:var(--gold)}
+h1{font:400 clamp(2.8rem,12vw,4.6rem)/.95 'Archivo Black',sans-serif;margin:.2rem 0 .4rem;letter-spacing:-.01em}
+.a h1{color:var(--tom)}.b h1{color:var(--gold)}
+.han{font:700 2.4rem 'Noto Serif SC',serif;color:var(--gold);float:right;margin-top:-.2rem}
+.sec{font:400 1.05rem 'Archivo Black';margin:1.1rem 0 .3rem;padding-bottom:.2rem;border-bottom:3px solid currentColor;display:inline-block}
+.it{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px dotted rgba(0,0,0,.25)}.b .it{border-color:rgba(255,255,255,.3)}
+.it small{opacity:.7}
+.flipbtn{display:block;margin:1.2rem auto 0;font:800 1rem Archivo;background:var(--gold);color:var(--ink);border:0;border-radius:2rem;padding:.8rem 1.4rem;cursor:pointer}
+.st{display:inline-block;font:800 .85rem Archivo;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#bbb;padding:.35rem .7rem;border-radius:.3rem;margin-top:.4rem}
+.st.on{background:var(--jade);color:#fff}
+.wrap{max-width:60rem;margin:0 auto;padding:2.4rem 1rem}
+.light{background:var(--cream)}
+h2{font:400 1.9rem 'Archivo Black';margin:0 0 1rem;color:var(--tom)}
+.doors{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.dr{border:3px solid var(--ink);border-radius:.6rem;padding:1.1rem;background:#fff}.dr b{font:400 1.25rem 'Archivo Black'}
+.rv figure{margin:0 0 1rem;border-left:6px solid var(--jade);padding:.4rem 0 .4rem 1rem}.rv q{quotes:none}.rv cite{display:block;font:800 .8rem Archivo;letter-spacing:.1em;text-transform:uppercase;color:var(--jade);font-style:normal;margin-top:.3rem}
+.two{display:grid;gap:1.6rem}@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:.7rem 1rem;border:3px solid var(--ink);border-radius:.4rem;margin:0 .4rem .4rem 0;color:var(--ink)}.btn.f{background:var(--tom);border-color:var(--tom);color:#fff}
+@media(max-width:30rem){.card{min-height:38rem}}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for Five-0 Bar & Grill by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<div class="table"><div class="menu"><div class="card" id="card">
+<div class="side a"><span class="rivet"></span><p class="tag">5017 50 St · Beaumont</p><h1>Five-0<br>Bar &amp; Grill</h1>
+<span class="st" id="stbox"><span id="st">…</span></span>
+<div><span class="sec">Breakfast</span>
+<div class="it"><span>Breakfast plates</span><small>doors open 9 am Sat &amp; Sun</small></div></div>
+<div><span class="sec">From the grill</span>
+<div class="it"><span>Veal cutlets</span><small>go early, they sell out</small></div>
+<div class="it"><span>Burgers &amp; grill plates</span><small></small></div></div>
+<div><span class="sec">Two rooms</span>
+<div class="it"><span>Bar side</span><small>open late Fri &amp; Sat</small></div>
+<div class="it"><span>Restaurant side</span><small>families &amp; groups</small></div></div>
+</div>
+<div class="side b"><span class="rivet"></span><span class="han">五</span><p class="tag">Flip side</p><h1>The<br>Chinese<br>menu</h1>
+<p style="max-width:24rem">The side regulars come for: generous portions, fresh and full of flavour, great value for the price.</p>
+<div><span class="sec">Order it</span>
+<div class="it"><span>Dine in, either room</span><small></small></div>
+<div class="it"><span>Takeout</span><small>(780) 929-0970</small></div></div>
+<p style="opacity:.75;font-size:.9rem;margin-top:1rem">Dishes and prices go here once Five-0 sends the current menu.</p>
+</div></div>
+<button class="flipbtn" id="flip" type="button">Flip the menu ↻</button></div></div>
+<section class="light"><div class="wrap"><h2>Pick your side of the room</h2><div class="doors">
+<div class="dr"><b>Restaurant side</b><p>Quiet dinners, families, and groups of 6 with separate bills and a time limit. They'll make it work.</p></div>
+<div class="dr"><b>Bar side</b><p>Open till 2 am Friday and Saturday.</p></div></div></div></section>
+<section class="light"><div class="wrap rv"><h2>4.2 ★ on Google · 356 reviews</h2>
+<figure><q>The Chinese menu was especially impressive. Everything tasted well-prepared and authentic, with generous portions and great value for the price.</q><cite>Google review · 5 ★</cite></figure>
+<figure><q>Menu has so many options from breakfast to awesome Chinese food! Will be back to try the veal cutlets as they were sold out!</q><cite>Google review</cite></figure>
+<figure><q>We were a party of 6 and our server was accommodating to our size, time deadline and our separate bills.</q><cite>Google review</cite></figure>
+</div></section>
+<section class="light"><div class="wrap two"><div><h2>Hours</h2><table class="hrs" id="hours"></table></div>
+<div><h2>Find us</h2><p style="font:400 1.4rem/1.25 'Archivo Black'">5017 50 St<br>Beaumont, AB</p><a class="btn f" href="tel:+17809290970">(780) 929-0970</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Five-0+Bar+%26+Grill+5017+50+St+Beaumont+AB">Directions</a></div></div></section>
+<footer class="foot">Five-0 Bar & Grill · 5017 50 St, Beaumont · <a href="tel:+17809290970">(780) 929-0970</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+17809290970">Call for takeout</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=Five-0+Bar+%26+Grill+5017+50+St+Beaumont+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[[[540, 1380]], [[660, 1380]], [[660, 1380]], [[660, 1380]], [[660, 1380]], [[660, 1560]], [[540, 1560]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'Open now · until '+info.until:'Closed · opens '+info.nextDay+' at '+info.nextAt;
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  var c=document.getElementById('card');document.getElementById('flip').onclick=function(){c.classList.toggle('flip')};
+})();
+</script>
+</body>
+</html>

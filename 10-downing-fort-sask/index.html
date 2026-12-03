@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>10 Downing Street Restaurant & Bar · Fort Saskatchewan</title>
+<meta name="description" content="10 Downing Street Restaurant & Bar, 8711 101 St, Fort Saskatchewan. Steak, pasta, curries and Asian plates. 4.8 stars on Google. (780) 901-5429.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the gloss-black front door: a brass "10", a lion-head knocker and the white enamel street sign with its red rule. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--door:#121212;--brass:#C29A45;--brass2:#8A6A28;--sign:#F7F5EF;--red:#C8102E;--ink:#151515;--rule:#d9d4c7;--today:#C8102E;--barbg:#121212;--barc:#C29A45;--barct:#121212;--bard:#F7F5EF;--bardt:#121212;--footbg:#121212;--footc:#cfc6b0}
+body{font:17px/1.6 'Libre Caslon Text',Georgia,serif;color:var(--ink);background:#EDEAE2}
+.street{background:#3a3a38;background-image:repeating-linear-gradient(0deg,#2f2f2d 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,#2f2f2d 0 1px,transparent 1px 70px);padding:1.4rem 1rem 0}
+.sign{max-width:30rem;margin:0 auto 1.4rem;background:var(--sign);border:3px solid var(--ink);outline:6px solid var(--sign);padding:.7rem 1rem;text-align:center;font:700 1rem 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.sign b{display:block;font:700 clamp(1.6rem,7vw,2.4rem)/1 'Barlow Condensed';letter-spacing:.06em}
+.sign i{display:block;height:3px;background:var(--red);margin:.45rem 0;font-style:normal}
+.door{max-width:24rem;margin:0 auto;background:linear-gradient(90deg,#0b0b0b,#1d1d1d 40%,#0b0b0b);border:10px solid #1a1a1a;border-bottom:0;border-radius:12rem 12rem 0 0;padding:4.4rem 1.6rem 2rem;text-align:center;color:var(--sign);position:relative}
+.door:before{content:'';position:absolute;inset:.9rem .9rem auto;height:3.2rem;border:2px solid #2a2a2a;border-radius:10rem 10rem 0 0;background:repeating-conic-gradient(from 270deg at 50% 100%,#2b2b2b 0 9deg,#1a1a1a 9deg 18deg)}
+.num{font:400 5.6rem/1 'Libre Caslon Display',serif;color:var(--brass);text-shadow:0 2px 0 var(--brass2)}
+.knock{width:3.4rem;height:3.4rem;margin:.8rem auto;border:4px solid var(--brass);border-radius:50%;box-shadow:inset 0 0 0 4px #121212,inset 0 0 0 7px var(--brass2)}
+.door h1{font:400 1.5rem/1.2 'Libre Caslon Display';margin:.6rem 0 .3rem;letter-spacing:.04em}
+.door p{color:#cfc6b0;font-size:.95rem;margin:0}
+.st{display:inline-block;margin-top:1rem;font:700 .9rem 'Barlow Condensed';letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--brass);color:var(--brass);padding:.35rem .7rem}
+.st.on{background:var(--brass);color:#121212}
+.step{max-width:28rem;margin:0 auto;height:1.3rem;background:#bdb8ad;border-bottom:.5rem solid #8f8a80}
+.wrap{max-width:60rem;margin:0 auto;padding:2.4rem 1rem}
+h2{font:400 2rem/1.1 'Libre Caslon Display';margin:0 0 1rem}
+h2:after{content:'';display:block;width:3rem;height:3px;background:var(--red);margin-top:.5rem}
+.plates{display:grid;gap:0 2rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.pl{padding:.75rem 0;border-bottom:1px solid var(--rule)}.pl b{display:block;font-size:1.08rem}.pl span{color:#6a6455;font-style:italic;font-size:.95rem}
+.kick{font:700 .85rem 'Barlow Condensed';letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:1.2rem 0 .2rem}
+.rv{background:var(--door);color:var(--sign)}
+.rv .wrap{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.rv h2{grid-column:1/-1;color:var(--brass)}
+.rv figure{margin:0;border-top:1px solid var(--brass2);padding-top:1rem}.rv q{quotes:none;font-style:italic}.rv cite{display:block;margin-top:.5rem;font:700 .8rem 'Barlow Condensed';letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--brass)}
+.two{display:grid;gap:1.6rem}@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.btn{display:inline-block;text-decoration:none;font:700 1rem 'Barlow Condensed';letter-spacing:.1em;text-transform:uppercase;padding:.7rem 1.1rem;border:2px solid var(--ink);margin:0 .4rem .4rem 0;color:var(--ink)}.btn.f{background:var(--ink);color:var(--brass)}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for 10 Downing Street Restaurant & Bar by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<header class="street">
+<div class="sign">101 Street · Fort Saskatchewan<i></i><b>Downing Street</b></div>
+<div class="door"><div class="num">10</div><div class="knock" aria-hidden="true"></div>
+<h1>Restaurant &amp; Bar</h1><p>Steaks, pasta, curries and Asian plates, cooked fresh.</p>
+<span class="st" id="stbox"><span id="st">…</span></span></div>
+<div class="step" aria-hidden="true"></div></header>
+<section class="wrap"><h2>What's on the table</h2>
+<p class="kick">From the grill</p><div class="plates">
+<div class="pl"><b>Salmon &amp; steak bites</b><span>over rice, with that grilled taste</span></div>
+<div class="pl"><b>Salmon steak</b><span>cooked perfectly</span></div></div>
+<p class="kick">Pasta</p><div class="plates">
+<div class="pl"><b>Chicken fettuccine Alfredo</b><span>rich and creamy, with garlic toast</span></div>
+<div class="pl"><b>Creamy wild mushroom fusilli</b><span>with garlic bread</span></div></div>
+<p class="kick">Curries &amp; Asian plates</p><div class="plates">
+<div class="pl"><b>Butter chicken</b><span>"full of flavour"</span></div>
+<div class="pl"><b>Thai prawn curry</b><span></span></div>
+<div class="pl"><b>Nasi goreng</b><span></span></div>
+<div class="pl"><b>Shrimp tempura</b><span></span></div></div>
+<p class="kick">To finish</p><div class="plates"><div class="pl"><b>Raspberry cheesecake</b><span></span></div></div>
+<p style="font-size:.9rem;color:#6a6455;margin-top:1rem">Prices go here once the restaurant sends its current menu.</p></section>
+<section class="rv"><div class="wrap"><h2>4.8 ★ on Google · 305 reviews</h2>
+<figure><q>Best chicken fettuccine Alfredo I have had in long time. Definitely coming back to try more dishes.</q><cite>Google review · 5 ★</cite></figure>
+<figure><q>Everything was fresh, delicious, and full of flavour. The prawns were fantastic, and the salmon was cooked perfectly.</q><cite>Google review · 5 ★</cite></figure>
+<figure><q>The service was quick, and our waiter was on top of everything and very friendly.</q><cite>Google review · 5 ★</cite></figure>
+</div></section>
+<section class="wrap two"><div><h2>Hours</h2><table class="hrs" id="hours"></table></div>
+<div><h2>Find the door</h2><p style="font:400 1.5rem/1.25 'Libre Caslon Display'">8711 101 St, Unit 103<br>Fort Saskatchewan, AB</p><a class="btn f" href="tel:+17809015429">(780) 901-5429</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=10+Downing+Street+Restaurant+%26+Bar+8711+101+St+#103+Fort+Saskatchewan+AB">Directions</a></div></section>
+<footer class="foot">10 Downing Street Restaurant & Bar · 8711 101 St #103, Fort Saskatchewan · <a href="tel:+17809015429">(780) 901-5429</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+17809015429">Call to book</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=10+Downing+Street+Restaurant+%26+Bar+8711+101+St+#103+Fort+Saskatchewan+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[[[660, 1200]], [[660, 1260]], [[660, 1260]], [[660, 1260]], [[660, 1260]], [[660, 1260]], [[660, 1260]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'The door is open · until '+info.until:'Closed · opens '+info.nextDay+' at '+info.nextAt;
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  
+})();
+</script>
+</body>
+</html>
