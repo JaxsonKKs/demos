@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wakanda Hair Salon &amp; Beauty Supply | Marlborough, Calgary NE</title>
+<meta name="description" content="Wakanda Hair Salon & Beauty Supply, #115, 920 36 St NE, Calgary. Call or text to book a chair or ask what's on the shelf.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the beauty-supply wall. The site is a pack of braiding hair hanging on a
+   pegboard hook: a loud header card with a peg hole, a price sticker, the hair inside
+   the bag, and the colour ring every stylist holds up to your head. */
+:root{
+  --peg:#EFEDE8; --peg-hole:#BDB8AE; --steel:#A7ABB0;
+  --card:#C8125E; --card-dk:#8E0B42; --ink:#141112; --soft:#5E5859;
+  --plat:#F2E6C9; --sticker:#FF6A13; --white:#FFFDF8;
+  --h1b:#1B1715; --h2:#2E211B; --h4:#4A2E22; --h27:#B9793E; --h30:#8A3F1F; --h33:#5E2A1A; --h350:#B5461F; --h613:#EEDDB0;
+  --disp:'Anton',Impact,'Arial Narrow',sans-serif;
+  --cond:'Barlow Condensed','Arial Narrow',sans-serif;
+  --body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background:var(--white);padding-bottom:4.8rem}
+@media(min-width:56rem){body{padding-bottom:0}}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sticker);outline-offset:3px}
+
+.concept{background:var(--ink);color:#CFC8C2;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+
+/* ---------- THE PEGBOARD WALL ---------- */
+.wall{background:radial-gradient(circle,var(--peg-hole) 0 3.2px,transparent 3.6px) 0 0/28px 28px,var(--peg);
+  padding:0 1rem 3rem;border-bottom:8px solid var(--ink);position:relative;overflow:hidden}
+.shelfname{max-width:62rem;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0 0;
+  font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+.shelfname span{background:var(--white);border:2px solid var(--ink);padding:.25rem .6rem}
+.shelfname a{text-decoration:none}
+
+.hook{width:.55rem;height:4.2rem;margin:1.4rem auto 0;background:linear-gradient(90deg,#7C8086,#E7E9EB 45%,#7C8086);border-radius:3px;position:relative;z-index:2}
+.hook::before{content:"";position:absolute;top:-6px;left:50%;width:1.7rem;height:.7rem;margin-left:-.85rem;background:#6F7378;border-radius:2px}
+.pack{max-width:30rem;margin:-1.6rem auto 0;position:relative;transform-origin:50% 0;animation:sway 3s ease-out 1}
+@keyframes sway{0%{transform:rotate(4deg)}30%{transform:rotate(-2.4deg)}60%{transform:rotate(1.1deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.pack{animation:none}}
+
+.header-card{background:var(--card);color:var(--white);border:3px solid var(--ink);border-bottom:0;padding:2.4rem 1.3rem 1.3rem;text-align:center;position:relative;
+  background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.05) 22px 24px),none}
+.peghole{position:absolute;top:.75rem;left:50%;width:3.6rem;height:1.05rem;margin-left:-1.8rem;background:var(--peg);border:2px solid var(--ink);border-radius:1rem}
+.peghole::before{content:"";position:absolute;left:50%;top:-1.05rem;width:1.1rem;height:1.1rem;margin-left:-.55rem;background:var(--peg);border:2px solid var(--ink);border-bottom:0;border-radius:50% 50% 0 0}
+.brandline{font-family:var(--cond);font-weight:800;letter-spacing:.32em;font-size:.82rem;text-transform:uppercase;margin:0;color:var(--plat)}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(3.6rem,16vw,6.4rem);line-height:.9;letter-spacing:.02em;margin:.35rem 0 .1rem;color:var(--white);
+  text-shadow:3px 3px 0 var(--ink)}
+.sub{font-family:var(--disp);font-weight:400;font-size:clamp(1.15rem,4.8vw,1.6rem);letter-spacing:.06em;margin:0;line-height:1.05}
+.sub em{font-style:normal;color:var(--plat)}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+.chips span{font-family:var(--cond);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--white);padding:.25rem .55rem}
+.sticker{position:absolute;right:-1.4rem;bottom:-2.6rem;width:6.3rem;height:6.3rem;border-radius:50%;background:var(--sticker);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;transform:rotate(12deg);
+  box-shadow:2px 3px 0 rgba(0,0,0,.35);border:2px dashed rgba(20,17,18,.45);outline:4px solid var(--sticker)}
+.sticker b{font-family:var(--disp);font-weight:400;font-size:1.35rem;line-height:1;letter-spacing:.03em}
+.sticker small{font-family:var(--cond);font-weight:800;font-size:.78rem;letter-spacing:.06em;line-height:1.1;margin-top:.15rem}
+@media(max-width:36rem){.sticker{width:5.2rem;height:5.2rem;right:-.4rem;bottom:-2.4rem}.sticker b{font-size:1.1rem}.sticker small{font-size:.68rem}}
+
+/* the bag: clear plastic with the hair inside */
+.bag{border:3px solid var(--ink);border-top:2px dashed rgba(20,17,18,.5);background:linear-gradient(100deg,rgba(255,255,255,.55) 0 8%,transparent 8% 14%,rgba(255,255,255,.25) 14% 17%,transparent 17%),#DCD8D1;
+  padding:1rem 1.2rem 1.2rem;display:flex;gap:1rem;align-items:stretch}
+.hair{flex:1;display:flex;justify-content:center;gap:5px;min-height:9.5rem}
+.strand{width:15px;border-radius:6px 6px 8px 8px;position:relative;overflow:hidden;background:var(--h1b)}
+.strand::before,.strand::after{content:"";position:absolute;top:0;bottom:0;width:50%}
+.strand::before{left:0;background:repeating-linear-gradient(-55deg,#3A322E 0 3px,var(--h1b) 3px 9px)}
+.strand::after{right:0;background:repeating-linear-gradient(55deg,#2A2320 0 3px,var(--h1b) 3px 9px)}
+.strand:nth-child(even){margin-top:.4rem}
+.strand.tip{background:var(--h1b)}
+.label{width:8.2rem;flex:none;background:var(--white);border:2px solid var(--ink);padding:.6rem .6rem .7rem;font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:.85rem;line-height:1.15;letter-spacing:.06em;display:flex;flex-direction:column;justify-content:space-between}
+.label .code{font-family:var(--disp);font-weight:400;font-size:2.6rem;line-height:1;letter-spacing:0;color:var(--card)}
+.label .rows div{display:flex;justify-content:space-between;border-top:1px solid #D5CFC6;padding:.22rem 0}
+.label .rows div span:last-child{color:var(--soft)}
+
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;max-width:30rem;margin:1.8rem auto 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:800;font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  padding:.85rem 1.4rem;border:3px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn.hot{background:var(--card);color:var(--white)}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.num{text-align:center;font-family:var(--cond);font-weight:700;letter-spacing:.08em;margin:.9rem 0 0;font-size:1.05rem}
+
+/* ---------- INSIDE ---------- */
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+section{padding:3.4rem 0}
+.aisle{font-family:var(--cond);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.9rem;margin:0;display:inline-block;background:var(--ink);color:var(--white);padding:.25rem .6rem}
+h2{font-family:var(--disp);font-weight:400;font-size:clamp(2.2rem,7vw,3.6rem);line-height:.98;margin:.6rem 0 1rem;letter-spacing:.01em}
+.lead{max-width:36rem;color:var(--soft);font-size:1.05rem;margin:0}
+
+/* two sides of one shop: a chair ticket and a shelf tag, deliberately not twins */
+.split{display:grid;gap:1.6rem;margin-top:2rem}
+@media(min-width:52rem){.split{grid-template-columns:1.15fr 1fr;align-items:start}}
+.ticket{background:var(--plat);border:2px solid var(--ink);padding:1.4rem 1.4rem 1.2rem;position:relative;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 12px,#000 12.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 12px,#000 12.5px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 50%,transparent 12px,#000 12.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 12px,#000 12.5px) right/51% 100% no-repeat}
+.ticket h3,.tag h3{font-family:var(--disp);font-weight:400;font-size:2rem;margin:0;line-height:1;letter-spacing:.02em}
+.ticket p,.tag p{margin:.6rem 0 0}
+.ticket .slots{margin-top:1rem;border-top:2px dashed rgba(20,17,18,.4);padding-top:.8rem;font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ticket .slots div{display:flex;justify-content:space-between;padding:.2rem 0}
+.ticket .slots span:last-child{color:var(--soft)}
+.tag{background:var(--white);border:3px solid var(--ink);border-top:14px solid var(--card);padding:1.2rem 1.3rem 1.3rem;transform:rotate(1.2deg);box-shadow:6px 6px 0 rgba(20,17,18,.12)}
+.tag .barcode{height:2.4rem;margin-top:1rem;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px);max-width:12rem}
+.tag .small{font-family:var(--cond);font-weight:700;letter-spacing:.1em;font-size:.8rem;margin-top:.3rem;color:var(--soft);text-transform:uppercase}
+
+/* ---------- THE COLOUR RING (live feature) ---------- */
+.ringsec{background:var(--ink);color:var(--white)}
+.ringsec .aisle{background:var(--card)}
+.ringsec .lead{color:#C9C2BE}
+.composer{display:grid;gap:2rem;margin-top:2rem}
+@media(min-width:56rem){.composer{grid-template-columns:1.2fr 1fr;align-items:start}}
+.ring{position:relative;padding-top:1.4rem}
+.ring::before{content:"";position:absolute;top:0;left:1rem;right:1rem;height:.7rem;border:3px solid var(--steel);border-bottom:0;border-radius:1rem 1rem 0 0}
+.swatches{display:flex;gap:.35rem;flex-wrap:wrap}
+.sw{appearance:none;border:0;padding:0;cursor:pointer;width:3.1rem;background:none;display:flex;flex-direction:column;align-items:center;color:var(--white);font:inherit}
+.sw i{display:block;width:.9rem;height:.9rem;border-radius:50%;border:3px solid var(--steel);margin-bottom:-.15rem;position:relative;z-index:1;background:var(--ink)}
+.sw .lock{display:block;width:2.6rem;height:5.6rem;border-radius:.4rem .4rem 1.4rem 1.4rem;position:relative;overflow:hidden;transition:transform .15s}
+.sw .lock::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(95deg,rgba(255,255,255,.13) 0 1px,transparent 1px 4px)}
+.sw b{font-family:var(--cond);font-weight:800;font-size:.95rem;letter-spacing:.04em;margin-top:.35rem}
+@media(max-width:36rem){.swatches{gap:.15rem;flex-wrap:nowrap}.sw{width:2.3rem}.sw .lock{width:1.95rem;height:4.6rem}.sw b{font-size:.85rem}}
+.sw[aria-pressed="true"] .lock{transform:translateY(.5rem);outline:3px solid var(--sticker);outline-offset:2px}
+.sw[aria-pressed="true"] b{color:var(--sticker)}
+.sw.none .lock{background:repeating-linear-gradient(45deg,#3A3436 0 6px,#2A2527 6px 12px)}
+.pick{margin-top:1.6rem}
+.pick p{font-family:var(--cond);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.85rem;margin:0 0 .5rem;color:#C9C2BE}
+.lens{display:flex;flex-wrap:wrap;gap:.4rem}
+.len{appearance:none;font-family:var(--cond);font-weight:700;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;padding:.45rem .8rem;background:transparent;color:var(--white);border:2px solid #6A6265;cursor:pointer}
+.len[aria-pressed="true"]{background:var(--white);color:var(--ink);border-color:var(--white)}
+.field label{display:block;font-family:var(--cond);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.85rem;margin:0 0 .5rem;color:#C9C2BE}
+.field input,.field select{width:100%;font:inherit;font-size:1rem;padding:.75rem .8rem;border:2px solid #6A6265;background:#221D1F;color:var(--white);border-radius:0}
+.field input:focus,.field select:focus{border-color:var(--sticker);outline:none}
+.field{margin-bottom:1rem}
+.slip{background:var(--plat);color:var(--ink);border:2px solid var(--white);padding:1rem 1.1rem;font-size:.98rem;line-height:1.45;min-height:5.5rem;white-space:pre-wrap}
+.slip-h{font-family:var(--cond);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.85rem;margin:1.2rem 0 .5rem;color:#C9C2BE}
+.send{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.ringsec .btn{border-color:var(--white);box-shadow:4px 4px 0 var(--card)}
+.ringsec .btn:hover{box-shadow:2px 2px 0 var(--card)}
+.ringsec .btn.ghost{background:transparent;color:var(--white)}
+.note{font-size:.85rem;color:#A9A1A4;margin:.8rem 0 0}
+
+/* ---------- FIND US ---------- */
+.find{background:var(--peg)}
+.find .grid{display:grid;gap:2rem}
+@media(min-width:52rem){.find .grid{grid-template-columns:1.3fr 1fr}}
+.addr{font-family:var(--disp);font-weight:400;font-size:clamp(2.2rem,8vw,3.6rem);line-height:.95;margin:.6rem 0 .4rem}
+.find p{margin:.3rem 0;color:var(--soft)}
+.find p.aisle{color:var(--white);margin:0}
+.find p.addr{color:var(--ink);margin:.6rem 0 .4rem}
+.find p.dark{color:var(--ink);font-weight:600}
+.hoursbox{background:var(--white);border:3px solid var(--ink);padding:1.1rem 1.2rem}
+.hoursbox h3{font-family:var(--disp);font-weight:400;font-size:1.6rem;margin:0 0 .5rem;letter-spacing:.03em}
+.hoursbox ul{list-style:none;margin:0;padding:0;font-family:var(--cond);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hoursbox li{display:flex;justify-content:space-between;padding:.28rem 0;border-bottom:1px solid #E2DDD5}
+.hoursbox li span:last-child{color:#A49C95}
+.hoursbox li.today{color:var(--card)}
+.hoursbox .hint{font-size:.82rem;color:var(--soft);margin:.7rem 0 0}
+
+footer{background:var(--ink);color:#A9A1A4;font-size:.85rem;padding:1.4rem 1.25rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+footer a{color:#fff}
+
+.thumb{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.45rem;padding:.6rem .7rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--ink);border-top:4px solid var(--card);z-index:9}
+.thumb a{flex:1;text-align:center;padding:.8rem .3rem;font-family:var(--cond);font-weight:800;letter-spacing:.1em;text-decoration:none;border:2px solid var(--white);color:var(--white);text-transform:uppercase}
+.thumb a.c{background:var(--card);border-color:var(--card)}
+@media(min-width:56rem){.thumb{display:none}}
+</style>
+</head>
+<body>
+
+<div class="concept">Concept demo built for Wakanda Hair Salon &amp; Beauty Supply by <a href="tel:+18259772662">Mainfront</a>. Hours, prices and photos get swapped for yours.</div>
+
+<header class="wall">
+  <div class="shelfname">
+    <span>Aisle 1 · Marlborough</span>
+    <a href="https://www.tiktok.com/@wakandacalgary" target="_blank" rel="noopener"><span>@wakandacalgary</span></a>
+  </div>
+
+  <div class="hook" aria-hidden="true"></div>
+  <div class="pack">
+    <div class="header-card">
+      <div class="peghole" aria-hidden="true"></div>
+      <p class="brandline">Calgary NE · Since 2025</p>
+      <h1>WAKANDA</h1>
+      <p class="sub">HAIR SALON <em>&amp;</em> BEAUTY SUPPLY</p>
+      <div class="chips"><span>Salon chairs</span><span>Supply shelves</span><span>One stop</span></div>
+      <a class="sticker" href="tel:+14039036045" aria-label="Call 403-903-6045"><b>CALL</b><small>OR TEXT<br>TO BOOK</small></a>
+    </div>
+    <div class="bag" aria-hidden="true">
+      <div class="hair" id="hair"></div>
+      <div class="label">
+        <div><span class="code" id="code">1B</span><br>Off black</div>
+        <div class="rows">
+          <div><span>Salon</span><span>✓</span></div>
+          <div><span>Supply</span><span>✓</span></div>
+          <div><span>Unit</span><span>#115</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <a class="btn hot" href="tel:+14039036045">Call to book</a>
+    <a class="btn" href="#ring">Text your style</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Wakanda+Hair+Salon+920+36+St+NE+Calgary+AB" target="_blank" rel="noopener">Directions</a>
+  </div>
+  <p class="num">403-903-6045 · #115, 920 36 St NE</p>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="aisle">Two sides, one shop</p>
+    <h2>Get your hair done.<br>Grab what you need on the way out.</h2>
+    <p class="lead">Wakanda is a salon and a beauty supply under one roof in Marlborough. Book a chair, or call ahead and ask what's on the shelf.</p>
+    <div class="split">
+      <div class="ticket">
+        <h3>THE CHAIR</h3>
+        <p>Tell us the style, the colour and the length. We'll tell you how long it takes and when we can fit you in.</p>
+        <div class="slots">
+          <div><span>Book by</span><span>Call or text</span></div>
+          <div><span>Number</span><span>403-903-6045</span></div>
+          <div><span>Price</span><span>—</span></div>
+        </div>
+      </div>
+      <div class="tag">
+        <h3>THE SHELF</h3>
+        <p>Hair and beauty supply, right next to the chairs. Not sure we carry it? Call before you drive over.</p>
+        <div class="barcode" aria-hidden="true"></div>
+        <div class="small">Wakanda · #115 · 920 36 St NE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ringsec" id="ring">
+  <div class="wrap">
+    <p class="aisle">The colour ring</p>
+    <h2>Pick it like you're in the chair.</h2>
+    <p class="lead">Tap a colour, pick a length, say the style. We write the text for you, you just hit send.</p>
+
+    <div class="composer">
+      <div>
+        <div class="ring">
+          <div class="swatches" id="swatches" role="group" aria-label="Hair colour"></div>
+        </div>
+        <div class="pick">
+          <p>Length</p>
+          <div class="lens" id="lens" role="group" aria-label="Length"></div>
+        </div>
+      </div>
+      <div>
+        <div class="field">
+          <label for="style">Style</label>
+          <input id="style" type="text" maxlength="80" placeholder="Type the style you want" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="when">When</label>
+          <select id="when">
+            <option>As soon as you can fit me in</option>
+            <option>This week</option>
+            <option>This weekend</option>
+            <option>Next week</option>
+          </select>
+        </div>
+        <p class="slip-h">Your text</p>
+        <div class="slip" id="slip" aria-live="polite"></div>
+        <div class="send">
+          <a class="btn hot" id="sms" href="sms:+14039036045">Send text</a>
+          <button class="btn ghost" id="copy" type="button">Copy</button>
+        </div>
+        <p class="note">Opens your phone's messages app. Nothing is sent until you press send.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="find">
+  <div class="wrap grid">
+    <div>
+      <p class="aisle">Come on in</p>
+      <p class="addr">#115, 920 36 St NE</p>
+      <p class="dark">Marlborough, Calgary, AB T2A 6L8</p>
+      <p>Call or text 403-903-6045 · Shop line 403-233-4877</p>
+      <div class="cta" style="justify-content:flex-start;margin-top:1.2rem">
+        <a class="btn hot" href="https://www.google.com/maps/search/?api=1&query=Wakanda+Hair+Salon+920+36+St+NE+Calgary+AB" target="_blank" rel="noopener">Open in maps</a>
+        <a class="btn" href="https://www.tiktok.com/@wakandacalgary" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+    <div class="hoursbox">
+      <h3>HOURS</h3>
+      <ul id="hours">
+        <li data-d="1"><span>Mon</span><span>—</span></li>
+        <li data-d="2"><span>Tue</span><span>—</span></li>
+        <li data-d="3"><span>Wed</span><span>—</span></li>
+        <li data-d="4"><span>Thu</span><span>—</span></li>
+        <li data-d="5"><span>Fri</span><span>—</span></li>
+        <li data-d="6"><span>Sat</span><span>—</span></li>
+        <li data-d="0"><span>Sun</span><span>—</span></li>
+      </ul>
+      <p class="hint">Your real hours go here. Once they're in, the site shows "open now" or "closed" on its own.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Wakanda Hair Salon &amp; Beauty Supply · #115, 920 36 St NE, Calgary</span>
+  <span>Site by Mainfront · <a href="tel:+18259772662">(825) 977-2662</a></span>
+</footer>
+
+<nav class="thumb" aria-label="Quick actions">
+  <a class="c" href="tel:+14039036045">Call</a>
+  <a href="#ring">Text</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Wakanda+Hair+Salon+920+36+St+NE+Calgary+AB" target="_blank" rel="noopener">Directions</a>
+</nav>
+
+<script>
+(function(){
+  // Standard hair colour codes, as printed on every pack in a beauty supply.
+  var C=[['1B','Off black','#1B1715'],['2','Darkest brown','#2E211B'],['4','Medium brown','#4A2E22'],['27','Honey blonde','#B9793E'],
+         ['30','Auburn','#8A3F1F'],['33','Dark auburn','#5E2A1A'],['350','Copper','#B5461F'],['613','Platinum','#EEDDB0'],['','Not sure','']];
+  var L=['Shoulder','Mid-back','Waist','Bum length','Not sure'];
+  var st={c:0,l:1};
+  var swW=document.getElementById('swatches'),lenW=document.getElementById('lens');
+  var hair=document.getElementById('hair'),code=document.getElementById('code');
+  var style=document.getElementById('style'),when=document.getElementById('when'),slip=document.getElementById('slip'),sms=document.getElementById('sms');
+
+  for(var s=0;s<9;s++){var d=document.createElement('div');d.className='strand';hair.appendChild(d)}
+
+  C.forEach(function(c,i){
+    var b=document.createElement('button');b.type='button';b.className='sw'+(c[2]?'':' none');
+    b.innerHTML='<i></i><span class="lock"'+(c[2]?' style="background:'+c[2]+'"':'')+'></span><b>'+(c[0]||'?')+'</b>';
+    b.setAttribute('aria-label',c[0]?('#'+c[0]+' '+c[1]):c[1]);
+    b.onclick=function(){st.c=i;draw()};swW.appendChild(b);
+  });
+  L.forEach(function(t,i){
+    var b=document.createElement('button');b.type='button';b.className='len';b.textContent=t;
+    b.onclick=function(){st.l=i;draw()};lenW.appendChild(b);
+  });
+
+  function text(){
+    var c=C[st.c],l=L[st.l],sty=style.value.trim();
+    var col=c[0]?('colour #'+c[0]+' ('+c[1].toLowerCase()+')'):'not sure on colour yet';
+    var len=l==='Not sure'?'not sure on length':l.toLowerCase()+' length';
+    return 'Hi Wakanda! I\'d like to book '+(sty?sty:'a hair appointment')+', '+col+', '+len+'. '+when.value+'. What times do you have?';
+  }
+  function draw(){
+    [].forEach.call(swW.children,function(b,i){b.setAttribute('aria-pressed',i===st.c)});
+    [].forEach.call(lenW.children,function(b,i){b.setAttribute('aria-pressed',i===st.l)});
+    var c=C[st.c],col=c[2]||'#1B1715';
+    [].forEach.call(hair.children,function(s){s.style.background=col});
+    code.textContent=c[0]||'1B';
+    var t=text();slip.textContent=t;
+    var ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+    sms.href='sms:+14039036045'+(ios?'&':'?')+'body='+encodeURIComponent(t);
+  }
+  style.addEventListener('input',draw);when.addEventListener('change',draw);
+  document.getElementById('copy').onclick=function(){
+    var b=this,t=text();
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)})}catch(e){}
+  };
+  draw();
+
+  // Today's row lights up (hours themselves are left blank until the shop gives them).
+  try{var o={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Edmonton',weekday:'short'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
+    var n=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday);
+    var li=document.querySelector('#hours li[data-d="'+n+'"]');if(li)li.classList.add('today');}catch(e){}
+})();
+</script>
+</body>
+</html>
