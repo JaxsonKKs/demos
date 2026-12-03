@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Rainbow Palace · Chinese food & Western classics in Spruce Grove</title>
+<meta name="description" content="Rainbow Palace Restaurant, 93 McLeod Ave, Spruce Grove. Chinese food and Western classics. 5% off pickup or free delivery. (780) 962-8388.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Concept: the round family table with a glass lazy Susan in the middle. Spin it and the dishes come round to you. Jade green, lacquer red, white tablecloth, and the light from the big south window. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--jade:#1F6F5C;--lac:#B3261E;--cloth:#FBFAF6;--gold:#C9A04A;--ink:#1D2321;--soft:#5d6763;--rule:#dfe5e1;--today:#B3261E;--barbg:#1D2321;--barc:#B3261E;--barct:#fff;--bard:#C9A04A;--bardt:#111;--footbg:#1D2321;--footc:#b8c2be}
+body{font:16px/1.6 Mulish,system-ui,sans-serif;color:var(--ink);background:var(--cloth)}
+header{background:var(--jade);color:var(--cloth);text-align:center;padding:2rem 1rem 1.4rem}
+header small{font:800 .78rem Mulish;letter-spacing:.22em;text-transform:uppercase;color:#cfe6dd}
+h1{font:700 clamp(2.4rem,10vw,4.2rem)/1 'Cormorant SC',Georgia,serif;margin:.3rem 0}
+.deal{display:inline-block;background:var(--lac);padding:.35rem .9rem;border-radius:999px;font-weight:800;margin-top:.3rem}
+.st{display:block;margin-top:.6rem;font-weight:600;color:#cfe6dd}
+.table{max-width:34rem;margin:2rem auto 0;padding:0 1rem;text-align:center}
+.disc{position:relative;width:min(100%,24rem);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#EDEAE2 31% 32%,#fff 33%);border:10px solid var(--lac);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.susan{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(220,235,230,.55));border:2px solid #cfe0da;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.dish{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid var(--gold);display:grid;place-items:center;font:700 .72rem/1.15 Mulish;padding:.3rem;text-align:center;color:var(--ink)}
+.pick{margin-top:1rem;min-height:4.5rem}.pick b{font:700 1.6rem 'Cormorant SC';color:var(--lac)}
+.spin{font:800 1rem Mulish;padding:.75rem 1.2rem;border-radius:999px;border:0;background:var(--jade);color:#fff;cursor:pointer;margin-top:.4rem}
+@media (prefers-reduced-motion: reduce){.susan{transition:none}}
+.wrap{max-width:54rem;margin:0 auto;padding:2.4rem 1rem}
+h2{font:700 2rem 'Cormorant SC';margin:0 0 .8rem;color:var(--jade)}
+.cols{display:grid;gap:1.4rem}@media(min-width:44rem){.cols{grid-template-columns:1fr 1fr}}
+.cols ul{margin:0;padding-left:1.1rem}
+.rv figure{margin:0 0 1rem;padding:1rem 1.2rem;border-left:4px solid var(--lac);background:#fff}.rv q{quotes:none}.rv cite{display:block;margin-top:.4rem;font-weight:800;font-style:normal;color:var(--jade)}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:.7rem 1rem;border:2px solid var(--jade);margin:0 .4rem .4rem 0;color:var(--jade);border-radius:999px}.btn.f{background:var(--lac);border-color:var(--lac);color:#fff}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for Rainbow Palace Restaurant by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<header><small>93 McLeod Ave · Spruce Grove</small><h1>Rainbow Palace</h1><p style="margin:.2rem 0 .6rem">Chinese food and Western classics, cooked the traditional way.</p>
+<span class="deal">5% off pickup · or free delivery</span><span class="st" id="stbox"><span id="st">Checking hours…</span></span></header>
+<section class="table"><div class="disc"><div class="susan" id="susan"></div></div>
+<div class="pick" aria-live="polite" id="pick"><b>Spin the table</b><br>See what comes round to you tonight.</div><button class="spin" type="button" id="spin">Spin the lazy Susan</button></section>
+<section class="wrap cols"><div><h2>From the kitchen</h2><ul><li>Hot and sour soup</li><li>Wonton soup</li><li>Cantonese chow mein</li><li>Chop suey</li><li>Egg foo yong</li><li>Almond chicken</li><li>Lemon chicken</li><li>Curry beef</li><li>Sweet &amp; sour boneless pork</li><li>Yang Chow fried rice</li><li>Hot pot</li></ul></div>
+<div><h2>Western classics</h2><p>Burgers, steaks and more, from the same kitchen. Breakfast hours on weekends: open from 8 am Saturday and 8:30 am Sunday.</p><p style="color:var(--soft)">Prices go here once we have your current menu.</p></div></section>
+<section class="wrap rv"><h2>4.1 ★ on Google · 207 reviews</h2>
+<figure><q>The hostess was kind and inviting. The restaurant was well lit with a large south facing window… We ordered from the Chinese menu and it was prepared with care and presented beautifully.</q><cite>Nolan Chamczuk</cite></figure>
+<figure><q>The portions of food are big, the chicken in the dishes is chunks not little pieces, the almond chicken is more like a chicken breast… The price is very reasonable.</q><cite>3rd Colwood Sparks</cite></figure>
+<figure><q>It was a great price, amazing quality, and a reasonable quantity. Service was exceptional. Definitely a go to.</q><cite>Jenna</cite></figure></section>
+<section class="wrap cols"><div><h2>Hours</h2><table class="hrs" id="hours"></table></div>
+<div><h2>Find us</h2><p style="font:700 1.5rem/1.2 'Cormorant SC'">93 McLeod Ave<br>Spruce Grove, AB</p><a class="btn f" href="tel:+17809628388">(780) 962-8388</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rainbow+Palace+Restaurant+93+McLeod+Ave+Spruce+Grove+AB">Directions</a></div></section>
+<footer class="foot">Rainbow Palace Restaurant · 93 McLeod Ave, Spruce Grove · <a href="tel:+17809628388">(780) 962-8388</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+17809628388">Call to order</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=Rainbow+Palace+Restaurant+93+McLeod+Ave+Spruce+Grove+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[[[510, 1260]], [[660, 1260]], [[900, 1200]], [[600, 1260]], [[600, 1260]], [[600, 1260]], [[480, 1260]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'Open now · until '+info.until:'Closed · opens '+info.nextDay+' at '+info.nextAt;
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  var D=['Ginger beef','Almond chicken','Hot pot','Lemon chicken','Cantonese chow mein','Sweet & sour pork','Egg foo yong','Yang Chow fried rice'],su=document.getElementById('susan'),rot=0;
+D.forEach(function(n,i){var a=i/D.length*2*Math.PI,e=document.createElement('div');e.className='dish';e.textContent=n;e.style.left=(35+38*Math.cos(a))+'%';e.style.top=(35+38*Math.sin(a))+'%';su.appendChild(e);});
+document.getElementById('spin').onclick=function(){var k=Math.floor(Math.random()*D.length);rot+=720+(360-k*360/D.length)-((rot%360));su.style.transform='rotate('+rot+'deg)';
+setTimeout(function(){document.getElementById('pick').innerHTML='<b>'+D[k]+'</b><br>Tonight\'s pick. Call (780) 962-8388 to order.';},800);};
+})();
+</script>
+</body>
+</html>

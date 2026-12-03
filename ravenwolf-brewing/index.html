@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>RavenWolf Brewing Co. · Microbrewery & taproom, Spruce Grove</title>
+<meta name="description" content="RavenWolf Brewing Co., 45C South Ave, Spruce Grove. Community microbrewery and taproom: flights, sours, flatbreads, burgers, growler fills. (587) 601-5541.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Concept: the wooden flight paddle with four tasters on it, the first thing most people order. Each glass is a part of the page, filled from pale to dark, on a charred-black taproom with a raven-feather and wolf-grey palette. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--char:#121314;--wolf:#8C9197;--paddle:#8A5A32;--paddle2:#6E4524;--foam:#F6EFDD;--amber:#E0A23A;--ink:#121314;--rule:#2d2f31;--today:#E0A23A;--barbg:#121314;--barc:#E0A23A;--barct:#111;--bard:#F6EFDD;--bardt:#111;--footbg:#0b0c0d;--footc:#8C9197}
+body{font:16px/1.65 Literata,Georgia,serif;color:var(--foam);background:var(--char)}
+.hero{max-width:60rem;margin:0 auto;padding:2.4rem 1rem 1rem;text-align:center}
+small{font:700 .85rem 'Big Shoulders Display';letter-spacing:.3em;color:var(--wolf)}
+h1{font:900 clamp(3.2rem,14vw,6.4rem)/.9 'Big Shoulders Display',Impact,sans-serif;margin:.3rem 0;text-transform:uppercase;letter-spacing:.02em}
+.motto{font-style:italic;color:#cfc7b6}
+.st{display:inline-block;margin-top:.6rem;padding:.35rem .9rem;border:1px solid #444;font:700 1rem 'Big Shoulders Display';letter-spacing:.1em}.st.on{border-color:var(--amber);color:var(--amber)}
+.paddle{max-width:44rem;margin:1.6rem auto 0;background:linear-gradient(var(--paddle),var(--paddle2));border-radius:1.4rem;padding:1.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.glass{display:block;text-decoration:none;color:var(--foam);text-align:center}
+.g{height:7.5rem;margin:0 auto;width:72%;border-radius:0 0 .9rem .9rem;border:2px solid rgba(255,255,255,.45);border-top:0;position:relative;overflow:hidden;background:rgba(255,255,255,.06)}
+.g i{position:absolute;left:0;right:0;bottom:0;height:86%;transition:height .4s}
+.g i::before{content:"";position:absolute;top:-10px;left:0;right:0;height:12px;background:var(--foam);border-radius:50%}
+.glass:hover .g i{height:92%}
+.glass span{display:block;margin-top:.4rem;font:700 1rem 'Big Shoulders Display';letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:56rem;margin:0 auto;padding:2.4rem 1rem}
+h2{font:900 2.2rem 'Big Shoulders Display';text-transform:uppercase;margin:0 0 .8rem;color:var(--amber)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.box{border:1px solid #333;padding:1rem}.box b{font:700 1.3rem 'Big Shoulders Display'}
+.rv figure{margin:0 0 1rem;border-left:3px solid var(--amber);padding:.4rem 1rem}.rv q{quotes:none}.rv cite{display:block;margin-top:.3rem;font:700 1rem 'Big Shoulders Display';font-style:normal;color:var(--wolf)}
+.two{display:grid;gap:1.6rem}@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.btn{display:inline-block;text-decoration:none;font:700 1.1rem 'Big Shoulders Display';padding:.7rem 1rem;border:1px solid var(--foam);margin:0 .4rem .4rem 0;color:var(--foam);letter-spacing:.06em}.btn.f{background:var(--amber);border-color:var(--amber);color:#111}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for RavenWolf Brewing Co. by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<header class="hero"><small>SPRUCE GROVE · COMMUNITY BREWERY</small><h1>RavenWolf<br>Brewing Co.</h1>
+<p class="motto">From, in and for the community. Craft your life.</p>
+<span class="st" id="stbox"><span id="st">…</span></span>
+<nav class="paddle" aria-label="Sections">
+<a class="glass" href="#beer"><div class="g"><i style="background:#F1D27A"></i></div><span>The beer</span></a>
+<a class="glass" href="#food"><div class="g"><i style="background:#E0A23A"></i></div><span>Food</span></a>
+<a class="glass" href="#say"><div class="g"><i style="background:#A9541F"></i></div><span>Reviews</span></a>
+<a class="glass" href="#visit"><div class="g"><i style="background:#2A1A12"></i></div><span>Visit</span></a></nav></header>
+<section class="wrap" id="beer"><h2>The beer</h2><div class="grid">
+<div class="box"><b>Flights</b><p>Four tasters on the paddle. The easiest way into the lineup.</p></div>
+<div class="box"><b>Peach mango sour</b><p>A guest favourite, "super refreshing and perfectly balanced."</p></div>
+<div class="box"><b>Growlers &amp; howlers</b><p>Fills to take home from the taproom.</p></div></div>
+<p style="color:var(--wolf)">Tap list goes here, updated whenever a new batch is on.</p></section>
+<section class="wrap" id="food"><h2>Food</h2><div class="grid">
+<div class="box"><b>Flatbreads</b><p>Including the Island flatbread.</p></div>
+<div class="box"><b>Reuben Stack</b><p>With the fries people call noteworthy.</p></div>
+<div class="box"><b>BBQ Broxton Burger</b><p>A lunch pick from the regulars.</p></div>
+<div class="box"><b>Wings</b><p>For sharing over a flight.</p></div></div>
+<p style="color:var(--wolf);margin-top:1rem">Live music one Friday a month. Second-floor balcony seating. 18+ taproom.</p></section>
+<section class="wrap rv" id="say"><h2>4.8 ★ on Google · 224 reviews</h2>
+<figure><q>The peach mango sour was absolutely delicious… We also tried a flatbread and it was so good. I loved the second-floor balcony seating.</q><cite>Eugenia M</cite></figure>
+<figure><q>The server was super knowledgeable about both the beer lineup and the food menu, which made it easy to try something new.</q><cite>Darryl L Pillipow</cite></figure>
+<figure><q>We had three 'Reuben Stacks' and a 'BBQ Broxton Burger', all with fries. They were all excellent. The fries were noteworthy!</q><cite>T-Bird</cite></figure></section>
+<section class="wrap two" id="visit"><div><h2>Taproom hours</h2><table class="hrs" id="hours"></table></div>
+<div><h2>Find us</h2><p style="font:700 1.6rem/1.2 'Big Shoulders Display'">45C South Ave<br>Spruce Grove, AB</p><a class="btn f" href="tel:+15876015541">(587) 601-5541</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=RavenWolf+Brewing+Co.+45C+South+Ave+Spruce+Grove+AB">Directions</a></div></section>
+<footer class="foot">RavenWolf Brewing Co. · 45C South Ave, Spruce Grove · <a href="tel:+15876015541">(587) 601-5541</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+15876015541">Call</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=RavenWolf+Brewing+Co.+45C+South+Ave+Spruce+Grove+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[null, [[690, 1200]], [[690, 1200]], [[690, 1200]], [[690, 1200]], [[690, 1320]], [[690, 1260]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'TAPS OPEN · LAST CALL '+info.until.toUpperCase():'TAPS CLOSED · POURING '+info.nextDay.toUpperCase()+' '+info.nextAt.toUpperCase();
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  
+})();
+</script>
+</body>
+</html>

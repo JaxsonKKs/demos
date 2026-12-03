@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Khal's Steakhouse & Lounge · Drayton Valley</title>
+<meta name="description" content="Khal's Steakhouse & Lounge, 5708 Power Center Blvd, Drayton Valley. Daily specials, prime rib Fridays, wings, burgers and a family dining room. (780) 542-5451.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Concept: the week-at-a-glance specials calendar on the steakhouse wall, with today's square torn off and circled in grease pencil. Butcher paper, charred black, ember orange. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--char:#161412;--paper:#F1E6D2;--paper2:#E4D4B8;--ember:#D9541E;--ink:#1D1A17;--soft:#6B6155;--rule:#cdbb9d;--today:#D9541E;--barbg:#161412;--barc:#D9541E;--barct:#fff;--bard:#F1E6D2;--bardt:#161412;--footbg:#161412;--footc:#b9ad9a}
+body{font:16px/1.55 'Libre Franklin',system-ui,sans-serif;color:var(--ink);background:var(--char)}
+.top{max-width:60rem;margin:0 auto;padding:2.2rem 1rem 1rem;color:var(--paper)}
+.top small{font:800 .8rem 'Libre Franklin';letter-spacing:.24em;color:var(--ember)}
+h1{font:400 clamp(3rem,13vw,5.6rem)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:.3rem 0 .4rem}
+.top p{max-width:32rem;color:#cfc3ae}
+.st{display:inline-block;margin-top:.6rem;padding:.4rem .8rem;border:2px solid #555;font-weight:800}.st.on{border-color:var(--ember);color:var(--ember)}
+.cal{max-width:60rem;margin:1rem auto 0;padding:0 1rem}
+.sheet{background:var(--paper);border-radius:.2rem;padding:1rem;box-shadow:0 20px 40px rgba(0,0,0,.5);position:relative}
+.sheet::before{content:"";position:absolute;top:-10px;left:0;right:0;height:14px;background:radial-gradient(circle at 10px 7px,var(--char) 5px,transparent 6px) 0 0/30px 14px repeat-x}
+.mh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--ink);padding-bottom:.4rem;margin-bottom:.6rem}
+.mh b{font:400 1.8rem Anton;text-transform:uppercase}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+@media(max-width:44rem){.days{grid-template-columns:1fr}}
+.dd{background:#fff;border:1px solid var(--rule);padding:.55rem;min-height:7.5rem;position:relative}
+.dd .n{font:400 1.1rem Anton;text-transform:uppercase}.dd .w{font-weight:800;margin-top:.3rem}.dd .p{color:var(--ember);font:400 1.4rem Anton}.dd small{display:block;color:var(--soft);font-size:.78rem}
+.dd.now{outline:3px solid var(--ember);outline-offset:-3px;background:#FFF4E8}
+.dd.now::after{content:"TODAY";position:absolute;top:.4rem;right:.4rem;font:800 .65rem 'Libre Franklin';letter-spacing:.1em;background:var(--ember);color:#fff;padding:.1rem .3rem}
+.wrap{max-width:60rem;margin:0 auto;padding:2.4rem 1rem;color:var(--paper)}
+h2{font:400 2.2rem Anton;text-transform:uppercase;margin:0 0 .8rem}
+.lounge{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+.lounge div{border:1px solid #3a342e;padding:.9rem}.lounge b{color:var(--ember)}
+.rv figure{margin:0 0 1rem;background:var(--paper);color:var(--ink);padding:1rem 1.2rem}.rv q{quotes:none}.rv cite{display:block;margin-top:.4rem;font-weight:800;font-style:normal;color:var(--ember)}
+.two{display:grid;gap:1.6rem}@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.hrs td{border-color:#3a342e}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:.7rem 1rem;border:2px solid var(--paper);margin:0 .4rem .4rem 0;color:var(--paper)}.btn.f{background:var(--ember);border-color:var(--ember)}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for Khal's Steakhouse & Lounge by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<header class="top"><small>Drayton Valley · Family dining room + 18+ lounge</small><h1>Khal's<br>Steakhouse</h1>
+<p>Hearty plates, most of them made in house. The Peanut Butter Habanero Burger has a following of its own.</p>
+<div class="st" id="stbox"><span id="st">Checking hours…</span></div></header>
+<div class="cal"><div class="sheet"><div class="mh"><b>This week's specials</b><span>dine-in</span></div><div class="days" id="days"></div></div></div>
+<section class="wrap"><h2>Power Hour in the lounge</h2><div class="lounge">
+<div><b>$4 off</b><br>wings, donair tacos, kobe sliders, dry ribs, crispy wontons, potato boats, logo bread</div>
+<div><b>$5.95</b><br>vodka paralyzers, tropical rum, patio koolaid, mojitos</div>
+<div><b>$5.75</b><br>domestic bottles, pints, highballs</div></div></section>
+<section class="wrap rv"><h2>4.5 ★ on Google · 113 reviews</h2>
+<figure><q>My husband got the Holy Smoke hot sandwich… me? I got the Ahi Tuna Salad. It is sooo good! The in house made sauce is the perfect flavor.</q><cite>Jenny Macdubh</cite></figure>
+<figure><q>The food was amazing and the majority of it is made in house. They drop a good amount of mozzarella on the flat top and grill it before putting it on your burger.</q><cite>Colleen McLeod</cite></figure>
+<figure><q>They specifically recommended the Peanut Butter Habanero Burger… it was delicious and so were the Kettle Chips and Dill Sauce!</q><cite>Faye Hutchings</cite></figure></section>
+<section class="wrap two"><div><h2>Hours</h2><table class="hrs" id="hours"></table></div>
+<div><h2>Find us</h2><p style="font:400 1.6rem/1.15 Anton">5708 Power Center Blvd<br>Drayton Valley</p><a class="btn f" href="tel:+17805425451">(780) 542-5451</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Khals+Steakhouse+%26+Lounge+5708+Power+Center+Blvd+Drayton+Valley+AB">Directions</a></div></section>
+<footer class="foot">Khal's Steakhouse & Lounge · 5708 Power Center Blvd, Drayton Valley · <a href="tel:+17805425451">(780) 542-5451</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+17805425451">Call</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=Khals+Steakhouse+%26+Lounge+5708+Power+Center+Blvd+Drayton+Valley+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[[[960, 1320]], [[660, 1380]], [[660, 1380]], [[660, 1380]], [[660, 1380]], [[660, 1380]], [[720, 1380]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'Open now · until '+info.until:'Closed · opens '+info.nextDay+' at '+info.nextAt;
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  var SP=[['Sun','10" 2-topping pizza','$15.95','after 4 pm, chicken or shrimp +$6.25'],['Mon','Prawns, 10','$9.99','breaded or sautéed, 18 sauces, after 4'],['Tue','International flatbread','$18.95','Italian, Mexican, Canadian, Polish or Greek'],['Wed','Wings, 10','$9.99','plus $2 off domestic pitchers'],['Thu','Wings, 10','$9.99','after 4 pm'],['Fri','AAA prime rib dinner','Market','6, 8 or 10 oz, after 4 pm'],['Sat','AAA steak sandwich','$21.95','all day, fries and garlic toast']];
+var el=document.getElementById('days');[1,2,3,4,5,6,0].forEach(function(i){var x=document.createElement('div');x.className='dd'+(i===info.day?' now':'');x.innerHTML='<div class="n">'+SP[i][0]+'</div><div class="w">'+SP[i][1]+'</div><div class="p">'+SP[i][2]+'</div><small>'+SP[i][3]+'</small>';el.appendChild(x);});
+})();
+</script>
+</body>
+</html>

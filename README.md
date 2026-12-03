@@ -16,6 +16,21 @@ Every site is built around one real object from its trade (a barber's shop windo
 | [The White Bull Café](https://jaxsonkks.github.io/demos/white-bull-cafe/) | 1950s diner, Drayton Valley | Free sample for a real shop |
 | [Bistro Di Madre Piccola](https://jaxsonkks.github.io/demos/bistro-di-madre-piccola/) | Bistro, Morinville | Free sample for a real shop |
 | [Sakai Sushi Bar](https://jaxsonkks.github.io/demos/sakai-sushi-bar/) | Sushi bar, Spruce Grove | Free sample for a real shop |
+| [Crave Appetite](https://jaxsonkks.github.io/demos/crave-appetite-devon/) | Grill & pizza, Devon | Free sample for a real shop |
+| [The Twin Otter](https://jaxsonkks.github.io/demos/twin-otter-pub/) | Pub, Windermere (Edmonton) | Free sample for a real shop |
+| [Cobblestone Cafe](https://jaxsonkks.github.io/demos/cobblestone-cafe/) | Café, Drayton Valley | Free sample for a real shop |
+| [Khal's Steakhouse & Lounge](https://jaxsonkks.github.io/demos/khals-steakhouse/) | Steakhouse, Drayton Valley | Free sample for a real shop |
+| [Twin Dragon](https://jaxsonkks.github.io/demos/twin-dragon-restaurant/) | Chinese & Canadian, Drayton Valley | Free sample for a real shop |
+| [The Club House](https://jaxsonkks.github.io/demos/clubhouse-diner/) | Diner, Fort Saskatchewan | Free sample for a real shop |
+| [Highway 45 Restaurant](https://jaxsonkks.github.io/demos/highway-45-restaurant/) | Chinese, Fort Saskatchewan | Free sample for a real shop |
+| [The Jukebox Diner](https://jaxsonkks.github.io/demos/jukebox-diner-leduc/) | Burgers & shakes, Leduc | Free sample for a real shop |
+| [Rainbow Palace](https://jaxsonkks.github.io/demos/rainbow-palace/) | Chinese & Western, Spruce Grove | Free sample for a real shop |
+| [Red Chili Leaf](https://jaxsonkks.github.io/demos/red-chili-leaf/) | Vietnamese, Spruce Grove | Free sample for a real shop |
+| [Fresh Grill Kitchen](https://jaxsonkks.github.io/demos/fresh-grill-kitchen/) | Restaurant, Stony Plain | Free sample for a real shop |
+| [RavenWolf Brewing Co.](https://jaxsonkks.github.io/demos/ravenwolf-brewing/) | Brewery taproom, Spruce Grove | Free sample for a real shop |
+| [Chicago Deep Dish Pizza](https://jaxsonkks.github.io/demos/chicago-deep-dish-wetaskiwin/) | Pizza, Wetaskiwin | Free sample for a real shop |
+| [Hong & Sandy's](https://jaxsonkks.github.io/demos/hong-sandys-wetaskiwin/) | Chinese takeout, Wetaskiwin | Free sample for a real shop |
+| [Mountain Pizza & Steak House](https://jaxsonkks.github.io/demos/mountain-pizza-whitecourt/) | Pizza & steakhouse, Whitecourt | Free sample for a real shop |
 | [Copper & Flux](https://jaxsonkks.github.io/demos/copper-flux-plumbing/) | Plumbing & heating | Concept |
 | [Panel Line Electric](https://jaxsonkks.github.io/demos/panel-line-electric/) | Electrician | Concept |
 | [Bay Two Auto](https://jaxsonkks.github.io/demos/bay-two-auto/) | Auto repair | Concept |

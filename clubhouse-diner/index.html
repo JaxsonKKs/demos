@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Club House Diner · Fort Saskatchewan</title>
+<meta name="description" content="The Club House, 10209 100 Ave, Fort Saskatchewan. Retro diner with all-day breakfast, burgers and milkshakes, plus a Taste of India menu with curries from scratch. 780-589-4004.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the double-sided laminated menu in the black-and-red booths: diner classics on one side, Taste of India on the other. Flip it to switch sides, with a lamination shine and a red vinyl stitch border. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--blk:#141414;--red:#D3202A;--red2:#9C1520;--cream:#FFF8EE;--saff:#F2A31B;--soft:#6a6460;--rule:#e2d6c6;--today:#D3202A;--barbg:#141414;--barc:#D3202A;--barct:#fff;--bard:#FFF8EE;--bardt:#141414;--footbg:#141414;--footc:#bbb}
+body{font:16px/1.55 Rubik,system-ui,sans-serif;color:var(--blk);background:var(--blk)}
+.booth{padding:2rem 1rem;background:repeating-linear-gradient(0deg,var(--red) 0 46px,var(--red2) 46px 48px)}
+.menu{max-width:40rem;margin:0 auto;perspective:1400px}
+.flip{position:relative;transition:transform .7s;transform-style:preserve-3d;min-height:38rem}
+.flip.back{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--cream);border-radius:1rem;padding:1.6rem 1.4rem;border:6px solid var(--blk);box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:auto;
+  background-image:linear-gradient(120deg,rgba(255,255,255,.7) 0 8%,transparent 8% 16%,rgba(255,255,255,.35) 16% 18%,transparent 18%)}
+.face.b{transform:rotateY(180deg);background-color:#FFF3DC}
+@media (prefers-reduced-motion: reduce){.flip{transition:none}}
+.face small{font:500 .78rem Rubik;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.face h1,.face h2{font:400 clamp(1.7rem,7vw,2.5rem)/1 'Rubik Mono One',sans-serif;margin:.3rem 0 .6rem}
+.face.b h2{color:#8A3B0F}
+.sec{font:700 .8rem Rubik;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:1rem 0 .3rem;border-bottom:2px solid var(--blk)}
+.face.b .sec{color:#8A3B0F}
+.face p{margin:.2rem 0}
+.tabs{display:flex;gap:.5rem;justify-content:center;margin-top:1rem}
+.tabs button{font:700 1rem Rubik;padding:.7rem 1rem;border-radius:999px;border:3px solid var(--blk);background:var(--cream);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blk);color:var(--cream)}
+.sts{display:inline-block;margin-top:.6rem;padding:.35rem .7rem;border-radius:999px;background:#eee;font-weight:700;font-size:.9rem}.sts.on{background:#DFF3E1;color:#1d6b2c}
+.wrap{max-width:56rem;margin:0 auto;padding:2.4rem 1rem;color:var(--cream)}
+h3{font:400 1.6rem 'Rubik Mono One';margin:0 0 .8rem}
+.rv figure{margin:0 0 1rem;background:var(--cream);color:var(--blk);padding:1rem 1.2rem;border-left:6px solid var(--red)}.rv q{quotes:none}.rv cite{display:block;margin-top:.4rem;font-weight:700;font-style:normal;color:var(--red)}
+.two{display:grid;gap:1.6rem}@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.hrs td{border-color:#333}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.7rem 1rem;border:3px solid var(--cream);margin:0 .4rem .4rem 0;color:var(--cream);border-radius:999px}.btn.f{background:var(--red);border-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for The Club House by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<header class="booth"><div class="menu"><div class="flip" id="flip">
+<div class="face a"><small>10209 100 Ave · Fort Saskatchewan</small><h1>The Club House</h1>
+<p>Casual family dining with a retro look. Licensed, with beer and wine tastings and entertainment.</p>
+<span class="sts" id="stbox"><span id="st">Checking hours…</span></span>
+<div class="sec">All day breakfast</div><p>Served open to close.</p>
+<div class="sec">The burgers</div><p>The Club House Burger, with fries.</p>
+<div class="sec">House specialities</div><p>Hot hamburger with real mashed potatoes. Club House roast beef. Fish &amp; chips.</p>
+<div class="sec">Shareable starters</div><p>Fried pickles.</p>
+<div class="sec">Milkshakes</div><p>Including a chocolate milk guests swear is made in house.</p></div>
+<div class="face b"><small>The other side of the menu</small><h2>Taste of India</h2>
+<p>Curries made from scratch, next to the diner classics.</p>
+<div class="sec">Curries</div><p>Chana masala, made to your spice level.</p>
+<div class="sec">Breads</div><p>Fresh naan.</p>
+<p style="margin-top:1rem;color:var(--soft)">Ask your server what's on the curry board today.</p></div>
+</div>
+<div class="tabs" role="group" aria-label="Menu side"><button type="button" id="ta" aria-pressed="true">Diner side</button><button type="button" id="tb" aria-pressed="false">Taste of India</button></div>
+</div></header>
+<section class="wrap rv"><h3>4.8 ★ · 502 reviews</h3>
+<figure><q>I highly recommend the Indian menu items. I had the Chana Masala (medium spice) and it was fabulous. The Naan too is very fresh and so good.</q><cite>Regan</cite></figure>
+<figure><q>Very home style tasty cooked food. I ordered the burger and fries and it was very savory and satisfying. Fried pickles were a great choice of appetizer.</q><cite>Erica Puente</cite></figure>
+<figure><q>The host I had was very kind and explained all the dishes in great and quick detail… I loved the atmosphere it felt very cozy.</q><cite>GK 6ix</cite></figure></section>
+<section class="wrap two"><div><h3>Hours</h3><table class="hrs" id="hours"></table></div>
+<div><h3>Find us</h3><p style="font-size:1.3rem;font-weight:700">10209 100 Ave<br>Fort Saskatchewan</p><a class="btn f" href="tel:+17805894004">780-589-4004</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Club+House+10209+100+Ave+Fort+Saskatchewan+AB">Directions</a></div></section>
+<footer class="foot">The Club House · 10209 100 Ave, Fort Saskatchewan · <a href="tel:+17805894004">780-589-4004</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+17805894004">Call</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=The+Club+House+10209+100+Ave+Fort+Saskatchewan+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[[[660, 1200]], [[660, 1200]], null, [[660, 1200]], [[660, 1200]], [[660, 1200]], [[660, 1200]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'Open now · until '+info.until:'Closed · opens '+info.nextDay+' at '+info.nextAt;
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  var F=document.getElementById('flip'),a=document.getElementById('ta'),b=document.getElementById('tb');
+function s(back){F.classList.toggle('back',back);a.setAttribute('aria-pressed',!back);b.setAttribute('aria-pressed',back);}
+a.onclick=function(){s(false)};b.onclick=function(){s(true)};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Red Chili Leaf · Vietnamese kitchen in Spruce Grove</title>
+<meta name="description" content="Red Chili Leaf, 7 McLeod Ave #100, Spruce Grove. Vietnamese pho, vermicelli bowls and spring rolls from Chef Hung, 23+ years at the stove. Closed Mondays. (780) 948-0015.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the herb plate that comes out with every bowl of pho, seen from above: Thai basil, bean sprouts, lime wedges, sliced red chili and a dish of fish sauce. Each part of the page is an item on the plate. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--plate:#F7F4EC;--basil:#2E6B2F;--chili:#C7231B;--lime:#B5CC3A;--sauce:#C98A3A;--ink:#1E241D;--soft:#5d6559;--rule:#e1ddd0;--today:#C7231B;--barbg:#1E241D;--barc:#C7231B;--barct:#fff;--bard:#B5CC3A;--bardt:#111;--footbg:#1E241D;--footc:#b9c1b4}
+body{font:16px/1.6 Lexend,system-ui,sans-serif;color:var(--ink);background:#E9E4D6}
+.top{max-width:56rem;margin:0 auto;padding:2rem 1rem;display:grid;gap:1.4rem;align-items:center}
+@media(min-width:48rem){.top{grid-template-columns:1fr 1fr}}
+small{font:700 .78rem Lexend;letter-spacing:.2em;text-transform:uppercase;color:var(--basil)}
+h1{font:400 clamp(2.6rem,11vw,4.4rem)/1 'Yeseva One',Georgia,serif;color:var(--chili);margin:.3rem 0 .5rem}
+.chef{font-weight:500}
+.st{display:inline-block;margin-top:.6rem;padding:.4rem .8rem;border-radius:999px;background:#ddd;font-weight:700;font-size:.9rem}.st.on{background:var(--lime)}
+.plate{width:min(100%,22rem);aspect-ratio:1;margin:0 auto;border-radius:50%;background:var(--plate);border:10px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 0 0 2px #e6e1d3;position:relative}
+.plate a{position:absolute;display:grid;place-items:center;text-decoration:none;color:var(--ink);font:700 .78rem Lexend;text-align:center}
+.wrap{max-width:56rem;margin:0 auto;padding:2.4rem 1rem}
+h2{font:400 2rem 'Yeseva One';margin:0 0 .8rem;color:var(--basil)}
+.bowls{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.bw{background:var(--plate);border-radius:1rem;padding:1rem;border:2px solid #ddd6c4}
+.bw b{font:400 1.25rem 'Yeseva One';color:var(--chili)}
+.rv figure{margin:0 0 1rem;background:var(--plate);padding:1rem 1.2rem;border-radius:1rem}.rv q{quotes:none}.rv cite{display:block;margin-top:.4rem;font-weight:700;font-style:normal;color:var(--basil)}
+.two{display:grid;gap:1.6rem}@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.7rem 1rem;border-radius:999px;border:2px solid var(--basil);margin:0 .4rem .4rem 0;color:var(--basil)}.btn.f{background:var(--chili);border-color:var(--chili);color:#fff}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for Red Chili Leaf by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<header class="top"><div><small>Vietnamese kitchen · Spruce Grove</small><h1>Red Chili Leaf</h1>
+<p class="chef">Chef Hung has spent more than 23 years cooking Vietnamese food. Fresh herbs, slow broth and prompt, friendly service.</p>
+<span class="st" id="stbox"><span id="st">Checking hours…</span></span></div>
+<div class="plate" aria-label="Herb plate menu">
+<svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+<g fill="#2E6B2F"><ellipse cx="62" cy="58" rx="22" ry="12" transform="rotate(-30 62 58)"/><ellipse cx="78" cy="44" rx="20" ry="10" transform="rotate(20 78 44)"/><ellipse cx="50" cy="76" rx="18" ry="9" transform="rotate(60 50 76)"/></g>
+<g stroke="#EFE9D2" stroke-width="5" stroke-linecap="round"><path d="M120 50l30 18M126 44l26 26M118 60l34 10"/></g>
+<g><path d="M140 118a24 24 0 1 1-20 32z" fill="#B5CC3A"/><path d="M140 118a24 24 0 0 0-20 32" fill="none" stroke="#7c8e1e" stroke-width="2"/></g>
+<g fill="#C7231B"><circle cx="62" cy="138" r="7"/><circle cx="76" cy="148" r="6"/><circle cx="58" cy="156" r="6"/></g>
+<circle cx="100" cy="100" r="18" fill="#C98A3A" stroke="#fff" stroke-width="4"/></svg>
+<a href="#bowls" style="left:16%;top:30%;width:28%">Basil<br>→ the bowls</a><a href="#reviews" style="left:58%;top:28%;width:30%">Sprouts<br>→ reviews</a>
+<a href="#visit" style="left:56%;top:76%;width:28%">Lime<br>→ hours</a><a href="tel:+17809480015" style="left:14%;top:74%;width:30%">Chili<br>→ call</a></div></header>
+<section class="wrap" id="bowls"><h2>What to order</h2><div class="bowls">
+<div class="bw"><b>Five-colour vermicelli bowl</b><p>Grilled meats, crispy spring rolls and fresh veggies, tied together with tangy fish sauce.</p></div>
+<div class="bw"><b>Pho</b><p>A soul-warming broth with basil and bean sprouts.</p></div>
+<div class="bw"><b>Spring rolls</b><p>The regulars' go-to, with a vermicelli bowl.</p></div>
+<div class="bw"><b>Pad thai</b><p>One guest's pick for his birthday dinner.</p></div></div>
+<p style="color:var(--soft);margin-top:1rem">Prices go here once we have your current menu.</p></section>
+<section class="wrap rv" id="reviews"><h2>3.9 ★ on Google · 429 reviews</h2>
+<figure><q>Picked up food here a few times, the food is delicious. Vermicelli bowl and spring rolls are my go to.</q><cite>Dan Yang</cite></figure>
+<figure><q>Their Five-Color Vermicelli Bowl is a standout, layered with grilled meats, crispy spring rolls, and vibrant veggies, all tied together with a rich, tangy fish sauce.</q><cite>Travel by Rainbow Memories</cite></figure>
+<figure><q>Absolutely love coming here, the food is absolutely delicious and the service is phenomenal!! My dad really enjoyed his Pad thai for his birthday!</q><cite>Trevor Jackman</cite></figure></section>
+<section class="wrap two" id="visit"><div><h2>Hours</h2><table class="hrs" id="hours"></table></div>
+<div><h2>Find us</h2><p style="font:400 1.5rem/1.2 'Yeseva One'">#100, 7 McLeod Ave<br>Spruce Grove, AB</p><a class="btn f" href="tel:+17809480015">(780) 948-0015</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Red+Chili+Leaf+7+McLeod+Ave+#100+Spruce+Grove+AB">Directions</a></div></section>
+<footer class="foot">Red Chili Leaf · 7 McLeod Ave #100, Spruce Grove · <a href="tel:+17809480015">(780) 948-0015</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+17809480015">Call</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=Red+Chili+Leaf+7+McLeod+Ave+#100+Spruce+Grove+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[[[660, 1260]], null, [[660, 1260]], [[660, 1260]], [[660, 1260]], [[660, 1260]], [[660, 1260]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'Open now · until '+info.until:'Closed · opens '+info.nextDay+' at '+info.nextAt;
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  
+})();
+</script>
+</body>
+</html>

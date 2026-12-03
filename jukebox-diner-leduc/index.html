@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Jukebox Diner · Burgers, shakes & fries in Leduc</title>
+<meta name="description" content="The Jukebox Diner, 5014 49 St, Leduc. Smash burgers, poutine, real ice cream milkshakes and Pac-Man. Tue to Sat 11:30 to 7:30. (825) 474-5853.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Bungee&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the black felt letterboard menu on the diner wall, with white push-in letters, next to the Pac-Man cabinet. Pastel pink and teal 50s tiles, 8-bit score text. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--pink:#F6B6C8;--teal:#7FD6CB;--felt:#1E1E1E;--white:#F4F4F0;--yel:#FFE14D;--ink:#1a1a1a;--rule:#ddd;--today:#E0457B;--barbg:#1E1E1E;--barc:#FFE14D;--barct:#111;--bard:#7FD6CB;--bardt:#111;--footbg:#1E1E1E;--footc:#bbb}
+body{font:16px/1.55 'Work Sans',system-ui,sans-serif;color:var(--ink);background:conic-gradient(var(--pink) 25%,var(--teal) 0 50%,var(--pink) 0 75%,var(--teal) 0) 0 0/40px 40px}
+.score{background:#000;color:var(--yel);font:400 .7rem/1.6 'Press Start 2P',monospace;padding:.7rem 1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.score .on{color:#6dff8e}
+.wrap{max-width:52rem;margin:0 auto;padding:1.6rem 1rem}
+.lb{background:var(--felt);border:14px solid #6B4A2E;border-radius:.3rem;padding:1.4rem 1.2rem;color:var(--white);box-shadow:0 16px 30px rgba(0,0,0,.3);
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+.lb h1{font:400 clamp(1.9rem,8vw,3.2rem)/1.1 Bungee,sans-serif;text-align:center;margin:0 0 .3rem;letter-spacing:.04em}
+.lb .sub{text-align:center;font:600 .95rem 'Work Sans';letter-spacing:.3em;margin-bottom:1rem;color:#cfcfcf}
+.ln{font:400 clamp(.95rem,3.6vw,1.2rem)/2.1 Bungee,sans-serif;letter-spacing:.08em;text-align:center;text-transform:uppercase}
+.ln.hl{color:var(--yel)}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.c{background:var(--white);border:3px solid var(--ink);border-radius:1rem;padding:1rem;box-shadow:5px 5px 0 var(--ink)}
+.c b{font:400 1.2rem Bungee}
+h2{font:400 1.7rem Bungee;margin:0 0 .8rem;background:var(--white);display:inline-block;padding:.2rem .6rem;border:3px solid var(--ink)}
+.rv figure{margin:0 0 1rem;background:var(--white);padding:1rem;border:3px solid var(--ink);border-radius:1rem}.rv q{quotes:none}.rv cite{display:block;margin-top:.4rem;font:400 .7rem 'Press Start 2P';font-style:normal;color:#E0457B}
+.box{background:var(--white);border:3px solid var(--ink);border-radius:1rem;padding:1.2rem}
+.two{display:grid;gap:1.6rem}@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.btn{display:inline-block;text-decoration:none;font:400 1rem Bungee;padding:.7rem 1rem;border:3px solid var(--ink);margin:0 .4rem .4rem 0;color:var(--ink);background:var(--yel);border-radius:.6rem}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for The Jukebox Diner by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<div class="score" aria-live="polite"><span>1UP LEDUC</span><span id="stbox"><span id="st">…</span></span><span>HI-SCORE 4.5★</span></div>
+<section class="wrap"><div class="lb"><h1>The Jukebox Diner</h1><div class="sub">BURGERS · SHAKES · FRIES</div>
+<div class="ln">Smash burgers</div><div class="ln">Double Oklahoma burger</div><div class="ln">Poutine</div><div class="ln">Onion rings</div><div class="ln">Hot dogs</div><div class="ln hl">Real ice cream milkshakes</div><div class="ln hl">Burger of the week</div></div>
+<p style="background:var(--white);border:3px solid var(--ink);padding:.6rem .8rem;margin-top:1rem;border-radius:.6rem">Prices go up here once you send them. Ask at the till for every topping you can add.</p></section>
+<section class="wrap"><div class="cards">
+<div class="c"><b>Shakes that change</b><p>Milkshake flavours rotate, made with real ice cream, not soft serve.</p></div>
+<div class="c"><b>Pac-Man &amp; games</b><p>Play while the grill does its thing.</p></div>
+<div class="c"><b>Book an event</b><p>Birthdays and private parties in a 50s diner people photograph.</p></div></div></section>
+<section class="wrap rv"><h2>Players say</h2>
+<figure><q>Very good vibe. Jukebox playing oldies but goodies. Food is great. Poutine was huge. Real made milkshake with real ice cream and not soft serve.</q><cite>Marlyn Harder</cite></figure>
+<figure><q>Burger was juicy and tasty, along the lines of a smash burger. Lots of toppings are available… Poutine fries have the right amount of gravy and curds on top.</q><cite>Hans Van Oyen</cite></figure></section>
+<section class="wrap two"><div class="box"><h2>Hours</h2><table class="hrs" id="hours"></table></div>
+<div class="box"><h2>Find us</h2><p style="font:400 1.3rem Bungee">5014 49 St, Leduc</p><a class="btn" href="tel:+18254745853">(825) 474-5853</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Jukebox+Diner+5014+49+St+Leduc+AB" style="background:var(--teal)">Directions</a></div></section>
+<footer class="foot">The Jukebox Diner · 5014 49 St, Leduc · <a href="tel:+18254745853">(825) 474-5853</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+18254745853">Call</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=The+Jukebox+Diner+5014+49+St+Leduc+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[null, null, [[690, 1170]], [[690, 1170]], [[690, 1170]], [[690, 1170]], [[690, 1170]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'READY PLAYER ONE · OPEN TIL '+info.until.toUpperCase():'GAME OVER · CONTINUE '+info.nextDay.toUpperCase()+' '+info.nextAt.toUpperCase();
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  
+})();
+</script>
+</body>
+</html>

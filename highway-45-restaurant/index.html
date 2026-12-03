@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Highway 45 Restaurant · Chinese food in Fort Saskatchewan</title>
+<meta name="description" content="Highway 45 Restaurant, 10404 99 Ave #168, Fort Saskatchewan. Family Chinese restaurant: ginger beef, lemon chicken, Shanghai noodles. (780) 796-3313.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Concept: the green highway guide sign and the "45" route shield. Highway-gothic lettering, reflective white on green, exit tabs for each part of the menu, the yellow centre line. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--green:#0E6B3A;--green2:#0A5530;--white:#F7F9F6;--yel:#F4C430;--asph:#2E3033;--ink:#151617;--rule:#d8ddd8;--today:#0E6B3A;--barbg:#2E3033;--barc:#0E6B3A;--barct:#fff;--bard:#F4C430;--bardt:#111;--footbg:#2E3033;--footc:#c8ccc8}
+body{font:16px/1.55 Overpass,system-ui,sans-serif;color:var(--ink);background:#E9ECE8}
+.road{background:var(--asph);padding:2.2rem 1rem 0}
+.sign{max-width:46rem;margin:0 auto;background:var(--green);border:4px solid var(--white);outline:4px solid var(--green);border-radius:1rem;padding:1.4rem 1.4rem 1.2rem;color:var(--white);display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
+.shield{width:5.6rem;height:6.2rem;background:var(--white);color:var(--ink);display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);font:800 2.6rem Overpass}
+.sign h1{font:800 clamp(1.9rem,7vw,3rem)/1 Overpass;margin:0}
+.sign .to{font:600 1.05rem Overpass;opacity:.9}
+.exit{display:inline-block;margin-top:.6rem;background:var(--yel);color:var(--ink);font:800 .85rem Overpass;padding:.2rem .6rem;border-radius:.3rem}
+.exit.on{background:#9BE7A9}
+.posts{display:flex;justify-content:space-between;max-width:30rem;margin:0 auto;height:2.4rem}.posts i{width:12px;background:#8a8f94}
+.line{height:10px;background:repeating-linear-gradient(90deg,var(--yel) 0 50px,transparent 50px 80px)}
+.wrap{max-width:56rem;margin:0 auto;padding:2.4rem 1rem}
+h2{font:800 1.8rem Overpass;margin:0 0 .8rem}
+.exits{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.ex{background:var(--green);color:var(--white);border:3px solid var(--white);outline:3px solid var(--green);border-radius:.6rem;padding:1rem}
+.ex .t{font:600 .75rem 'Overpass Mono';background:var(--white);color:var(--green);padding:.1rem .4rem;border-radius:.2rem}
+.ex h3{font:800 1.3rem Overpass;margin:.4rem 0}
+.ex li{display:flex;justify-content:space-between;gap:.5rem;padding:.2rem 0;border-bottom:1px dashed rgba(255,255,255,.3)}.ex ul{list-style:none;margin:0;padding:0}
+.rv figure{margin:0 0 1rem;background:#fff;padding:1rem 1.2rem;border-left:6px solid var(--green)}.rv q{quotes:none}.rv cite{display:block;margin-top:.4rem;font-weight:800;font-style:normal;color:var(--green)}
+.two{display:grid;gap:1.6rem}@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:.7rem 1rem;border:3px solid var(--green);margin:0 .4rem .4rem 0;color:var(--green);border-radius:.4rem}.btn.f{background:var(--green);color:#fff}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for Highway 45 Restaurant by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<header class="road"><div class="sign"><div class="shield">45</div><div><h1>Highway 45 Restaurant</h1><div class="to">Chinese food · Fort Saskatchewan · 10404 99 Ave</div><span class="exit" id="stbox"><span id="st">…</span></span></div></div>
+<div class="posts" aria-hidden="true"><i></i><i></i></div></header><div class="line" aria-hidden="true"></div>
+<section class="wrap"><h2>Pick your exit</h2><div class="exits">
+<div class="ex"><span class="t">EXIT 11–15</span><h3>Appetizers</h3><ul><li><span>Egg Roll (1)</span><b>$4.50</b></li><li><span>Spring Rolls (2)</span><b>$4.50</b></li><li><span>Deep Fried Wonton</span><b>$10.50</b></li><li><span>Pork Dumplings</span><b>$16.95</b></li></ul></div>
+<div class="ex"><span class="t">EXIT 21–26</span><h3>Chicken</h3><ul><li><span>Kung Pao Chicken</span><b>$15.95</b></li><li><span>Sweet &amp; Sour Chicken Balls</span><b>$16.95</b></li></ul></div>
+<div class="ex"><span class="t">EXIT 33–43</span><h3>Beef, pork &amp; shrimp</h3><ul><li><span>Beef with Broccoli</span><b>$15.95</b></li><li><span>Dry Garlic Spareribs</span><b>$15.95</b></li><li><span>Onion Shrimp w/ Ginger</span><b>$17.95</b></li></ul></div>
+<div class="ex"><span class="t">EXIT 59–68</span><h3>Noodles &amp; rice</h3><ul><li><span>Mushroom Chow Mein</span><b>$15.95</b></li><li><span>Plain Fried Rice</span><b>$12.95</b></li><li><span>Steamed Rice (bowl)</span><b>$3.95</b></li></ul></div>
+</div><p style="margin-top:1rem">Dinner for One and lunch specials too. <a href="https://www.highway45restaurant.com/menu" style="color:var(--green);font-weight:800">Full menu</a></p></section>
+<section class="wrap rv"><h2>4.3 ★ on Google · 159 reviews</h2>
+<figure><q>Just celebrated my birthday at Highway 45 restaurant with a group of 10 people and the entire experience was wonderful from start to finish… Special thank you to the cook for the thoughtful birthday gift.</q><cite>Gary Brophy</cite></figure></section>
+<section class="wrap two"><div><h2>Hours</h2><table class="hrs" id="hours"></table></div>
+<div><h2>Find us</h2><p style="font:800 1.4rem/1.2 Overpass">10404 99 Ave #168<br>Fort Saskatchewan</p><a class="btn f" href="tel:+17807963313">(780) 796-3313</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Highway+45+Restaurant+10404+99+Ave+#168+Fort+Saskatchewan+AB">Directions</a></div></section>
+<footer class="foot">Highway 45 Restaurant · 10404 99 Ave #168, Fort Saskatchewan · <a href="tel:+17807963313">(780) 796-3313</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+17807963313">Call for take-out</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=Highway+45+Restaurant+10404+99+Ave+#168+Fort+Saskatchewan+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[[[840, 1230]], null, [[690, 1230]], [[690, 1230]], [[690, 1230]], [[690, 1230]], [[840, 1230]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'OPEN · NEXT EXIT: DINNER UNTIL '+info.until.toUpperCase():'CLOSED · REOPENS '+info.nextDay.toUpperCase()+' '+info.nextAt.toUpperCase();
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  
+})();
+</script>
+</body>
+</html>

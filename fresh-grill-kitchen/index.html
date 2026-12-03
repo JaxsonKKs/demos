@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Fresh Grill Kitchen · Stony Plain</title>
+<meta name="description" content="Fresh Grill Kitchen, 5103 50 St, Stony Plain. Breakfast, butter chicken, burgers, steaks, pasta and rice bowls. Catering and private parties. (780) 968-5965.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Concept: the stainless ticket rail over the pass. Order tickets clipped in a row, printed in thermal-paper mono, with the expo calling them out. Brushed steel, tomato red, fresh herb green. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--steel:#C9CDD1;--steel2:#9EA4AA;--ticket:#FFFEF8;--ink:#1C1E20;--tom:#D8402B;--herb:#4E7A3A;--soft:#5e6368;--rule:#ddd;--today:#D8402B;--barbg:#1C1E20;--barc:#D8402B;--barct:#fff;--bard:#C9CDD1;--bardt:#111;--footbg:#1C1E20;--footc:#b8bcc0}
+body{font:16px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:#EEEDE8}
+.pass{background:linear-gradient(#2a2d30,#1c1e20);color:#fff;padding:2rem 1rem 0}
+.in{max-width:60rem;margin:0 auto}
+small{font:600 .8rem 'IBM Plex Mono';letter-spacing:.18em;color:#9fd18a}
+h1{font:400 clamp(2.6rem,11vw,4.6rem)/.95 'Archivo Black',Impact,sans-serif;margin:.3rem 0 .4rem}
+.lead{max-width:34rem;color:#cfd3d6}
+.rail{height:22px;margin-top:1.2rem;background:linear-gradient(var(--steel),var(--steel2));border-radius:3px;box-shadow:0 3px 0 #6d7277}
+.tickets{display:flex;gap:10px;overflow-x:auto;padding:0 0 1.6rem;scroll-snap-type:x mandatory}
+.tk{flex:0 0 13.5rem;scroll-snap-align:start;background:var(--ticket);color:var(--ink);font:400 .85rem/1.45 'IBM Plex Mono',monospace;padding:.9rem .8rem 1.1rem;margin-top:-4px;position:relative;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),92% 100%,84% calc(100% - 8px),76% 100%,68% calc(100% - 8px),60% 100%,52% calc(100% - 8px),44% 100%,36% calc(100% - 8px),28% 100%,20% calc(100% - 8px),12% 100%,4% calc(100% - 8px),0 100%)}
+.tk b{display:block;font-weight:600;border-bottom:1px dashed #999;margin-bottom:.4rem}
+.tk .q{color:var(--tom);font-weight:600}
+.tk.fire{background:#FFF1EC}
+.st{display:inline-block;margin-top:.4rem;font:600 .9rem 'IBM Plex Mono';color:#9aa}
+.st.on{color:#9fd18a}
+.wrap{max-width:60rem;margin:0 auto;padding:2.4rem 1rem}
+h2{font:400 1.9rem 'Archivo Black';margin:0 0 .8rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.box{background:#fff;border:2px solid var(--ink);padding:1.1rem;border-radius:.4rem}
+.box b{font:400 1.2rem 'Archivo Black'}
+.rv figure{margin:0 0 1rem;background:var(--ticket);border:1px solid #ddd;padding:1rem 1.2rem;font-family:'IBM Plex Mono';font-size:.92rem}.rv q{quotes:none}.rv cite{display:block;margin-top:.4rem;font-weight:600;font-style:normal;color:var(--tom)}
+.two{display:grid;gap:1.6rem}@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:.7rem 1rem;border:2px solid var(--ink);margin:0 .4rem .4rem 0;color:var(--ink);border-radius:.3rem}.btn.f{background:var(--tom);border-color:var(--tom);color:#fff}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for Fresh Grill Kitchen by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<header class="pass"><div class="in"><small>5103 50 ST · STONY PLAIN</small><h1>Fresh Grill<br>Kitchen</h1>
+<p class="lead">Good people, great taste. Butter chicken, burgers, steaks, pasta and rice bowls, all made to order. Breakfast every day.</p>
+<span class="st" id="stbox"><span id="st">…</span></span>
+<div class="rail" aria-hidden="true"></div>
+<div class="tickets" aria-label="Favourite orders">
+<div class="tk fire"><b>TABLE 4 · BRUNCH</b><span class="q">1×</span> Pulled Short Rib Benny<br><span class="q">1×</span> Raspberry cheesecake (house)</div>
+<div class="tk"><b>TABLE 9 · STARTERS</b><span class="q">1×</span> Greek ribs, house tzatziki<br><span class="q">1×</span> Hummus &amp; pita</div>
+<div class="tk"><b>TAKEOUT #31</b><span class="q">1×</span> Bison burger · 19.95<br><span class="q">1×</span> The Catch (salmon) · 21.00</div>
+<div class="tk"><b>TABLE 2 · LUNCH</b><span class="q">1×</span> Philly steak sandwich<br><span class="q">1×</span> Red velvet cake</div>
+<div class="tk"><b>TABLE 6</b><span class="q">1×</span> Butter chicken<br><span class="q">1×</span> Asian rice bowl</div>
+</div></div></header>
+<section class="wrap"><h2>Beyond the dining room</h2><div class="grid">
+<div class="box"><b>Catering</b><p>From small gatherings to corporate meetings. Fresh Grill brings the food to you.</p></div>
+<div class="box"><b>Private parties</b><p>Birthdays, family gatherings and private dinners with flexible space and personal menus.</p></div>
+<div class="box"><b>Reserve a table</b><p>Lunch fills up fast. Call ahead and they'll hold your spot.</p></div></div></section>
+<section class="wrap rv"><h2>4.5 ★ on Google · 253 reviews</h2>
+<figure><q>From the moment our meals arrived, it was clear that quality and freshness are a priority… We started with the Greek ribs served with a delicious house-made tzatziki sauce.</q><cite>Ashley</cite></figure>
+<figure><q>Had the hummus, excellent. The Philly steak sandwich, amazing. Red velvet cake, amazing as well. Surprised to walk in at 12:45 and it was packed.</q><cite>Erik Zeitz</cite></figure>
+<figure><q>I had my absolute favourite. The pulled Short Rib Benny. So good. Then… a house made Raspberry Cheesecake, it was so velvety and rich.</q><cite>Clement Gauthier</cite></figure></section>
+<section class="wrap two"><div><h2>Hours</h2><table class="hrs" id="hours"></table></div>
+<div><h2>Find us</h2><p style="font:400 1.5rem/1.2 'Archivo Black'">5103 50 St<br>Stony Plain, AB</p><a class="btn f" href="tel:+17809685965">(780) 968-5965</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Fresh+Grill+Kitchen+5103+50+St+Stony+Plain+AB">Directions</a></div></section>
+<footer class="foot">Fresh Grill Kitchen · 5103 50 St, Stony Plain · <a href="tel:+17809685965">(780) 968-5965</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+17809685965">Call</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=Fresh+Grill+Kitchen+5103+50+St+Stony+Plain+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[[[480, 1200]], [[540, 900]], [[540, 1140]], [[540, 1200]], [[540, 1200]], [[540, 1200]], [[420, 1200]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'KITCHEN OPEN · ORDERS UNTIL '+info.until.toUpperCase():'KITCHEN CLOSED · BACK '+info.nextDay.toUpperCase()+' '+info.nextAt.toUpperCase();
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  
+})();
+</script>
+</body>
+</html>

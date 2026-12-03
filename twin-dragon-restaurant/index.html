@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Twin Dragon · Chinese & Canadian food in Drayton Valley since 1946</title>
+<meta name="description" content="Twin Dragon Restaurant, 5112 52 Ave, Drayton Valley. Chinese and Canadian food since 1946, lunch and dinner buffets, take-out. 780-542-3737.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Fjalla+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the old neon restaurant sign over the door on 52 Ave, lit since 1946. Red neon tubes on a black brick night, a buzzing OPEN sign, gold leaf on the window. */
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:calc(4.8rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+.concept{background:#000;color:#cfc8bd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:.45rem 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.15));vertical-align:top}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{font-weight:700;color:var(--today,inherit)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;
+  padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--barbg)}
+.qbar a{text-align:center;text-decoration:none;font-weight:700;padding:.8rem;border-radius:.35rem;font-family:var(--barfont,inherit)}
+.qbar .c{background:var(--barc);color:var(--barct)}.qbar .d{background:var(--bard);color:var(--bardt)}
+@media(min-width:56rem){.qbar{display:none}}
+.foot{text-align:center;font:13px/1.6 system-ui,sans-serif;padding:1.3rem 1rem;background:var(--footbg);color:var(--footc)}
+.foot a{color:inherit;font-weight:600}
+:root{--night:#120C0C;--brick:#2A1612;--neon:#FF3B3B;--gold:#E0B04E;--cream:#F7EBD8;--soft:#BFA98E;--rule:#3a2620;--today:#E0B04E;--barbg:#120C0C;--barc:#C9241F;--barct:#fff;--bard:#E0B04E;--bardt:#120C0C;--footbg:#0A0606;--footc:#BFA98E}
+body{font:16px/1.6 'Source Sans 3',system-ui,sans-serif;color:var(--cream);background:var(--night)}
+.wall{padding:2.4rem 1rem 2.6rem;text-align:center;background-color:var(--brick);background-image:linear-gradient(#1c0f0c 2px,transparent 2px),linear-gradient(90deg,#1c0f0c 2px,transparent 2px);background-size:46px 22px,46px 44px}
+.since{font:400 1rem 'Fjalla One';letter-spacing:.4em;color:var(--gold)}
+.neonsign{display:inline-block;margin:.6rem 0;padding:1rem 1.4rem;border:3px solid #3a1b17;border-radius:.6rem;background:rgba(0,0,0,.45)}
+h1{font:400 clamp(2.4rem,11vw,5rem)/1.1 Monoton,cursive;margin:0;color:#ffd6d6;text-shadow:0 0 4px #fff,0 0 10px var(--neon),0 0 24px var(--neon),0 0 44px var(--neon)}
+.open{display:inline-block;margin-top:.8rem;font:400 1.2rem 'Fjalla One';letter-spacing:.2em;padding:.35rem .9rem;border-radius:.4rem;border:2px solid #444;color:#555}
+.open.on{color:#bfffd0;border-color:#6dffa0;text-shadow:0 0 8px #6dffa0;box-shadow:0 0 12px rgba(109,255,160,.4);animation:buzz 4s infinite}
+@keyframes buzz{0%,96%,100%{opacity:1}97%{opacity:.4}98%{opacity:1}99%{opacity:.6}}
+@media (prefers-reduced-motion: reduce){.open.on{animation:none}}
+.wall p{max-width:30rem;margin:.9rem auto 0;color:var(--soft)}
+.wrap{max-width:56rem;margin:0 auto;padding:2.4rem 1rem}
+h2{font:400 1.9rem 'Fjalla One';color:var(--gold);margin:0 0 .8rem;letter-spacing:.04em}
+.buffet{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.bf{border:2px solid var(--gold);padding:1.1rem;border-radius:.3rem}.bf b{font:400 1.4rem 'Fjalla One'}.bf .pr{font:400 2.2rem 'Fjalla One';color:var(--neon)}
+.today{margin-top:1rem;padding:.8rem 1rem;background:#2a1612;border-left:4px solid var(--neon)}
+.list{columns:2;column-gap:2rem;padding:0;list-style:none}.list li{padding:.3rem 0;border-bottom:1px dotted #4a2c24}
+.rv figure{margin:0 0 1rem;background:#1E1311;padding:1rem 1.2rem;border-left:4px solid var(--gold)}.rv q{quotes:none}.rv cite{display:block;margin-top:.4rem;color:var(--gold);font-weight:700;font-style:normal}
+.two{display:grid;gap:1.6rem}@media(min-width:48rem){.two{grid-template-columns:1fr 1fr}}
+.btn{display:inline-block;text-decoration:none;font:400 1.05rem 'Fjalla One';padding:.7rem 1rem;border:2px solid var(--gold);margin:0 .4rem .4rem 0;color:var(--gold)}.btn.f{background:#C9241F;border-color:#C9241F;color:#fff}
+</style>
+</head>
+<body>
+<div class="concept">Concept demo built for Twin Dragon Restaurant by <a href="tel:+18259772662">Mainfront</a>. Your own photos go in here.</div>
+<header class="wall"><div class="since">SINCE 1946</div><div class="neonsign"><h1>Twin Dragon</h1></div><br>
+<span class="open" id="stbox"><span id="st">…</span></span>
+<p>Chinese and Canadian food on 52 Avenue, Drayton Valley. Fully licensed. Dine in or take out.</p></header>
+<section class="wrap"><h2>The buffet</h2><div class="buffet">
+<div class="bf"><b>Lunch buffet</b><div class="pr">$14.95</div><p>Most of the dinner line-up, at lunch.</p></div>
+<div class="bf"><b>Dinner buffet</b><div class="pr">$19.95</div><p>Fridays and Saturdays, 5 to 9 pm, with deep-fried shrimp.</p></div></div>
+<div class="today" id="bt"></div>
+<p style="color:var(--soft);margin-top:1rem">Prices as reported by guests. Confirm today's price when you call.</p></section>
+<section class="wrap"><h2>On the line</h2><ul class="list"><li>Ginger beef</li><li>Beef &amp; broccoli</li><li>Sweet &amp; sour chicken</li><li>Spring rolls</li><li>Fried rice</li><li>Cantonese noodles</li><li>Dry ribs</li><li>Deep-fried chicken wings (house pick)</li></ul></section>
+<section class="wrap rv"><h2>4.1 ★ on Google · 148 reviews</h2>
+<figure><q>Excellent value + great food! … The deep-fried shrimp are light and not overly greasy. I was very happy to find such a quality buffet in Drayton Valley.</q><cite>Supa Dave</cite></figure>
+<figure><q>Ordered take out. Food was hot, fresh and delicious!! Good variety on the menu.</q><cite>Vivian Giese</cite></figure></section>
+<section class="wrap two"><div><h2>Hours</h2><table class="hrs" id="hours"></table></div>
+<div><h2>Find us</h2><p style="font:400 1.5rem 'Fjalla One'">5112 52 Ave<br>Drayton Valley, AB</p><a class="btn f" href="tel:+17805423737">780-542-3737</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Twin+Dragon+Restaurant+5112+52+Ave+Drayton+Valley+AB">Directions</a></div></section>
+<footer class="foot">Twin Dragon Restaurant · 5112 52 Ave, Drayton Valley · <a href="tel:+17805423737">780-542-3737</a><br>Site by Mainfront · (825) 977-2662</footer>
+<nav class="qbar" aria-label="Quick actions"><a class="c" href="tel:+17805423737">Call for take-out</a><a class="d" href="https://www.google.com/maps/search/?api=1&query=Twin+Dragon+Restaurant+5112+52+Ave+Drayton+Valley+AB">Directions</a></nav>
+<script>
+(function(){
+  var H=[[[960, 1260]], [[660, 1260]], [[660, 1260]], [[660, 1260]], [[660, 1260]], [[660, 1260]], [[960, 1260]]];
+  var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function f(m){m=m%1440;var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};
+  p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+ +o.minute;
+  var cur=null,prev=H[(d+6)%7];
+  (H[d]||[]).forEach(function(s){if(m>=s[0]&&m<s[1])cur=s;});
+  if(!cur&&prev)prev.forEach(function(s){if(s[1]>1440&&m<s[1]-1440)cur=[s[0]-1440,s[1]-1440];});
+  var nx=null;
+  if(!cur){for(var i=0;i<8&&!nx;i++){var k=(d+i)%7;(H[k]||[]).forEach(function(s){if(!nx&&(i>0||s[0]>m))nx=[i,k,s];});}}
+  var info={open:!!cur,until:cur?f(cur[1]):'',nextDay:nx?(nx[0]===0?'today':nx[0]===1?'tomorrow':D[nx[1]]):'',nextAt:nx?f(nx[2][0]):'',day:d,min:m,seg:cur};
+  window.__hours=info;
+  var st=document.getElementById('st');
+  if(st)st.textContent=info.open?'OPEN':'CLOSED · '+info.nextDay.toUpperCase()+' '+info.nextAt;
+  var box=document.getElementById('stbox');if(box)box.classList.toggle('on',info.open);
+  var tb=document.getElementById('hours');
+  if(tb)[1,2,3,4,5,6,0].forEach(function(i){var r=tb.insertRow();if(i===d)r.className='today';r.insertCell().textContent=D[i];
+    r.insertCell().innerHTML=H[i]?H[i].map(function(s){return f(s[0])+' – '+f(s[1])}).join('<br>'):'Closed';});
+  var b=document.getElementById('bt'),d=info.day;b.innerHTML=(d===5||d===6)?'<b>Dinner buffet tonight</b>, 5 to 9 pm.':'Next dinner buffet: <b>'+(d<5?'Friday':'Friday')+'</b>, 5 to 9 pm.';
+})();
+</script>
+</body>
+</html>
