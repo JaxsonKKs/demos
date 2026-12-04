@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobile Small Engine Repair Edmonton | Bill comes to you</title>
+<meta name="description" content="Mobile Small Engine Repair Edmonton. Bill comes to you: mowers, lawn tractors, snowblowers and more, fixed on site. Mobile only. Call (780) 862-0355.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Overpass+Mono:wght@400;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Concept: the house call. A door hanger left on your handle after Bill's been,
+   in chainsaw orange and bar-oil black, with a premix fuel can and a pull-start handle. */
+:root{
+  --orange:#F06A1D; --orange-dk:#C9520F; --black:#141210; --black-2:#24201C;
+  --fuel:#2F8F4E; --cream:#F5F0E6; --card:#FFFDF8; --line:#DDD3C2; --ink:#161412; --soft:#5F574D; --steel:#B8B3AA;
+  --head:'Anton',Impact,'Arial Narrow',sans-serif;
+  --mono:'Overpass Mono',ui-monospace,Menlo,monospace;
+  --body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--black)}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background:var(--cream);padding-bottom:calc(4.4rem + env(safe-area-inset-bottom,0px))}
+@media (min-width:760px){body{padding-bottom:0}}
+a{color:inherit}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+h1,h2{font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.005em}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #FFD166;outline-offset:2px}
+
+/* top */
+.top{background:var(--black);color:#fff;border-bottom:4px solid var(--orange)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:3.3rem;gap:1rem}
+.top b{font-family:var(--head);font-weight:400;font-size:1.35rem;letter-spacing:.03em;text-transform:uppercase}
+.top b span{color:var(--orange)}
+.top a{font-family:var(--mono);font-weight:700;text-decoration:none;white-space:nowrap}
+
+/* hero */
+.hero{background:var(--black);color:#fff;padding:2.4rem 0 3rem;overflow:hidden}
+.hero .wrap{display:grid;gap:2rem;align-items:center}
+@media (min-width:820px){.hero .wrap{grid-template-columns:1.2fr .8fr}}
+.hero h1{font-size:clamp(3.2rem,12vw,6.6rem)}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{font-size:1.12rem;max-width:31rem;margin:1rem 0 1.5rem;font-weight:500;color:#D8D1C4}
+.hero .btn.dark{background:var(--orange);border-color:var(--orange);color:var(--black)}
+.hero .btn.line{color:#fff;border-color:#8A8276}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:0 1.25rem;font:700 1rem var(--body);text-decoration:none;border-radius:999px;border:2.5px solid var(--black);cursor:pointer}
+.btn.dark{background:var(--black);color:#fff}
+.btn.line{background:transparent;color:var(--black)}
+
+/* door hanger */
+.hanger{justify-self:center;position:relative;width:min(17.5rem,78vw);background:var(--card);color:var(--ink);border-radius:1.2rem 1.2rem .4rem .4rem;padding:6.4rem 1.2rem 1.3rem;transform:rotate(3deg);box-shadow:8px 10px 0 #3A342D}
+.hanger::before{content:"";position:absolute;top:1.3rem;left:50%;width:5.2rem;height:5.2rem;margin-left:-2.6rem;border-radius:50%;background:var(--black)}
+.hanger::after{content:"";position:absolute;top:4.6rem;left:50%;width:.9rem;height:1.8rem;margin-left:-.45rem;background:var(--black)}
+.hanger .hd{font-family:var(--head);font-size:1.9rem;line-height:1;text-transform:uppercase;text-align:center}
+.hanger .hd span{color:var(--orange)}
+.hanger .ln{font-family:var(--mono);font-size:.8rem;border-top:1.5px dashed var(--line);margin-top:.8rem;padding-top:.7rem;display:grid;gap:.35rem}
+.hanger .ln div{display:flex;justify-content:space-between;gap:.6rem}
+.hanger .ln b{font-weight:700}
+.hanger .ok{margin-top:.9rem;font-family:var(--mono);font-weight:700;font-size:.8rem;background:var(--fuel);color:#fff;padding:.4rem .6rem;text-align:center;letter-spacing:.06em}
+
+section{padding:3.2rem 0}
+.kick{font-family:var(--mono);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-dk);margin:0 0 .5rem}
+h2{font-size:clamp(2.3rem,7vw,3.8rem)}
+.lede{max-width:38rem;color:var(--soft);margin:.9rem 0 0}
+
+/* how it works: a mower-deck style list, not cards */
+.house{background:var(--card)}
+.split{display:grid;gap:2rem;margin-top:1.8rem}
+@media (min-width:820px){.split{grid-template-columns:1fr 1fr}}
+.list{list-style:none;margin:0;padding:0;border-top:3px solid var(--black)}
+.list li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-weight:600}
+.list li span{font-family:var(--mono);font-weight:400;font-size:.85rem;color:var(--soft);text-align:right}
+.sub3{font-family:var(--head);font-size:1.5rem;text-transform:uppercase;margin:0 0 .6rem}
+.chiplist{display:flex;flex-wrap:wrap;gap:.4rem}
+.chiplist span{font-family:var(--mono);font-size:.85rem;border:1.5px solid var(--black);padding:.3rem .65rem;border-radius:999px}
+
+/* service call builder */
+.call{background:var(--black);color:#EEE8DD}
+.call .lede{color:var(--steel)}
+.callbox{margin-top:1.8rem;display:grid;gap:1.2rem}
+@media (min-width:820px){.callbox{grid-template-columns:1fr 1fr;align-items:start}}
+.panel{background:var(--black-2);border:1px solid #3A342D;border-radius:1rem;padding:1.2rem}
+.panel label{display:block;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--steel);margin:0 0 .4rem}
+.panel select{width:100%;min-height:3rem;font:600 1rem var(--body);color:#fff;background:var(--black);border:1.5px solid #514940;border-radius:.6rem;padding:0 .8rem;margin-bottom:1rem}
+.verdict{border-radius:1rem;padding:1.2rem;background:var(--card);color:var(--ink);border-top:6px solid var(--orange)}
+.verdict b{display:block;font-family:var(--head);font-size:2rem;line-height:1;text-transform:uppercase}
+.verdict p{margin:.5rem 0 0;font-weight:500}
+.verdict .msg{margin-top:.9rem;background:var(--cream);border:1px solid var(--line);border-radius:.6rem;padding:.8rem .9rem;font-family:var(--mono);font-size:.9rem;line-height:1.5;color:var(--ink)}
+.verdict .btns{margin-top:1rem}
+.verdict.drop{background:#EEE8DD;border-top-color:var(--steel)}
+
+/* reviews */
+.revs{display:grid;gap:1rem;margin-top:1.8rem}
+@media (min-width:820px){.revs{grid-template-columns:1fr 1fr}}
+.rev{background:var(--card);border-left:6px solid var(--orange);padding:1.2rem 1.3rem}
+.rev q{display:block;quotes:none;font-size:1.12rem;line-height:1.5;font-weight:500}
+.rev .who{margin-top:.8rem;font-family:var(--mono);font-size:.82rem;color:var(--soft)}
+.rev .who b{color:var(--ink)}
+.stars{color:var(--orange-dk);letter-spacing:.12em}
+
+/* find */
+.find{background:var(--card);border-top:3px solid var(--black)}
+.find .grid{display:grid;gap:1.6rem;margin-top:1.4rem}
+@media (min-width:820px){.find .grid{grid-template-columns:1fr 1fr}}
+.find address{font-style:normal;font-family:var(--mono);font-size:1.05rem;line-height:1.6}
+.find .ph{display:inline-block;margin-top:.5rem;font-family:var(--head);font-size:2.7rem;text-decoration:none}
+.find .now{font-family:var(--mono);font-weight:700;font-size:.95rem;margin:0 0 .6rem}.find .now i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.45rem;background:var(--steel)}.find .now.on i{background:var(--fuel)}
+.find .note{border-left:4px solid var(--orange);padding-left:.8rem;margin:0 0 1rem}
+
+footer{background:var(--black);color:var(--steel);font-size:.85rem;padding:1.4rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1.3fr 1fr 1fr;background:var(--black);border-top:3px solid var(--orange);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:4.1rem;color:#fff;text-decoration:none;font-weight:700}
+.bar a:first-child{background:var(--orange);color:var(--black)}
+.bar a+a{border-left:1px solid #3A342D}
+@media (min-width:760px){.bar{display:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><b>Mobile <span>Small Engine</span> Repair</b><a href="tel:+17808620355">(780) 862-0355</a></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Mower won't start?<br><em>Bill comes to you.</em></h1>
+      <p>Mobile small engine repair and tune-ups in Edmonton. Mobile only: no trailer, no hauling it anywhere. He fixes it where it sits.</p>
+      <div class="btns">
+        <a class="btn dark" href="tel:+17808620355">Call (780) 862-0355</a>
+        <a class="btn line" href="#call">Book a house call</a>
+      </div>
+    </div>
+    <div class="hanger" role="img" aria-label="Door hanger: Bill was here">
+      <div class="hd">Bill was <span>here</span></div>
+      <div class="ln">
+        <div><span>Machine</span><b id="hM">Snowblower</b></div>
+        <div><span>Where</span><b>Your driveway</b></div>
+        <div><span>Fixed</span><b>Same day</b></div>
+      </div>
+      <div class="ok">RUNNING. PULL TO START.</div>
+    </div>
+  </div>
+</header>
+
+<section class="house">
+  <div class="wrap">
+    <p class="kick">What he works on</p>
+    <h2>Fixed in your yard</h2>
+    <p class="lede">Most tune-ups take about an hour, done on site. If something needs a part, he orders it and comes back.</p>
+    <div class="split">
+      <div>
+        <p class="sub3">Machines</p>
+        <ul class="list">
+          <li>Lawn mowers <span>push, riding, zero-turn</span></li>
+          <li>Lawn tractors <span>incl. John Deere</span></li>
+          <li>Snowblowers <span>fixed on site</span></li>
+          <li>Rototillers</li>
+          <li>Pressure washers</li>
+          <li>Generators &amp; compressors</li>
+        </ul>
+      </div>
+      <div>
+        <p class="sub3">The work</p>
+        <div class="chiplist">
+          <span>Tune-ups</span><span>Carburetor repair</span><span>Spark plugs</span><span>Oil changes</span><span>Blade sharpening</span><span>Won't-start diagnosis</span>
+        </div>
+        <p class="lede" style="margin-top:1.2rem">Busy on another job when you call? He calls you back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="call" id="call">
+  <div class="wrap">
+    <p class="kick" style="color:var(--orange)">House call</p>
+    <h2>Will Bill come to you?</h2>
+    <p class="lede">Pick where you are and what's broken. You'll see if it's a house call, and get a message ready to send.</p>
+    <div class="callbox">
+      <div class="panel">
+        <label for="town">Where's the machine?</label>
+        <select id="town">
+          <option>Edmonton</option>
+          <option value="other">Outside Edmonton</option>
+        </select>
+        <label for="mach">What is it?</label>
+        <select id="mach">
+          <option>lawn mower</option>
+          <option>riding mower</option>
+          <option>lawn tractor</option>
+          <option>snowblower</option>
+          <option>rototiller</option>
+          <option>pressure washer</option>
+          <option>generator</option>
+        </select>
+        <label for="prob">What's it doing?</label>
+        <select id="prob">
+          <option value="won't start">Won't start</option>
+          <option value="starts, then dies">Starts, then dies</option>
+          <option value="is running rough">Runs rough</option>
+          <option value="needs a tune-up">Needs a tune-up</option>
+          <option value="sat all season and needs looking at">Sat all season</option>
+        </select>
+      </div>
+      <div class="verdict" id="vd" aria-live="polite">
+        <b id="vh">Yes, he comes to you</b>
+        <p id="vp"></p>
+        <div class="msg" id="vm"></div>
+        <div class="btns">
+          <a class="btn dark" id="sms" href="sms:+17808620355">Text Bill</a>
+          <a class="btn line" href="tel:+17808620355">Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kick">From Google reviews</p>
+    <h2>Same-day, in the driveway</h2>
+    <div class="revs">
+      <div class="rev"><q>Great job, called them and they came and fixed my snowblower the same day. Very personable, quick repair and amazing service. Would highly recommend!</q><div class="who"><span class="stars" aria-label="5 stars">★★★★★</span> · <b>Ian Repay</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="find" id="hours">
+  <div class="wrap">
+    <p class="kick">Mobile only</p>
+    <h2>He comes to you. Every time.</h2>
+    <div class="grid">
+      <div>
+        <p class="now" id="now"></p>
+        <address>Mon–Sat&nbsp;&nbsp;9 a.m.–6 p.m.<br>Sunday&nbsp;&nbsp;&nbsp;11 a.m.–6 p.m.</address>
+        <a class="ph" href="tel:+17808620355">(780) 862-0355</a>
+      </div>
+      <div>
+        <p class="note">No shop and no drop-off. Bill is fully mobile, so call or text and he'll set a time to come out to you.</p>
+        <div class="btns">
+          <a class="btn dark" href="tel:+17808620355">Call Bill</a>
+          <a class="btn line" href="#call">Text Bill</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Mobile Small Engine Repair Edmonton · Mobile only</span><span>Site by Mainfront · (825) 977-2662</span></div></footer>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+17808620355">Call Bill</a>
+  <a href="#call">Text</a>
+  <a href="#hours">Hours</a>
+</nav>
+
+<script>
+(function(){
+  var m=new Date().getMonth(),win=m===11||m<=2;
+  document.getElementById('hM').textContent=win?'Snowblower':'Lawn mower';
+  var town=document.getElementById('town'),mach=document.getElementById('mach'),prob=document.getElementById('prob');
+  if(win)mach.value='snowblower';
+  var sep=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)?'&':'?';
+  function draw(){
+    var t=town.value,other=t==='other',mc=mach.value,pr=prob.value,vd=document.getElementById('vd');
+    document.getElementById('vh').textContent=other?'Call and ask':'Yes, he comes to you';
+    document.getElementById('vp').textContent=other?'You’re outside Edmonton. Call and ask if he can make the trip.':'Edmonton is his service area. Text him and he’ll call you back to set a time.';
+    vd.classList.toggle('drop',other);
+    var msg='Hi Bill, my '+mc+' '+pr+'. '+(other?'I’m just outside Edmonton. Could you come out?':'I’m in Edmonton. Could you come out and take a look?');
+    document.getElementById('vm').textContent=msg;
+    document.getElementById('sms').href='sms:+17808620355'+sep+'body='+encodeURIComponent(msg);
+  }
+  var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Edmonton'})),h=d.getHours()+d.getMinutes()/60,op=d.getDay()===0?11:9,on=h>=op&&h<18,nw=document.getElementById('now');
+  nw.className='now'+(on?' on':'');nw.innerHTML='<i></i>'+(on?'Working now until 6 p.m.':'Off for now. Text and he’ll get back to you.');
+  [town,mach,prob].forEach(function(e){e.addEventListener('change',draw);});draw();
+})();
+</script>
+</body>
+</html>
