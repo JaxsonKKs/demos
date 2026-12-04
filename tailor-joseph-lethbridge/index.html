@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailor Joseph | Suits &amp; alterations in Lethbridge</title>
+<meta name="description" content="Tailor Joseph, Lethbridge. Suit alterations, wedding suits, kids' suits and repairs. Call or text 587-257-6375 to book a fitting.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=IBM+Plex+Mono:wght@500;600&family=Kalam:wght@400;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the inside of a suit jacket. Navy worsted with chalk stripe, a woven label sewn in,
+   a yellow tape measure, chalk marks on dot-grid pattern paper, and the tear-off claim ticket
+   a tailor pins to your garment. The ticket is the live feature: it texts Joseph your job. */
+:root{
+  --navy:#16203A; --navy-2:#1F2B4B; --navy-3:#0E1529;
+  --chalk:#F3F1EA; --paper:#FBFAF6; --grid:#B9C6DE;
+  --tape:#F2C230; --tape-lo:#C99A12; --pin:#C8312A;
+  --ink:#141823; --soft:#5A6070; --line:#D9DCE3;
+  --label:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --hand:'Kalam','Comic Neue',cursive;
+  --body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--navy-3)}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background:var(--paper);padding-bottom:4.8rem}
+@media(min-width:56rem){body{padding-bottom:0}}
+a{color:inherit}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.15rem}
+
+.concept{background:#000;color:#C9CCD4;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.concept a{color:#fff;font-weight:600}
+
+/* ---------- TAPE MEASURE ---------- */
+.tape{height:34px;background:var(--tape);border-block:2px solid var(--tape-lo);position:relative;overflow:hidden;
+  background-image:
+    repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 48px),
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 6px);
+  background-size:100% 15px,100% 10px,100% 5px;background-repeat:repeat-x;background-position:0 0,0 0,0 0}
+.tape .n{position:absolute;top:13px;font:600 11px/1 var(--mono);color:var(--ink);transform:translateX(-50%)}
+.tape .n.r{color:var(--pin)}
+
+/* ---------- THE LINING (hero) ---------- */
+.lining{background:
+   repeating-linear-gradient(90deg,transparent 0 30px,rgba(243,241,234,.13) 30px 31px,transparent 31px 34px,rgba(243,241,234,.06) 34px 35px),
+   repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 4px),
+   linear-gradient(180deg,var(--navy-2),var(--navy));
+  color:var(--chalk);padding:3rem 0 3.4rem}
+.hero{display:grid;gap:2.2rem;align-items:center}
+@media(min-width:56rem){.hero{grid-template-columns:1.05fr .95fr}}
+.woven{position:relative;background:var(--chalk);color:var(--navy);max-width:27rem;padding:1.6rem 1.4rem 1.3rem;text-align:center;
+  box-shadow:0 2px 0 rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.35);
+  background-image:repeating-linear-gradient(0deg,rgba(22,32,58,.045) 0 1px,transparent 1px 3px)}
+.woven::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(22,32,58,.55);pointer-events:none}
+.woven::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:0;border-top:0}
+.woven .fold{position:absolute;top:0;bottom:0;width:12px;background:#DCD8CC}
+.woven .fold.l{left:-12px;clip-path:polygon(100% 0,0 8px,0 calc(100% - 8px),100% 100%)}
+.woven .fold.r{right:-12px;clip-path:polygon(0 0,100% 8px,100% calc(100% - 8px),0 100%)}
+.woven small{display:block;font:600 .72rem/1 var(--mono);letter-spacing:.32em;color:var(--soft)}
+.woven h1{font-family:var(--label);font-weight:700;font-size:clamp(2.7rem,9vw,4rem);line-height:.95;margin:.55rem 0 .35rem;letter-spacing:-.01em}
+.woven h1 i{font-weight:500}
+.woven .city{font-family:var(--label);font-style:italic;font-size:1.15rem}
+.woven .care{display:flex;justify-content:center;gap:.9rem;margin-top:.9rem;font:600 .68rem/1 var(--mono);letter-spacing:.14em;color:var(--soft)}
+.pitch h2{font-family:var(--label);font-weight:500;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.08;margin:0 0 .9rem}
+.pitch h2 em{color:var(--tape);font-style:italic}
+.pitch p{margin:0 0 1.3rem;color:#CDD2DE;max-width:31rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;font:700 .95rem/1 var(--body);text-decoration:none;padding:.95rem 1.3rem;border:2px solid var(--chalk);color:var(--chalk);border-radius:2px}
+.btn.y{background:var(--tape);border-color:var(--tape);color:var(--ink)}
+.btn:hover{background:var(--chalk);color:var(--navy);border-color:var(--chalk)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tape);outline-offset:3px}
+.stars{margin-top:1.3rem;font:600 .85rem/1.4 var(--mono);color:#CDD2DE}
+.stars b{color:var(--tape);letter-spacing:.12em}
+
+/* ---------- PATTERN PAPER (what he does) ---------- */
+.paper{background-color:var(--paper);background-image:radial-gradient(circle,var(--grid) 1.1px,transparent 1.3px);background-size:22px 22px;padding:3.4rem 0}
+.kicker{font:600 .75rem/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--pin);margin:0 0 .6rem}
+.big{font-family:var(--label);font-weight:500;font-size:clamp(1.8rem,4.6vw,2.6rem);line-height:1.1;margin:0 0 1.6rem;max-width:34rem}
+.piece{background:rgba(251,250,246,.86);border:2px solid var(--ink);position:relative;padding:1.4rem 1.2rem 1.2rem;max-width:44rem}
+.piece::before{content:"GRAIN \2194";position:absolute;top:-.7rem;right:1rem;background:var(--paper);padding:0 .4rem;font:600 .7rem/1.4 var(--mono);letter-spacing:.2em}
+.job{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:.9rem 0;border-bottom:1.5px dashed var(--ink);position:relative}
+.job:last-child{border-bottom:0}
+.job h3{margin:0;font:700 1.12rem/1.25 var(--body)}
+.job p{margin:0;grid-column:1/-1;color:var(--soft);font-size:.95rem}
+.job .q{font-family:var(--hand);font-size:1.05rem;color:var(--pin);white-space:nowrap;align-self:start}
+.chalknote{font-family:var(--hand);font-size:1.15rem;color:#2C5CA8;margin:1.1rem 0 0;transform:rotate(-1.2deg);max-width:34rem}
+
+/* ---------- CLAIM TICKET (live feature) ---------- */
+.counter{background:var(--navy);color:var(--chalk);padding:3.4rem 0}
+.counter .kicker{color:var(--tape)}
+.counter .big{color:var(--chalk)}
+.tk-grid{display:grid;gap:1.6rem;align-items:start}
+@media(min-width:56rem){.tk-grid{grid-template-columns:1fr 1fr}}
+.form{display:grid;gap:.85rem}
+.form label{display:grid;gap:.3rem;font:600 .78rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#B9C0D0}
+.form input,.form select{font:500 1rem/1.3 var(--body);color:var(--ink);background:var(--chalk);border:0;border-radius:2px;padding:.75rem .8rem;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media(max-width:30rem){.row2{grid-template-columns:1fr}}
+.ticket{background:#FFF8DC;color:var(--ink);position:relative;padding:1.2rem 1.2rem 1rem 1.2rem;max-width:24rem;justify-self:center;width:100%;
+  box-shadow:0 12px 26px rgba(0,0,0,.4);transform:rotate(1.2deg)}
+.ticket::before{content:"";position:absolute;left:50%;top:.7rem;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--navy);box-shadow:inset 0 0 0 2px #E6DDBA}
+.pin{position:absolute;top:-.3rem;left:50%;width:4.2rem;height:.9rem;margin-left:-2.1rem;border:2px solid #9DA3AE;border-radius:999px;border-left-color:transparent;transform:rotate(-8deg)}
+.pin::after{content:"";position:absolute;right:-6px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--pin)}
+.tk-top{display:flex;justify-content:space-between;align-items:baseline;margin-top:1.2rem;font:600 .78rem/1 var(--mono);letter-spacing:.14em}
+.tk-no{color:var(--pin);font-size:1.05rem}
+.tk-name{font-family:var(--label);font-weight:700;font-size:1.5rem;line-height:1.1;margin:.8rem 0 .2rem;min-height:1.65rem;overflow-wrap:anywhere}
+.tk-line{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(20,24,35,.25);padding:.45rem 0;font-size:.95rem}
+.tk-line span:first-child{font:600 .72rem/1.9 var(--mono);letter-spacing:.12em;color:var(--soft)}
+.tk-line span:last-child{font-weight:600;text-align:right}
+.tk-days{font-family:var(--hand);font-size:1.35rem;color:var(--pin);margin:.7rem 0 .2rem;min-height:2rem}
+.tear{border-top:2px dashed rgba(20,24,35,.45);margin:.9rem -1.2rem 0;padding:.7rem 1.2rem 0;display:flex;justify-content:space-between;font:600 .72rem/1 var(--mono);letter-spacing:.12em;color:var(--soft)}
+.send{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.send .btn{cursor:pointer}
+.fine{font-size:.85rem;color:#B9C0D0;margin:.2rem 0 0}
+
+/* ---------- REVIEWS ---------- */
+.words{padding:3.4rem 0;background:var(--paper)}
+.score{display:flex;align-items:baseline;gap:.8rem;margin:0 0 1.6rem}
+.score b{font-family:var(--label);font-size:3.6rem;line-height:1}
+.score span{font:600 .85rem/1.3 var(--mono);color:var(--soft)}
+.revs{display:grid;gap:1.1rem}
+@media(min-width:48rem){.revs{grid-template-columns:1.25fr 1fr}}
+.rev{margin:0;padding:1.1rem 1.2rem 1rem;border-left:4px solid var(--tape);background:#fff;box-shadow:0 1px 0 var(--line)}
+.rev.lead{grid-row:span 2;border-left-color:var(--navy);display:flex;flex-direction:column;justify-content:center}
+.rev.lead p{font-family:var(--label);font-size:1.35rem;line-height:1.35}
+.rev p{margin:0 0 .6rem}
+.rev cite{font:600 .75rem/1 var(--mono);letter-spacing:.1em;font-style:normal;color:var(--soft);text-transform:uppercase}
+
+/* ---------- ABOUT + FIND ---------- */
+.about{background:var(--chalk);padding:3.2rem 0;border-top:1px solid var(--line)}
+.about-grid{display:grid;gap:1.8rem}
+@media(min-width:56rem){.about-grid{grid-template-columns:1.1fr .9fr}}
+.about p{max-width:34rem}
+.card{background:var(--navy);color:var(--chalk);padding:1.4rem 1.3rem;position:relative}
+.card::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(243,241,234,.35);pointer-events:none}
+.card .addr{font-family:var(--label);font-size:1.6rem;line-height:1.15;margin:.2rem 0 .3rem}
+.card p{margin:.25rem 0;color:#CDD2DE}
+.card a{color:var(--tape)}
+.card .btns{margin-top:1rem}
+
+footer{background:var(--navy-3);color:#8E96A8;font-size:.85rem;padding:1.3rem 1.15rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+footer a{color:#C9CCD4}
+
+.thumb{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.5rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--navy-3);border-top:3px solid var(--tape);z-index:9}
+.thumb a{flex:1;text-align:center;padding:.85rem .4rem;font:700 .9rem/1 var(--body);letter-spacing:.06em;text-decoration:none;border:2px solid var(--chalk);color:var(--chalk)}
+.thumb a.c{background:var(--tape);border-color:var(--tape);color:var(--ink)}
+@media(min-width:56rem){.thumb{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="concept">Free sample site built for Tailor Joseph by <a href="tel:+18259772662">Mainfront</a>. Photos and prices get swapped for yours.</div>
+
+<div class="tape" id="tape" aria-hidden="true"></div>
+
+<header class="lining">
+  <div class="wrap hero">
+    <div class="woven">
+      <span class="fold l"></span><span class="fold r"></span>
+      <small>TAILORED BY</small>
+      <h1>Tailor <i>Joseph</i></h1>
+      <div class="city">Lethbridge, Alberta</div>
+      <div class="care"><span>SUITS</span><span>·</span><span>ALTERATIONS</span><span>·</span><span>REPAIRS</span></div>
+    </div>
+    <div class="pitch">
+      <h2>Your suit, made to fit <em>you</em>.</h2>
+      <p>Taken in, let out, hemmed or fixed. Joseph has years of experience at the bench and treats every suit like his own. Call or text to set up a fitting.</p>
+      <div class="btns">
+        <a class="btn y" href="tel:+15872576375">Call 587-257-6375</a>
+        <a class="btn" href="#ticket">Text Joseph your job</a>
+      </div>
+      <p class="stars"><b>★★★★★</b> 5.0 on Google · 9 reviews</p>
+    </div>
+  </div>
+</header>
+
+<section class="paper">
+  <div class="wrap">
+    <p class="kicker">On the cutting table</p>
+    <h2 class="big">What Joseph does</h2>
+    <div class="piece">
+      <div class="job">
+        <h3>Suits taken in or let out</h3><span class="q">jacket + pants</span>
+        <p>Too big, too small, or new to you. Jackets and pants adjusted so they sit right.</p>
+      </div>
+      <div class="job">
+        <h3>Wedding suits</h3><span class="q">for the big day</span>
+        <p>Fitted ahead of the wedding so there are no surprises on the morning.</p>
+      </div>
+      <div class="job">
+        <h3>Kids' suits</h3><span class="q">room to grow</span>
+        <p>Little suits altered to last longer, down to adding adjustable panels in the pants.</p>
+      </div>
+      <div class="job">
+        <h3>Everyday repairs</h3><span class="q">fix it, don't toss it</span>
+        <p>Clothes that need mending, brought back to wearable.</p>
+      </div>
+      <div class="job">
+        <h3>Custom work</h3><span class="q">ask Joseph</span>
+        <p>Have something specific in mind? Bring it in and talk it through.</p>
+      </div>
+    </div>
+    <p class="chalknote">Prices depend on the garment. Joseph quotes you at the fitting.</p>
+  </div>
+</section>
+
+<section class="counter" id="ticket">
+  <div class="wrap">
+    <p class="kicker">Fill out your ticket</p>
+    <h2 class="big">Tell Joseph what you need. It goes straight to his phone.</h2>
+    <div class="tk-grid">
+      <form class="form" id="tf" onsubmit="return false">
+        <label>Your name<input id="f-name" autocomplete="name" placeholder="First and last name"></label>
+        <div class="row2">
+          <label>Garment
+            <select id="f-garment">
+              <option>Suit (jacket + pants)</option><option>Suit jacket</option><option>Dress pants</option>
+              <option>Wedding suit</option><option>Kids' suit</option><option>Dress</option><option>Something else</option>
+            </select>
+          </label>
+          <label>What it needs
+            <select id="f-job">
+              <option>Take it in</option><option>Let it out</option><option>Shorten / hem</option>
+              <option>Repair</option><option>Full fitting</option><option>Not sure, need advice</option>
+            </select>
+          </label>
+        </div>
+        <label>Need it by (wedding, event...)<input id="f-date" type="date"></label>
+        <div class="send">
+          <a class="btn y" id="sms" href="sms:+15872576375">Text this to Joseph</a>
+          <a class="btn" href="tel:+15872576375">Call instead</a>
+        </div>
+        <p class="fine">Opens your phone's messages with the ticket filled in. Add a photo of the garment before you send.</p>
+      </form>
+
+      <div class="ticket" aria-live="polite">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="tk-top"><span>TAILOR JOSEPH</span><span class="tk-no" id="t-no">No. 0000</span></div>
+        <div class="tk-name" id="t-name">Your name</div>
+        <div class="tk-line"><span>GARMENT</span><span id="t-g">Suit (jacket + pants)</span></div>
+        <div class="tk-line"><span>WORK</span><span id="t-j">Take it in</span></div>
+        <div class="tk-line"><span>NEEDED BY</span><span id="t-d">Pick a date</span></div>
+        <div class="tk-days" id="t-days"></div>
+        <div class="tear"><span>CLAIM STUB</span><span id="t-no2">No. 0000</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="words">
+  <div class="wrap">
+    <p class="kicker">From his customers</p>
+    <div class="score"><b>5.0</b><span>★★★★★<br>9 Google reviews</span></div>
+    <div class="revs">
+      <blockquote class="rev lead">
+        <p>"Tailor Joseph did an EXCEPTIONAL job of tailoring a suit for my toddler. Thanks to him we were able to get another year out of it. He went above and beyond by adding an adjustable panel in the pants."</p>
+        <cite>Google review</cite>
+      </blockquote>
+      <blockquote class="rev">
+        <p>"He did a great job altering 2 suits for me &amp; delivered within the agreed to timeline!"</p>
+        <cite>Archie · Google review</cite>
+      </blockquote>
+      <blockquote class="rev">
+        <p>"Joseph and his wife are very kind people, and he is very good at what he does. He did a wonderful job with my wedding suit."</p>
+        <cite>Google review</cite>
+      </blockquote>
+      <blockquote class="rev">
+        <p>"Mr. Joseph is very professional and the prices are reasonable. He has been in the business for a long time."</p>
+        <cite>Google review</cite>
+      </blockquote>
+      <blockquote class="rev">
+        <p>"My husband had three suits altered by Joseph, two made smaller and one made larger. Very happy with the results."</p>
+        <cite>Google review</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="kicker">The tailor</p>
+      <h2 class="big">One tailor. Your suit gets his full attention.</h2>
+      <p>Joseph is a tailor right here in Lethbridge with years of experience and a real eye for fit. He works with his wife, and customers keep coming back for the same reason: the work is careful and the people are kind.</p>
+      <p>Fittings are by appointment. Call or text first and Joseph will set a time that works.</p>
+    </div>
+    <div class="card">
+      <p class="kicker" style="color:var(--tape)">Fittings by appointment</p>
+      <p class="addr">1103 5 Avenue South<br>Unit 806</p>
+      <p>Lethbridge, AB T1J 0V4</p>
+      <p><a href="tel:+15872576375">587-257-6375</a> · <a href="mailto:tailorjosephcustom@gmail.com">tailorjosephcustom@gmail.com</a></p>
+      <div class="btns">
+        <a class="btn y" href="tel:+15872576375">Call to book</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tailor+Joseph+1103+5+Ave+S+Lethbridge+AB" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Tailor Joseph · 1103 5 Ave S, Lethbridge</span>
+  <span>Site by <a href="tel:+18259772662">Mainfront</a> · (825) 977-2662</span>
+</footer>
+
+<nav class="thumb" aria-label="Quick actions">
+  <a class="c" href="tel:+15872576375">CALL</a>
+  <a href="#ticket">TEXT</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Tailor+Joseph+1103+5+Ave+S+Lethbridge+AB" target="_blank" rel="noopener">MAP</a>
+</nav>
+
+<script>
+// Tape measure numbers across the top, one every 48px like real inch marks.
+(function(){
+  var t=document.getElementById('tape'),w=Math.max(window.innerWidth,1400),h='';
+  for(var i=1;i*48<w;i++){h+='<span class="n'+(i%12===0?' r':'')+'" style="left:'+(i*48)+'px">'+i+'</span>'}
+  t.innerHTML=h;
+})();
+
+// Claim ticket: fills in live and builds the text message to Joseph.
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var no=String(1000+Math.floor(Math.random()*9000));
+  $('t-no').textContent='No. '+no;$('t-no2').textContent='No. '+no;
+  var d=new Date();$('f-date').min=d.toISOString().slice(0,10);
+  function fmt(s){var p=s.split('-');var dt=new Date(+p[0],+p[1]-1,+p[2]);
+    return {txt:dt.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}),dt:dt}}
+  function upd(){
+    var n=$('f-name').value.trim(),g=$('f-garment').value,j=$('f-job').value,ds=$('f-date').value;
+    $('t-name').textContent=n||'Your name';$('t-g').textContent=g;$('t-j').textContent=j;
+    var when='';
+    if(ds){var f=fmt(ds),today=new Date();today.setHours(0,0,0,0);
+      var days=Math.round((f.dt-today)/864e5);
+      $('t-d').textContent=f.txt;when=' Needed by '+f.txt+'.';
+      $('t-days').textContent=days<=0?'Needed today!':days===1?'1 day to go':days+' days to go';
+    }else{$('t-d').textContent='Pick a date';$('t-days').textContent=''}
+    var msg='Hi Joseph, '+(n?'this is '+n+'. ':'')+'I have a '+g.toLowerCase()+' that needs: '+j.toLowerCase()+'.'+when+' When can I come in for a fitting?';
+    $('sms').href='sms:+15872576375?&body='+encodeURIComponent(msg);
+  }
+  ['f-name','f-garment','f-job','f-date'].forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd)});
+  upd();
+})();
+</script>
+</body>
+</html>
