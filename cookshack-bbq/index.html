@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cookshack BBQ · Southern barbecue in Nisku, AB</title>
+<meta name="description" content="The Cookshack BBQ, 1909 4 St, Nisku. AAA brisket, ribs, pulled pork, chicken and sausage smoked in-house, sides made from scratch daily. Open Monday to Saturday.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="The Cookshack BBQ · Nisku, AB">
+<meta property="og:description" content="Southern barbecue smoked in-house in Nisku since 2013. 4.8 stars from 808 Google reviews.">
+<meta property="og:image" content="https://jaxsonkks.github.io/demos/cookshack-bbq/img/og.jpg">
+<meta name="theme-color" content="#161312">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#161312; --tray:#1c1917; --paper:#E9B6A0; --paper-2:#E2AA92; --ink:#2B1A14; --ink-2:#5A3A2E;
+  --sauce:#B3241B; --mustard:#E3B024; --chalk:#222826; --chalk-ink:#F1EEE4; --lime:#D2DA72;
+  --pine:#C79457; --pine-dark:#9C6E36; --steel:#B4B9BC; --ticket:#FBF8F0;
+  --slab:'Alfa Slab One', Rockwell, 'Roboto Slab', Georgia, serif;
+  --marker:'Permanent Marker', 'Comic Sans MS', cursive;
+  --mono:'Courier Prime', 'Courier New', monospace;
+  --body:'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--char);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+img{display:block;max-width:100%;height:auto}
+figure{margin:0}
+a{color:inherit}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+
+/* butcher paper: flat pink with a fibre grain */
+.paper{background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .22 0 0 0 0 .16 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+/* their black-and-white gingham tablecloths */
+.gingham{background-color:#F4F2EE;
+  background-image:linear-gradient(90deg,rgba(22,19,18,.5) 50%,transparent 50%),linear-gradient(rgba(22,19,18,.5) 50%,transparent 50%);
+  background-size:34px 34px}
+
+/* ---------- fascia (their storefront sign) ---------- */
+.fascia{background:var(--char);color:#fff;border-bottom:4px solid var(--sauce)}
+.fascia .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.seal{width:46px;height:46px;flex:none}
+.brand b{font-family:var(--slab);font-weight:400;font-size:1.45rem;letter-spacing:.01em;line-height:1}
+.brand small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#cfc6bf;margin-top:.2rem}
+.fascia nav{display:flex;gap:1.3rem;align-items:center;font-weight:600;font-size:.92rem}
+.fascia nav a{text-decoration:none;color:#e9e2dc}
+.fascia nav a:hover{color:var(--mustard)}
+.fascia .tel{font-family:var(--mono);font-weight:700;color:var(--mustard);font-size:1rem}
+@media (max-width:760px){.fascia nav a:not(.tel){display:none}.brand b{font-size:1.2rem}.fascia .tel{white-space:nowrap;font-size:.9rem}}
+@media (max-width:420px){.fascia .tel{display:none}}
+
+/* ---------- hero: a tray on the table ---------- */
+.table{padding:1.6rem 0 2.2rem}
+.tray{background:var(--tray);border-radius:30px;padding:14px;box-shadow:0 18px 30px -18px rgba(0,0,0,.7), inset 0 0 0 2px #2c2724}
+.tray > .paper{border-radius:8px;padding:2.2rem 2rem 2rem;display:grid;gap:2rem;grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr);align-items:stretch}
+@media (max-width:900px){.tray > .paper{grid-template-columns:1fr;padding:1.5rem 1.15rem 1.3rem;gap:1.4rem}.tray{border-radius:22px;padding:10px}}
+.where{font-family:var(--mono);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .9rem}
+h1{font-family:var(--slab);font-weight:400;font-size:clamp(2.3rem,5vw,3.7rem);line-height:.98;letter-spacing:-.005em;margin:0 0 1.1rem;color:var(--ink);text-wrap:balance}
+h1 em{font-style:normal;color:var(--sauce)}
+.lede{font-size:1.1rem;max-width:34rem;margin:0 0 1.4rem;color:#3d261d}
+.ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.75rem 1.25rem;border-radius:6px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;font-family:var(--body)}
+.btn.red{background:var(--sauce);border-color:var(--sauce);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.plate{position:relative;border-radius:6px;overflow:hidden;background:#000;min-height:24rem}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 62%}
+@media (max-width:900px){.plate{min-height:0;aspect-ratio:16/11;order:-1}}
+@media (max-width:600px){.plate figcaption{display:none}}
+.plate figcaption{position:absolute;left:.7rem;bottom:.7rem;background:var(--ticket);color:var(--ink);font-family:var(--mono);font-size:.78rem;padding:.35rem .6rem;border-radius:2px;transform:rotate(-1.2deg)}
+
+/* the lit "Order Here" style sign = live open/closed */
+.sign{display:inline-grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;background:var(--pine);padding:9px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--pine-dark)}
+.sign .board{position:relative;background:var(--chalk);color:var(--chalk-ink);padding:1rem 1.4rem 1rem;border-radius:2px;min-width:15.5rem;grid-column:1/-1}
+.bulbs{position:absolute;inset:-6px;pointer-events:none}
+.bulbs i{position:absolute;width:11px;height:11px;border-radius:50%;background:#4a433f;border:2px solid #2b2522;transform:translate(-50%,-50%)}
+.sign.on .bulbs i{background:#FFE6A1;border-color:#C79A3A}
+.sign .state{font-family:var(--marker);font-size:2.2rem;line-height:1;letter-spacing:.04em;display:block}
+.sign.on .state{color:var(--lime)}
+.sign .sub{font-family:var(--marker);font-size:1.05rem;color:#d9d4c8;display:block;margin-top:.35rem}
+.sign .pointer{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#a59f96;display:block;margin-bottom:.3rem}
+
+/* ---------- the board (their chalk menu) ---------- */
+.boardsec{background:var(--char);color:var(--chalk-ink);padding:4.2rem 0 4.5rem}
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.sechead h2{font-family:var(--slab);font-weight:400;font-size:clamp(2rem,4.2vw,3rem);line-height:1;margin:0;color:#fff}
+.sechead p{margin:0;max-width:30rem;color:#c8c0b8}
+.menu-grid{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:1.6rem;align-items:start}
+@media (max-width:980px){.menu-grid{grid-template-columns:1fr}}
+.frame{background:var(--pine);padding:12px;border-radius:3px;box-shadow:inset 0 0 0 2px var(--pine-dark)}
+.chalkboard{background-color:var(--chalk);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-radius:2px}
+@media (max-width:640px){.chalkboard{grid-template-columns:1fr}}
+.panel{padding:1.5rem 1.5rem 1.6rem;border-right:10px solid var(--pine)}
+.panel:nth-child(2n){border-right:0}
+.panel:nth-child(n+3){border-top:10px solid var(--pine)}
+@media (max-width:640px){.panel{border-right:0}.panel+.panel{border-top:10px solid var(--pine)}}
+.panel h3{font-family:var(--slab);font-weight:400;color:var(--lime);font-size:1.9rem;letter-spacing:.02em;margin:0;line-height:1;display:inline-block;position:relative;padding-bottom:.5rem}
+.panel h3::after{content:"";position:absolute;left:-.2rem;right:-.6rem;bottom:0;height:5px;background:#C9372C;border-radius:50% 40% 60% 40%/100%;transform:rotate(-1.5deg)}
+.panel .aside{font-family:var(--marker);color:var(--lime);font-size:1.15rem;margin-left:.8rem;display:inline-block;transform:rotate(-6deg)}
+.panel .note{font-family:var(--marker);font-size:.95rem;color:#bdb8ad;margin:.7rem 0 0}
+.items{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .3rem}
+.items li{display:contents}
+.pick{font-family:var(--marker);font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;color:var(--chalk-ink);background:none;border:2px solid transparent;border-radius:48% 52% 45% 55%/55% 45% 55% 45%;padding:.2rem .55rem;cursor:pointer;text-align:left;line-height:1.25}
+.pick::before{content:"◆";color:var(--lime);font-size:.6em;margin-right:.45rem;vertical-align:.18em}
+.pick:hover{color:#fff}
+.pick[aria-pressed="true"]{border-color:var(--chalk-ink);color:#fff}
+.pick[aria-pressed="true"]::before{content:"✓";color:var(--lime);font-size:.85em;vertical-align:0}
+.pick small{text-transform:none;font-size:.82rem;color:#bdb8ad;letter-spacing:0;margin-left:.3rem}
+.pick:disabled{opacity:.35;cursor:not-allowed}
+
+/* the order ticket */
+.ticketcol{position:sticky;top:1rem}
+.ticket{background:var(--ticket);color:#1d1a17;font-family:var(--mono);padding:1.3rem 1.2rem 1.1rem;position:relative;
+  -webkit-mask:radial-gradient(circle at 8px 100%,transparent 6px,#000 6.5px) 0 100%/16px 12px repeat-x, linear-gradient(#000,#000) 0 0/100% calc(100% - 11px) no-repeat;
+          mask:radial-gradient(circle at 8px 100%,transparent 6px,#000 6.5px) 0 100%/16px 12px repeat-x, linear-gradient(#000,#000) 0 0/100% calc(100% - 11px) no-repeat;
+  padding-bottom:1.8rem}
+.ticket .th{display:flex;justify-content:space-between;border-bottom:2px dashed #b9b2a6;padding-bottom:.6rem;margin-bottom:.8rem;font-weight:700;letter-spacing:.08em;font-size:.85rem}
+.ticket .plate-size{font-weight:700;font-size:1.15rem;margin:0 0 .5rem}
+.ticket ul{list-style:none;padding:0;margin:0 0 .8rem;font-size:.98rem}
+.ticket li{padding:.12rem 0}
+.ticket li::before{content:"— ";color:#8d867b}
+.ticket .empty{color:#8d867b;font-size:.92rem;margin:0 0 .8rem}
+.ticket .rule{border-top:2px dashed #b9b2a6;margin:.8rem 0;padding-top:.7rem;font-size:.85rem;color:#4f4942}
+.ticket .tbtns{display:flex;gap:.5rem;flex-wrap:wrap}
+.ticket .btn{border-color:#1d1a17;color:#1d1a17;min-height:2.7rem;font-size:.92rem}
+.ticket .btn.red{color:#fff;border-color:var(--sauce)}
+.ticket .clear{background:none;border:0;font-family:var(--mono);text-decoration:underline;cursor:pointer;color:#6d665c;padding:.5rem 0;font-size:.85rem}
+.sauce-line{margin-top:1.2rem;display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center;color:#d8d0c8;font-size:.95rem}
+.sauce-line img{border-radius:4px;width:7.5rem;height:7.5rem;object-fit:cover;object-position:85% 40%}
+.sauce-line b{color:#fff;font-family:var(--slab);font-weight:400;font-size:1.2rem;display:block;line-height:1.1;margin-bottom:.25rem}
+
+/* ---------- inside the shack ---------- */
+.inside{padding:4.2rem 0 4.4rem}
+.inside .sechead h2{color:var(--ink)}
+.inside .sechead p{color:var(--ink-2)}
+.shots{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:8.5rem;gap:12px}
+.shots figure{margin:0;position:relative;overflow:hidden;border-radius:3px;background:#2a2421}
+.shots img{width:100%;height:100%;object-fit:cover}
+.shots figcaption{position:absolute;left:.6rem;bottom:.6rem;right:.6rem;width:fit-content;max-width:calc(100% - 1.2rem);background:var(--ticket);color:var(--ink);font-family:var(--mono);font-size:.76rem;line-height:1.3;padding:.3rem .55rem;border-radius:2px}
+.s1{grid-column:1/6;grid-row:span 4}
+.s2{grid-column:6/13;grid-row:span 2}
+.s3{grid-column:6/9;grid-row:span 2}
+.s4{grid-column:9/13;grid-row:span 2}
+.s5{grid-column:1/8;grid-row:span 3}
+.s6{grid-column:8/13;grid-row:span 3}
+@media (max-width:760px){
+  .shots{grid-template-columns:1fr 1fr;grid-auto-rows:9rem;gap:8px}
+  .s1{grid-column:1/2;grid-row:span 3}.s2{grid-column:2/3;grid-row:span 2}.s3{grid-column:2/3;grid-row:span 1}
+  .s4{grid-column:1/3;grid-row:span 2}.s5{grid-column:1/3;grid-row:span 2}.s6{grid-column:1/3;grid-row:span 2}
+}
+
+/* ---------- catering ---------- */
+.cater{background:var(--sauce);color:#fff;padding:0}
+.cater .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;padding:0;max-width:none}
+.cater .copy{padding:4rem clamp(1.25rem,5vw,4.5rem);align-self:center;max-width:38rem;justify-self:end}
+.cater h2{font-family:var(--slab);font-weight:400;font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1;margin:0 0 1rem}
+.cater h2 span{color:var(--mustard)}
+.cater p{margin:0 0 1.2rem;color:#fbe9e6;font-size:1.08rem}
+.cater .count{font-family:var(--mono);font-size:.9rem;letter-spacing:.06em;border-top:2px dashed rgba(255,255,255,.45);border-bottom:2px dashed rgba(255,255,255,.45);padding:.7rem 0;margin:0 0 1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cater .btn{border-color:#fff;color:#fff}
+.cater .btn.solid{background:#fff;color:var(--sauce)}
+.cater figure{margin:0;min-height:22rem}
+.cater figure img{width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.cater .wrap{grid-template-columns:1fr}.cater .copy{padding:3rem 1.25rem;justify-self:start}.cater figure{min-height:15rem;max-height:20rem}}
+
+/* ---------- ticket rail reviews ---------- */
+.rail-sec{background:#EDE8E1;padding:4.2rem 0 4.6rem;overflow:hidden}
+.rail-sec .sechead h2{color:var(--ink)}
+.rail-sec .sechead p{color:var(--ink-2)}
+.rail{position:relative;padding-top:22px}
+.rail::before{content:"";position:absolute;left:0;right:0;top:6px;height:16px;background:var(--steel);border-radius:3px;box-shadow:inset 0 -4px 0 #8f9599, inset 0 3px 0 #d6d9db}
+.tickets{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.25rem 1.4rem;margin:0 -1.25rem;scrollbar-width:thin;align-items:flex-start}
+.tk{flex:1 0 15.5rem;scroll-snap-align:start;background:var(--ticket);font-family:var(--mono);color:#1d1a17;padding:1.6rem 1.1rem 1.2rem;position:relative;border-top:3px solid #ddd6ca;transform-origin:50% 0}
+.tk:nth-child(2n){transform:rotate(1.2deg)}
+.tk:nth-child(3n){transform:rotate(-1.4deg)}
+.tk::before{content:"";position:absolute;top:-12px;left:50%;width:34px;height:14px;margin-left:-17px;background:#6f7477;border-radius:2px}
+.tk .no{font-size:.75rem;color:#7d766b;letter-spacing:.1em;border-bottom:2px dashed #c8c0b3;padding-bottom:.5rem;margin-bottom:.7rem;display:flex;justify-content:space-between}
+.tk q{display:block;font-size:1.02rem;line-height:1.45;quotes:none;font-weight:700}
+.tk .who{margin-top:.9rem;font-size:.85rem;color:#4f4942}
+.tk.score{background:var(--char);color:#fff;border-top-color:#000;flex-basis:13.5rem}
+.rail+.rail{margin-top:1.4rem}
+@media (min-width:900px){.tickets{overflow:visible;margin:0;padding:0 0 .6rem}.tk{flex-basis:0}}
+.swipe{font-family:var(--mono);font-size:.8rem;color:var(--ink-2);margin:.2rem 0 0}
+@media (min-width:900px){.swipe{display:none}}
+.tk.score .no{color:#a49c93;border-color:#4a433f}
+.tk.score .big{font-family:var(--slab);font-size:4rem;line-height:1;color:var(--mustard)}
+.tk.score .stars{color:var(--mustard);letter-spacing:.15em;font-size:1.1rem;margin:.3rem 0 .5rem}
+.tk.score p{margin:0;font-size:.88rem;color:#d9d1c9}
+
+/* ---------- find us ---------- */
+.find{padding:4.2rem 0 5.5rem;color:#fff;background:var(--char)}
+.find .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;align-items:start}
+@media (max-width:860px){.find .grid{grid-template-columns:1fr}}
+.find figure{margin:0;border-radius:4px;overflow:hidden;position:relative}
+.find figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:30% 50%}
+.find h2{font-family:var(--slab);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);line-height:1;margin:0 0 .9rem}
+.addr{font-size:1.2rem;margin:0 0 .3rem;font-weight:600}
+.find .muted{color:#bfb7af;margin:0 0 1.4rem}
+.hours{list-style:none;padding:0;margin:0 0 1.6rem;border-top:1px solid #3a3431}
+.hours li{display:flex;justify-content:space-between;padding:.55rem .2rem;border-bottom:1px solid #3a3431;font-family:var(--mono);font-size:.98rem}
+.hours li.today{background:#2a2421;color:var(--mustard);font-weight:700;padding-left:.6rem;padding-right:.6rem}
+.hours li.today span:first-child::after{content:"  ← today"}
+.find .btn{border-color:#fff;color:#fff}
+.find .btn.red{border-color:var(--sauce)}
+
+footer{background:#0d0b0a;color:#9b928a;font-size:.85rem;padding:1.4rem 0 6rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+@media (min-width:761px){footer{padding-bottom:1.4rem}}
+
+/* phone call / directions bar */
+.thumb{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;background:var(--char);border-top:3px solid var(--sauce);padding-bottom:env(safe-area-inset-bottom,0)}
+.thumb a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:3.5rem;text-decoration:none;color:#fff;font-weight:700;letter-spacing:.06em;font-size:.95rem}
+.thumb a.c{background:var(--sauce)}
+@media (min-width:761px){.thumb{display:none}}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.traybar{position:fixed;left:.6rem;right:.6rem;bottom:calc(3.9rem + env(safe-area-inset-bottom,0px));z-index:19;display:none;align-items:center;justify-content:space-between;gap:.6rem;background:var(--ticket);color:#1d1a17;font-family:var(--mono);font-size:.9rem;font-weight:700;padding:.7rem .9rem;border-radius:4px;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.traybar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.traybar span:last-child{color:var(--sauce);flex:none}
+@media (max-width:979px){.traybar.show{display:flex}}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="fascia">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="The Cookshack BBQ, home">
+      <svg class="seal" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#B3241B" stroke="#fff" stroke-width="2"/>
+        <rect x="3" y="27" width="42" height="11" fill="#E3B024"/>
+        <rect x="3" y="27" width="42" height="11" fill="none" stroke="#161312" stroke-width="1.5"/>
+        <text x="24" y="36" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="9.5" fill="#161312">BBQ</text>
+        <text x="24" y="22" text-anchor="middle" font-family="Permanent Marker, cursive" font-size="8.5" fill="#fff">Cookshack</text>
+      </svg>
+      <span><b>The Cookshack</b><small>BBQ · Nisku, Alberta</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#board">Menu</a>
+      <a href="#catering">Catering</a>
+      <a href="#find">Hours</a>
+      <a class="tel" href="tel:+17809552261">780-955-2261</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="table gingham" aria-label="Welcome">
+  <div class="wrap">
+    <div class="tray">
+      <div class="paper">
+        <div>
+          <p class="where">Southern-style barbecue · since 2013</p>
+          <h1>Real Southern barbecue, smoked <em>right here</em> in Nisku.</h1>
+          <p class="lede">AAA brisket, ribs, pulled pork, chicken and sausage, all smoked in-house. Every side is made from scratch daily, and there are eight house sauces to pour on it.</p>
+          <div class="ctas">
+            <a class="btn red" href="#board">Read the board</a>
+            <a class="btn" href="tel:+17809552261">Call 780-955-2261</a>
+          </div>
+          <div class="sign" id="sign" role="status" aria-live="polite">
+            <div class="board">
+              <span class="bulbs" id="bulbs" aria-hidden="true"></span>
+              <span class="pointer">☛ The Cookshack is</span>
+              <span class="state" id="state">OPEN</span>
+              <span class="sub" id="signsub">till 7 tonight</span>
+            </div>
+          </div>
+        </div>
+        <figure class="plate">
+          <img src="img/tray.jpg" width="1440" height="750" alt="A Cookshack tray on butcher paper: sliced brisket, pulled pork, baked beans, jambalaya rice and three house sauces" fetchpriority="high">
+          <figcaption>Brisket · pulled pork · beans · jambalaya rice</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="boardsec" id="board" aria-labelledby="board-h">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="board-h">The board</h2>
+      <p>Same board as over the counter. Tap what you want and it goes on your tray ticket, so you know your order before you get to the front.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="frame">
+        <div class="chalkboard">
+          <div class="panel">
+            <h3>Meats</h3><span class="aside">smoked in-house</span>
+            <ul class="items" data-group="meat" data-max="3">
+              <li><button class="pick" data-item="Brisket">Brisket <small>AAA</small></button></li>
+              <li><button class="pick" data-item="Ribs">Ribs</button></li>
+              <li><button class="pick" data-item="Pulled pork">Pulled pork <small>Alberta pork</small></button></li>
+              <li><button class="pick" data-item="Chicken">Chicken</button></li>
+              <li><button class="pick" data-item="Sausage">Sausage</button></li>
+            </ul>
+            <p class="note">Some days: chopped beef &amp; chicken salad</p>
+          </div>
+          <div class="panel">
+            <h3>Sides</h3><span class="aside">Pick 2!</span>
+            <ul class="items" data-group="side" data-max="2">
+              <li><button class="pick" data-item="Smashed potatoes">Smashed pots</button></li>
+              <li><button class="pick" data-item="Mac &amp; cheese">Mac &amp; cheese</button></li>
+              <li><button class="pick" data-item="Jambalaya rice">Jambalaya rice</button></li>
+              <li><button class="pick" data-item="Baked beans">Baked beans</button></li>
+              <li><button class="pick" data-item="Cream corn">Cream corn</button></li>
+              <li><button class="pick" data-item="Potato salad">Potato salad</button></li>
+              <li><button class="pick" data-item="Kale salad">Kale salad</button></li>
+              <li><button class="pick" data-item="Coleslaw">Coleslaw</button></li>
+              <li><button class="pick" data-item="Soup of the day">Soup</button></li>
+            </ul>
+            <p class="note">All made from scratch, every day</p>
+          </div>
+          <div class="panel">
+            <h3>Plates</h3><span class="aside">come with 2 sides</span>
+            <ul class="items" style="flex-direction:column;gap:.15rem">
+              <li><span class="pick" style="cursor:default">One meat</span></li>
+              <li><span class="pick" style="cursor:default">Two meats</span></li>
+              <li><span class="pick" style="cursor:default">Three meats</span></li>
+            </ul>
+            <p class="note">Pick your meats and the ticket works out the plate</p>
+          </div>
+          <div class="panel">
+            <h3>Also</h3><span class="aside">don't skip</span>
+            <ul class="items" data-group="extra" data-max="9">
+              <li><button class="pick" data-item="Pulled pork sandwich">Pulled pork sandwich</button></li>
+              <li><button class="pick" data-item="Rib sammie &amp; fries">Rib sammie &amp; fries</button></li>
+              <li><button class="pick" data-item="Apple crisp">Apple crisp</button></li>
+              <li><button class="pick" data-item="Housemade sweet tea">Sweet tea <small>housemade</small></button></li>
+            </ul>
+            <p class="note">Coke products &amp; beer in the cooler</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticketcol">
+        <div class="ticket" id="ticket" aria-live="polite">
+          <div class="th"><span>YOUR TRAY</span><span>COOKSHACK</span></div>
+          <div id="tbody"><p class="empty">Nothing on it yet. Start with a meat.</p></div>
+          <div class="rule" id="trule">Sauce: ask about the 8 house sauces.</div>
+          <div class="tbtns">
+            <a class="btn red" href="tel:+17809552261">Call it in</a>
+            <button class="clear" id="clear" type="button">clear tray</button>
+          </div>
+        </div>
+        <div class="sauce-line">
+          <img src="img/sauces.jpg" width="1280" height="960" alt="Squeeze bottles of Cookshack house sauce" loading="lazy">
+          <div><b>Eight house sauces</b>Including a spicy root beer one. Can't decide? Ask at the counter and they'll help you pick.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inside paper" aria-labelledby="inside-h">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="inside-h">Inside the shack</h2>
+      <p>Gingham tables, a lit chalk sign over the counter and a window full of smoke. Here's what you're walking into.</p>
+    </div>
+    <div class="shots">
+      <figure class="s1"><img src="img/order-here.jpg" width="783" height="1036" alt="Hand-lettered Order Here chalk sign framed in light bulbs" loading="lazy" style="object-position:50% 35%"><figcaption>Order here, then grab a table</figcaption></figure>
+      <figure class="s2"><img src="img/ribs-window.jpg" width="1434" height="1080" alt="Ribs, coleslaw and gravy on a tray by the window, the Cookshack sign outside" loading="lazy" style="object-position:50% 70%"><figcaption>Ribs by the window</figcaption></figure>
+      <figure class="s3"><img src="img/rib-sammie.jpg" width="1440" height="1080" alt="Rib sandwiches and fries under a letterboard that reads Try our rib sammie and fries" loading="lazy" style="object-position:30% 60%"><figcaption>The rib sammie</figcaption></figure>
+      <figure class="s4"><img src="img/soup.jpg" width="1200" height="900" alt="A bowl of soup with crackers on a gingham table" loading="lazy"><figcaption>Soup's on, daily</figcaption></figure>
+      <figure class="s5"><img src="img/sides-board.jpg" width="1000" height="1244" alt="The real Cookshack chalkboard listing sides to pick two of" loading="lazy" style="object-position:50% 30%"><figcaption>The real board, pick 2</figcaption></figure>
+      <figure class="s6"><img src="img/gingham.jpg" width="1100" height="1247" alt="Fresh flowers in a galvanized bucket on a black and white gingham table" loading="lazy" style="object-position:50% 55%"><figcaption>Fresh flowers on the tables</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cater" id="catering" aria-labelledby="cater-h">
+  <div class="wrap">
+    <div class="copy">
+      <h2 id="cater-h">Feeding a crowd? <span>Bring the shack.</span></h2>
+      <p>Weddings, work events, birthdays, celebrations of life. The Cookshack caters with the same meats and scratch sides, and builds the menu around your event.</p>
+      <div class="count"><span>GUESTS: 20 TO 350</span><span>MENU: BUILT FOR YOU</span></div>
+      <div class="ctas" style="margin:0">
+        <a class="btn solid" href="tel:+17809552261">Call about catering</a>
+        <a class="btn" href="mailto:thecookshack@shaw.ca?subject=Catering%20inquiry">Email us</a>
+      </div>
+    </div>
+    <figure><img src="img/catering.jpg" width="1280" height="960" alt="A Cookshack catering line of chafing dishes on a red table runner" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="rail-sec" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="rev-h">Orders up</h2>
+      <p>What people say after their tray. Real Google reviews, word for word.</p>
+    </div>
+    <div class="rail">
+      <div class="tickets" tabindex="0" aria-label="Reviews, scroll sideways">
+        <div class="tk score">
+          <div class="no"><span>GOOGLE</span><span>#808</span></div>
+          <div class="big">4.8</div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>out of 5, from 808 reviews</p>
+        </div>
+        <div class="tk"><div class="no"><span>TKT 01</span><span>★★★★★</span></div><q>YOU MUST EAT HERE! This hands down the best bbq I have had!</q><div class="who">— Reena Bali</div></div>
+        <div class="tk"><div class="no"><span>TKT 02</span><span>★★★★★</span></div><q>The brisket was some of the best I've had!</q><div class="who">— Candy AR</div></div>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="tickets" tabindex="0" aria-label="More reviews, scroll sideways">
+        <div class="tk"><div class="no"><span>TKT 03</span><span>★★★★★</span></div><q>The pulled pork sandwich and chopped beef were heavenly.</q><div class="who">— Alphy Philip</div></div>
+        <div class="tk"><div class="no"><span>TKT 04</span><span>★★★★★</span></div><q>The meat was the highlight of my visit, especially the brisket.</q><div class="who">— Victoria</div></div>
+        <div class="tk"><div class="no"><span>TKT 05</span><span>★★★★★</span></div><q>Absolutely lovely staff who had a great conversation with us!</q><div class="who">— Kellen Lindley</div></div>
+      </div>
+    </div>
+    <p class="swipe">swipe the rails →</p>
+  </div>
+</section>
+
+<section class="find" id="find" aria-labelledby="find-h">
+  <div class="wrap grid">
+    <figure><img src="img/storefront.jpg" width="1600" height="1335" alt="The Cookshack storefront with its black sign and red BBQ logo" loading="lazy"></figure>
+    <div>
+      <h2 id="find-h">Come hungry.</h2>
+      <p class="addr">1909 4 St, Nisku, AB T9E 7V2</p>
+      <p class="muted">Same building as Leduc Safety, a short drive from the Edmonton airport. Look for the black sign with the red seal.</p>
+      <ul class="hours" id="hours">
+        <li data-d="1"><span>Monday</span><span>11am – 7pm</span></li>
+        <li data-d="2"><span>Tuesday</span><span>11am – 7pm</span></li>
+        <li data-d="3"><span>Wednesday</span><span>11am – 7pm</span></li>
+        <li data-d="4"><span>Thursday</span><span>11am – 7pm</span></li>
+        <li data-d="5"><span>Friday</span><span>11am – 7pm</span></li>
+        <li data-d="6"><span>Saturday</span><span>11:30am – 7pm</span></li>
+        <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+      </ul>
+      <div class="ctas" style="margin:0">
+        <a class="btn red" href="https://www.google.com/maps/search/?api=1&query=Cookshack+BBQ+1909+4+St+Nisku+AB" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn" href="tel:+17809552261">780-955-2261</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>The Cookshack BBQ · 1909 4 St, Nisku, AB · 780-955-2261</span>
+    <span>Site by Mainfront · (825) 977-2662</span>
+  </div>
+</footer>
+
+<a class="traybar" id="traybar" href="#ticket"><span id="traytxt">Your tray</span><span>Ticket ↓</span></a>
+
+<nav class="thumb" aria-label="Quick actions">
+  <a class="c" href="tel:+17809552261">CALL</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Cookshack+BBQ+1909+4+St+Nisku+AB" target="_blank" rel="noopener">DIRECTIONS</a>
+</nav>
+
+<script>
+// Bulbs around the sign, then light them from the shop's real hours (Nisku time).
+(function(){
+  var b=document.getElementById('bulbs'),top=9,side=4,i,html='';
+  for(i=0;i<top;i++){var x=(i/(top-1))*100;html+='<i style="left:'+x+'%;top:0"></i><i style="left:'+x+'%;top:100%"></i>';}
+  for(i=1;i<side;i++){var y=(i/side)*100;html+='<i style="left:0;top:'+y+'%"></i><i style="left:100%;top:'+y+'%"></i>';}
+  b.innerHTML=html;
+
+  var H={1:[660,1140],2:[660,1140],3:[660,1140],4:[660,1140],5:[660,1140],6:[690,1140]};
+  var names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function fmt(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+ap}
+  function now(){
+    try{var o={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Edmonton',weekday:'long',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
+      return {d:names.indexOf(o.weekday),m:(+o.hour)*60+(+o.minute)}}
+    catch(e){var n=new Date();return {d:n.getDay(),m:n.getHours()*60+n.getMinutes()}}
+  }
+  var n=now(),h=H[n.d],sign=document.getElementById('sign'),st=document.getElementById('state'),sub=document.getElementById('signsub');
+  var li=document.querySelector('#hours li[data-d="'+n.d+'"]');if(li)li.classList.add('today');
+  if(h&&n.m>=h[0]&&n.m<h[1]){
+    sign.classList.add('on');st.textContent='OPEN';
+    var left=h[1]-n.m;sub.textContent=left<=45?'last call, till '+fmt(h[1]):'smoker’s going, till '+fmt(h[1]);
+  }else{
+    for(i=0;i<8;i++){var dd=(n.d+i)%7,x=H[dd];if(x&&(i>0||n.m<x[0]))break}
+    st.textContent='CLOSED';
+    sub.textContent='back '+(i===0?'today':i===1?'tomorrow':names[dd])+' at '+fmt(H[dd][0]);
+  }
+})();
+
+// Tap the board, build a tray ticket.
+(function(){
+  var picks={meat:[],side:[],extra:[]},ticketInView=false;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){ticketInView=en[0].isIntersecting;render();},{threshold:.25}).observe(document.getElementById('ticket'));}
+  var body=document.getElementById('tbody'),rule=document.getElementById('trule');
+  var plateName=['','One-meat plate','Two-meat plate','Three-meat plate'];
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function render(){
+    var m=picks.meat,s=picks.side,e=picks.extra,out='';
+    if(!m.length&&!s.length&&!e.length){body.innerHTML='<p class="empty">Nothing on it yet. Start with a meat.</p>';}
+    else{
+      if(m.length){out+='<p class="plate-size">1 × '+plateName[m.length]+'</p><ul>'+m.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';}
+      if(s.length||m.length){out+='<ul>'+s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+(m.length&&s.length<2?'<li style="color:#8d867b">pick '+(2-s.length)+' more side'+(2-s.length>1?'s':'')+'</li>':'')+'</ul>';}
+      if(e.length){out+='<p class="plate-size" style="font-size:1rem;margin-top:.6rem">On the side</p><ul>'+e.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';}
+      body.innerHTML=out;
+    }
+    var tb=document.getElementById('traybar'),n=m.length+s.length+e.length;
+    if(n){var bits=[];if(m.length)bits.push(m.length+' meat'+(m.length>1?'s':''));if(s.length)bits.push(s.length+' side'+(s.length>1?'s':''));if(e.length)bits.push(e.length+' extra'+(e.length>1?'s':''));document.getElementById('traytxt').textContent='Tray: '+bits.join(', ');}
+    tb.classList.toggle('show',n>0&&!ticketInView);
+    rule.textContent=e.indexOf('Apple crisp')>-1?'Apple crisp: ask for the caramel sauce.':'Sauce: ask about the 8 house sauces.';
+    document.querySelectorAll('.items[data-group]').forEach(function(ul){
+      var g=ul.dataset.group,max=+ul.dataset.max,full=picks[g].length>=max;
+      ul.querySelectorAll('button.pick').forEach(function(btn){
+        var on=picks[g].indexOf(btn.dataset.item)>-1;
+        btn.setAttribute('aria-pressed',on?'true':'false');btn.disabled=full&&!on;
+      });
+    });
+  }
+  document.querySelectorAll('.items[data-group] button.pick').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var g=btn.closest('.items').dataset.group,arr=picks[g],k=arr.indexOf(btn.dataset.item);
+      if(k>-1)arr.splice(k,1);else arr.push(btn.dataset.item);
+      render();
+    });
+  });
+  document.getElementById('clear').addEventListener('click',function(){picks={meat:[],side:[],extra:[]};render();});
+  render();
+})();
+</script>
+</body>
+</html>
