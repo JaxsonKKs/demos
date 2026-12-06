@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stony Barber Shop | Walk-in barber, 4600 48 St, Stony Plain</title>
+<meta name="description" content="Stony Barber Shop, 4600 48 Street, Stony Plain. Walk-ins only: cuts, beard trims, hot shaves and colour. Open 7 days.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DotGothic16&family=Public+Sans:wght@400;600;700&family=Ultra&display=swap" rel="stylesheet">
+<style>
+/* Concept: the strip-mall storefront itself. Red slab letters on the white fascia,
+   the red LED hours board and the neon OPEN sign in the window (which actually switch
+   with the real hours), the WALK-INS ONLY poster taped to the glass, yellow parking paint. */
+:root{
+  --fascia:#F3F1EC; --stucco:#C9C3B8; --red:#B5181F; --red-dk:#5E0B0F;
+  --glass:#0C0E11; --led:#FF3424; --led-off:#3A1412; --tube:#2F7BFF;
+  --asphalt:#2A2B2D; --paint:#F2C230; --ink:#151515; --soft:#5B5852; --paper:#FFFFFF;
+  --slab:'Ultra',Rockwell,Georgia,serif;
+  --dot:'DotGothic16','Courier New',monospace;
+  --poster:'Anton',Impact,'Arial Narrow',sans-serif;
+  --body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--asphalt);overflow-x:hidden}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background:var(--fascia);padding-bottom:4.6rem}
+@media(min-width:56rem){body{padding-bottom:0}}
+a{color:inherit}
+.demo{background:#000;color:#C8C3BA;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.demo a{color:#fff;font-weight:600}
+
+/* ---------- STOREFRONT ---------- */
+.front{background:var(--stucco)}
+.fascia{background:var(--fascia);border-bottom:10px solid #8E8779;padding:1.4rem 1rem 1.2rem;text-align:center}
+.fascia .stony{font-family:var(--poster);letter-spacing:.5em;color:var(--red);font-size:clamp(.95rem,2.6vw,1.2rem);margin:0 0 .3rem;padding-left:.5em}
+.fascia h1{margin:0;font-family:var(--slab);font-weight:400;color:var(--red);font-size:clamp(2.5rem,10.5vw,6.2rem);line-height:.95;letter-spacing:.02em;
+  text-shadow:2px 2px 0 var(--red-dk)}
+.storey>*,.glass>*{min-width:0}
+.storey{display:grid;grid-template-columns:1.3rem 1fr 1.3rem;gap:.7rem;padding:1rem .8rem 0;max-width:72rem;margin:0 auto}
+@media(min-width:40rem){.storey{grid-template-columns:2.2rem 1fr 2.2rem;gap:1.2rem;padding:1.4rem 1.4rem 0}}
+
+.pole{align-self:start;margin-top:2rem}
+.pole i{display:block;height:.8rem;background:linear-gradient(90deg,#7A7F86,#F4F5F7 45%,#7A7F86);border-radius:1rem 1rem 2px 2px}
+.pole i.b{border-radius:2px 2px 1rem 1rem}
+.pole b{display:block;height:11rem;margin:0 .15rem;border:1px solid rgba(255,255,255,.5);background:
+   linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.35) 40%,rgba(0,0,0,.2)),
+   repeating-linear-gradient(-55deg,var(--red) 0 10px,#fff 10px 17px,#1F3F8F 17px 27px,#fff 27px 34px);
+  background-size:100% 100%,100% 68px;animation:spin 2.6s linear infinite}
+@keyframes spin{to{background-position:0 0,0 68px}}
+
+.glass{background:linear-gradient(118deg,rgba(255,255,255,.06) 0 16%,transparent 16% 21%,rgba(255,255,255,.035) 21% 25%,transparent 25%),var(--glass);
+  border:7px solid #A5A9AE;border-bottom-width:12px;padding:1.4rem 1rem 1.6rem;display:grid;gap:1.4rem;justify-items:center}
+@media(min-width:56rem){.glass{grid-template-columns:auto 1fr;align-items:center;justify-items:stretch;padding:2rem 2.2rem;gap:2.4rem}}
+
+/* Neon OPEN sign: lit only when the shop is open */
+.neon{width:14rem;aspect-ratio:2/1.1;border-radius:50%;border:5px solid #4A4E55;display:grid;place-items:center;transition:all .3s;justify-self:center}
+.neon span{font-family:var(--body);font-style:italic;font-weight:700;font-size:3.3rem;letter-spacing:.02em;color:#4A4E55;line-height:1}
+.neon.on{border-color:var(--tube);box-shadow:0 0 6px rgba(47,123,255,.65),inset 0 0 6px rgba(47,123,255,.5)}
+.neon.on span{color:#FF5A3C;text-shadow:0 0 5px rgba(255,70,40,.75)}
+.neon-sub{margin:.6rem 0 0;text-align:center;color:#B9B5AD;font-size:.9rem;font-weight:600}
+
+/* LED hours board, copied from the one in their window */
+.led{position:relative;background:#050505;border:4px solid #1E1E1E;outline:1px solid #3A3A3A;padding:1rem 1.1rem;font-family:var(--dot);color:var(--led);
+  text-shadow:0 0 3px rgba(255,52,36,.8);width:100%;max-width:26rem;justify-self:center}
+.led::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 55%,rgba(0,0,0,.55) 56%) 0 0/4px 4px}
+.led h2{font-family:var(--dot);font-weight:400;font-size:1.35rem;letter-spacing:.08em;margin:0 0 .5rem;text-align:center;line-height:1.1}
+.led ul{list-style:none;margin:0;padding:0}
+.led li{display:grid;grid-template-columns:3.2rem 1fr 3rem 1fr;align-items:baseline;font-size:1.15rem;line-height:1.55;letter-spacing:.04em}
+.led li span:nth-child(2),.led li span:nth-child(4){text-align:right}
+.led li span:nth-child(3){text-align:center}
+.led li.dim{color:var(--led-off);text-shadow:none}
+.led li.today span:first-child::before{content:"▶";position:absolute;margin-left:-1rem;font-size:.75rem;line-height:2}
+.ticker{margin-top:.7rem;border-top:1px solid #2B0D0B;padding-top:.5rem;overflow:hidden;white-space:nowrap;font-size:1.05rem}
+.ticker span{display:inline-block;padding-left:100%;animation:run 16s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+
+.walk{background:var(--asphalt);padding:1.3rem 1rem 1.6rem;text-align:center;border-top:6px solid #6C6E72}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.btn{font-family:var(--poster);font-size:1.25rem;letter-spacing:.08em;text-decoration:none;padding:.65rem 1.4rem;border:3px solid var(--paper);color:var(--paper)}
+.btn.c{background:var(--red);border-color:var(--red)}
+.btn:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn:focus-visible{outline:3px solid var(--paint);outline-offset:3px}
+.phone{color:#D9D6CF;margin:.8rem 0 0;font-weight:600;letter-spacing:.04em}
+.paint{height:10px;background:repeating-linear-gradient(90deg,var(--paint) 0 70px,transparent 70px 150px) var(--asphalt)}
+@media(prefers-reduced-motion:reduce){.pole b,.ticker span{animation:none}.ticker span{padding-left:0}}
+
+/* ---------- INSIDE ---------- */
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+section{padding:3.4rem 0}
+.k{font-family:var(--poster);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0;font-size:1rem}
+h2.big{font-family:var(--slab);font-weight:400;font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.05;margin:.3rem 0 1.6rem}
+
+/* Window poster */
+.posterrow{display:grid;gap:2rem;align-items:start}
+@media(min-width:56rem){.posterrow{grid-template-columns:22rem 1fr}}
+.poster{position:relative;background:var(--paper);border:1px solid #DDD8CE;padding:1.6rem 1.4rem 1.4rem;transform:rotate(-1.2deg);box-shadow:4px 6px 0 rgba(0,0,0,.08);text-align:center}
+.poster::before,.poster::after{content:"";position:absolute;top:-.7rem;width:4.2rem;height:1.3rem;background:rgba(230,224,206,.85);border:1px solid rgba(0,0,0,.05)}
+.poster::before{left:1rem;transform:rotate(-8deg)}.poster::after{right:1rem;transform:rotate(7deg)}
+.poster .w{font-family:var(--poster);color:var(--red);font-size:clamp(3.2rem,12vw,4.4rem);line-height:.92;margin:0;letter-spacing:.01em}
+.poster ul{list-style:none;margin:1.1rem 0 0;padding:0;font-family:var(--poster);font-size:1.7rem;line-height:1.18;transform:rotate(-4deg);color:var(--ink)}
+.menu{margin:0;padding:0;list-style:none;border-top:3px solid var(--ink)}
+.menu li{display:flex;align-items:baseline;gap:.6rem;padding:.85rem 0;border-bottom:1px solid #D6D1C6;font-size:1.1rem;font-weight:600}
+.menu li em{flex:1;border-bottom:2px dotted #BDB7AA;transform:translateY(-5px)}
+.menu li span:last-child{font-family:var(--poster);letter-spacing:.06em;color:var(--soft)}
+.note{color:var(--soft);font-size:.95rem;margin:1rem 0 0}
+
+/* Reviews */
+.revs{background:var(--paper);border-block:1px solid #DDD8CE}
+.score{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin:0 0 1.8rem}
+.score b{font-family:var(--slab);font-weight:400;font-size:4.2rem;line-height:.9;color:var(--red)}
+.score span{color:var(--soft);font-weight:600}
+.lead q{display:block;font-family:var(--slab);font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2;max-width:44rem}
+.who{margin:.8rem 0 0;font-family:var(--poster);letter-spacing:.1em;font-size:1.05rem;color:var(--red)}
+.who small{font-family:var(--body);letter-spacing:0;font-size:.9rem;color:var(--soft);font-weight:400;margin-left:.4rem}
+.pair{display:grid;gap:1.8rem;margin-top:2.4rem;padding-top:2rem;border-top:1px solid #DDD8CE}
+@media(min-width:48rem){.pair{grid-template-columns:1fr 1fr;gap:3rem}}
+.pair p{margin:0;font-size:1.05rem}
+
+/* Find us */
+.find .addr{font-family:var(--slab);font-size:clamp(2rem,6.4vw,3.2rem);line-height:1;margin:0}
+.find p{margin:.5rem 0;color:var(--soft)}
+.find p.addr{color:var(--ink)}
+.dark{display:inline-block;margin-top:1rem;font-family:var(--poster);letter-spacing:.08em;font-size:1.15rem;text-decoration:none;padding:.7rem 1.3rem;background:var(--ink);color:var(--fascia)}
+.dark:hover{background:var(--red)}
+.dark:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+footer{background:var(--asphalt);color:#A7A39B;font-size:.85rem;padding:1.4rem 1.25rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+.thumb{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.5rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--asphalt);border-top:4px solid var(--paint);z-index:9}
+.thumb a{flex:1;text-align:center;padding:.7rem;font-family:var(--poster);font-size:1.1rem;letter-spacing:.08em;text-decoration:none;border:2px solid var(--paper);color:var(--paper)}
+.thumb a.c{background:var(--red);border-color:var(--red)}
+@media(min-width:56rem){.thumb{display:none}}
+</style>
+</head>
+<body>
+
+<div class="demo">Sample website built for Stony Barber Shop by <a href="tel:+18259772662">Mainfront</a>. Nothing here is live yet.</div>
+
+<header class="front">
+  <div class="fascia">
+    <p class="stony">STONY</p>
+    <h1>BARBER SHOP</h1>
+  </div>
+  <div class="storey">
+    <div class="pole" aria-hidden="true"><i></i><b></b><i class="b"></i></div>
+    <div class="glass">
+      <div>
+        <div class="neon" id="neon" role="img" aria-label="Open sign"><span>OPEN</span></div>
+        <p class="neon-sub" id="neonsub" aria-live="polite">Checking the hours…</p>
+      </div>
+      <div class="led" aria-labelledby="hrs">
+        <h2 id="hrs">BUSINESS HOURS</h2>
+        <ul id="hours">
+          <li data-d="1"><span>MON</span><span>9:00</span><span>TO</span><span>7:00</span></li>
+          <li data-d="2"><span>TUE</span><span>9:00</span><span>TO</span><span>7:00</span></li>
+          <li data-d="3"><span>WED</span><span>9:00</span><span>TO</span><span>7:00</span></li>
+          <li data-d="4"><span>THU</span><span>9:00</span><span>TO</span><span>7:00</span></li>
+          <li data-d="5"><span>FRI</span><span>9:00</span><span>TO</span><span>7:00</span></li>
+          <li data-d="6"><span>SAT</span><span>9:00</span><span>TO</span><span>5:00</span></li>
+          <li data-d="0"><span>SUN</span><span>10:00</span><span>TO</span><span>5:00</span></li>
+        </ul>
+        <div class="ticker" aria-hidden="true"><span>WALK-INS ONLY · NO APPOINTMENT NEEDED · HOT SHAVE · COLOUR · STREAKS · BEARD TRIMS ·</span></div>
+      </div>
+    </div>
+    <div class="pole" aria-hidden="true"><i></i><b></b><i class="b"></i></div>
+  </div>
+  <div class="walk">
+    <div class="btns">
+      <a class="btn c" href="tel:+17809680836">CALL THE SHOP</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Stony+barber+shop+4600+48+St+Stony+Plain+AB" target="_blank" rel="noopener">GET DIRECTIONS</a>
+    </div>
+    <p class="phone">(780) 968-0836 · 4600 48 St, Stony Plain</p>
+  </div>
+  <div class="paint" aria-hidden="true"></div>
+</header>
+
+<section>
+  <div class="wrap posterrow">
+    <div class="poster">
+      <p class="w">WALK-INS<br>ONLY</p>
+      <ul><li>HOT SHAVE</li><li>COLOUR</li><li>STREAKS</li></ul>
+    </div>
+    <div>
+      <p class="k">No booking. Just come in.</p>
+      <h2 class="big">A man needs a barber.</h2>
+      <ul class="menu">
+        <li><span>Traditional cuts</span><em></em><span>$ —</span></li>
+        <li><span>Trendy cuts &amp; fades</span><em></em><span>$ —</span></li>
+        <li><span>Beard trim</span><em></em><span>$ —</span></li>
+        <li><span>Hot shave</span><em></em><span>$ —</span></li>
+        <li><span>Colour &amp; streaks</span><em></em><span>$ —</span></li>
+      </ul>
+      <p class="note">Prices go here once the shop confirms them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="revs">
+  <div class="wrap">
+    <p class="k">What regulars say on Google</p>
+    <div class="score"><b>4.4</b><span>out of 5, from 130 reviews</span></div>
+    <div class="lead">
+      <q>I've been here 3 times now. Haven't had a bad hair cut yet. They are respectful and quick.</q>
+      <p class="who">JOEL ESAU <small>★★★★★</small></p>
+    </div>
+    <div class="pair">
+      <div>
+        <p>“Came for my first haircut here. Really impressed with the level professionalism and dedication. Had Ramiro cut my hair and give me beard trim.”</p>
+        <p class="who">DANIEL DUCHARME <small>★★★★★</small></p>
+      </div>
+      <div>
+        <p>“I've been going to Shane for haircuts for a while now, and he never disappoints. Not only does he have great attention to detail, but he also creates a relaxed and welcoming atmosphere in his shop.”</p>
+        <p class="who">BLAIR HOUSTON <small>★★★★★</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="find">
+  <div class="wrap">
+    <p class="k">Find the shop</p>
+    <p class="addr">4600 48 Street</p>
+    <p>Stony Plain, AB T7Z 1L4 · (780) 968-0836</p>
+    <p>Look for the red BARBER SHOP sign and the two poles by the door.</p>
+    <a class="dark" href="https://www.google.com/maps/search/?api=1&query=Stony+barber+shop+4600+48+St+Stony+Plain+AB" target="_blank" rel="noopener">OPEN IN MAPS</a>
+  </div>
+</section>
+
+<footer>
+  <span>Stony Barber Shop · 4600 48 St, Stony Plain</span>
+  <span>Site by Mainfront · (825) 977-2662</span>
+</footer>
+
+<nav class="thumb" aria-label="Quick actions">
+  <a class="c" href="tel:+17809680836">CALL</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Stony+barber+shop+4600+48+St+Stony+Plain+AB" target="_blank" rel="noopener">DIRECTIONS</a>
+</nav>
+
+<script>
+// The neon sign and LED board follow the shop's real hours, in Stony Plain time.
+(function(){
+  var H={0:[600,1020],1:[540,1140],2:[540,1140],3:[540,1140],4:[540,1140],5:[540,1140],6:[540,1020]};
+  var names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function fmt(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+  function now(){
+    try{var o={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
+      return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday.replace('.','')),m:(+o.hour)*60+(+o.minute)}}
+    catch(e){var n=new Date();return {d:n.getDay(),m:n.getHours()*60+n.getMinutes()}}
+  }
+  function paint(){
+    var n=now(),h=H[n.d],neon=document.getElementById('neon'),sub=document.getElementById('neonsub');
+    document.querySelectorAll('#hours li').forEach(function(li){li.classList.remove('today')});
+    var li=document.querySelector('#hours li[data-d="'+n.d+'"]');if(li)li.classList.add('today');
+    if(h&&n.m>=h[0]&&n.m<h[1]){neon.classList.add('on');neon.setAttribute('aria-label','Open now');sub.textContent='Open now, walk in until '+fmt(h[1]);}
+    else{
+      neon.classList.remove('on');neon.setAttribute('aria-label','Closed now');
+      var i=0,dd=n.d;if(n.m>=h[0]){i=1;dd=(n.d+1)%7}
+      sub.textContent='Closed. Opens '+(i===0?'today':'tomorrow')+' at '+fmt(H[dd][0]);
+    }
+  }
+  paint();setInterval(paint,60000);
+})();
+</script>
+</body>
+</html>

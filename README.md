@@ -12,6 +12,7 @@ Every site is built around one real object from its trade (a barber's shop windo
 | [The Cookshack BBQ](https://jaxsonkks.github.io/demos/cookshack-bbq/) | Southern barbecue, Nisku | Free sample for a real shop |
 | [Tailor Joseph](https://jaxsonkks.github.io/demos/tailor-joseph-lethbridge/) | Tailor, Lethbridge | Free sample for a real shop |
 | [Barber C.A.R.E.](https://jaxsonkks.github.io/demos/barber-care/) | Barber, Stony Plain | Free sample for a real shop |
+| [Stony Barber Shop](https://jaxsonkks.github.io/demos/stony-barber-shop/) | Walk-in barber, Stony Plain | Free sample for a real shop |
 | [George's Small Engine Repair](https://jaxsonkks.github.io/demos/georges-small-engine-repair/) | Small engine repair, near Wabamun | Free sample for a real shop |
 | [Eden Small Engine Repair](https://jaxsonkks.github.io/demos/eden-small-engine-repair/) | Mobile small engine repair, Parkland County | Free sample for a real shop |
 | [Saigon Delights](https://jaxsonkks.github.io/demos/saigon-delights/) | Vietnamese restaurant, Beaumont | Free sample for a real shop |
