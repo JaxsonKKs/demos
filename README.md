@@ -33,6 +33,7 @@ Every site is built around one real object from its trade (a barber's shop windo
 | [Fresh Grill Kitchen](https://jaxsonkks.github.io/demos/fresh-grill-kitchen/) | Restaurant, Stony Plain | Free sample for a real shop |
 | [RavenWolf Brewing Co.](https://jaxsonkks.github.io/demos/ravenwolf-brewing/) | Brewery taproom, Spruce Grove | Free sample for a real shop |
 | [Chicago Deep Dish Pizza](https://jaxsonkks.github.io/demos/chicago-deep-dish-wetaskiwin/) | Pizza, Wetaskiwin | Free sample for a real shop |
+| [Unicorn Cafe](https://jaxsonkks.github.io/demos/unicorn-cafe-wetaskiwin/) | Dessert & bubble tea café, Wetaskiwin | Free sample for a real shop |
 | [Hong & Sandy's](https://jaxsonkks.github.io/demos/hong-sandys-wetaskiwin/) | Chinese takeout, Wetaskiwin | Free sample for a real shop |
 | [Mountain Pizza & Steak House](https://jaxsonkks.github.io/demos/mountain-pizza-whitecourt/) | Pizza & steakhouse, Whitecourt | Free sample for a real shop |
 | [Copper & Flux](https://jaxsonkks.github.io/demos/copper-flux-plumbing/) | Plumbing & heating | Concept |
