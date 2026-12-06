@@ -127,12 +127,35 @@ section.sc{padding-block:clamp(3rem,7vw,5rem)}
 footer{padding-block:2rem 2.5rem;color:var(--muted);font-size:.85rem}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* tighter page */
+section.sc{padding-block:clamp(2.2rem,5vw,3.6rem)}
+.sh{margin-bottom:1.4rem}
+.hero{padding-block:clamp(2rem,5vw,4rem) clamp(2rem,5vw,4rem)}
+.work{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:60rem){
+  .work{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin-inline:calc(-1*max(18px,env(safe-area-inset-left,0px)));padding:0 max(18px,env(safe-area-inset-left,0px)) .4rem;scrollbar-width:none}
+  .work::-webkit-scrollbar{display:none}
+  .wk{flex:0 0 min(15rem,68vw);scroll-snap-align:start}
+}
+.wk .shot{aspect-ratio:3/4}
+.ci .mail{width:100%;color:var(--dark-muted);font-size:1rem;margin-top:-.6rem;user-select:all}
+footer a{text-decoration:none;color:var(--ink)}
+/* sticky call bar on phones */
+.bar{display:none}
+@media (max-width:44rem){
+  .bar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:.6rem max(12px,env(safe-area-inset-left,0px)) calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+  .bar a{display:flex;align-items:center;justify-content:center;padding:.75rem .5rem;border-radius:999px;border:2px solid var(--ink);font-weight:700;text-decoration:none;font-size:.95rem}
+  .bar a.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+  body{padding-bottom:calc(4.4rem + env(safe-area-inset-bottom,0px))}
+  .hd .btn.pri{display:none}
+}
 </style>
 </head>
 <body>
 <header class="hd"><div class="w">
   <a class="brand" href="#top" aria-label="Mainfront"><span aria-hidden="true">MA</span><svg aria-hidden="true" viewBox="0 0 40 100"><polygon points="2,12 38,0 38,100 2,88" fill="#C8102E"/><circle cx="31" cy="52" r="3.6" fill="var(--bg)"/></svg><span aria-hidden="true">NFRONT</span></a>
-  <nav class="nv"><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+  <nav class="nv"><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
   <a class="btn pri" href="#contact" style="padding:.55rem 1rem;font-size:.9rem">Get a free sample</a>
 </div></header>
 
@@ -153,73 +176,29 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
   </div></section>
 
   <section class="sc band" id="work"><div class="w">
-    <div class="sh"><span class="ey">Sample sites</span><h2>What your site could look like</h2><p>Every site is built around something from that trade, so a bakery never looks like a plumber. Tap one to open it on your phone.</p></div>
+    <div class="sh"><span class="ey">Sample sites</span><h2>What your site could look like</h2><p>Each one is built around something from that business, with real hours and real reviews. Tap one to open it.</p></div>
     <div class="work">
       <a class="wk lead" href="https://jaxsonkks.github.io/demos/barber-care/" target="_blank" rel="noopener">
         <img class="shot" src="shots/barber-care.jpg" alt="Barber C.A.R.E. sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>Barber C.A.R.E.</strong><small>Barber shop · Live open/closed sign from their real hours, real reviews</small></div><span class="tag real">Sample</span></div>
+        <div class="meta"><div><strong>Barber C.A.R.E.</strong><small>Barber shop · Live open/closed sign</small></div><span class="tag real">Sample</span></div>
       </a>
-      <a class="wk" href="https://jaxsonkks.github.io/demos/copper-flux-plumbing/" target="_blank" rel="noopener">
-        <img class="shot" src="shots/copper-flux-plumbing.jpg" alt="Copper &amp; Flux sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>Copper &amp; Flux</strong><small>Plumbing &amp; heating · Text-a-work-order form, live office gauge</small></div><span class="tag">Concept</span></div>
-      </a>
-      <a class="wk" href="https://jaxsonkks.github.io/demos/panel-line-electric/" target="_blank" rel="noopener">
-        <img class="shot" src="shots/panel-line-electric.jpg" alt="Panel Line Electric sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>Panel Line Electric</strong><small>Electrician · Flip-a-breaker services, safety box</small></div><span class="tag">Concept</span></div>
-      </a>
-      <a class="wk" href="https://jaxsonkks.github.io/demos/bay-two-auto/" target="_blank" rel="noopener">
-        <img class="shot" src="shots/bay-two-auto.jpg" alt="Bay Two Auto sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>Bay Two Auto</strong><small>Auto repair · Oil change calculator, live shop tag</small></div><span class="tag">Concept</span></div>
-      </a>
-      <a class="wk" href="https://jaxsonkks.github.io/demos/crumb-street-bakehouse/" target="_blank" rel="noopener">
-        <img class="shot" src="shots/crumb-street-bakehouse.jpg" alt="Crumb Street Bakehouse sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>Crumb Street Bakehouse</strong><small>Bakery · Live bake sheet, pre-order box</small></div><span class="tag">Concept</span></div>
-      </a>
-    </div>
-    <p class="note">“Sample” is a free preview I built for a real local business, not their live website. “Concept” is a made-up business that shows the style. None of these are paying clients yet.</p>
-    <div class="sh" id="restaurants" style="margin-top:3rem"><span class="ey">Restaurants</span><h2>Sample sites for local restaurants</h2><p>Real menus, real hours, real Google reviews. Each one has a live open or closed sign and a tap-to-call bar for takeout.</p></div>
-    <div class="work">
       <a class="wk" href="https://jaxsonkks.github.io/demos/zambellis-leduc/" target="_blank" rel="noopener">
         <img class="shot" src="shots/zambellis-leduc.jpg" alt="Zambelli's Restaurant sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>Zambelli's Restaurant</strong><small>Leduc · Guest-check order pad, live kitchen hours</small></div><span class="tag real">Sample</span></div>
+        <div class="meta"><div><strong>Zambelli's Restaurant</strong><small>Restaurant · Guest-check order pad</small></div><span class="tag real">Sample</span></div>
       </a>
       <a class="wk" href="https://jaxsonkks.github.io/demos/10-downing-fort-sask/" target="_blank" rel="noopener">
         <img class="shot" src="shots/10-downing-fort-sask.jpg" alt="10 Downing Street sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>10 Downing Street</strong><small>Fort Saskatchewan · Black door and street sign, live open sign</small></div><span class="tag real">Sample</span></div>
+        <div class="meta"><div><strong>10 Downing Street</strong><small>Pub · Black door and street sign</small></div><span class="tag real">Sample</span></div>
       </a>
       <a class="wk" href="https://jaxsonkks.github.io/demos/five-0-beaumont/" target="_blank" rel="noopener">
         <img class="shot" src="shots/five-0-beaumont.jpg" alt="Five-0 Bar &amp; Grill sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>Five-0 Bar &amp; Grill</strong><small>Beaumont · Flip-over menu: grill side, Chinese side</small></div><span class="tag real">Sample</span></div>
-      </a>
-      <a class="wk" href="https://jaxsonkks.github.io/demos/sakai-sushi-bar/" target="_blank" rel="noopener">
-        <img class="shot" src="shots/sakai-sushi-bar.jpg" alt="Sakai Sushi Bar sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>Sakai Sushi Bar</strong><small>Spruce Grove · Sushi bar menu, live open status</small></div><span class="tag real">Sample</span></div>
-      </a>
-      <a class="wk" href="https://jaxsonkks.github.io/demos/saigon-delights/" target="_blank" rel="noopener">
-        <img class="shot" src="shots/saigon-delights.jpg" alt="Saigon Delights sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>Saigon Delights</strong><small>Beaumont · Vietnamese kitchen, real reviews</small></div><span class="tag real">Sample</span></div>
-      </a>
-      <a class="wk" href="https://jaxsonkks.github.io/demos/bistro-di-madre-piccola/" target="_blank" rel="noopener">
-        <img class="shot" src="shots/bistro-di-madre-piccola.jpg" alt="Bistro Di Madre Piccola sample site" loading="lazy" width="390" height="780">
-        <div class="meta"><div><strong>Bistro Di Madre Piccola</strong><small>Morinville · Italian bistro, buffet days</small></div><span class="tag real">Sample</span></div>
+        <div class="meta"><div><strong>Five-0 Bar &amp; Grill</strong><small>Bar &amp; grill · Flip-over menu</small></div><span class="tag real">Sample</span></div>
       </a>
     </div>
-    <p class="note">These are free previews I built for real local restaurants. They are not their live websites.</p>
+    <p class="note">Free previews I built for real local businesses. They are not their live websites.</p>
   </div></section>
 
-  <section class="sc"><div class="w">
-    <div class="sh"><span class="ey">What you get</span><h2>Everything a local business site needs</h2></div>
-    <div class="get">
-      <div><h3>Made for phones</h3><p>Most people find you on their phone. Your site loads fast and reads well on a small screen.</p></div>
-      <div><h3>Tap to call and get directions</h3><p>A bar at the bottom of the screen puts your number and your map one tap away.</p></div>
-      <div><h3>Your real reviews and photos</h3><p>Your best Google reviews and your own photos, so it looks like your shop, not a template.</p></div>
-      <div><h3>Your own domain</h3><p>Registered in your name, so you own it. Domains usually cost about $15 to $25 a year.</p></div>
-      <div><h3>Hours, prices and photos kept current</h3><p>Text me a change and it's done within 3 business days. Up to two small edits a month.</p></div>
-      <div><h3>A contact form</h3><p>Customers can send you a message straight from the site.</p></div>
-    </div>
-  </div></section>
-
-  <section class="sc band" id="pricing"><div class="w">
+    <section class="sc" id="pricing"><div class="w">
     <div class="sh"><span class="ey">Pricing</span><h2>Two numbers. No surprises.</h2></div>
     <div class="price">
       <div class="pc">
@@ -239,7 +218,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
     <p class="excl">Not included, but can be quoted: new pages, a full redesign, photography, logo design, online ordering or booking systems, and paid ads.</p>
   </div></section>
 
-  <section class="sc" id="how"><div class="w">
+  <section class="sc band" id="how"><div class="w">
     <div class="sh"><span class="ey">How it works</span><h2>From phone call to live site</h2></div>
     <ol class="steps">
       <li><h3>A quick call</h3><p>Ten minutes about your business, what you offer and who your customers are.</p></li>
@@ -249,7 +228,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
     </ol>
   </div></section>
 
-  <section class="sc band" id="faq"><div class="w">
+  <section class="sc" id="faq"><div class="w">
     <div class="sh"><span class="ey">Questions</span><h2>Common questions</h2></div>
     <div class="faq">
       <details><summary>Do I have to do anything?</summary><p>Very little. I use what's already on your Google listing. You check the sample, tell me what to change, and send photos if you want new ones.</p></details>
@@ -266,15 +245,17 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
       <h2>Want to see what yours would look like?</h2>
       <p>Call or text Jaxson with your business name. I'll build your sample and send you the link.</p>
       <div class="ci">
-        <span class="num">(825) 977-2662</span>
+        <span class="num">(825) 977-2662</span><span class="mail">mainfront.ca@gmail.com</span>
         <a class="btn pri" href="tel:+18259772662">Call</a>
         <a class="btn" href="sms:+18259772662">Text</a>
-        <a class="btn" href="mailto:mainfront.ca@gmail.com">mainfront.ca@gmail.com</a>
+        <a class="btn" href="mailto:mainfront.ca@gmail.com">Email</a>
       </div>
     </div>
   </div></section>
 </main>
 
-<footer><div class="w"><span>© 2026 Mainfront</span></div></footer>
+<footer><div class="w"><span>© 2026 Mainfront</span><span><a href="tel:+18259772662">(825) 977-2662</a> · <a href="mailto:mainfront.ca@gmail.com">mainfront.ca@gmail.com</a></span></div></footer>
+
+<nav class="bar" aria-label="Contact Mainfront"><a href="tel:+18259772662">Call</a><a href="sms:+18259772662">Text</a><a href="#contact" class="pri">Free sample</a></nav>
 </body>
 </html>
