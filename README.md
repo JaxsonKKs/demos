@@ -47,6 +47,7 @@ Every site is built around one real object from its trade (a barber's shop windo
 | [Zambelli's Restaurant](https://jaxsonkks.github.io/demos/zambellis-leduc/) | Restaurant, Leduc | Sample |
 | [10 Downing Street](https://jaxsonkks.github.io/demos/10-downing-fort-sask/) | Restaurant, Fort Saskatchewan | Sample |
 | [Five-0 Bar & Grill](https://jaxsonkks.github.io/demos/five-0-beaumont/) | Restaurant, Beaumont | Sample |
+| [Better Care Carpet Cleaners](https://jaxsonkks.github.io/demos/better-care-carpet-cleaners-regina/) | Carpet cleaning, Regina | Sample |
 
 "Concept" sites are made-up businesses that show the style. Each opens on any phone with no login.
 

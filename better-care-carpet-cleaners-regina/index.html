@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Better Care Carpet Cleaners · Carpet, rug &amp; upholstery cleaning in Regina</title>
+<meta name="description" content="Better Care Carpet Cleaners, Regina SK. Carpet, area rug, upholstery and tile cleaning for homes and businesses. Owner Jack Grover, over 33 years of experience. Call 306-949-1605.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: a carpet halfway through a clean. The page is the pile: oatmeal carpet with fine fibre texture,
+   and the cleaning wand has pulled lighter "fresh" stripes through it. The yellow A-frame floor sign every
+   cleaner puts down is the live open/closed sign. Services hang on a carpet sample ring. Hose black for type. */
+*{box-sizing:border-box}
+:root{--pile:#CDBE9F;--pile2:#BBAA88;--fresh:#EEE6D3;--cream:#F7F2E7;--hose:#202326;--soft:#5B5446;
+  --sign:#F4C20D;--signInk:#1B1B1B;--water:#1D5A66;--rule:#DCD0B6}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--hose);font:17px/1.6 'Public Sans',system-ui,sans-serif;
+  padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px))}
+@media(min-width:56rem){body{padding-bottom:0}}
+h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:.01em}
+a{color:var(--water)}
+.sample{background:var(--hose);color:#E8E2D4;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.sample a{color:#fff;font-weight:600}
+
+/* Carpet pile texture: tight vertical fibres, plus the wand's fresh stripes */
+.carpet{position:relative;background-color:var(--pile);
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),
+                   repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 4px);
+  overflow:hidden}
+.stripes{position:absolute;inset:0;pointer-events:none;display:flex;gap:0;transform:skewX(-14deg);left:-10%;width:130%}
+.stripes i{flex:1;background-color:transparent}
+.stripes i:nth-child(odd){background-color:var(--fresh);
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px)}
+.stripes i:nth-child(n+6){background:transparent}
+.top{position:relative;max-width:62rem;margin:0 auto;padding:2.6rem 1.2rem 3rem;display:grid;gap:2rem;align-items:center}
+@media(min-width:50rem){.top{grid-template-columns:1.25fr .75fr;padding:4rem 1.2rem}}
+.where{font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+h1{font-size:clamp(3.2rem,12vw,6.4rem);margin:.4rem 0 .6rem;color:var(--hose)}
+h1 span{display:block;color:var(--water)}
+.lede{font-size:1.12rem;max-width:31rem;margin:0 0 1.4rem;background:rgba(247,242,231,.85);padding:.2rem .4rem;display:inline}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.8rem 1.2rem;border:3px solid var(--hose);color:var(--hose);background:var(--cream);border-radius:4px}
+.btn.f{background:var(--hose);color:var(--cream)}
+
+/* A-frame floor sign */
+.signwrap{justify-self:center;width:min(15rem,62vw);text-align:center}
+.signwrap svg{width:100%;display:block}
+.signtxt{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase}
+
+.wrap{max-width:62rem;margin:0 auto;padding:3rem 1.2rem}
+h2{font-size:clamp(2.2rem,7vw,3.2rem);margin-bottom:.5rem}
+.sub{color:var(--soft);margin:0 0 1.6rem;max-width:36rem}
+
+/* Sample ring: swatches hung on a ring */
+.ring{position:relative}
+.swatches{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}
+.sw{position:relative;border-radius:3px;padding:2.4rem 1rem 1rem;color:var(--hose);
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px)}
+.sw::before{content:"";position:absolute;top:.8rem;left:1rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.sw h3{font-size:1.6rem}
+.sw p{margin:.3rem 0 0;font-size:.92rem}
+.sw.a{background-color:#D6C7A6}.sw.b{background-color:#A9B4A3}.sw.c{background-color:#C7A592}
+.sw.d{background-color:#B8BEC4}.sw.e{background-color:#D9CDB8}.sw.f{background-color:#9FB1B5}
+
+/* Owner + review */
+.owner{display:grid;gap:2rem}
+@media(min-width:50rem){.owner{grid-template-columns:1fr 1fr}}
+.owner p{margin:0 0 1rem}
+blockquote{margin:0;align-self:start;background:var(--fresh);border-left:8px solid var(--sign);padding:1.4rem 1.4rem 1.2rem;font-size:1.25rem;line-height:1.4}
+blockquote footer{font-size:.9rem;margin-top:.8rem;color:var(--soft)}
+.stars{color:#B88A00;letter-spacing:.1em}
+
+/* Hours + where */
+.info{display:grid;gap:2rem}
+@media(min-width:50rem){.info{grid-template-columns:1fr 1fr}}
+table{border-collapse:collapse;width:100%}
+td{padding:.5rem 0;border-bottom:1px dashed var(--rule)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.today td{font-weight:700}
+.note{font-size:.85rem;color:var(--soft)}
+
+footer.site{background:var(--hose);color:#CFC8B8;font-size:.9rem}
+footer.site .wrap{padding:2rem 1.2rem}
+footer.site a{color:#fff}
+
+/* Call bar (phones) */
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--hose);
+  padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.bar a{display:block;text-align:center;padding:1rem .4rem;font-weight:700;text-decoration:none;color:var(--hose);background:var(--sign)}
+.bar a+a{background:var(--cream)}
+@media(min-width:56rem){.bar{display:none}}
+</style>
+</head>
+<body>
+
+<div class="sample">Sample website made for Better Care Carpet Cleaners by <a href="tel:+18259772662">Mainfront</a>. Not their official site.</div>
+
+<header class="carpet">
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="top">
+    <div>
+      <div class="where">Regina, Saskatchewan</div>
+      <h1>Better Care <span>Carpet Cleaners</span></h1>
+      <p class="lede">Carpet, area rug, upholstery and tile cleaning for Regina homes and businesses. Run by Jack Grover, with over 33 years in the trade.</p>
+      <div class="acts">
+        <a class="btn f" href="tel:+13069491605">Call 306-949-1605</a>
+        <a class="btn" href="sms:+13069491605?&body=Hi%20Better%20Care%2C%20I%27d%20like%20a%20quote%20for%20carpet%20cleaning.">Text for a quote</a>
+      </div>
+    </div>
+    <div class="signwrap" aria-live="polite">
+      <svg viewBox="0 0 200 260" role="img" aria-labelledby="signlabel">
+        <title id="signlabel">Open or closed sign</title>
+        <polygon points="40,20 160,20 190,250 10,250" fill="#F4C20D" stroke="#1B1B1B" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="80" y="6" width="40" height="18" rx="4" fill="#1B1B1B"/>
+        <rect x="42" y="62" width="116" height="4" fill="#1B1B1B"/>
+        <text x="100" y="52" text-anchor="middle" class="signtxt" font-size="22" fill="#1B1B1B">Better Care</text>
+        <text id="sOpen" x="100" y="125" text-anchor="middle" class="signtxt" font-size="50" fill="#1B1B1B">…</text>
+        <text id="sLine1" x="100" y="165" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="15" font-weight="700" fill="#1B1B1B"></text>
+        <text id="sLine2" x="100" y="188" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="13" fill="#1B1B1B"></text>
+        <rect x="18" y="236" width="164" height="4" fill="#1B1B1B"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="services">
+  <h2>What we clean</h2>
+  <p class="sub">Homes and businesses. Call for a quote. Every job is priced to the room and the material.</p>
+  <div class="ring">
+    <ul class="swatches">
+      <li class="sw a"><h3>Carpet cleaning</h3><p>Residential carpet cleaning.</p></li>
+      <li class="sw b"><h3>Steam cleaning</h3><p>Hot-water extraction that lifts out ground-in dirt.</p></li>
+      <li class="sw c"><h3>Area rugs</h3><p>Rugs of all sizes.</p></li>
+      <li class="sw d"><h3>Upholstery</h3><p>Couches, chairs and fabric furniture.</p></li>
+      <li class="sw e"><h3>Ceramic tile</h3><p>Tile floors and grout lines.</p></li>
+      <li class="sw f"><h3>Commercial</h3><p>Carpet cleaning for businesses.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap owner">
+  <div>
+    <h2>Jack's been at it 33+ years</h2>
+    <p>Better Care is run by owner Jack Grover, who has been cleaning carpets for over 33 years.</p>
+    <p>Call for a price and a time that works for you.</p>
+    <a class="btn f" href="tel:+13069491605">Book a cleaning</a>
+  </div>
+  <blockquote>
+    <span class="stars" aria-label="5 out of 5 stars">★★★★★</span><br>
+    “Always got quality work from these guys”
+    <footer>Monte Clements, Google review</footer>
+  </blockquote>
+</section>
+
+<section class="wrap info" id="hours">
+  <div>
+    <h2>Hours</h2>
+    <table id="htable"></table>
+    <p class="note">Hours as listed online. Holiday hours may differ, so call ahead.</p>
+  </div>
+  <div>
+    <h2>Find us</h2>
+    <p>121 Broad Street North<br>Regina, SK S4R 2X5</p>
+    <p><a href="tel:+13069491605">306-949-1605</a></p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Better+Care+Carpet+Cleaners+121+Broad+Street+North+Regina+SK" target="_blank" rel="noopener">Get directions</a>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Better Care Carpet Cleaners · Regina, SK · <a href="tel:+13069491605">306-949-1605</a></p>
+    <p>This is a sample website made by Mainfront to show what a site for Better Care could look like. It is not the official Better Care site. Want it live? Call or text <a href="tel:+18259772662">(825) 977-2662</a> or email <a href="mailto:mainfront.ca@gmail.com">mainfront.ca@gmail.com</a>.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Contact">
+  <a href="tel:+13069491605">Call</a>
+  <a href="sms:+13069491605?&body=Hi%20Better%20Care%2C%20I%27d%20like%20a%20quote%20for%20carpet%20cleaning.">Text</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Better+Care+Carpet+Cleaners+121+Broad+Street+North+Regina+SK" target="_blank" rel="noopener">Directions</a>
+</nav>
+
+<script>
+(function(){
+  // Hours from their Yellow Pages listing: every day 7 am to 7 pm. Regina time (CST, no DST).
+  var OPEN=420, CLOSE=1140, D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function now(){
+    var p={};
+    try{
+      new Intl.DateTimeFormat('en-CA',{timeZone:'America/Regina',weekday:'short',hour:'numeric',minute:'numeric',hour12:false})
+        .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+      var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+      return {d:wd<0?new Date().getDay():wd,m:(parseInt(p.hour,10)%24)*60+parseInt(p.minute,10)};
+    }catch(e){var t=new Date();return {d:t.getDay(),m:t.getHours()*60+t.getMinutes()};}
+  }
+  var n=now(), open=n.m>=OPEN&&n.m<CLOSE;
+  document.getElementById('sOpen').textContent=open?'Open':'Closed';
+  document.getElementById('sLine1').textContent=open?'Until 7 pm today':(n.m<OPEN?'Opens 7 am today':'Opens 7 am tomorrow');
+  document.getElementById('sLine2').textContent='Call 306-949-1605';
+  var t=document.getElementById('htable'), order=[1,2,3,4,5,6,0];
+  order.forEach(function(d){
+    var tr=document.createElement('tr'); if(d===n.d) tr.className='today';
+    tr.innerHTML='<td>'+D[d]+(d===n.d?' (today)':'')+'</td><td>7 am – 7 pm</td>';
+    t.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>
