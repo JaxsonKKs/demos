@@ -151,6 +151,16 @@ function render(){
   $("list").innerHTML=rows.map(d=>{const b=by[d[0]];return `<div class="row"><span class="n"><a href="../${esc(d[0])}/" target="_blank" rel="noopener">${esc(d[1])}</a><small>${b?`${b.dev.size} device${b.dev.size>1?"s":""}`:"not opened yet"}</small></span><span class="c ${b?"":"zero"}">${b?b.n:0}</span><span class="l">${b?ago(b.last):"–"}</span>${d[2]==="real"?callBtn(d[3],"out"):"<span></span>"}</div>`}).join("")||`<p class="empty">No demos match.</p>`;
 }
 
+const looked={};
+async function lookup(slug){
+  if(looked[slug])return;looked[slug]=1;
+  try{const h=await (await fetch("../"+encodeURIComponent(slug)+"/")).text();
+    const t=(h.match(/<title>([^<]*)/)||[])[1];const name=t?new DOMParser().parseFromString(t,"text/html").documentElement.textContent.split(/ [·|] | \(concept/)[0]:pretty(slug);
+    const nums=(h.match(/\+?1?[ (]*\d{3}[) .-]*\d{3}[ .-]?\d{4}/g)||[]).map(n=>n.replace(/\D/g,"").slice(-10)).filter(n=>n.length===10&&n!=="8259772662"&&n.slice(3,6)!=="555");
+    const cnt={};for(const n of nums)cnt[n]=(cnt[n]||0)+1;const ph=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||"";
+    DEMOS.push([slug,name,/concept demo/.test(t||"")?"concept":"real",ph]);render();
+  }catch(e){}
+}
 function setStatus(on,text){$("status").innerHTML=`<span class="dot ${on?"on":""}"></span>${esc(text)}`}
 
 async function load(){
@@ -166,6 +176,7 @@ async function load(){
     const j=await r.json();
     if(j.error)throw new Error(j.error);
     events=(j.events||[]).filter(e=>e&&e.s&&e.t);
+    const known=new Set(DEMOS.map(d=>d[0]));for(const sl of new Set(events.map(e=>e.s)))if(!known.has(sl)&&/^[a-z0-9-]+$/.test(sl))lookup(sl);
     $("setup").style.display="none";
     setStatus(true,"Live · updated "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}));
   }catch(e){setStatus(false,"Couldn't load: "+e.message)}

@@ -1,0 +1,28 @@
+name: Add demo tracker
+on:
+  push:
+    branches: [main]
+    paths: ['**/index.html']
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add track.js to any demo missing it
+        run: |
+          for f in */index.html; do
+            d=${f%/index.html}
+            case "$d" in caller-pack|opens) continue;; esac
+            grep -q 'track.js' "$f" && continue
+            grep -q '</head>' "$f" || continue
+            sed -i '0,/<\/head>/s||<script src="/demos/track.js" defer></script>\n</head>|' "$f"
+            echo "added to $d"
+          done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Add demo tracker to new demos" && git push)
