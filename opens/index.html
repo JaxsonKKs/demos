@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo opens · Mainfront</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--card:#151517;--line:#26262a;--ink:#f5f5f2;--mute:#9a9aa0;--red:#ff4d5e;--deep:#c8102e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:6px solid var(--deep);padding-top:16px;margin-bottom:20px;flex-wrap:wrap}
+header h1{font-size:clamp(34px,8vw,52px)}
+header p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mute);margin-right:6px;vertical-align:1px}
+.dot.on{background:#3ddc84;box-shadow:0 0 0 4px #3ddc8422}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+</style>
+<header>
+  <div><h1>Demo opens</h1><p id="status"><span class="dot"></span>Connecting…</p></div>
+  <button class="btn" id="refresh">Refresh</button>
+</header>
+
+<style>
+#setup{display:none;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:18px;margin-bottom:24px}
+#setup h2{font-size:22px;margin-bottom:8px}
+#setup p{margin:6px 0;color:#d6d6d2}
+.sample{font-size:13px;color:var(--mute);margin:-12px 0 18px}
+</style>
+<section id="setup"></section>
+<p class="sample" id="sampleNote" hidden>Sample data (made up), shown only to preview the layout.</p>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .big{font-size:clamp(30px,7vw,44px)}
+.stat span{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.stat.hot .big{color:var(--red)}
+</style>
+<section class="stats">
+  <div class="stat hot"><div class="big" id="sHot">–</div><span>owners looking in the last 24 h</span></div>
+  <div class="stat"><div class="big" id="sWeek">–</div><span>opens this week</span></div>
+  <div class="stat"><div class="big" id="sNever">–</div><span>real demos never opened</span></div>
+</section>
+
+<style>
+h2.sec{font-size:24px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.hot-list{display:grid;gap:10px;margin-bottom:34px}
+.hc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.hc.fresh{border-color:var(--red)}
+.hc b{display:block;font-size:18px}
+.hc small{color:var(--mute);font-size:14px}
+.hc .when{color:var(--red);font-weight:600}
+.call{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.call.out{background:none;border:1px solid var(--line);color:var(--ink)}
+.call.ghost{background:none;border:1px solid var(--line);color:var(--mute)}
+.empty{color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px}
+</style>
+<h2 class="sec">Call these first</h2>
+<p class="sub">Owners who opened their demo in the last 24 hours, newest first.</p>
+<section class="hot-list" id="hot"></section>
+
+<style>
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar input{flex:1 1 180px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px}
+.chip{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .n{font-weight:600}
+.row .n small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.row .c{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:22px;text-align:right}
+.row .c.zero{color:#4a4a50}
+.row .l{color:var(--mute);font-size:13px;text-align:right}
+.row .call{min-height:40px;padding:0 12px;font-size:14px}
+.head{color:var(--mute);font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}
+.head .c,.head .l{font:inherit;text-align:right}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 44px auto}.row .l{display:none}}
+</style>
+<h2 class="sec">Every demo</h2>
+<p class="sub">Opens counts every visit except yours. Devices counts the different phones or computers that opened it.</p>
+<div class="bar">
+  <input id="q" type="search" placeholder="Search a business" aria-label="Search a business">
+  <button class="chip" data-f="all" aria-pressed="true">All real</button>
+  <button class="chip" data-f="opened" aria-pressed="false">Opened</button>
+  <button class="chip" data-f="never" aria-pressed="false">Never opened</button>
+  <button class="chip" data-f="concept" aria-pressed="false">Concepts</button>
+</div>
+<div class="row head"><span>Business</span><span class="c">Opens</span><span class="l">Last open</span><span></span></div>
+<section id="list"></section>
+
+<style>
+footer{margin-top:36px;color:var(--mute);font-size:13px}
+</style>
+<footer>Opening this page marks this device as yours, so your own visits to demos stop counting. Refreshes every minute.</footer>
+</div>
+
+<script src="../track.js"></script>
+<script>
+{
+const DEMOS=[["10-downing-fort-sask","10 Downing Street Restaurant & Bar","real","7809015429"],["barber-care","Barber C.A.R.E.","real","7809203217"],["bay-two-auto","Bay Two Auto Service","concept",""],["better-care-carpet-cleaners-regina","Better Care Carpet Cleaners","real","3069491605"],["birchline-landscaping","Birchline Landscaping","concept",""],["bistro-di-madre-piccola","Bistro Di Madre Piccola","real","7805725545"],["brindle-burger","Brindle Burger Co.","concept",""],["bumper-plate-barbell","Bumper Plate Barbell Club","concept",""],["chicago-deep-dish-wetaskiwin","Chicago Deep Dish Pizza","real","7803528171"],["clubhouse-diner","The Club House Diner","real","7805894004"],["cobblestone-cafe","Cobblestone Cafe","real","7806210203"],["cookshack-bbq","The Cookshack BBQ","real","7809552261"],["copper-flux-plumbing","Copper & Flux Plumbing & Heating","concept",""],["crave-appetite-devon","Crave Appetite","real","7809874018"],["crumb-street-bakehouse","Crumb Street Bakehouse","concept",""],["eden-small-engine-repair","Eden Small Engine Repair","real","7808620355"],["five-0-beaumont","Five-0 Bar & Grill","real","7809290970"],["fresh-grill-kitchen","Fresh Grill Kitchen","real","7809685965"],["georges-small-engine-repair","George's Small Engine Repair","real","7808924507"],["gl-garage-fort-sask","GL Garage","real","7809137493"],["highway-45-restaurant","Highway 45 Restaurant","real","7807963313"],["hong-sandys-wetaskiwin","Hong & Sandy's","real","7803525098"],["jukebox-diner-leduc","The Jukebox Diner","real","8254745853"],["juniper-hair-studio","Juniper Hair Studio","concept",""],["khals-steakhouse","Khal's Steakhouse & Lounge","real","7805425451"],["mainfront","Mainfront portfolio","portfolio",""],["mike-cutz","Mike Cutz","real","7808070893"],["mobile-small-engine-repair-edmonton","Mobile Small Engine Repair Edmonton","real","7808620355"],["mountain-pizza-whitecourt","Mountain Pizza & Steak House","real","7807783600"],["panel-line-electric","Panel Line Electric","concept",""],["pressed-stem-flowers","Pressed & Stem Flowers","concept",""],["quiet-room-massage","Quiet Room Massage Therapy","concept",""],["rainbow-palace","Rainbow Palace","real","7809628388"],["ravenwolf-brewing","RavenWolf Brewing Co.","real","5876015541"],["red-chili-leaf","Red Chili Leaf","real","7809480015"],["saigon-delights","Saigon Delights","real","7809296828"],["sakai-sushi-bar","Sakai Sushi Bar","real","5872862888"],["stony-barber-shop","Stony Barber Shop","real","7809680836"],["swatch-nail-studio","Swatch Nail Studio","concept",""],["tailor-joseph-lethbridge","Tailor Joseph","real","5872576375"],["taste-of-china-devon","Taste of China","real","7809879100"],["the-oasis","The Oasis","real","7808922214"],["twin-dragon-restaurant","Twin Dragon","real","7805423737"],["twin-otter-pub","The Twin Otter","real","7809776420"],["unicorn-cafe-wetaskiwin","Unicorn Cafe","real","6475232503"],["wakanda-hair-salon","Wakanda Hair Salon & Beauty Supply","real","4039036045"],["white-bull-cafe","The White Bull Café","real","7805425695"],["zambellis-leduc","Zambelli's Restaurant","real","7809809669"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtPh=p=>p?`(${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)}`:"";
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);if(m<1)return"just now";if(m<60)return m+" min ago";const h=Math.round(m/60);if(h<24)return h+" h ago";const d=Math.round(h/24);return d===1?"yesterday":d+" days ago"};
+const pretty=s=>s.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+
+try{localStorage.setItem("mf_me","1")}catch(e){}
+const KEY=location.hash.slice(1);
+const SAMPLE=/[?&]sample=1/.test(location.search);
+const EP=window.MF_ENDPOINT||"";
+let filter="all",events=[],q="";
+
+function sampleEvents(){
+  const n=Date.now(),H=3600e3,pick=["eden-small-engine-repair","the-oasis","stony-barber-shop","mike-cutz","cookshack-bbq"];
+  return [[0,.2,"a1","phone"],[0,3,"a1","phone"],[0,26,"a2","computer"],[1,1.5,"b1","phone"],[2,30,"c1","computer"],[3,70,"d1","phone"],[3,71,"d1","phone"],[4,10,"e1","phone"]]
+    .map(([i,h,v,d])=>({s:pick[i],t:n-h*H,v,d}));
+}
+
+function render(){
+  const now=Date.now(),day=864e5;
+  const by={};
+  for(const e of events){const b=by[e.s]||(by[e.s]={n:0,dev:new Set(),last:0,lastDev:"",day:0});b.n++;b.dev.add(e.v);if(e.t>b.last){b.last=e.t;b.lastDev=e.d}if(now-e.t<day)b.day++}
+  const known=new Set(DEMOS.map(d=>d[0]));
+  const all=DEMOS.concat(Object.keys(by).filter(s=>!known.has(s)).map(s=>[s,pretty(s),"real",""]));
+  const hot=all.filter(d=>d[2]==="real"&&by[d[0]]&&now-by[d[0]].last<day).sort((a,b)=>by[b[0]].last-by[a[0]].last);
+  $("sHot").textContent=hot.length;
+  $("sWeek").textContent=events.filter(e=>now-e.t<7*day).length;
+  $("sNever").textContent=all.filter(d=>d[2]==="real"&&!by[d[0]]).length;
+  const callBtn=(p,cls="")=>p?`<a class="call ${cls}" href="tel:+1${p}">Call ${fmtPh(p)}</a>`:`<span class="call ghost">No number</span>`;
+  $("hot").innerHTML=hot.length?hot.map(d=>{const b=by[d[0]];return `<div class="hc ${now-b.last<3600e3?"fresh":""}"><div><b>${esc(d[1])}</b><small><span class="when">${ago(b.last)}</span> · opened ${b.n}× total, ${b.day} today · ${b.dev.size} device${b.dev.size>1?"s":""} · on a ${esc(b.lastDev||"device")}</small></div>${callBtn(d[3])}</div>`}).join(""):`<div class="empty">Nobody has opened a demo in the last 24 hours.</div>`;
+  let rows=all.filter(d=>filter==="concept"?d[2]==="concept":d[2]!=="concept");
+  if(filter==="opened")rows=rows.filter(d=>by[d[0]]);
+  if(filter==="never")rows=rows.filter(d=>!by[d[0]]&&d[2]==="real");
+  if(q)rows=rows.filter(d=>d[1].toLowerCase().includes(q));
+  rows.sort((a,b)=>((by[b[0]]||{}).last||0)-((by[a[0]]||{}).last||0)||a[1].localeCompare(b[1]));
+  $("list").innerHTML=rows.map(d=>{const b=by[d[0]];return `<div class="row"><span class="n"><a href="../${esc(d[0])}/" target="_blank" rel="noopener">${esc(d[1])}</a><small>${b?`${b.dev.size} device${b.dev.size>1?"s":""}`:"not opened yet"}</small></span><span class="c ${b?"":"zero"}">${b?b.n:0}</span><span class="l">${b?ago(b.last):"–"}</span>${d[2]==="real"?callBtn(d[3],"out"):"<span></span>"}</div>`}).join("")||`<p class="empty">No demos match.</p>`;
+}
+
+function setStatus(on,text){$("status").innerHTML=`<span class="dot ${on?"on":""}"></span>${esc(text)}`}
+
+async function load(){
+  if(SAMPLE){events=sampleEvents();$("sampleNote").hidden=false;setStatus(true,"Sample preview");render();return}
+  if(!EP||!KEY){
+    $("setup").style.display="block";
+    $("setup").innerHTML=!EP?`<h2>Waiting on one Google step</h2><p>The tracking code is already in every demo, but it has nowhere to send opens yet. Once the Google Sheet logger is set up, this page fills in by itself.</p>`:`<h2>Missing key</h2><p>Open this page with the full link (the part after # is your private key).</p>`;
+    setStatus(false,"Not connected");render();return;
+  }
+  setStatus(false,"Loading…");
+  try{
+    const r=await fetch(EP+"?k="+encodeURIComponent(KEY));
+    const j=await r.json();
+    if(j.error)throw new Error(j.error);
+    events=(j.events||[]).filter(e=>e&&e.s&&e.t);
+    $("setup").style.display="none";
+    setStatus(true,"Live · updated "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}));
+  }catch(e){setStatus(false,"Couldn't load: "+e.message)}
+  render();
+}
+
+for(const c of document.querySelectorAll(".chip"))c.addEventListener("click",()=>{filter=c.dataset.f;for(const x of document.querySelectorAll(".chip"))x.setAttribute("aria-pressed",x===c);render()});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+$("refresh").addEventListener("click",load);
+load();
+setInterval(()=>{if(!document.hidden)load()},60000);
+}
+</script>
+</body>
+</html>
