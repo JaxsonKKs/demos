@@ -1,7 +1,7 @@
 /* Mainfront demo-open tracker. Logs one row per page load to Jaxson's Google Sheet.
    Skips: Jaxson's own devices (any device that has opened /opens/), bots, and the dashboard itself. */
 (function () {
-  var ENDPOINT = ""; // Google Apps Script web app URL goes here
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbzOJwObKAJwxlEugSgV529NqdpAemB-sy6CfIapE_ilLRu_Sr-3ZyQxSPdxPmwU4xtp/exec";
   window.MF_ENDPOINT = ENDPOINT;
   try {
     var path = location.pathname.replace(/^\/demos\/?/, "");
