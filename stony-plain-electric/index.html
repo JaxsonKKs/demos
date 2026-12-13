@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Stony Plain Electric · Electrician in Stony Plain, Alberta</title>
+<meta name="description" content="Stony Plain Electric Ltd., a family electrical contractor in Stony Plain since 1975. Call 780-498-2397.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the wall switch and the cable behind it. An ivory switch plate on a painted wall is the hero,
+   and its toggle is the live open/closed sign. A yellow 12/2 NMD90 cable jacket runs across the page with the
+   shop's details printed on it the way the maker prints the jacket. Conductor colours (black, white, bare copper)
+   mark the list ends. */
+*{box-sizing:border-box}
+:root{--wall:#D9DCD3;--wall-2:#CBCFC4;--plate:#F3EFE3;--plate-edge:#D8D1BE;--jacket:#E6BE1E;--jacket-ink:#3A2E05;
+  --copper:#B4652C;--hot:#1E201C;--neutral:#FAFAF6;--ink:#1E201C;--soft:#4E5249;--on:#2F7A3A;--off:#9C2A22;
+  --head:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 var(--body);
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.018) 0 2px,transparent 2px 5px);
+  padding-bottom:calc(4.5rem + env(safe-area-inset-bottom,0px))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.sample{background:var(--hot);color:#D8D8CF;font:13px/1.4 var(--body);text-align:center;padding:.5rem 1rem}
+.sample a{color:#fff;font-weight:600}
+.wrap{max-width:62rem;margin:0 auto;padding:0 16px}
+
+/* hero: the plate */
+.hero{display:grid;gap:2.5rem;align-items:center;padding:3.5rem 16px 3rem}
+@media(min-width:52rem){.hero{grid-template-columns:1.1fr .9fr;padding:5rem 16px 4rem}}
+h1{font:800 clamp(3rem,10vw,5.6rem)/.9 var(--head);margin:0 0 1rem;letter-spacing:-.01em}
+.lede{font-size:1.15rem;max-width:30rem;margin:0 0 1.5rem;color:var(--soft)}
+.lede strong{color:var(--ink)}
+.plate{justify-self:center;width:min(15rem,46vw);aspect-ratio:2.75/4.5;background:var(--plate);border-radius:14px;
+  border:1px solid var(--plate-edge);position:relative;
+  box-shadow:0 1px 0 #fff inset,0 -2px 0 rgba(0,0,0,.05) inset,6px 10px 0 rgba(40,44,36,.12),2px 3px 6px rgba(40,44,36,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1.1rem 0}
+.screw{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fbf8ee,#d6cfba 70%);
+  border:1px solid #c6bea7;position:relative}
+.screw::after{content:"";position:absolute;left:2px;right:2px;top:6px;height:2px;background:#b3aa90;transform:rotate(-28deg)}
+.opening{width:34%;height:44%;background:#E9E3D2;border-radius:4px;border:1px solid var(--plate-edge);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;position:relative}
+.toggle{width:62%;height:62%;background:linear-gradient(#FBF8EE,#E6E0CD);border-radius:5px;border:1px solid #CFC7B0;
+  transition:transform .45s cubic-bezier(.5,1.6,.5,1);transform:translateY(-28%) perspective(120px) rotateX(18deg);
+  box-shadow:0 6px 6px rgba(0,0,0,.18)}
+.plate.off .toggle{transform:translateY(28%) perspective(120px) rotateX(-18deg);box-shadow:0 -6px 6px rgba(0,0,0,.14)}
+.stamp{font:700 .95rem/1 var(--head);letter-spacing:.04em;color:#9A927C}
+.status{margin-top:1.4rem;text-align:center;font:700 1.35rem/1.2 var(--head)}
+.status small{display:block;font:400 .95rem/1.4 var(--body);color:var(--soft);margin-top:.2rem}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.4rem;vertical-align:.08em;background:var(--off)}
+.isopen .dot{background:var(--on)}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;font:700 1.15rem/1 var(--head);text-decoration:none;padding:.85rem 1.3rem;border-radius:3px;border:2px solid var(--hot)}
+.btn.solid{background:var(--hot);color:var(--neutral)}
+.btn.line{background:transparent}
+
+/* the cable jacket */
+.cable{position:relative;margin:1rem 0 0;height:3.4rem;background:var(--jacket);overflow:hidden;
+  box-shadow:inset 0 6px 6px rgba(255,255,255,.35),inset 0 -8px 8px rgba(90,60,0,.25)}
+.cable .print{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 1.05rem/1 var(--head);
+  letter-spacing:.06em;color:var(--jacket-ink);opacity:.8;animation:run 60s linear infinite}
+@keyframes run{to{transform:translate(-50%,-50%)}}
+@media(prefers-reduced-motion:reduce){.cable .print{animation:none}}
+.strip{display:flex;height:3.4rem;align-items:center}
+.strip .end{flex:0 0 auto;display:flex;flex-direction:column;gap:5px;padding-left:16px}
+
+section{padding:3.5rem 0}
+section.wrap{padding:3.5rem 16px}
+.reviews .wrap{padding:0 16px}
+h2{font:800 clamp(2rem,6vw,2.9rem)/1 var(--head);margin:0 0 1.4rem}
+.two{display:grid;gap:2.5rem}
+@media(min-width:52rem){.two{grid-template-columns:1fr 1fr}}
+p{max-width:36rem}
+
+/* work list: each line ends in a stripped conductor */
+.work{list-style:none;margin:0;padding:0}
+.work li{display:flex;align-items:center;gap:2.1rem;padding:.9rem 0;border-bottom:1px solid var(--wall-2);font-weight:600;font-size:1.1rem}
+.wire{flex:0 0 4.2rem;height:.6rem;border-radius:4px 0 0 4px;position:relative;background:var(--c)}
+.wire::after{content:"";position:absolute;right:-1.3rem;top:.17rem;width:1.3rem;height:.26rem;background:var(--copper);border-radius:0 2px 2px 0}
+.w1{--c:var(--hot)}.w2{--c:var(--neutral);border:1px solid #bbb}.w3{--c:#C0392B}.w4{--c:var(--jacket)}
+
+/* hours */
+table{border-collapse:collapse;width:100%;max-width:24rem;font-size:1.05rem}
+td{padding:.55rem 0;border-bottom:1px solid var(--wall-2)}
+td:last-child{text-align:right}
+tr.today td{font-weight:700}
+tr.today td:first-child::before{content:"";display:inline-block;width:.5rem;height:.5rem;background:var(--copper);border-radius:50%;margin:0 .5rem .1rem -1rem}
+.note{font-size:.9rem;color:var(--soft);margin-top:.8rem}
+
+/* reviews hang like wire marker tags */
+.reviews{background:var(--hot);color:var(--neutral)}
+.reviews h2{color:var(--neutral)}
+.rating{font:700 1.3rem/1 var(--head);color:var(--jacket);margin:-.6rem 0 2rem}
+.tags{display:grid;gap:1.6rem}
+@media(min-width:44rem){.tags{grid-template-columns:repeat(2,1fr)}}
+.tag{background:var(--neutral);color:var(--ink);padding:1.3rem 1.3rem 1.1rem 2.6rem;position:relative;border-radius:2px 10px 10px 2px;margin:0}
+.tag::before{content:"";position:absolute;left:.9rem;top:50%;width:.8rem;height:.8rem;border-radius:50%;
+  background:var(--hot);transform:translateY(-50%);box-shadow:0 0 0 2px #C9C9BF}
+.tag p{margin:0 0 .7rem;font-size:1.05rem}
+.tag cite{font:700 1rem/1 var(--head);font-style:normal;color:var(--soft)}
+.tag.wide{grid-column:1/-1}
+
+.area p{font-size:1.1rem}
+footer{border-top:1px solid var(--wall-2);padding:2rem 0 3rem;font-size:.92rem;color:var(--soft)}
+footer p{max-width:44rem}
+
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:var(--hot);z-index:5;
+  padding-bottom:env(safe-area-inset-bottom,0px);border-top:4px solid var(--jacket)}
+.bar a{color:var(--neutral);text-decoration:none;text-align:center;padding:1rem .5rem;font:700 1.2rem/1 var(--head)}
+.bar a+a{border-left:1px solid #3b3d37}
+@media(min-width:60rem){.bar{position:static;display:none}body{padding-bottom:0}}
+</style>
+<script src="/demos/track.js" defer></script>
+</head>
+<body>
+
+<div class="sample">Sample website made for Stony Plain Electric by <a href="tel:+18259772662">Mainfront</a>. Not their official site.</div>
+
+<header class="wrap hero">
+  <div>
+    <h1>Stony Plain Electric</h1>
+    <p class="lede">A family electrical contractor in Stony Plain since 1975. <strong>Three generations</strong> of electrical work in Stony Plain and Parkland County.</p>
+    <div class="btns">
+      <a class="btn solid" href="tel:+17804982397">Call 780-498-2397</a>
+      <a class="btn line" href="sms:+17804982397">Send a text</a>
+    </div>
+  </div>
+  <div>
+    <div class="plate off" id="plate" role="img" aria-label="Wall switch showing whether the shop is open">
+      <span class="screw"></span>
+      <span class="stamp" id="stampTop">ON</span>
+      <span class="opening"><span class="toggle"></span></span>
+      <span class="stamp" id="stampBot">OFF</span>
+      <span class="screw"></span>
+    </div>
+    <div class="status" id="status" aria-live="polite">Checking hours<small>&nbsp;</small></div>
+  </div>
+</header>
+
+<div class="cable" aria-hidden="true"><span class="print" id="print"></span></div>
+
+<section class="wrap">
+  <div class="two">
+    <div>
+      <h2>Electrical work, start to finish</h2>
+      <p>Stony Plain Electric Ltd. has been in business since 1975. Customers who have used them for decades say the same thing: professional, on time, and fairly priced.</p>
+    </div>
+    <ul class="work">
+      <li><span class="wire w1"></span>Electrical contracting</li>
+      <li><span class="wire w2"></span>General electrician service</li>
+      <li><span class="wire w3"></span>Commercial electrical work</li>
+      <li><span class="wire w4"></span>LED lighting</li>
+    </ul>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <h2>What customers say</h2>
+    <p class="rating">5.0 on Google, from 5 reviews</p>
+    <div class="tags">
+      <blockquote class="tag wide"><p>“We have dealt with 3 generations of Stony Plain Electric over the past 26 years and have had great customer service.”</p><cite>Janet Moir</cite></blockquote>
+      <blockquote class="tag"><p>“We have utilized this family business for a couple of jobs over the last 10 years.”</p><cite>Darcy Duriez</cite></blockquote>
+      <blockquote class="tag"><p>“Mark is very professional and his work ethic is top notch.”</p><cite>wayne</cite></blockquote>
+      <blockquote class="tag"><p>“Mark is a very professional Electrician, does nothing but quality work and at an excellent turnover.”</p><cite>Jayson Baker</cite></blockquote>
+      <blockquote class="tag"><p>“Top notch work, efficient and very professional!!”</p><cite>Byron Mosher</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="two">
+    <div>
+      <h2>Hours</h2>
+      <table id="hours">
+        <tr data-d="1"><td>Monday</td><td>9 am to 6 pm</td></tr>
+        <tr data-d="2"><td>Tuesday</td><td>9 am to 6 pm</td></tr>
+        <tr data-d="3"><td>Wednesday</td><td>9 am to 6 pm</td></tr>
+        <tr data-d="4"><td>Thursday</td><td>9 am to 6 pm</td></tr>
+        <tr data-d="5"><td>Friday</td><td>9 am to 6 pm</td></tr>
+        <tr data-d="6"><td>Saturday</td><td>Closed</td></tr>
+        <tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+      </table>
+    </div>
+    <div class="area">
+      <h2>Where they work</h2>
+      <p>Based in Stony Plain, serving Stony Plain and the Parkland County area.</p>
+      <p>Phone <a href="tel:+17804982397">780-498-2397</a><br>Also <a href="tel:+17809637236">780-963-7236</a><br>Mail: Box 3166, Stony Plain, AB T7Z 1Y4</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>This is a sample website made by Mainfront to show what a site for Stony Plain Electric could look like. It is not the official Stony Plain Electric site. Reviews are from Google. Want it live? Call or text <a href="tel:+18259772662">(825) 977-2662</a> or email <a href="mailto:mainfront.ca@gmail.com">mainfront.ca@gmail.com</a>.</p>
+</footer>
+
+<nav class="bar" aria-label="Contact">
+  <a href="tel:+17804982397">Call now</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Stony+Plain+Electric+Stony+Plain+AB">Find on map</a>
+</nav>
+
+<script>
+(function(){
+  var OPEN=9,CLOSE=18; // Mon-Fri 9-6, listed hours
+  var p=document.getElementById('print');
+  var unit='STONY PLAIN ELECTRIC LTD.   SINCE 1975   780-498-2397   STONY PLAIN AB   12/2 NMD90   ';
+  p.textContent=unit.repeat(12);
+  function now(){
+    var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Edmonton',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var o={};parts.forEach(function(x){o[x.type]=x.value});
+    var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday);
+    return {d:d,h:(+o.hour%24)+(+o.minute)/60};
+  }
+  function fmt(h){return (h>12?h-12:h)+(h>=12?' pm':' am')}
+  function update(){
+    var t=now(),wk=t.d>=1&&t.d<=5,open=wk&&t.h>=OPEN&&t.h<CLOSE;
+    var plate=document.getElementById('plate'),s=document.getElementById('status');
+    plate.classList.toggle('off',!open);
+    s.classList.toggle('isopen',open);
+    var next;
+    if(open) next='Closes at '+fmt(CLOSE)+' today';
+    else if(wk&&t.h<OPEN) next='Opens at '+fmt(OPEN)+' today';
+    else if(t.d===5||t.d===6||(t.d===0)) next='Opens Monday at '+fmt(OPEN);
+    else next='Opens tomorrow at '+fmt(OPEN);
+    s.innerHTML='<span class="dot"></span>'+(open?'Open now':'Closed now')+'<small>'+next+'</small>';
+    document.querySelectorAll('#hours tr').forEach(function(r){r.classList.toggle('today',+r.dataset.d===t.d)});
+  }
+  update();setInterval(update,60000);
+})();
+</script>
+</body>
+</html>
