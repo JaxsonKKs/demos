@@ -16,7 +16,7 @@
    Colours from the shop: manila tag, safety orange, engine-block grey, oily black ink. */
 :root{
   --tag:#EDD9A8; --tag-dk:#D9BF82; --paper:#F7F3EA; --floor:#2B2D2E; --floor-2:#383B3C;
-  --orange:#E8591A; --orange-dk:#B8410C; --ink:#1C1B19; --soft:#5C574E; --line:#CDBF9F; --green:#2E7D46;
+  --orange:#C94A12; --orange-dk:#B8410C; --orange-lt:#F2763A; --ink:#1C1B19; --soft:#5C574E; --line:#CDBF9F; --green:#2E7D46;
   --stencil:'Saira Stencil One',Impact,sans-serif;
   --type:'Courier Prime','Courier New',monospace;
   --body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -40,7 +40,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .top{background:var(--ink);color:#fff}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.2rem}
 .top b{font-family:var(--stencil);font-weight:400;font-size:1.2rem;letter-spacing:.04em;text-transform:uppercase}
-.top b span{color:var(--orange)}
+.top b span{color:var(--orange-lt)}
 .top a{font-family:var(--type);font-weight:700;text-decoration:none;white-space:nowrap}
 
 /* hero */
@@ -50,11 +50,11 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 @media (min-width:860px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
 .hero .where{font-family:var(--type);font-weight:700;color:var(--tag);margin:0 0 .7rem;font-size:.95rem}
 .hero h1{font-family:var(--stencil);text-transform:uppercase;font-size:clamp(2.6rem,9.5vw,5.4rem);line-height:.95}
-.hero h1 em{font-style:normal;color:var(--orange);display:block}
+.hero h1 em{font-style:normal;color:var(--orange-lt);display:block}
 .hero p.sub{font-size:1.1rem;max-width:32rem;margin:1.1rem 0 1.6rem;color:#CFCAC0}
 .hero .btn.ghost{color:#fff;border-color:#7E7A72}
 .facts{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1.5rem 0 0;padding:0;list-style:none;font-family:var(--type);font-size:.9rem;color:#CFCAC0}
-.facts li::before{content:"✓ ";color:var(--orange);font-weight:700}
+.facts li::before{content:"✓ ";color:var(--orange-lt);font-weight:700}
 
 /* the tag */
 .tagwrap{justify-self:center;position:relative;padding-top:2.6rem}
@@ -174,6 +174,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 
 <div class="top"><div class="wrap"><b>Mobile <span>Small Engine</span> Repair</b><a href="tel:+17808620355">(780) 862-0355</a></div></div>
 
+<main>
 <header class="hero">
   <div class="wrap">
     <div>
@@ -387,6 +388,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
   </div>
 </section>
 
+</main>
 <footer><div class="wrap"><span>Mobile Small Engine Repair · Edmonton, AB · We come to you</span> <span>Site by Mainfront · (825) 977-2662</span></div></footer>
 
 <nav class="bar" aria-label="Quick actions">
