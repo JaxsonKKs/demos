@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA Tailor | Tailoring &amp; alterations in Prince Albert</title>
+<meta name="description" content="PA Tailor, 574 32nd St W, Prince Albert, SK. Tailoring and alterations. Call 306-930-7288.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Concept: a paper sewing-pattern envelope. Front = printed cover with "View A / View B"
+   line drawings; inside = the tan tissue with grainline arrows, notches, dashed cutting lines
+   and "CUT 1" marks; the back of the envelope = the yardage chart, which here becomes the
+   live hours chart (today's row is marked, open/closed is worked out in Saskatchewan time). */
+:root{
+  --env:#F4EEDF; --env-2:#EADFC6; --tissue:#E4D3AE; --tissue-lo:#CDB98D;
+  --ink:#2A2118; --print:#6B4A2B; --red:#B4282C; --red-lo:#8E1E22; --soft:#6E6255; --rule:#BFAE8A;
+  --head:'Barlow Condensed','Arial Narrow',sans-serif;
+  --mark:'Courier Prime','Courier New',monospace;
+  --body:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background:var(--env);padding-bottom:4.6rem}
+@media(min-width:56rem){body{padding-bottom:0}}
+a{color:inherit}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1rem}
+.sample{background:var(--ink);color:#D9CFBD;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.sample a{color:#fff;font-weight:600}
+
+/* ---------- ENVELOPE FRONT ---------- */
+.front{border-bottom:3px solid var(--ink)}
+.strip{display:flex;justify-content:space-between;align-items:stretch;border-bottom:3px solid var(--ink);font:700 .95rem/1 var(--head);letter-spacing:.06em;text-transform:uppercase}
+.strip span{padding:.6rem .9rem;border-right:3px solid var(--ink)}
+.strip span:last-child{border-right:0;border-left:3px solid var(--ink);background:var(--red);color:var(--env)}
+.strip .grow{flex:1;border-right:0}
+.cover{display:grid;gap:1.5rem;padding:1.6rem 0 1.4rem}
+@media(min-width:48rem){.cover{grid-template-columns:1.15fr 1fr;align-items:end;padding:2.4rem 0 2rem}}
+.no{font:700 1rem/1 var(--mark);color:var(--red)}
+h1{font:800 clamp(3.6rem,13vw,7.4rem)/.84 var(--head);text-transform:uppercase;margin:.35rem 0 .5rem;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:1.1rem;max-width:30rem;margin:0 0 1rem}
+.size{display:inline-flex;border:2px solid var(--ink);font:600 .95rem/1 var(--head);text-transform:uppercase;letter-spacing:.04em}
+.size b,.size span{padding:.45rem .7rem}
+.size b{background:var(--ink);color:var(--env)}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.view{background:#FBF7EC;border:2px solid var(--ink);padding:.6rem .6rem .4rem;text-align:center}
+.view svg{width:100%;height:auto;max-height:15rem}
+.view p{margin:.3rem 0 0;font:700 .9rem/1 var(--head);text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- STATUS (live) ---------- */
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.9rem 0;border-bottom:3px solid var(--ink)}
+.dot{width:.85rem;height:.85rem;border-radius:50%;background:var(--soft);border:2px solid var(--ink)}
+.status.open .dot{background:#3E7B3A}
+.status.closed .dot{background:var(--red)}
+#stateText{font:700 1.5rem/1 var(--head);text-transform:uppercase}
+#stateSub{color:var(--soft);font-size:.95rem}
+
+/* ---------- TISSUE ---------- */
+.tissue{background:var(--tissue);position:relative;border-bottom:3px solid var(--ink);
+  background-image:radial-gradient(rgba(107,74,43,.13) 1px,transparent 1.2px);background-size:7px 7px}
+.piece{position:relative;margin:2.2rem 0;padding:1.6rem 1.4rem 1.4rem;border:2px dashed var(--print);background:rgba(244,238,223,.45)}
+.piece::before{content:"";position:absolute;inset:.7rem;border:1.5px solid var(--print);pointer-events:none}
+.piece .tag{position:absolute;top:-.8rem;left:1rem;background:var(--tissue);padding:0 .4rem;font:700 .8rem/1.6 var(--mark);color:var(--print);letter-spacing:.04em}
+.piece .notch{position:absolute;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--print);top:-2px}
+.piece .cut{position:absolute;right:1.2rem;bottom:.9rem;font:700 .8rem/1 var(--mark);color:var(--print)}
+h2{font:800 clamp(2rem,6vw,3rem)/.95 var(--head);text-transform:uppercase;margin:0 0 .8rem;position:relative}
+.grain{display:flex;align-items:center;gap:.5rem;font:700 .75rem/1 var(--mark);color:var(--print);margin:0 0 1rem;position:relative}
+.grain i{flex:1;height:2px;background:var(--print);position:relative}
+.grain i::before,.grain i::after{content:"";position:absolute;top:-5px;border:6px solid transparent}
+.grain i::before{left:-4px;border-right:9px solid var(--print);border-left:0}
+.grain i::after{right:-4px;border-left:9px solid var(--print);border-right:0}
+.piece p{position:relative;max-width:40rem;margin:.2rem 0 .9rem}
+.cols{display:grid;gap:0;position:relative}
+@media(min-width:44rem){.cols{grid-template-columns:1fr 1fr;gap:0 2rem}}
+.fact{border-top:1.5px solid var(--print);padding:.7rem 0}
+.fact dt{font:700 .78rem/1 var(--mark);color:var(--print);text-transform:uppercase;margin-bottom:.3rem}
+.fact dd{margin:0;font-size:1.05rem}
+.fact a{font-weight:600}
+.stars{font:800 2.6rem/1 var(--head)}
+.stars small{font:600 1rem var(--body);color:var(--soft)}
+
+/* ---------- ENVELOPE BACK: hours chart ---------- */
+.back{padding:2rem 0 2.4rem}
+.chart{width:100%;border-collapse:collapse;border:3px solid var(--ink);background:#FBF7EC;font-size:1rem}
+.chart caption{text-align:left;font:800 1.6rem/1 var(--head);text-transform:uppercase;padding:0 0 .6rem}
+.chart th,.chart td{border:1.5px solid var(--ink);padding:.55rem .7rem;text-align:left}
+.chart thead th{background:var(--ink);color:var(--env);font:700 .9rem/1 var(--head);text-transform:uppercase;letter-spacing:.06em}
+.chart td:first-child{font:700 1.05rem/1 var(--head);text-transform:uppercase;width:34%}
+.chart td.m{font-family:var(--mark)}
+.chart tr.today td{background:var(--red);color:var(--env);border-color:var(--ink)}
+.chart tr.today td:first-child::after{content:"  \2190 today";font:700 .75rem var(--mark);text-transform:none}
+.note{font-size:.85rem;color:var(--soft);margin:.6rem 0 0}
+
+footer{background:var(--ink);color:#D9CFBD;padding:1.6rem 0 2rem;font-size:.85rem}
+footer a{color:#fff}
+
+/* ---------- CALL BAR ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink);z-index:5}
+.bar a{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem .5rem;text-decoration:none;font:700 1.15rem/1 var(--head);text-transform:uppercase;letter-spacing:.05em}
+.bar .call{background:var(--red);color:var(--env)}
+.bar .dir{background:var(--env);color:var(--ink);border-left:3px solid var(--ink)}
+@media(min-width:56rem){.bar{position:static;max-width:64rem;margin:0 auto 2rem;border:3px solid var(--ink)}}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="sample">Sample website made for PA Tailor by <a href="tel:+18259772662">Mainfront</a>. Not their official site.</div>
+
+<header class="front">
+  <div class="strip wrap" style="padding:0"><span>PA Tailor</span><span class="grow"></span><span>Prince Albert, SK</span></div>
+  <div class="wrap cover">
+    <div>
+      <div class="no">PATTERN No. 574</div>
+      <h1>PA<br><em>Tailor</em></h1>
+      <p class="lede">Tailoring and alterations on 32nd Street West, Prince Albert. Bring it in, have it fitted to you.</p>
+      <div class="size"><b>Rated</b><span>5.0 on Google</span></div>
+    </div>
+    <div class="views" aria-hidden="true">
+      <div class="view">
+        <svg viewBox="0 0 120 170" fill="none" stroke="#2A2118" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M40 12 L60 30 L80 12 L102 22 L110 120 L92 124 L88 60 L86 160 L34 160 L32 60 L28 124 L10 120 L18 22 Z"/>
+          <path d="M40 12 L52 52 L60 30 M80 12 L68 52 L60 30"/>
+          <path d="M60 52 L60 160" stroke-dasharray="0"/>
+          <circle cx="56" cy="80" r="2.2"/><circle cx="56" cy="102" r="2.2"/><circle cx="56" cy="124" r="2.2"/>
+          <path d="M38 110 h14 M68 110 h14" />
+          <path d="M70 70 h10" />
+        </svg>
+        <p>View A</p>
+      </div>
+      <div class="view">
+        <svg viewBox="0 0 120 170" fill="none" stroke="#2A2118" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M28 10 H92 L98 162 H68 L60 50 L52 162 H22 Z"/>
+          <path d="M28 20 H92"/>
+          <path d="M60 20 V50"/>
+          <path d="M36 28 Q42 40 50 30 M84 28 Q78 40 70 30"/>
+          <path d="M22 150 H52 M68 150 H98" stroke-dasharray="3 4"/>
+        </svg>
+        <p>View B</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap status" id="status" aria-live="polite">
+  <span class="dot"></span>
+  <span id="stateText">Checking hours</span>
+  <span id="stateSub"></span>
+</div>
+
+<section class="tissue">
+  <div class="wrap">
+    <div class="piece">
+      <span class="tag">PIECE 1 &middot; THE SHOP</span>
+      <span class="notch" style="left:30%"></span><span class="notch" style="left:72%"></span>
+      <div class="grain"><span>GRAINLINE</span><i></i></div>
+      <h2>Tailoring &amp; alterations</h2>
+      <p>PA Tailor is a tailor shop in Prince Albert, open six days a week until 8 PM. Call or text to ask about your garment before you come in.</p>
+      <dl class="cols">
+        <div class="fact"><dt>Address</dt><dd>574 32nd St W<br>Prince Albert, SK S6V 5W5</dd></div>
+        <div class="fact"><dt>Phone</dt><dd><a href="tel:+13069307288">306-930-7288</a></dd></div>
+        <div class="fact"><dt>Google rating</dt><dd class="stars">5.0 <small>out of 5</small></dd></div>
+        <div class="fact"><dt>Hours</dt><dd>Mon to Sat, 8 AM to 8 PM</dd></div>
+      </dl>
+      <span class="cut">CUT 1</span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap back">
+  <table class="chart" id="chart">
+    <caption>Hours chart</caption>
+    <thead><tr><th>Day</th><th>Open</th><th>Close</th></tr></thead>
+    <tbody>
+      <tr data-d="1"><td>Monday</td><td class="m">8:00 AM</td><td class="m">8:00 PM</td></tr>
+      <tr data-d="2"><td>Tuesday</td><td class="m">8:00 AM</td><td class="m">8:00 PM</td></tr>
+      <tr data-d="3"><td>Wednesday</td><td class="m">8:00 AM</td><td class="m">8:00 PM</td></tr>
+      <tr data-d="4"><td>Thursday</td><td class="m">8:00 AM</td><td class="m">8:00 PM</td></tr>
+      <tr data-d="5"><td>Friday</td><td class="m">8:00 AM</td><td class="m">8:00 PM</td></tr>
+      <tr data-d="6"><td>Saturday</td><td class="m">8:00 AM</td><td class="m">8:00 PM</td></tr>
+      <tr data-d="0"><td>Sunday</td><td class="m" colspan="2">Call ahead</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Times are Saskatchewan time. Holiday hours may differ, so call first around holidays.</p>
+</section>
+
+<nav class="bar" aria-label="Contact">
+  <a class="call" href="tel:+13069307288">Call 306-930-7288</a>
+  <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=PA+Tailor%2C+574+32nd+St+W%2C+Prince+Albert%2C+SK+S6V+5W5" target="_blank" rel="noopener">Directions</a>
+</nav>
+
+<footer>
+  <div class="wrap">
+    <p>This is a sample website made by Mainfront to show what a site for PA Tailor could look like. It is not the official PA Tailor site. Rating is from Google. Want it live? Call or text <a href="tel:+18259772662">(825) 977-2662</a> or email <a href="mailto:mainfront.ca@gmail.com">mainfront.ca@gmail.com</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Hours in Saskatchewan time (America/Regina, no daylight saving). null = not listed.
+  var H = {0:null,1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[8,20]};
+  var names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function fmt(h){var s=h>=12?'PM':'AM';var x=h%12||12;return x+' '+s;}
+  function now(){
+    var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Regina',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value;});
+    var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday);
+    return {d:d,h:(+o.hour)+(+o.minute)/60};
+  }
+  function nextOpen(d){
+    for(var i=1;i<=7;i++){var k=(d+i)%7;if(H[k])return (i===1?'tomorrow':names[k])+' at '+fmt(H[k][0]);}
+    return '';
+  }
+  function tick(){
+    var n=now(),t=H[n.d],el=document.getElementById('status'),a=document.getElementById('stateText'),b=document.getElementById('stateSub');
+    var rows=document.querySelectorAll('#chart tbody tr');
+    for(var i=0;i<rows.length;i++){rows[i].classList.toggle('today',+rows[i].getAttribute('data-d')===n.d);}
+    el.classList.remove('open','closed');
+    if(!t){a.textContent='Sunday hours not listed';b.textContent='Call 306-930-7288 to check. Otherwise open '+nextOpen(n.d)+'.';return;}
+    if(n.h>=t[0]&&n.h<t[1]){el.classList.add('open');a.textContent='Open now';b.textContent='Closes at '+fmt(t[1])+' today';}
+    else if(n.h<t[0]){el.classList.add('closed');a.textContent='Closed right now';b.textContent='Opens today at '+fmt(t[0]);}
+    else{el.classList.add('closed');a.textContent='Closed for today';b.textContent='Opens '+nextOpen(n.d);}
+  }
+  tick();setInterval(tick,60000);
+})();
+</script>
+<script src="/demos/track.js" defer></script>
+</body>
+</html>
