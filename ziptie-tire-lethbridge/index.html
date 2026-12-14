@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZipTie Tire, Sales, Service | Lethbridge</title>
+<meta name="description" content="ZipTie Tire, Sales, Service. 4414 1 Ave S, Lethbridge, AB. Call 587-220-0808.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* Concept: a tire sidewall. Black rubber with tread blocks, raised moulded lettering,
+   the size code you read off the wall (which becomes the live decoder), and the yellow
+   tire-crayon marks a tech scrawls on a tire. A nylon zip tie is the divider. */
+:root{
+  --rubber:#16171A; --rubber-2:#1F2125; --rubber-3:#2A2C31; --mould:#3A3D43;
+  --white:#E9E6DF; --soft:#A3A29C; --crayon:#F2C230; --crayon-lo:#C99A14; --nylon:#EDE7D6;
+  --wide:'Archivo','Arial Black',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --chalk:'Permanent Marker','Comic Sans MS',cursive;
+}
+*{box-sizing:border-box}
+html{background:var(--rubber)}
+body{margin:0;color:var(--white);font:16px/1.55 var(--mono);background:
+  repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.35) 46px 50px),
+  var(--rubber);padding-bottom:4.8rem}
+@media(min-width:56rem){body{padding-bottom:0}}
+a{color:inherit}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1rem}
+.sample{background:var(--crayon);color:var(--rubber);font-size:.78rem;text-align:center;padding:.45rem 1rem;font-weight:600}
+.sample a{color:var(--rubber)}
+.emb{font-family:var(--wide);font-stretch:125%;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#4A4E56;
+  text-shadow:-1px -1px 0 #6A6E76, 2px 2px 0 #050506}
+.chalk{font-family:var(--chalk);color:var(--crayon);font-weight:400;transform:rotate(-2deg);display:inline-block}
+
+header.top{padding:1.1rem 0;border-bottom:4px solid #0B0B0D}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font-family:var(--wide);font-stretch:118%;font-weight:900;font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
+.brand small{display:block;font-family:var(--mono);font-weight:400;font-size:.72rem;letter-spacing:.12em;color:var(--soft)}
+.top-call{font-family:var(--wide);font-stretch:110%;font-weight:700;text-decoration:none;border:2px solid var(--crayon);color:var(--crayon);padding:.45rem .8rem;border-radius:4px;white-space:nowrap}
+
+.hero{display:grid;gap:1.5rem;padding:2.2rem 0 1.5rem;align-items:center}
+@media(min-width:56rem){.hero{grid-template-columns:1.05fr 1fr;padding:3.2rem 0 2.5rem}}
+.tire{width:100%;max-width:30rem;margin:0 auto;display:block}
+.tire text{font-family:var(--wide);font-stretch:125%;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-family:var(--wide);font-stretch:112%;font-weight:900;font-size:clamp(2.1rem,6.4vw,3.6rem);line-height:.98;margin:.2rem 0 1rem;text-transform:uppercase}
+.hero h1 span{display:block;color:var(--crayon)}
+.hero p{color:var(--soft);max-width:30rem;margin:0 0 1.2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{font-family:var(--wide);font-stretch:108%;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;padding:.8rem 1.1rem;border-radius:4px;display:inline-block}
+.btn.y{background:var(--crayon);color:var(--rubber)}
+.btn.o{border:2px solid var(--mould);color:var(--white)}
+.mark-note{margin-top:1.3rem;font-size:1.15rem}
+
+/* zip tie divider */
+.ziptie{height:26px;margin:1.6rem 0;background:
+  repeating-linear-gradient(90deg,var(--nylon) 0 5px,#CFC7B2 5px 7px);
+  border-radius:3px;position:relative;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.ziptie::after{content:"";position:absolute;right:8%;top:-9px;width:44px;height:44px;background:var(--nylon);border-radius:4px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
+.ziptie::before{content:"";position:absolute;right:calc(8% + 13px);top:4px;width:18px;height:18px;background:#BDB49C;border-radius:2px;z-index:1}
+
+/* sidewall code decoder */
+.reader{background:var(--rubber-2);border:1px solid #0A0A0B;border-radius:10px;padding:1.4rem 1rem 1.6rem;box-shadow:inset 0 2px 0 #2A2D33}
+@media(min-width:56rem){.reader{padding:2rem 2rem 2.2rem}}
+.reader h2{margin:0 0 .3rem;font-size:clamp(1.5rem,4vw,2.2rem)}
+.reader .lede{color:var(--soft);margin:0 0 1.2rem;max-width:38rem}
+.code-in{display:flex;gap:.5rem;flex-wrap:wrap;align-items:stretch}
+.code-in input{flex:1 1 15rem;font:800 clamp(1.3rem,4.5vw,2rem)/1 var(--wide);font-stretch:118%;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--white);background:var(--rubber-3);border:2px solid var(--mould);border-radius:6px;padding:.75rem .9rem;min-width:0}
+.code-in input:focus{outline:3px solid var(--crayon);outline-offset:2px}
+.eg{margin:.7rem 0 0;font-size:.82rem;color:var(--soft)}
+.eg button{font:inherit;color:var(--crayon);background:none;border:0;border-bottom:1px dashed var(--crayon-lo);padding:0;margin:0 .4rem;cursor:pointer}
+.parts{margin-top:1.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0;border-top:2px solid #0A0A0B}
+.part{padding:.85rem .2rem .85rem 0;border-bottom:1px dashed var(--mould)}
+.part b{display:block;font-family:var(--wide);font-stretch:115%;font-size:1.35rem;color:var(--crayon)}
+.part span{font-size:.86rem;color:var(--soft)}
+.err{color:var(--crayon);margin-top:1rem;min-height:1.4em}
+.ask{margin-top:1.2rem}
+
+/* find us */
+.find{display:grid;gap:1.5rem;padding:1rem 0 2.5rem}
+@media(min-width:56rem){.find{grid-template-columns:1fr 1fr}}
+.find h2{margin:0 0 .8rem;font-size:clamp(1.4rem,3.6vw,2rem)}
+dl{margin:0}
+dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:1rem}
+dd{margin:.15rem 0 0;font-size:1.05rem}
+.stars{font-family:var(--wide);font-stretch:118%;font-weight:900;font-size:2.6rem;color:var(--crayon);line-height:1}
+.dot{font-family:var(--mono);font-size:.8rem;color:#6E7077;letter-spacing:.08em;border:1px solid var(--mould);border-radius:30px;padding:.3rem .8rem;display:inline-block;margin-top:1.2rem}
+
+footer{border-top:4px solid #0B0B0D;padding:1.5rem 0 2rem;color:var(--soft);font-size:.82rem}
+
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:#0B0B0D;border-top:2px solid var(--crayon);z-index:10}
+.bar a{text-align:center;padding:1rem .5rem;font-family:var(--wide);font-stretch:110%;font-weight:800;text-transform:uppercase;text-decoration:none;letter-spacing:.04em}
+.bar a:first-child{background:var(--crayon);color:var(--rubber)}
+@media(min-width:56rem){.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="sample">Sample website made for ZipTie Tire by <a href="tel:+18259772662">Mainfront</a>. Not their official site.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">ZipTie Tire <small>SALES &middot; SERVICE &middot; LETHBRIDGE</small></a>
+    <a class="top-call" href="tel:+15872200808">587-220-0808</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <svg class="tire" viewBox="0 0 400 400" role="img" aria-label="Tire sidewall with ZipTie Tire moulded in">
+      <defs>
+        <path id="arcTop" d="M 60 200 A 140 140 0 0 1 340 200"/>
+        <path id="arcBot" d="M 52 200 A 148 148 0 0 0 348 200"/>
+        <pattern id="tread" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+          <rect width="22" height="22" fill="#121315"/><rect x="2" y="2" width="9" height="18" fill="#26282C"/><rect x="13" y="6" width="7" height="12" fill="#222428"/>
+        </pattern>
+      </defs>
+      <circle cx="200" cy="200" r="196" fill="url(#tread)"/>
+      <circle cx="200" cy="200" r="176" fill="#1D1F23" stroke="#0A0A0B" stroke-width="3"/>
+      <circle cx="200" cy="200" r="118" fill="#18191C" stroke="#2C2E33" stroke-width="2"/>
+      <circle cx="200" cy="200" r="104" fill="#6F7177"/>
+      <circle cx="200" cy="200" r="96" fill="#8A8C92"/>
+      <g fill="#5B5D63">
+        <circle cx="200" cy="138" r="9"/><circle cx="259" cy="181" r="9"/><circle cx="236" cy="250" r="9"/><circle cx="164" cy="250" r="9"/><circle cx="141" cy="181" r="9"/>
+      </g>
+      <circle cx="200" cy="200" r="30" fill="#4C4E54"/>
+      <rect x="282" y="276" width="8" height="22" rx="3" fill="#0A0A0B" transform="rotate(-40 286 287)"/>
+      <text font-size="25" fill="#33363C" stroke="#0A0A0B" stroke-width=".6"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">ZIPTIE TIRE</textPath></text>
+      <text font-size="11" fill="#3A3D43" dy="10"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">SALES &#183; SERVICE &#183; 4414 1 AVE S</textPath></text>
+      <path d="M 300 120 q 18 -4 28 6" stroke="#F2C230" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M 92 286 l 10 12 m 0 -12 l -10 12" stroke="#F2C230" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+
+    <div>
+      <h1>Tire sales <span>&amp; service</span> on 1 Avenue South.</h1>
+      <p>ZipTie Tire is a tire shop in Lethbridge, rated 5.0 on Google. Call to ask about the size you need, or drive over to 4414 1 Ave S.</p>
+      <div class="btns">
+        <a class="btn y" href="tel:+15872200808">Call 587-220-0808</a>
+        <a class="btn o" href="#reader">Read my tire size</a>
+      </div>
+      <div class="mark-note chalk">5.0 on Google &#10003;</div>
+    </div>
+  </section>
+
+  <div class="ziptie" aria-hidden="true"></div>
+
+  <section class="reader" id="reader">
+    <h2 class="emb">Read your sidewall</h2>
+    <p class="lede">Type the size moulded into the side of your tire (it looks like 225/65R17 102H). We'll tell you what each part means before you call.</p>
+    <div class="code-in">
+      <label for="code" class="sr" style="position:absolute;left:-9999px">Tire size</label>
+      <input id="code" value="225/65R17 102H" autocomplete="off" spellcheck="false" inputmode="text">
+    </div>
+    <p class="eg">Try:<button data-c="P215/55R17 94V">215/55R17 94V</button><button data-c="LT275/70R18 125S">LT275/70R18 125S</button><button data-c="195/65R15 91T">195/65R15 91T</button></p>
+    <div class="parts" id="parts"></div>
+    <div class="err" id="err" aria-live="polite"></div>
+    <div class="ask"><a class="btn y" id="askBtn" href="tel:+15872200808">Call to ask about this size</a></div>
+  </section>
+
+  <div class="ziptie" aria-hidden="true"></div>
+
+  <section class="find">
+    <div>
+      <h2 class="emb">Find the shop</h2>
+      <dl>
+        <dt>Address</dt><dd>4414 1 Ave S<br>Lethbridge, AB T1J 4B3</dd>
+        <dt>Phone</dt><dd><a href="tel:+15872200808">587-220-0808</a></dd>
+        <dt>Email</dt><dd><a href="mailto:ziptietiressales@hotmail.com">ziptietiressales@hotmail.com</a></dd>
+        <dt>Hours</dt><dd>Not posted online yet. <span class="chalk" style="font-size:1rem">Call before you come</span></dd>
+        <dt>Parking</dt><dd>Wheelchair accessible parking lot</dd>
+      </dl>
+      <p><a class="btn o" style="margin-top:1.3rem" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=ZipTie+Tire%2C+4414+1+Ave+S%2C+Lethbridge%2C+AB+T1J+4B3">Get directions</a></p>
+    </div>
+    <div>
+      <h2 class="emb">On Google</h2>
+      <div class="stars">5.0 <span style="font-size:1.4rem">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+      <p style="color:var(--soft);max-width:26rem">Rated 5.0 on Google Maps. Your real customer reviews would go here.</p>
+      <span class="dot">DOT &middot; LETHBRIDGE AB &middot; M6XG+4C</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This is a sample website made by Mainfront to show what a site for ZipTie Tire, Sales, Service could look like. It is not their official site. Rating and address are from Google Maps. Want it live? Call or text <a href="tel:+18259772662">(825) 977-2662</a> or email <a href="mailto:mainfront.ca@gmail.com">mainfront.ca@gmail.com</a>.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Quick contact">
+  <a href="tel:+15872200808">Call</a>
+  <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=ZipTie+Tire%2C+4414+1+Ave+S%2C+Lethbridge%2C+AB+T1J+4B3">Directions</a>
+</nav>
+
+<script>
+(function(){
+  var LI={75:387,76:400,77:412,78:425,79:437,80:450,81:462,82:475,83:487,84:500,85:515,86:530,87:545,88:560,89:580,90:600,91:615,92:630,93:650,94:670,95:690,96:710,97:730,98:750,99:775,100:800,101:825,102:850,103:875,104:900,105:925,106:950,107:975,108:1000,109:1030,110:1060,111:1090,112:1120,113:1150,114:1180,115:1215,116:1250,117:1285,118:1320,119:1360,120:1400,121:1450,122:1500,123:1550,124:1600,125:1650,126:1700};
+  var SP={L:120,M:130,N:140,P:150,Q:160,R:170,S:180,T:190,U:200,H:210,V:240,W:270,Y:300};
+  var input=document.getElementById('code'),parts=document.getElementById('parts'),err=document.getElementById('err');
+  function part(v,t){return '<div class="part"><b>'+v+'</b><span>'+t+'</span></div>';}
+  function read(){
+    var s=input.value.toUpperCase().replace(/\s+/g,' ').trim();
+    var m=s.match(/^(P|LT|ST)?\s*(\d{3})\s*\/\s*(\d{2})\s*(Z?R|D|B)?\s*(\d{2})(?:\s*(\d{2,3})(?:\/\d{2,3})?\s*([A-Z])?)?/);
+    if(!m){parts.innerHTML='';err.textContent='That doesn’t look like a tire size yet. It should look like 225/65R17.';return;}
+    err.textContent='';
+    var w=+m[2],a=+m[3],rim=+m[5],side=w*a/100,dia=2*side+rim*25.4,h='';
+    if(m[1]==='LT')h+=part('LT','Light truck tire, built for heavier loads and towing');
+    else if(m[1]==='P')h+=part('P','Passenger car tire');
+    h+=part(w+' mm','Tread width, wall to wall');
+    h+=part(a+'%','Sidewall height is '+a+'% of the width, about '+Math.round(side)+' mm ('+(side/25.4).toFixed(1)+'")');
+    h+=part((m[4]||'R'),(m[4]==='D'||m[4]==='B')?'Bias-ply construction':'Radial construction (almost every car tire today)');
+    h+=part(rim+'"','Fits a '+rim+'-inch wheel');
+    h+=part((dia/25.4).toFixed(1)+'"','Overall height of the tire, about '+Math.round(dia)+' mm');
+    if(m[6]){var li=+m[6];h+=part(li,LI[li]?'Load index: carries up to '+LI[li]+' kg per tire':'Load index (check the chart for this one)');}
+    if(m[7]&&SP[m[7]])h+=part(m[7],'Speed rating: safe up to '+SP[m[7]]+' km/h');
+    parts.innerHTML=h;
+  }
+  input.addEventListener('input',read);
+  document.querySelectorAll('.eg button').forEach(function(b){b.addEventListener('click',function(){input.value=b.dataset.c;read();input.focus();});});
+  read();
+})();
+</script>
+<script src="/demos/track.js" defer></script>
+</body>
+</html>
