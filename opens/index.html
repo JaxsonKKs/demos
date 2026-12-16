@@ -158,6 +158,8 @@ try{localStorage.setItem("mf_me","1")}catch(e){}
 const KEY=location.hash.slice(1);
 const SAMPLE=/[?&]sample=1/.test(location.search);
 const EP=window.MF_ENDPOINT||"";
+/* Team devices seen before Dec 16 (their views are not owners). New team devices are skipped by track.js. */
+const TEAM=new Set(["e9mw6ufe"]);
 let filter="all",events=[],q="",state="loading";
 
 function sampleEvents(){
@@ -246,7 +248,7 @@ async function load(){
     try{
       const r=await fetch(EP+"?k="+encodeURIComponent(KEY));const j=await r.json();
       if(j.error)throw new Error(j.error);
-      events=(j.events||[]).filter(e=>e&&e.s&&e.t);state="live";
+      events=(j.events||[]).filter(e=>e&&e.s&&e.t&&!TEAM.has(e.v));state="live";
       const known=new Set(DEMOS.map(d=>d[0]));for(const sl of new Set(events.map(e=>e.s)))if(!known.has(sl)&&/^[a-z0-9-]+$/.test(sl))lookup(sl);
       setStatus(true,"Live · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));
     }catch(e){state=events.length?"live":"error";setStatus(false,"Offline")}
