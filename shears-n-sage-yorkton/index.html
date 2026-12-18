@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shears n' Sage Studio | Yorkton</title>
+<meta name="description" content="Shears n' Sage Studio, 37 Betts Ave, Yorkton, SK. Hair, colour, brows and lashes with Kathy McTavish.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500&family=Caveat:wght@500;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the salon appointment card you get handed at the front desk.
+   Cream card stock, a black line-art logo stamp, ruled lines the stylist fills in by pen.
+   The live feature fills in that card: pick what you want done and it writes your
+   free-consultation message to Kathy. Colour swatch tresses (from her colour work) mark the services. */
+:root{
+  --card:#F4EFE4; --card-2:#EAE3D3; --ink:#1C1B19; --ink-soft:#5B574F; --rule:#C9BFAA;
+  --sage:#7C8C6E; --sage-dk:#55634A; --plum:#6B2438; --teal:#2F6F6C; --pen:#23407A;
+  --display:'Bodoni Moda',Didot,'Times New Roman',serif;
+  --body:'Karla','Helvetica Neue',Arial,sans-serif;
+  --hand:'Caveat','Bradley Hand',cursive;
+}
+*{box-sizing:border-box}
+html{background:#2A2926}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--body);background:
+  radial-gradient(circle at 1px 1px,rgba(0,0,0,.05) 1px,transparent 1.5px) 0 0/6px 6px,
+  var(--card);padding-bottom:4.6rem}
+@media(min-width:56rem){body{padding-bottom:0}}
+a{color:inherit}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1rem}
+.sample{background:var(--ink);color:var(--card);font-size:.78rem;text-align:center;padding:.45rem 1rem}
+.sample a{color:var(--card)}
+.hand{font-family:var(--hand);color:var(--pen);font-weight:500}
+
+header.top{border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;font-size:1.35rem;text-decoration:none;letter-spacing:.01em}
+.brand i{font-weight:500}
+.top-call{text-decoration:none;font-weight:700;border-bottom:2px solid var(--sage);padding-bottom:2px;white-space:nowrap}
+
+/* hero: the card itself */
+.hero{display:grid;gap:2rem;padding:2.4rem 0 2rem;align-items:center}
+@media(min-width:56rem){.hero{grid-template-columns:1fr 1fr;padding:3.6rem 0 3rem}}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.3rem,7vw,3.9rem);line-height:1.02;margin:0 0 1rem;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--sage-dk)}
+.hero p{color:var(--ink-soft);max-width:30rem;margin:0 0 1.3rem}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{font:700 .95rem/1 var(--body);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:.95rem 1.15rem;border-radius:2px;display:inline-block;border:2px solid var(--ink);cursor:pointer}
+.btn.k{background:var(--ink);color:var(--card)}
+.btn.o{background:transparent;color:var(--ink)}
+
+.apptcard{background:#FBF8F1;border:1px solid #D8CFBC;box-shadow:0 1px 0 #fff inset,6px 8px 0 rgba(28,27,25,.12);padding:1.4rem 1.4rem 1.2rem;transform:rotate(-1.6deg);max-width:27rem;margin:0 auto;width:100%;position:relative}
+.apptcard .stamp{display:flex;gap:.9rem;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:.8rem;margin-bottom:.6rem}
+.apptcard .stamp svg{flex:0 0 64px}
+.apptcard .stamp b{font-family:var(--display);font-size:1.35rem;line-height:1.05;display:block}
+.apptcard .stamp small{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.line{display:flex;align-items:baseline;gap:.6rem;border-bottom:1px solid var(--rule);min-height:2.4rem;padding-top:.5rem}
+.line span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);flex:0 0 5.2rem}
+.line .hand{font-size:1.45rem;line-height:1.1}
+.apptcard .foot{font-size:.74rem;color:var(--ink-soft);margin-top:.8rem;text-align:center;letter-spacing:.05em}
+
+/* tress divider */
+.tresses{display:flex;gap:6px;justify-content:center;margin:1rem 0 .4rem}
+.tress{width:16px;height:64px;border-radius:2px 2px 8px 8px;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px),var(--c)}
+.tress::before{content:"";display:block;height:8px;background:#BDB4A1;border-radius:2px}
+
+section h2{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,4.6vw,2.5rem);margin:0 0 .4rem;line-height:1.1}
+.lede{color:var(--ink-soft);margin:0 0 1.4rem;max-width:36rem}
+
+/* consult builder */
+.consult{padding:2.5rem 0;border-top:1px solid var(--rule)}
+.grid2{display:grid;gap:2rem}
+@media(min-width:56rem){.grid2{grid-template-columns:1.1fr .9fr;align-items:start}}
+fieldset{border:0;margin:0 0 1.3rem;padding:0}
+legend{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.6rem;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip label{display:inline-block;padding:.55rem .85rem;border:1.5px solid var(--ink);border-radius:999px;font-size:.92rem;cursor:pointer;background:#FBF8F1;user-select:none}
+.chip input:checked + label{background:var(--sage-dk);border-color:var(--sage-dk);color:#fff}
+.chip input:focus-visible + label{outline:3px solid var(--pen);outline-offset:2px}
+textarea,input[type=text]{width:100%;font:1rem/1.4 var(--body);padding:.7rem .8rem;border:1.5px solid var(--ink);border-radius:2px;background:#FBF8F1;color:var(--ink)}
+textarea{min-height:4.2rem;resize:vertical}
+.out .apptcard{transform:rotate(1.2deg)}
+.msg{font-family:var(--hand);color:var(--pen);font-size:1.4rem;line-height:1.25;margin:.6rem 0 0;white-space:pre-wrap;min-height:6rem}
+.sendrow{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;justify-content:center}
+.copied{font-size:.85rem;color:var(--sage-dk);text-align:center;min-height:1.3em;margin-top:.5rem}
+
+/* services */
+.services{padding:2.5rem 0;border-top:1px solid var(--rule)}
+.svc{list-style:none;margin:0;padding:0;columns:2 14rem;column-gap:2rem}
+.svc li{break-inside:avoid;display:flex;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px dashed var(--rule);font-size:1.05rem}
+.svc li i{flex:0 0 10px;height:28px;border-radius:2px 2px 5px 5px;background:var(--c)}
+.note{font-size:.88rem;color:var(--ink-soft);margin-top:1rem}
+
+/* reviews */
+.reviews{padding:2.5rem 0;border-top:1px solid var(--rule)}
+.score{display:flex;gap:2rem;flex-wrap:wrap;align-items:baseline;margin-bottom:1.4rem}
+.score b{font-family:var(--display);font-size:3.2rem;line-height:1}
+.score span{color:var(--ink-soft);font-size:.92rem}
+.quotes{display:grid;gap:1.2rem}
+@media(min-width:56rem){.quotes{grid-template-columns:repeat(3,1fr)}}
+blockquote{margin:0;padding:1.2rem 0 0;border-top:3px solid var(--ink)}
+blockquote p{font-family:var(--display);font-style:italic;font-size:1.12rem;line-height:1.45;margin:0 0 .8rem}
+blockquote footer{font-size:.84rem;color:var(--ink-soft);letter-spacing:.03em}
+blockquote:nth-child(2){border-color:var(--sage-dk)}
+blockquote:nth-child(3){border-color:var(--plum)}
+
+/* visit */
+.visit{padding:2.5rem 0 3rem;border-top:1px solid var(--rule)}
+dl{margin:0}
+dt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:1.1rem;font-weight:700}
+dd{margin:.2rem 0 0;font-size:1.05rem}
+
+footer.site{background:var(--ink);color:#CFC8B8;padding:1.6rem 0 2rem;font-size:.84rem}
+footer.site a{color:#fff}
+
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);z-index:10}
+.bar a{text-align:center;padding:1.05rem .5rem;font:700 .95rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--card)}
+.bar a:first-child{background:var(--sage-dk);color:#fff}
+@media(min-width:56rem){.bar{display:none}}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="sample">Sample website made for Shears n' Sage Studio by <a href="tel:+18259772662">Mainfront</a>. Not their official site.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Shears <i>n'</i> Sage Studio</a>
+    <a class="top-call" href="tel:+13065164222">306-516-4222</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Colour, cuts &amp; brows on <em>Betts Avenue.</em></h1>
+      <p>Shears n' Sage Studio is Kathy McTavish's salon in Yorkton. Balayage, colour correction, blowouts, brow lamination and lash lifts, rated 4.9 on Google. Appointments recommended, and your first consultation is free.</p>
+      <div class="btns">
+        <a class="btn k" href="#consult">Plan my free consult</a>
+        <a class="btn o" href="tel:+13065164222">Call Kathy</a>
+      </div>
+    </div>
+
+    <div class="apptcard" aria-label="Appointment card">
+      <div class="stamp">
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="none" stroke="#1C1B19" stroke-width="1.5"/>
+          <path d="M22 44 L42 20 M42 44 L22 20" stroke="#1C1B19" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="19" cy="47" r="4.5" fill="none" stroke="#1C1B19" stroke-width="2"/>
+          <circle cx="45" cy="47" r="4.5" fill="none" stroke="#1C1B19" stroke-width="2"/>
+          <path d="M28 14 q4 -6 8 0 q-4 4 -8 0z M30 12 l-3 -5 M34 12 l3 -5" fill="#7C8C6E" stroke="#55634A" stroke-width="1"/>
+        </svg>
+        <div><b>Shears n' Sage Studio</b><small>37 Betts Ave &middot; Yorkton SK</small></div>
+      </div>
+      <div class="line"><span>Your stylist</span><b class="hand">Kathy</b></div>
+      <div class="line"><span>For</span><b class="hand">Free consultation</b></div>
+      <div class="line"><span>Booking</span><b class="hand">Appointments recommended</b></div>
+      <div class="line"><span>Call</span><b class="hand">306-516-4222</b></div>
+      <div class="foot">4.9 &#9733; on Google &middot; 19 reviews</div>
+    </div>
+  </section>
+
+  <div class="tresses" aria-hidden="true">
+    <i class="tress" style="--c:#1E1A1A"></i><i class="tress" style="--c:#3B2420"></i><i class="tress" style="--c:#6B2438"></i><i class="tress" style="--c:#8A4B2F"></i><i class="tress" style="--c:#B98A5A"></i><i class="tress" style="--c:#DDC59A"></i><i class="tress" style="--c:#2F6F6C"></i>
+  </div>
+
+  <section class="consult" id="consult">
+    <div class="grid2">
+      <div>
+        <h2>Fill in your appointment card</h2>
+        <p class="lede">Tell Kathy what you're thinking. Tap what you want done and the card writes your free-consultation message for you, ready to text or copy.</p>
+        <fieldset>
+          <legend>What would you like?</legend>
+          <div class="chips" id="svcChips"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Your hair right now</legend>
+          <div class="chips" id="lenChips"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Anything Kathy should know?</legend>
+          <label class="sr" for="extra">Notes</label>
+          <textarea id="extra" placeholder="e.g. box dye last spring, want to go darker"></textarea>
+        </fieldset>
+        <fieldset>
+          <legend>Your name</legend>
+          <label class="sr" for="who">Your name</label>
+          <input type="text" id="who" placeholder="First name" autocomplete="given-name">
+        </fieldset>
+      </div>
+      <div class="out">
+        <div class="apptcard" aria-live="polite">
+          <div class="stamp" style="margin-bottom:.2rem">
+            <div><b>Consult request</b><small>for Kathy &middot; Shears n' Sage</small></div>
+          </div>
+          <p class="msg" id="msg"></p>
+        </div>
+        <div class="sendrow">
+          <a class="btn k" id="textBtn" href="sms:+13065164222">Text it to Kathy</a>
+          <button class="btn o" id="copyBtn" type="button">Copy</button>
+        </div>
+        <div class="copied" id="copied"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <h2>Services</h2>
+    <p class="lede">From the salon's Google listing and reviews. Prices vary by hair, so ask at your consult.</p>
+    <ul class="svc">
+      <li><i style="--c:#B98A5A"></i>Balayage</li>
+      <li><i style="--c:#6B2438"></i>Colour correction</li>
+      <li><i style="--c:#3B2420"></i>Blowouts</li>
+      <li><i style="--c:#1E1A1A"></i>Hairstyling</li>
+      <li><i style="--c:#8A4B2F"></i>Brow lamination</li>
+      <li><i style="--c:#55634A"></i>Eyebrow shaping &amp; beautification</li>
+      <li><i style="--c:#2F6F6C"></i>Lash lift</li>
+      <li><i style="--c:#DDC59A"></i>Body waxing</li>
+      <li><i style="--c:#7C8C6E"></i>Shampoo &amp; conditioning</li>
+    </ul>
+  </section>
+
+  <section class="reviews">
+    <h2>What clients say</h2>
+    <div class="score">
+      <div><b>4.9</b> <span>&#9733;&#9733;&#9733;&#9733;&#9733; &middot; 19 Google reviews</span></div>
+      <div><b>100%</b> <span>recommend on Facebook</span></div>
+    </div>
+    <div class="quotes">
+      <blockquote>
+        <p>&ldquo;It is very hard to find a hairstylist that knows how to face frame long hair properly...Kathy nailed it. Very nice lady, very knowledgeable and attentive to detail. Super easy to converse with. Permanent customer here.&rdquo;</p>
+        <footer>cara makort &middot; Google</footer>
+      </blockquote>
+      <blockquote>
+        <p>&ldquo;Kathy is absolutely amazing. After having gone through 2 disastrous salon experiences she talked me through a plan to start and then executed an excellent color correction&hellip;&rdquo;</p>
+        <footer>Cindy K &middot; Google</footer>
+      </blockquote>
+      <blockquote>
+        <p>&ldquo;After she did, she wasn&rsquo;t happy with the result. (I thought it was okay!) She went out of her way to message me, order new product and redo my color&hellip; all free of charge!&rdquo;</p>
+        <footer>Ange Gradwell &middot; Google</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="visit">
+    <div class="grid2">
+      <div>
+        <h2>Visit the studio</h2>
+        <dl>
+          <dt>Address</dt><dd>37 Betts Ave<br>Yorkton, SK</dd>
+          <dt>Phone</dt><dd><a href="tel:+13065164222">306-516-4222</a></dd>
+          <dt>Email</dt><dd><a href="mailto:kathymctavish@gmail.com">kathymctavish@gmail.com</a></dd>
+          <dt>Hours</dt><dd>Appointments recommended. <span class="hand" style="font-size:1.3rem">Call or text to book</span></dd>
+          <dt>Good to know</dt><dd>Wheelchair-accessible parking lot &middot; Washroom &middot; Credit and debit cards</dd>
+        </dl>
+        <p style="margin-top:1.4rem"><a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shears+n%27+Sage+Studio%2C+37+Betts+Ave%2C+Yorkton%2C+SK">Get directions</a></p>
+      </div>
+      <div class="apptcard" style="transform:rotate(1.4deg)">
+        <div class="line"><span>Next visit</span><b class="hand">Message for your free consultation</b></div>
+        <div class="line"><span>Where</span><b class="hand">37 Betts Ave, Yorkton</b></div>
+        <div class="line"><span>With</span><b class="hand">Kathy McTavish</b></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>This is a sample website made by Mainfront to show what a site for Shears n' Sage Studio could look like. It is not their official site. Rating, services, address and reviews are from Google and Facebook. Want it live? Call or text <a href="tel:+18259772662">(825) 977-2662</a> or visit <a href="https://mainfront.ca">mainfront.ca</a>.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Quick contact">
+  <a href="tel:+13065164222">Call</a>
+  <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shears+n%27+Sage+Studio%2C+37+Betts+Ave%2C+Yorkton%2C+SK">Directions</a>
+</nav>
+
+<script>
+(function(){
+  var SVC=['Balayage','Colour','Colour correction','Cut','Blowout','Brow lamination','Brow shaping','Lash lift','Waxing'];
+  var LEN=['Short','Shoulder length','Long','Coloured before','Natural'];
+  function chips(el,list,name){
+    el.innerHTML=list.map(function(s,i){var id=name+i;return '<span class="chip"><input type="checkbox" id="'+id+'" value="'+s+'"><label for="'+id+'">'+s+'</label></span>';}).join('');
+  }
+  var sc=document.getElementById('svcChips'),lc=document.getElementById('lenChips');
+  chips(sc,SVC,'s');chips(lc,LEN,'l');
+  var msg=document.getElementById('msg'),textBtn=document.getElementById('textBtn'),extra=document.getElementById('extra'),who=document.getElementById('who'),copied=document.getElementById('copied');
+  function picked(el){return [].slice.call(el.querySelectorAll('input:checked')).map(function(i){return i.value.toLowerCase();});}
+  function join(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
+  function build(){
+    var s=picked(sc),l=picked(lc),n=who.value.trim(),x=extra.value.trim();
+    var t='Hi Kathy'+(n?', it\u2019s '+n:'')+'. ';
+    t+=s.length?'I\u2019d like a free consultation for '+join(s)+'.':'I\u2019d like to book a free consultation.';
+    if(l.length)t+=' My hair is '+join(l)+'.';
+    if(x)t+=' '+x+(/[.!?]$/.test(x)?'':'.');
+    t+=' When do you have time?';
+    msg.textContent=t;
+    textBtn.href='sms:+13065164222?&body='+encodeURIComponent(t);
+    copied.textContent='';
+  }
+  [sc,lc].forEach(function(el){el.addEventListener('change',build);});
+  extra.addEventListener('input',build);who.addEventListener('input',build);
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var t=msg.textContent;
+    try{navigator.clipboard.writeText(t).then(function(){copied.textContent='Copied. Paste it into a text or Facebook message.';},function(){copied.textContent='Press and hold the card text to copy it.';});}
+    catch(e){copied.textContent='Press and hold the card text to copy it.';}
+  });
+  build();
+})();
+</script>
+<script src="/demos/track.js" defer></script>
+</body>
+</html>
