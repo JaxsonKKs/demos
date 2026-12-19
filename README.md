@@ -8,6 +8,7 @@ Every site is built around one real object from its trade (a barber's shop windo
 
 | Site | Trade | Type |
 |---|---|---|
+| [MaintainEV](https://jaxsonkks.github.io/demos/maintainev/) | Mobile Tesla repair, Edmonton & Calgary | Redesign sample |
 | [Wakanda Hair Salon & Beauty Supply](https://jaxsonkks.github.io/demos/wakanda-hair-salon/) | Hair salon & beauty supply, Calgary NE | Free sample for a real shop |
 | [The Cookshack BBQ](https://jaxsonkks.github.io/demos/cookshack-bbq/) | Southern barbecue, Nisku | Free sample for a real shop |
 | [Tailor Joseph](https://jaxsonkks.github.io/demos/tailor-joseph-lethbridge/) | Tailor, Lethbridge | Free sample for a real shop |
