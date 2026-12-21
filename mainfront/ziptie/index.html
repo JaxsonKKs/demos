@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZipTie Tire, Sales, Service | Lethbridge</title>
+<meta name="description" content="Tires and service in Lethbridge. 4414 1 Ave S. Call Nick at 587-220-0808.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0d0e">
+<link rel="preload" href="cond.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Concept: a brand-new tire. Paper size label stuck across the tread, paint stripes running round it. */
+@font-face{font-family:Cond;src:url(cond.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:Sans;src:url(sans.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{--ink:#0c0d0e;--paper:#fff;--floor:#dfe3e4;--blue:#1444c4;--yellow:#ffcc00;--grey:#4d5356}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--floor);color:var(--ink);font:400 1.125rem/1.5 Sans,Arial,sans-serif;padding-bottom:4rem}
+a{color:inherit}
+h1,h2,h3,p,dl,dd,figure,blockquote{margin:0}
+h1,h2,h3{font-family:Cond,"Arial Narrow",sans-serif;font-weight:900;line-height:.92;text-wrap:balance}
+h2{font-size:clamp(2.7rem,7vw,4.4rem)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+.sample{background:var(--paper);font-size:.9rem;text-align:center;padding:.45rem 1rem}
+
+.tread{position:relative;background:var(--ink) url(tread.svg) 50% 0/100% 9rem}
+.tread::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(var(--yellow),var(--yellow)) 27% 0/clamp(9px,1.5vw,20px) 100% no-repeat,
+ linear-gradient(var(--blue),var(--blue)) 34% 0/clamp(9px,1.5vw,20px) 100% no-repeat;opacity:.93}
+.hero{padding:clamp(4rem,11vw,7.5rem) 0}
+.label{position:relative;background:var(--paper);width:min(100% - 2rem,62rem);margin:auto;padding:clamp(1.3rem,3.6vw,2.8rem)}
+.name{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 2rem;border-bottom:5px solid var(--ink);padding-bottom:.6rem;font-weight:700}
+.name span:first-child{font:900 1.75rem/1 Cond,sans-serif}
+h1{font-size:clamp(4.1rem,14.5vw,10.6rem);line-height:.82;letter-spacing:-.012em;margin:clamp(1.3rem,3vw,2.2rem) 0 clamp(1.1rem,2.4vw,1.8rem)}
+.under{display:grid;gap:1.4rem}
+.under p{max-width:32rem;font-size:1.25rem;line-height:1.4}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.4rem;padding:.4rem 1.4rem;background:var(--yellow);color:var(--ink);font-weight:800;font-size:1.2rem;text-decoration:none}
+.btn.line{background:none;box-shadow:inset 0 0 0 3px var(--ink)}
+.btn:hover{background:var(--ink);color:#fff}
+@media(min-width:52rem){.under{grid-template-columns:1fr auto;align-items:end}}
+
+.size{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.size .intro{max-width:35rem;margin-top:.9rem}
+.tool{display:grid;gap:2rem;margin-top:2rem}
+.fields{display:grid;gap:1.1rem;align-content:start}
+label{font-weight:700;display:block;margin-bottom:.3rem}
+label i{display:inline-block;width:.85em;height:.85em;margin-right:.45rem;vertical-align:-.05em}
+input{width:100%;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:900 3rem/1 Cond,sans-serif;padding:.4rem .7rem;text-transform:uppercase}
+.bad{color:#a30f00;font-weight:600;min-height:0}
+.draw{min-width:0}
+.draw svg{display:block;width:100%;height:auto;overflow:visible}
+.draw text{font-family:Cond,sans-serif;font-weight:800}
+.says{border-top:5px solid var(--ink);margin-top:2rem;padding-top:1.2rem;display:grid;gap:1.3rem 3rem}
+.says h3{font-size:clamp(2rem,4.4vw,2.9rem);line-height:.98}
+.says p{max-width:36rem}
+.says p+p{margin-top:.6rem}
+@media(min-width:52rem){.tool{grid-template-columns:20rem 1fr;gap:4rem}.says{grid-template-columns:20rem 1fr;gap:4rem}}
+
+.jobs{background:var(--paper);padding:clamp(3.5rem,8vw,6.5rem) 0}
+.job{display:grid;gap:.6rem 4rem;padding:1.7rem 0;border-bottom:2px solid var(--ink)}
+.job:first-of-type{border-top:5px solid var(--ink);margin-top:2rem}
+.job h3{font-size:clamp(2rem,4vw,2.6rem)}
+.job blockquote{font-size:1.25rem;line-height:1.42;max-width:35rem}
+.job figcaption{margin-top:.35rem;color:var(--grey)}
+.rate{margin-top:1.5rem}
+@media(min-width:52rem){.job{grid-template-columns:20rem 1fr}}
+
+.find{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.find .label{display:grid;gap:1.8rem 4rem}
+dl{display:grid;gap:1rem}
+dt{color:var(--grey)}
+dd{font-weight:700;font-size:1.25rem;line-height:1.35;overflow-wrap:anywhere}
+@media(min-width:52rem){.find .label{grid-template-columns:1fr 1fr}}
+footer{background:var(--paper);padding:1.6rem 0;font-size:.95rem}
+footer p{max-width:46rem}
+.bar{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;z-index:5}
+.bar a{min-height:4rem;display:grid;place-items:center;font-weight:800;font-size:1.2rem;text-decoration:none;background:var(--ink);color:#fff}
+.bar a:first-child{background:var(--yellow);color:var(--ink)}
+.bar a:focus-visible{outline-offset:-6px}
+@media(min-width:52rem){.bar{display:none}body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sample">Sample site made for ZipTie Tire by <a href="https://mainfront.ca">Mainfront</a>. Not their official site.</div>
+<main>
+<section class="tread hero">
+  <div class="label">
+    <div class="name"><span>ZipTie Tire, Sales, Service</span><span>4414 1 Ave S, Lethbridge</span></div>
+    <h1>Need tires? Ask for Nick.</h1>
+    <div class="under">
+      <p>He’ll talk you through what fits your car. All 7 people who reviewed the shop on Google gave it five stars.</p>
+      <div class="btns"><a class="btn" href="tel:+15872200808">Call 587-220-0808</a><a class="btn line" href="#size">Compare tire sizes</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="size" id="size">
+  <div class="wrap">
+    <h2>Going up a size?</h2>
+    <p class="intro">Copy the size off the side of your tire, then type the one you’re thinking about. Both are drawn to the same scale.</p>
+    <div class="tool">
+      <div class="fields">
+        <div><label for="a"><i style="background:var(--ink)"></i>On the car now</label><input id="a" value="225/65R17" autocomplete="off" spellcheck="false" maxlength="22" aria-describedby="bad"></div>
+        <div><label for="b"><i style="background:var(--blue)"></i>Thinking about</label><input id="b" value="235/65R17" autocomplete="off" spellcheck="false" maxlength="22" aria-describedby="bad"></div>
+        <p class="bad" id="bad" role="status"></p>
+      </div>
+      <div class="draw" id="draw"></div>
+    </div>
+    <div class="says" id="says">
+      <h3 id="head" aria-live="polite"></h3>
+      <div><p id="t1"></p><p id="t2"></p>
+      <div class="btns" style="margin-top:1.3rem"><a class="btn" id="mail" href="mailto:ziptietiressales@hotmail.com">Email Nick this size</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs">
+  <div class="wrap">
+    <h2>What people brought to Nick</h2>
+    <figure class="job"><h3>Different tires for a Jeep Compass</h3><div><blockquote>“Nick was very knowledgeable and answered my many questions”</blockquote><figcaption>Shane Lee, Google review</figcaption></div></figure>
+    <figure class="job"><h3>Tires, oil and a sticking car door</h3><div><blockquote>“He got my tires and oil done very quickly”</blockquote><figcaption>Taylor Deboer, Google review</figcaption></div></figure>
+    <figure class="job"><h3>Skyline parts, a stereo and speakers</h3><div><blockquote>“He was super helpful throughout the whole process”</blockquote><figcaption>Taylor, Google review</figcaption></div></figure>
+    <p class="rate"><a target="_blank" rel="noopener" href="https://www.google.com/maps/place/?q=place_id:ChIJ-UceQVKHblMRT8hDawnS40E">Read all 7 reviews on Google</a></p>
+  </div>
+</section>
+
+<section class="tread find">
+  <div class="label">
+    <div><h2>Call first, then come by</h2><p style="margin:1rem 0 1.4rem;max-width:26rem">Hours aren’t posted, so check that Nick is in before you drive over.</p>
+    <div class="btns"><a class="btn" href="tel:+15872200808">Call 587-220-0808</a><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=ZipTie+Tire&amp;destination_place_id=ChIJ-UceQVKHblMRT8hDawnS40E">Get directions</a></div></div>
+    <dl><div><dt>Address</dt><dd>4414 1 Ave S<br>Lethbridge, AB T1J 4B3</dd></div><div><dt>Email</dt><dd><a href="mailto:ziptietiressales@hotmail.com">ziptietiressales@hotmail.com</a></dd></div><div><dt>Parking</dt><dd>Wheelchair accessible</dd></div></dl>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><p>This is a sample made by Mainfront to show what a site for ZipTie Tire could look like. Address, rating and reviews come from Google Maps. Want it live? Call or text <a href="tel:+18259772662">(825) 977-2662</a> or visit <a href="https://mainfront.ca">mainfront.ca</a>.</p></div></footer>
+<nav class="bar" aria-label="Quick contact"><a href="tel:+15872200808">Call Nick</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=ZipTie+Tire&amp;destination_place_id=ChIJ-UceQVKHblMRT8hDawnS40E">Directions</a></nav>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},a=$('a'),b=$('b');
+  function parse(s){
+    var m=s.toUpperCase().replace(/\s+/g,'').match(/^(?:P|LT|ST)?(\d{3})\/(\d{2})(?:Z?R|D|B)?(\d{2})(?!\d)/)||
+          s.toUpperCase().trim().match(/^(?:P|LT|ST)?\s*(\d{3})[\/\s]+(\d{2})[\s\/]*(?:Z?R|D|B)?\s*(\d{2})(?!\d)/);
+    if(!m)return null;
+    var w=+m[1],r=+m[2],d=+m[3];
+    if(w<125||w>405||r<20||r>95||d<12||d>26)return null;
+    return {w:w,r:r,d:d,dia:2*w*r/100+d*25.4,name:w+'/'+r+'R'+d};
+  }
+  function tire(t,cx,col,base){
+    var R=t.dia/2,cy=base-R,rim=t.d*25.4/2,s='',i,an;
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-7)+'" fill="'+col+'" stroke="'+col+'" stroke-width="14" stroke-dasharray="26 7"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-13)+'" fill="'+col+'"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rim+'" fill="#fff"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(rim-14)+'" fill="#aeb6b9"/>';
+    for(i=0;i<5;i++)s+='<rect x="'+(cx-25)+'" y="'+(cy-rim+12)+'" width="50" height="'+(rim-20)+'" fill="#fff" transform="rotate('+i*72+' '+cx+' '+cy+')"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="52" fill="#fff"/>';
+    for(i=0;i<5;i++){an=(i*72-90)*Math.PI/180;s+='<circle cx="'+(cx+33*Math.cos(an))+'" cy="'+(cy+33*Math.sin(an))+'" r="7" fill="'+col+'"/>';}
+    return s;
+  }
+  function inch(mm){return (mm/25.4).toFixed(1)}
+  function run(){
+    var A=parse(a.value),B=parse(b.value),bad=$('bad');
+    a.setAttribute('aria-invalid',!A);b.setAttribute('aria-invalid',!B);
+    if(!A||!B){bad.textContent='Type '+(!A&&!B?'both sizes':!A?'the size on the car now':"the size you're thinking about")+' like this: 225/65R17';$('says').hidden=true;$('says').style.display='none';$('draw').style.opacity=.2;return;}
+    bad.textContent='';$('says').hidden=false;$('says').style.display='';$('draw').style.opacity=1;
+    var top=70,H=Math.max(A.dia,B.dia),base=top+H,gap=60,W=A.dia+B.dia+gap+260,ax=A.dia/2,bx=A.dia+gap+B.dia/2,yA=base-A.dia,yB=base-B.dia,end=A.dia+gap+B.dia;
+    var s='<svg viewBox="0 0 '+W+' '+(base+30)+'" role="img" aria-label="'+A.name+' is '+inch(A.dia)+' inches tall. '+B.name+' is '+inch(B.dia)+' inches tall.">';
+    s+=tire(A,ax,'#0c0d0e',base)+tire(B,bx,'#1444c4',base);
+    s+='<rect x="0" y="'+base+'" width="'+W+'" height="9" fill="#0c0d0e"/>';
+    var close=Math.abs(yA-yB)<100,la=yA,lb=yB;
+    if(close){if(yB<=yA){lb=Math.min(yB,yA)-4;la=lb+104}else{la=yA-4;lb=la+104}}
+    s+='<path d="M'+ax+' '+yA+'H'+(end+40)+'" stroke="#0c0d0e" stroke-width="4" stroke-dasharray="12 10"/><path d="M'+bx+' '+yB+'H'+(end+40)+'" stroke="#1444c4" stroke-width="4"/>';
+    s+='<text x="'+(end+54)+'" y="'+(la+30)+'" font-size="92" fill="#0c0d0e">'+inch(A.dia)+'″</text><text x="'+(end+54)+'" y="'+(lb+30)+'" font-size="92" fill="#1444c4">'+inch(B.dia)+'″</text></svg>';
+    $('draw').innerHTML=s;
+    var diff=B.dia-A.dia,p=diff/A.dia*100,mm=Math.abs(Math.round(diff)),real=100*B.dia/A.dia;
+    $('head').textContent=mm===0?'Same height':(inch(Math.abs(diff))==='0.0'?mm+' mm':inch(Math.abs(diff))+' inches')+(diff>0?' taller':' shorter');
+    $('t1').textContent=Math.abs(real-100)<.05?'Your speedometer would read the same as it does now.':'When your speedometer says 100, you’d really be doing about '+real.toFixed(1)+' km/h, if it’s accurate today.';
+    var x=[];
+    if(A.d!==B.d)x.push('A '+B.name+' needs '+B.d+'-inch wheels. Yours are '+A.d+'.');
+    if(B.w!==A.w)x.push('It’s '+Math.abs(B.w-A.w)+' mm '+(B.w>A.w?'wider':'narrower')+'.');
+    x.push(Math.abs(p)>3?'That’s more than 3% different in height, past the usual rule of thumb. Talk to Nick before you buy.':'Height is only part of it. Nick can check the clearance and load rating for your car.');
+    $('t2').textContent=x.join(' ');
+    $('mail').href='mailto:ziptietiressales@hotmail.com?subject='+encodeURIComponent('Tire question: '+B.name)+'&body='+encodeURIComponent('Hi Nick,\n\nI have '+A.name+' on my car now and I’m thinking about '+B.name+'. Would that fit, and what would a set cost?\n\nMy vehicle is: ');
+  }
+  a.addEventListener('input',run);b.addEventListener('input',run);run();
+})();
+</script>
+<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
+</body>
+</html>
