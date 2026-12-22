@@ -113,8 +113,8 @@ footer img{width:15rem;height:auto;display:block}
 
 @media(min-width:1400px){.top::before{left:51%}.top::after{left:calc(51% - 2rem)}}
 @media(max-width:860px){
- .top::before{inset:auto 0 0 0;height:84vw;clip-path:polygon(34% 0,100% 0,100% 100%,0 100%)}
- .top::after{inset:auto 0 0 0;height:84vw;clip-path:polygon(calc(34% - 14px) 0,calc(34% - 8px) 0,-8px 100%,-14px 100%)}
+ .top::before{inset:auto 0 0 0;height:min(84vw,26rem);clip-path:polygon(34% 0,100% 0,100% 100%,0 100%)}
+ .top::after{inset:auto 0 0 0;height:min(84vw,26rem);clip-path:polygon(calc(34% - 14px) 0,calc(34% - 8px) 0,-8px 100%,-14px 100%)}
  .top .wrap,.said .wrap,.tread .wrap,.come .wrap{grid-template-columns:1fr}
  .copy{padding:1.3rem 0 .6rem}
  .logo{width:min(100%,21rem)}
