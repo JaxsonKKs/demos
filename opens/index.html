@@ -108,10 +108,14 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .cb{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--red);color:#fff;text-decoration:none;flex:none}
 .cb.o{background:none;border:1px solid var(--line);color:var(--ink)}
 .cb.x0{background:none;border:1px dashed var(--line);color:var(--dim)}
+.odd{border:1px solid #4a1518;background:var(--hot);border-radius:16px;padding:14px 16px;margin:-16px 0 30px;font-size:15px}
+.odd p{margin:0}.odd p+p{margin-top:10px}.odd b{overflow-wrap:anywhere}.odd small{display:block;color:var(--mute);font-size:14px}
+.me{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;margin-bottom:12px}
 .none{color:var(--mute);border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center}
 </style>
 <div class="sh"><h2 class="x">Call next</h2><span>opened in the last 7 days</span></div>
 <section class="board" id="board"></section>
+<section class="odd" id="odd" hidden></section>
 
 <style>
 .bar{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 10px;padding:0 18px 4px;scrollbar-width:none}
@@ -137,7 +141,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 <style>
 footer{margin-top:34px;color:var(--mute);font-size:13px;line-height:1.6}
 </style>
-<footer>Your own visits don't count: opening this page marks this device as yours. Opens = page loads; devices = different phones or computers. Refreshes every minute.</footer>
+<footer><a class="me" href="https://mainfront.ca/me">This is me: don't count this browser</a>Tap it once in every browser you use, including the ones inside Messages, Gmail and Claude. Each one keeps its own memory, and Safari can forget after a week or so. Opens = page loads; devices = different browsers. Refreshes every minute.</footer>
 </div>
 
 <script src="../track.js"></script>
@@ -159,7 +163,15 @@ const KEY=location.hash.slice(1);
 const SAMPLE=/[?&]sample=1/.test(location.search);
 const EP=window.MF_ENDPOINT||"";
 /* Team devices seen before Dec 16 (their views are not owners). New team devices are skipped by track.js. */
-const TEAM=new Set(["e9mw6ufe"]);
+const TEAM=new Set(["e9mw6ufe",
+  /* Jaxson's own browsers, cleared Dec 22: Barber C.A.R.E., MaintainEV, ZipTie x2, short-link tests, tracker test */
+  "2n2q1qq1","bthnqxuk","glrz5x3d","oaa4zdk4","fymcvjin","trackertest"]);
+/* Short links that belong to a demo already in the list */
+const ALIAS={"ziptie":"ziptie-tire-lethbridge"};
+const SHORT=new Set();
+const urlOf=s=>SHORT.has(s)?"https://mainfront.ca/"+encodeURIComponent(s):"../"+encodeURIComponent(s)+"/";
+const isBroken=s=>s.startsWith("broken--");
+let odd=[];
 let filter="all",events=[],q="",state="loading";
 
 function sampleEvents(){
@@ -192,7 +204,7 @@ function render(){
   else if(hot24.length){
     const d=hot24[0],b=by[d[0]],mins=(now-b.last)/6e4;
     h.className="hero hot";
-    h.innerHTML=`<div class="in">${DOOR}<span class="kick" style="position:relative"><span class="pulse on"></span>${mins<60?"Opened in the last hour":"Opened today"}</span><h1 class="x">${esc(d[1])}</h1><p class="what">Opened their demo <b>${ago(b.last)}</b> on a ${esc(b.lastDev||"device")}. ${b.n>1?`That's <b>${b.n} opens</b>${b.dev.size>1?` from <b>${b.dev.size} devices</b> — someone's showing it around`:""}.`:"First open."} Call while it's fresh.</p>${d[3]?`<a class="big" href="tel:+1${d[3]}">${PHONE}Call ${fmtPh(d[3])}</a>`:`<div class="none">No number on this demo.</div>`}<div class="sub2"><a href="../${esc(d[0])}/" target="_blank" rel="noopener">See their demo</a>${hot24.length>1?`<a href="#board">+${hot24.length-1} more today</a>`:""}</div></div>`;
+    h.innerHTML=`<div class="in">${DOOR}<span class="kick" style="position:relative"><span class="pulse on"></span>${mins<60?"Opened in the last hour":"Opened today"}</span><h1 class="x">${esc(d[1])}</h1><p class="what">Opened their demo <b>${ago(b.last)}</b> on a ${esc(b.lastDev||"device")}. ${b.n>1?`That's <b>${b.n} opens</b>${b.dev.size>1?` from <b>${b.dev.size} devices</b> — someone's showing it around`:""}.`:"First open."} Call while it's fresh.</p>${d[3]?`<a class="big" href="tel:+1${d[3]}">${PHONE}Call ${fmtPh(d[3])}</a>`:`<div class="none">No number on this demo.</div>`}<div class="sub2"><a href="${urlOf(d[0])}" target="_blank" rel="noopener">See their demo</a>${hot24.length>1?`<a href="#board">+${hot24.length-1} more today</a>`:""}</div></div>`;
   }else{
     h.className="hero calm";
     const last=recent[0];
@@ -212,6 +224,12 @@ function render(){
   const cb=(p,c="")=>p?`<a class="cb ${c}" href="tel:+1${p}" aria-label="Call ${fmtPh(p)}">${PHONE}</a>`:`<span class="cb x0" title="No number">–</span>`;
   $("board").innerHTML=recent.length?recent.map(d=>{const b=by[d[0]];return `<div class="lead"><span class="heat ${heat(b.last)}"></span><div><b>${esc(d[1])}</b><small><em>${ago(b.last)}</em> · ${b.n} open${b.n>1?"s":""} · ${b.dev.size} device${b.dev.size>1?"s":""}${d[3]?` · ${fmtPh(d[3])}`:""}</small></div>${cb(d[3])}</div>`}).join(""):`<div class="none">${ok?"No demo opened in the last 7 days.":"Waiting for data."}</div>`;
 
+  // dead links, and short-link opens logged before Dec 22 without a business name
+  const og={};for(const e of odd){const g=og[e.s]||(og[e.s]={n:0,dev:new Set(),last:0});g.n++;g.dev.add(e.v);g.last=Math.max(g.last,e.t)}
+  const meta=g=>`${ago(g.last)} · ${g.n} open${g.n>1?"s":""} · ${g.dev.size} device${g.dev.size>1?"s":""}`;
+  const oh=Object.entries(og).filter(([,g])=>now-g.last<7*DAY).sort((a,b)=>b[1].last-a[1].last).map(([s,g])=>isBroken(s)?`<p><b>Broken link: /${esc(s.slice(8).replace(/--/g,"/"))}</b><small>${meta(g)}. Someone hit a dead address. Fix it or resend the right link.</small></p>`:`<p><b>Short link, business not recorded</b><small>${meta(g)}. A mainfront.ca demo link, opened before the tracker could tell them apart.</small></p>`).join("");
+  $("odd").innerHTML=oh;$("odd").hidden=!oh;
+
   // list
   const counts={all:all.filter(d=>d[2]!=="concept").length,opened:real.filter(d=>by[d[0]]).length,never:real.filter(d=>!by[d[0]]).length,concept:all.filter(d=>d[2]==="concept").length};
   const labels={all:"All",opened:"Opened",never:"Never opened",concept:"Concepts"};
@@ -223,13 +241,15 @@ function render(){
   rows.sort((a,b)=>((by[b[0]]||{}).last||0)-((by[a[0]]||{}).last||0)||a[1].localeCompare(b[1]));
   $("allCount").textContent=rows.length+" shown";
   $("list").innerHTML=rows.map(d=>{const b=by[d[0]];let dots="";if(b){const set=new Set(b.ts.map(t=>Math.floor((startOfDay(t)-t0)/DAY)));dots=`<span class="dots">${Array.from({length:14},(_,i)=>`<i class="${set.has(i)?"on":""}"></i>`).join("")}</span>`}
-    return `<div class="row"><div><a class="nm" href="../${esc(d[0])}/" target="_blank" rel="noopener">${esc(d[1])}</a><small>${b?`${ago(b.last)} · ${b.dev.size} device${b.dev.size>1?"s":""}`:d[2]==="concept"?"concept":"not opened yet"}</small>${dots}</div><span class="cnt ${b?"":"z"}">${b?b.n:0}</span>${d[2]==="real"?cb(d[3],"o"):"<span></span>"}</div>`}).join("")||`<div class="none">No demos match.</div>`;
+    return `<div class="row"><div><a class="nm" href="${urlOf(d[0])}" target="_blank" rel="noopener">${esc(d[1])}</a><small>${b?`${ago(b.last)} · ${b.dev.size} device${b.dev.size>1?"s":""}`:d[2]==="concept"?"concept":"not opened yet"}</small>${dots}</div><span class="cnt ${b?"":"z"}">${b?b.n:0}</span>${d[2]==="real"?cb(d[3],"o"):"<span></span>"}</div>`}).join("")||`<div class="none">No demos match.</div>`;
 }
 
 const looked={};
 async function lookup(slug){
   if(looked[slug])return;looked[slug]=1;
-  try{const h=await (await fetch("../"+encodeURIComponent(slug)+"/")).text();
+  try{let r=await fetch("../"+encodeURIComponent(slug)+"/");
+    if(!r.ok){r=await fetch("../mainfront/"+encodeURIComponent(slug)+"/");if(!r.ok)return;SHORT.add(slug)}
+    const h=await r.text();
     const t=(h.match(/<title>([^<]*)/)||[])[1];const name=t?new DOMParser().parseFromString(t,"text/html").documentElement.textContent.split(/ [·|] | \(concept/)[0]:pretty(slug);
     const nums=(h.match(/\+?1?[ (]*\d{3}[) .-]*\d{3}[ .-]?\d{4}/g)||[]).map(n=>n.replace(/\D/g,"").slice(-10)).filter(n=>n.length===10&&n!=="8259772662"&&n.slice(3,6)!=="555");
     const cnt={};for(const n of nums)cnt[n]=(cnt[n]||0)+1;const ph=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||"";
@@ -248,7 +268,9 @@ async function load(){
     try{
       const r=await fetch(EP+"?k="+encodeURIComponent(KEY));const j=await r.json();
       if(j.error)throw new Error(j.error);
-      events=(j.events||[]).filter(e=>e&&e.s&&e.t&&!TEAM.has(e.v));state="live";
+      const clean=(j.events||[]).filter(e=>e&&e.s&&e.t&&!TEAM.has(e.v)).map(e=>({...e,s:ALIAS[e.s]||e.s}));
+      odd=clean.filter(e=>e.s==="home"||isBroken(e.s));
+      events=clean.filter(e=>e.s!=="home"&&!isBroken(e.s));state="live";
       const known=new Set(DEMOS.map(d=>d[0]));for(const sl of new Set(events.map(e=>e.s)))if(!known.has(sl)&&/^[a-z0-9-]+$/.test(sl))lookup(sl);
       setStatus(true,"Live · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));
     }catch(e){state=events.length?"live":"error";setStatus(false,"Offline")}

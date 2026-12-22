@@ -1,14 +1,19 @@
 /* Mainfront demo-open tracker. Logs one row per REAL view to Jaxson's Google Sheet.
    A view only counts once a person has had the page on screen for 5+ seconds AND touched,
    scrolled or clicked it (or kept it on screen 20+ seconds). Link scanners and previews never do that.
-   Skips: team devices (any device that opened /opens/, /caller-pack/ or a demo link with ?me=1), bots. */
+   Skips: team devices (any device that opened /opens/, /caller-pack/, mainfront.ca/me or a demo link with ?me=1), bots. */
 (function () {
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbzOJwObKAJwxlEugSgV529NqdpAemB-sy6CfIapE_ilLRu_Sr-3ZyQxSPdxPmwU4xtp/exec";
   window.MF_ENDPOINT = ENDPOINT;
   try {
-    var path = location.pathname.replace(/^\/demos\/?/, "");
-    var slug = path.split("/")[0] || "home";
-    if (slug === "opens" || slug === "caller-pack") { localStorage.setItem("mf_me", "1"); return; }
+    /* Works for both homes: jaxsonkks.github.io/demos/<slug>/ and the short links mainfront.ca/<slug> */
+    var parts = location.pathname.toLowerCase().replace(/^\/demos(?=\/|$)/, "").split("/").filter(Boolean);
+    if (parts[0] === "mainfront" && parts[1]) parts.shift();
+    var slug = parts[0] || "home";
+    /* 404 pages set MF_BROKEN; the dead address is logged as broken--part--part */
+    var broken = !!window.MF_BROKEN;
+    if (broken) slug = ("broken--" + parts.join("--").replace(/[^a-z0-9-]+/g, "-")).slice(0, 60);
+    if (slug === "opens" || slug === "caller-pack" || slug === "me") { localStorage.setItem("mf_me", "1"); return; }
     if (!ENDPOINT) return;
     if (navigator.webdriver || /bot|crawl|spider|preview|scan|headless|lighthouse|facebookexternalhit|whatsapp|slack|discord|telegram|skype|outlook|proofpoint|mimecast|barracuda/i.test(navigator.userAgent)) return;
     if (/[?&]me=1/.test(location.search)) {
@@ -21,7 +26,7 @@
     function tick() {
       if (!document.hidden && last) { shown += Date.now() - last; last = Date.now(); }
       if (sent) return;
-      if ((touched && shown >= 5000) || shown >= 20000) send();
+      if ((broken && shown >= 1000) || (touched && shown >= 5000) || shown >= 20000) send();
     }
     function send() {
       sent = true;
