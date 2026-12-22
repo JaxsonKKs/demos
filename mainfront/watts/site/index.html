@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watts Tire Repair & Service | Chilliwack</title>
+<meta name="description" content="24-hour mobile tire repair across the Lower Mainland and Fraser Valley. Call 778-808-9367.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd02e">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Concept: the back end of a trailer. Steel bumper, reflective tape, and the phone number on a rubber mud flap. */
+@font-face{font-family:Road;src:url(../overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--yel:#ffd02e;--blue:#123f9c;--rub:#191a1c;--red:#c8202b;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--white);color:var(--rub);font:400 1.125rem/1.5 Road,"Arial",sans-serif;padding-bottom:4.2rem}
+h1,h2,h3,p,figure,blockquote,dl,dd,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3{line-height:1;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2.3rem,6vw,4rem);color:var(--blue)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(100% - 2.4rem,66rem);margin-inline:auto}
+.sample{background:var(--blue);color:#fff;font-size:.85rem;line-height:1.3;text-align:center;padding:.45rem 1rem}
+.hero{background:var(--yel);overflow:hidden}
+.name{display:flex;align-items:center;gap:.6rem;padding-top:1rem;font-weight:800;color:var(--blue);line-height:1.1}
+.name svg{width:2rem;flex:none}
+h1{font-size:clamp(3.1rem,11.5vw,8rem);line-height:.9;color:var(--blue);margin:1.3rem 0 .8rem}
+.hero .wrap>p{max-width:33rem;font-size:1.12rem;line-height:1.4;padding-bottom:1.4rem}
+.steel{height:3.1rem;background:linear-gradient(#5d6266,#34383b);display:flex;align-items:center}
+.tape{height:1.15rem;width:100%;background:repeating-linear-gradient(90deg,var(--red) 0 5.5rem,#f3f3f1 5.5rem 9rem)}
+.flaps{display:grid;gap:1.2rem;background:linear-gradient(#d9a90f,#f1bd1c 60%);padding-bottom:2.2rem}
+.flaps .wrap{display:grid;gap:1.4rem}
+.flap{display:block;background:linear-gradient(90deg,#26282b,#17181a 30%,#17181a 75%,#101112);color:var(--yel);text-decoration:none;text-align:center;border-radius:0 0 .7rem .7rem;padding:0 1rem 1.5rem;box-shadow:.5rem .5rem 0 #a37c00;transform-origin:50% 0}
+.flap i{display:flex;justify-content:space-around;background:linear-gradient(#b9bec1,#878d91);height:1.35rem;margin:0 -1rem 1.1rem;align-items:center}
+.flap i::before,.flap i::after{content:"";width:.7rem;height:.7rem;border-radius:50%;background:#3c4043}
+.flap b{display:block;font-weight:900;font-size:clamp(2.55rem,12.2vw,5.4rem);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.flap span{display:block;color:#fff;font-weight:700;margin-top:.4rem;line-height:1.3}
+.flap.two{display:none}
+@media(min-width:56rem){.flaps .wrap{grid-template-columns:1.7fr 1fr;gap:3rem}.flap.two{display:block}.flap.two b{font-size:4rem}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.flap{transition:transform .35s}.flap:hover{transform:perspective(60rem) rotateX(-14deg)}}
+section{padding:clamp(3rem,7vw,6rem) 0}
+.hero,.flaps{padding-top:0}.hero{padding-bottom:0}
+.lead{max-width:36rem;margin-top:.8rem}
+.pick{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}
+.pick button{min-height:2.9rem;padding:.35rem .95rem;background:#fff;border:2px solid var(--rub);border-radius:.3rem;font-weight:700;line-height:1.15}
+.pick button[aria-pressed=true]{background:var(--rub);color:var(--yel)}
+.rig{margin-top:1rem;background:linear-gradient(#d5e4f5 0 86%,#50555a 86%)}
+.rig svg{display:block;width:100%;max-width:58rem;margin:auto;height:auto}
+.w{cursor:pointer}
+.w.on .t{fill:var(--red)}
+.tell{background:var(--rub);color:#fff;padding:1.4rem 1.2rem;margin-top:1.4rem;display:grid;gap:1rem}
+.tell p{font-size:1.35rem;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.tell small{font-size:1rem;color:#d3d6d8}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:.3rem 1.2rem;border:0;border-radius:.3rem;background:var(--yel);color:var(--rub);font-weight:800;text-decoration:none}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.said{background:var(--blue);color:#fff}
+.said h2{color:var(--yel)}
+.said figure{display:grid;gap:.5rem 3rem;padding:1.6rem 0;border-top:2px solid #5478c0}
+.said figure:first-of-type{margin-top:1.8rem}
+.said h3{font-size:1.75rem}
+.said blockquote{font-size:1.3rem;line-height:1.4}
+.said figcaption{margin-top:.3rem;color:#d5e0f6}
+.end dl{display:grid;gap:1.2rem;margin-top:1.6rem}
+.end dt{font-weight:700;color:var(--blue)}
+.end dd{font-size:1.2rem;overflow-wrap:anywhere}
+@media(min-width:56rem){.said figure{grid-template-columns:19rem 1fr}.end dl{grid-template-columns:repeat(3,1fr)}.tell{grid-template-columns:1fr auto;padding:2rem;align-items:center}}
+footer{background:#ececea;font-size:.95rem;padding:1.4rem 0}
+.bar{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:2fr 1fr;z-index:5}
+.bar a{min-height:3.9rem;display:grid;place-items:center;font-weight:800;font-size:1.15rem;text-decoration:none;background:var(--rub);color:var(--yel)}
+.bar a+a{background:var(--blue);color:#fff}
+@media(min-width:56rem){.bar{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="sample">Sample site by <a href="https://mainfront.ca">Mainfront</a>. Not Watts’ official site.</div>
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div class="name"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 2 7 23h10l-4 15 20-22H22z" fill="#123f9c"/></svg>Watts Tire Repair &amp; Service</div>
+    <h1>Got a flat? Cal drives to you.</h1>
+    <p>Mobile tire repair, 24 hours a day, across the Lower Mainland and Fraser Valley.</p>
+  </div>
+  <div class="steel"><div class="tape"></div></div>
+  <div class="flaps"><div class="wrap">
+    <a class="flap" href="tel:+17788089367"><i></i><b>778-808-9367</b><span>Tap to call, day or night</span></a>
+    <a class="flap two" href="https://www.google.com/maps/place/?q=place_id:ChIJ35Ab0o81hFQRpm7iYMjAxsw" target="_blank" rel="noopener"><i></i><b>5.0</b><span>from 27 Google reviews</span></a>
+  </div></div>
+</div>
+
+<section id="flat">
+  <div class="wrap">
+    <h2>Tap the bad tire</h2>
+    <p class="lead">Once you’re parked somewhere safe, tap the one that’s flat. This writes down what Cal needs to know, so you can read it to him.</p>
+    <div class="pick" id="rigs" role="group" aria-label="What are you driving?"></div>
+    <div class="pick" id="sides" role="group" aria-label="Which side?"><button type="button" data-s="d" aria-pressed="true">Driver’s side</button><button type="button" data-s="p" aria-pressed="false">Passenger side</button></div>
+    <div class="rig" id="rig"></div>
+    <div class="pick" id="tires" role="group" aria-label="Which tire?"></div>
+    <div class="tell">
+      <div><p id="say" aria-live="polite"></p><small id="loc" role="status"></small></div>
+      <div class="btns"><button type="button" class="btn line" id="find">Add my location</button><a class="btn" href="tel:+17788089367">Call Cal</a><a class="btn line" id="mail" href="mailto:wattstire@gmail.com">Email it</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="said">
+  <div class="wrap">
+    <h2>Who he’s got rolling again</h2>
+    <figure><h3>A fire truck</h3><div><blockquote>“He arrived quickly at my location”</blockquote><figcaption>Josh Shopland, Google review</figcaption></div></figure>
+    <figure><h3>A backhoe</h3><div><blockquote>“He was quick, professional, and clearly knows what he’s doing.”</blockquote><figcaption>Tyler and Sarah Krahn, Google review</figcaption></div></figure>
+    <figure><h3>A boat trailer, still in storage</h3><div><blockquote>“Calvin was the cheapest around to come to me”</blockquote><figcaption>Cory Pickering, Google review</figcaption></div></figure>
+    <p style="padding-top:1.2rem"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ35Ab0o81hFQRpm7iYMjAxsw" target="_blank" rel="noopener">Read all 27 reviews on Google</a>. Every one is five stars.</p>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>Trucks, industrial and farm tires</h2>
+    <p class="lead">Many sizes, makes and models. The service truck comes to your yard, job site, field or roadside.</p>
+    <dl>
+      <div><dt>Phone</dt><dd><a href="tel:+17788089367">778-808-9367</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:wattstire@gmail.com">wattstire@gmail.com</a></dd></div>
+      <div><dt>Hours</dt><dd>Open 24 hours, every day</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><p>Made by Mainfront to show what a site for Watts Tire Repair &amp; Service could look like. Details come from the current Watts website and Google Maps. Want it live? Call or text <a href="tel:+18259772662">(825) 977-2662</a>.</p></div></footer>
+<nav class="bar" aria-label="Quick contact"><a href="tel:+17788089367">Call Cal, 24 hours</a><a href="mailto:wattstire@gmail.com">Email</a></nav>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  // Side views, facing left = driver's side. Wheels: [x, radius, name]
+  var R={
+    semi:{n:'Semi and trailer',w:[[92,29,'steer tire'],[236,29,'front drive tire'],[302,29,'rear drive tire'],[572,29,'front trailer tire'],[638,29,'rear trailer tire']],
+      art:'<rect x="205" y="28" width="480" height="122" fill="#fff"/><path d="M205 138h480v12H205z" fill="#c8202b"/><path d="M245 138h40v12h-40zM325 138h40v12h-40zM405 138h40v12h-40zM485 138h40v12h-40zM565 138h40v12h-40zM645 138h40v12h-40z" fill="#f3f3f1"/><path d="M520 150h150v18H520zM430 150h12v42h-12z" fill="#34383b"/><path d="M36 122q2-14 18-17l44-9 14-46q3-12 16-12h58v124H36z" fill="#123f9c"/><path d="M116 60h38v36h-49z" fill="#bcd6ee"/><path d="M150 162h176v14H150z" fill="#34383b"/><path d="M28 158h26v16H28z" fill="#b9bec1"/><path d="M190 14h9v130h-9z" fill="#b9bec1"/>'},
+    pick:{n:'Pickup and trailer',w:[[112,30,'front tire'],[276,30,'rear tire'],[508,26,'front trailer tire'],[568,26,'rear trailer tire']],
+      art:'<path d="M42 128q2-16 22-19l70-10 30-40q6-8 18-8h58q8 0 8 9v38h96v72H42z" fill="#123f9c"/><path d="M180 64h28v34h-53zM216 64h22v34h-22z" fill="#bcd6ee"/><path d="M34 160h24v13H34zM340 164h64v8h-64z" fill="#34383b"/><path d="M404 156h260v14H404z" fill="#34383b"/><path d="M412 118q40 34 90 34h142l14-46-140 4q-60 2-106 8z" fill="#fff"/><path d="M540 108l22-34h8l-12 33z" fill="#bcd6ee"/><path d="M640 104h20v-22h-14z" fill="#34383b"/>'},
+    farm:{n:'Farm tractor',w:[[238,38,'front tire'],[440,66,'rear tire']],
+      art:'<path d="M190 96q2-14 16-14h150v66H190z" fill="#123f9c"/><path d="M352 26h112q8 0 10 9l14 90H352z" fill="#123f9c"/><path d="M364 38h42v62h-42zM416 38h40l9 50-49 12z" fill="#bcd6ee"/><path d="M290 34h9v48h-9z" fill="#34383b"/><path d="M210 146h200v16H210z" fill="#34383b"/><path d="M356 96q70-50 140 14l-16 10q-54-44-116-8z" fill="#ffd02e"/>'}
+  };
+  var rig='semi',side='d',tire=1,pos=null;
+  function draw(){
+    var r=R[rig],h='<svg viewBox="0 0 720 224" role="img" aria-label="'+r.n+' seen from the side"><g'+(side==='p'?' transform="translate(720 0) scale(-1 1)"':'')+'>'+r.art;
+    r.w.forEach(function(w,i){var y=202-w[1];h+='<g class="w'+(i===tire?' on':'')+'" data-i="'+i+'"><circle cx="'+w[0]+'" cy="'+y+'" r="'+(w[1]+6)+'" fill="transparent"/><circle class="t" cx="'+w[0]+'" cy="'+y+'" r="'+w[1]+'" fill="#191a1c"/><circle cx="'+w[0]+'" cy="'+y+'" r="'+w[1]*.58+'" fill="#d3d8db"/><circle cx="'+w[0]+'" cy="'+y+'" r="'+w[1]*.2+'" fill="#5d6266"/></g>'});
+    $('rig').innerHTML=h+'</g></svg>';
+    $('rigs').innerHTML=Object.keys(R).map(function(k){return '<button type="button" data-r="'+k+'" aria-pressed="'+(k===rig)+'">'+R[k].n+'</button>'}).join('');
+    $('tires').innerHTML=r.w.map(function(w,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===tire)+'">'+w[2].charAt(0).toUpperCase()+w[2].slice(1)+'</button>'}).join('');
+    [].forEach.call($('sides').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===side)});
+    tell();
+  }
+  function tell(){
+    var t=R[rig].n+', '+(side==='d'?'driver’s':'passenger')+' side, '+R[rig].w[tire][2]+'.';
+    if(pos)t+=' I’m at '+pos.a+', '+pos.o+'.';
+    $('say').textContent=t;
+    $('mail').href='mailto:wattstire@gmail.com?subject='+encodeURIComponent('Flat tire: '+R[rig].n)+'&body='+encodeURIComponent('Hi Cal,\n\n'+t+(pos?'\nMap: https://maps.google.com/?q='+pos.a+','+pos.o:'')+'\n\nMy number is ');
+  }
+  function refocus(box,at,v){var b=box.querySelector('['+at+'="'+v+'"]');if(b)b.focus()}
+  $('rigs').onclick=function(e){var k=e.target.getAttribute('data-r');if(k){rig=k;tire=0;draw();refocus(this,'data-r',k)}};
+  $('sides').onclick=function(e){var k=e.target.getAttribute('data-s');if(k){side=k;draw()}};
+  $('tires').onclick=function(e){var k=e.target.getAttribute('data-i');if(k){tire=+k;draw();refocus(this,'data-i',k)}};
+  $('rig').onclick=function(e){var n=e.target;while(n&&n!==this){if(n.getAttribute&&n.getAttribute('data-i')){tire=+n.getAttribute('data-i');draw();return}n=n.parentNode}};
+  $('find').onclick=function(){
+    if(!navigator.geolocation){$('loc').textContent='This phone can’t share its location. Look for the nearest exit or kilometre sign.';return}
+    $('loc').textContent='Finding you…';
+    navigator.geolocation.getCurrentPosition(function(p){pos={a:p.coords.latitude.toFixed(5),o:p.coords.longitude.toFixed(5)};$('loc').textContent='Accurate to about '+Math.round(p.coords.accuracy)+' metres. It stays on your phone unless you send it.';tell()},
+    function(){$('loc').textContent='Location is off or blocked. Tell Cal the nearest exit or kilometre sign instead.'},{enableHighAccuracy:true,timeout:15000});
+  };
+  draw();
+})();
+</script>
+</body>
+</html>

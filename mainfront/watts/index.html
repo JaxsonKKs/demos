@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watts Tire: now and next</title>
+<meta name="description" content="Drag to compare the current Watts Tire website with a free sample.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123f9c">
+<style>
+@font-face{font-family:Road;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--yel:#ffd02e;--blue:#123f9c;--ink:#191a1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.5 Road,Arial,sans-serif}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:.98;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.top{background:var(--blue);color:#fff;padding:1.4rem 1.2rem 2.4rem}
+.in{width:min(100%,62rem);margin:auto;display:grid;gap:1.3rem;justify-items:center}
+.txt{width:100%}
+.txt p{margin-top:.6rem;max-width:30rem}
+.phone{width:min(100%,20.5rem);background:#0e0f10;border-radius:2.2rem;padding:.65rem;box-shadow:0 .9rem 0 #0b2c70}
+.cmp{position:relative;border-radius:1.6rem;overflow:hidden;aspect-ratio:390/664;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:#fff}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.cmp .b{-webkit-clip-path:inset(0 0 0 var(--x));clip-path:inset(0 0 0 var(--x))}
+.cmp{--x:50%}
+.line{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px #0005;pointer-events:none}
+.line::after{content:"";position:absolute;top:50%;left:50%;width:3.2rem;height:3.2rem;margin:-1.6rem;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M15 12l-8 8 8 8M25 12l8 8-8 8' fill='none' stroke='%23123f9c' stroke-width='4'/%3E%3C/svg%3E") center/70% no-repeat;box-shadow:0 2px 0 #0006}
+.cmp input{position:absolute;left:0;bottom:0;width:100%;height:2px;opacity:0;pointer-events:none;margin:0}
+.cmp:focus-within{outline:3px solid var(--yel)}
+.tags{display:flex;justify-content:space-between;width:min(100%,20.5rem);font-weight:800}
+.tags button{font:inherit;min-height:2.75rem;padding:.2rem 1rem;border:2px solid #fff;border-radius:.3rem;background:none;color:#fff;cursor:pointer}
+.tags button+button{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:3.4rem;padding:.4rem 1.3rem;border-radius:.3rem;background:var(--yel);color:var(--ink);font-weight:800;text-decoration:none;font-size:1.15rem}
+.low{padding:2.4rem 1.2rem 3rem}
+.low .in{justify-items:stretch}
+h2{font-size:2rem;line-height:1.05;font-weight:900;color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1.2rem;padding:1.1rem 0;border-top:2px solid var(--ink)}
+.row h3{grid-column:1/-1;margin:0;font-size:1.2rem}
+.row p{line-height:1.35}
+.row p+p{font-weight:700;color:var(--blue)}
+.row span{display:block;font-size:.95rem;font-weight:400;color:#4b5054}
+.note{font-size:.95rem;color:#4b5054}
+@media(min-width:56rem){.top .in{grid-template-columns:1fr 20.5rem;column-gap:4rem;grid-template-rows:auto auto 1fr}.top{padding:3rem 2rem 4rem}.txt{align-self:end;grid-row:1/3}.phone{grid-column:2;grid-row:1/3}.tags{grid-column:2;grid-row:3}.top .btn{grid-column:1;grid-row:3;justify-self:start;align-self:start}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="in">
+  <div class="txt"><h1>What drivers see when they need you</h1><p>Drag across the phone. Left is the Watts site today, right is a free sample I made.</p></div>
+  <div class="phone"><div class="cmp" id="cmp">
+    <img src="now.jpg" alt="The current Watts Tire website on a phone: logo, truck photo and the business name, with no phone number on the first screen.">
+    <img class="b" src="sample.jpg" alt="The sample website on a phone: a headline and the phone number on a large mud flap you can tap to call.">
+    <div class="line"></div>
+    <input type="range" min="0" max="100" value="50" id="r" aria-label="Compare the current site with the sample">
+  </div></div>
+  <div class="tags"><button type="button" data-x="100">Today</button><button type="button" data-x="0">Sample</button></div>
+  <a class="btn" href="site/">Open the sample and tap around</a>
+</div></div>
+<div class="low"><div class="in">
+  <h2>What changed</h2>
+  <div>
+    <div class="row"><h3>Your phone number</h3><p><span>Today</span>On the fourth screen, near the bottom</p><p><span>Sample</span>On the first screen, plus a call button that stays put</p></div>
+    <div class="row"><h3>Your Google reviews</h3><p><span>Today</span>Not on the home page</p><p><span>Sample</span>5.0 from 27 reviews, with three quoted by name</p></div>
+    <div class="row"><h3>Facebook, Twitter and LinkedIn icons</h3><p><span>Today</span>They open Wix’s pages, not yours</p><p><span>Sample</span>Left out until you send your real links</p></div>
+    <div class="row"><h3>A driver with a flat</h3><p><span>Today</span>Has to explain it all from scratch</p><p><span>Sample</span>Taps the bad tire, adds a location and reads it to you</p></div>
+  </div>
+  <a class="btn" href="tel:+18259772662">Call or text Jaxson: (825) 977-2662</a>
+  <p class="note">The “today” picture is a screenshot of <a href="https://www.wattstirerepair.com/" target="_blank" rel="noopener">wattstirerepair.com</a> at iPhone size, taken December 21, 2026. The sample was made by <a href="https://mainfront.ca">Mainfront</a> and isn’t an official Watts page.</p>
+</div></div>
+</main>
+<script>
+(function(){
+  var c=document.getElementById('cmp'),r=document.getElementById('r'),on=false;
+  function set(v){v=Math.max(0,Math.min(100,v));c.style.setProperty('--x',v+'%');r.value=v}
+  function at(e){var b=c.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)}
+  if(window.PointerEvent){
+    c.addEventListener('pointerdown',function(e){on=true;try{c.setPointerCapture(e.pointerId)}catch(x){}at(e)});
+    c.addEventListener('pointermove',function(e){if(on)at(e)});
+    ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){on=false})});
+  }else{
+    c.addEventListener('touchstart',function(e){at(e.touches[0])});
+    c.addEventListener('touchmove',function(e){at(e.touches[0])});
+  }
+  r.addEventListener('input',function(){set(+r.value)});
+  [].forEach.call(document.querySelectorAll('[data-x]'),function(b){b.onclick=function(){set(+b.getAttribute('data-x'))}});
+})();
+</script>
+<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
+</body>
+</html>
