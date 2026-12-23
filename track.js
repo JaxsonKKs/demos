@@ -10,6 +10,13 @@
     var parts = location.pathname.toLowerCase().replace(/^\/demos(?=\/|$)/, "").split("/").filter(Boolean);
     if (parts[0] === "mainfront" && parts[1]) parts.shift();
     var slug = parts[0] || "home";
+    /* mainfront.ca/?shop=Joes+Tire puts a shop's name on the home page sign. Logged as shop--joes-tire.
+       Plain visits to the mainfront.ca home page are not logged. */
+    if (slug === "home" && /(^|\.)mainfront\.ca$/.test(location.hostname)) {
+      var shop = (new URLSearchParams(location.search).get("shop") || "").normalize("NFD").replace(/[\u0300-\u036f'\u2019]/g, "")
+        .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50);
+      slug = shop ? "shop--" + shop : "";
+    }
     /* 404 pages set MF_BROKEN; the dead address is logged as broken--part--part */
     var broken = !!window.MF_BROKEN;
     if (broken) slug = ("broken--" + parts.join("--").replace(/[^a-z0-9-]+/g, "-")).slice(0, 60);
@@ -20,7 +27,7 @@
       localStorage.setItem("mf_me", "1");
       try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
     }
-    if (localStorage.getItem("mf_me") === "1") return;
+    if (localStorage.getItem("mf_me") === "1" || !slug) return;
 
     var shown = 0, touched = false, sent = false, last = document.hidden ? 0 : Date.now();
     function tick() {

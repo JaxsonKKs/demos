@@ -169,8 +169,14 @@ const TEAM=new Set(["e9mw6ufe",
 /* Short links that belong to a demo already in the list */
 const ALIAS={"ziptie":"ziptie-tire-lethbridge"};
 const SHORT=new Set();
-const urlOf=s=>SHORT.has(s)?"https://mainfront.ca/"+encodeURIComponent(s):"../"+encodeURIComponent(s)+"/";
+const urlOf=s=>isShop(s)?"https://mainfront.ca/?me=1&shop="+encodeURIComponent(shopName(s)):SHORT.has(s)?"https://mainfront.ca/"+encodeURIComponent(s):"../"+encodeURIComponent(s)+"/";
 const isBroken=s=>s.startsWith("broken--");
+/* mainfront.ca/?shop=Name links are logged as shop--name */
+const isShop=s=>s.startsWith("shop--");
+const shopName=s=>pretty(s.slice(6)).replace(/\bAnd\b/g,"and");
+const plain=n=>n.toLowerCase().replace(/['\u2019]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+/* Same shop already has a demo: borrow its phone number */
+const shopRow=s=>{const x=s.slice(6);return[s,shopName(s),"shop",(DEMOS.find(d=>d[3]&&(plain(d[1])===x||d[0]===x||(x.includes("-")&&d[0].startsWith(x+"-"))))||[])[3]||""]};
 let odd=[];
 let filter="all",events=[],q="",state="loading";
 
@@ -186,9 +192,10 @@ function render(){
   const now=Date.now(),by={};
   for(const e of events){const b=by[e.s]||(by[e.s]={n:0,dev:new Set(),last:0,lastDev:"",day:0,ts:[]});b.n++;b.dev.add(e.v);b.ts.push(e.t);if(e.t>b.last){b.last=e.t;b.lastDev=e.d}if(now-e.t<DAY)b.day++}
   const known=new Set(DEMOS.map(d=>d[0]));
-  const all=DEMOS.concat(Object.keys(by).filter(s=>!known.has(s)).map(s=>[s,pretty(s),"real",""]));
+  const all=DEMOS.concat(Object.keys(by).filter(s=>!known.has(s)).map(s=>isShop(s)?shopRow(s):[s,pretty(s),"real",""]));
   const real=all.filter(d=>d[2]==="real");
-  const recent=real.filter(d=>by[d[0]]&&now-by[d[0]].last<7*DAY).sort((a,b)=>by[b[0]].last-by[a[0]].last);
+  const lead=all.filter(d=>d[2]==="real"||d[2]==="shop");
+  const recent=lead.filter(d=>by[d[0]]&&now-by[d[0]].last<7*DAY).sort((a,b)=>by[b[0]].last-by[a[0]].last);
   const hot24=recent.filter(d=>now-by[d[0]].last<DAY);
   const ok=state==="live"||state==="sample";
   flap($("fHot"),ok?hot24.length:"–");
@@ -204,7 +211,7 @@ function render(){
   else if(hot24.length){
     const d=hot24[0],b=by[d[0]],mins=(now-b.last)/6e4;
     h.className="hero hot";
-    h.innerHTML=`<div class="in">${DOOR}<span class="kick" style="position:relative"><span class="pulse on"></span>${mins<60?"Opened in the last hour":"Opened today"}</span><h1 class="x">${esc(d[1])}</h1><p class="what">Opened their demo <b>${ago(b.last)}</b> on a ${esc(b.lastDev||"device")}. ${b.n>1?`That's <b>${b.n} opens</b>${b.dev.size>1?` from <b>${b.dev.size} devices</b> — someone's showing it around`:""}.`:"First open."} Call while it's fresh.</p>${d[3]?`<a class="big" href="tel:+1${d[3]}">${PHONE}Call ${fmtPh(d[3])}</a>`:`<div class="none">No number on this demo.</div>`}<div class="sub2"><a href="${urlOf(d[0])}" target="_blank" rel="noopener">See their demo</a>${hot24.length>1?`<a href="#board">+${hot24.length-1} more today</a>`:""}</div></div>`;
+    h.innerHTML=`<div class="in">${DOOR}<span class="kick" style="position:relative"><span class="pulse on"></span>${mins<60?"Opened in the last hour":"Opened today"}</span><h1 class="x">${esc(d[1])}</h1><p class="what">Opened ${isShop(d[0])?"the link with their name on the sign":"their demo"} <b>${ago(b.last)}</b> on a ${esc(b.lastDev||"device")}. ${b.n>1?`That's <b>${b.n} opens</b>${b.dev.size>1?` from <b>${b.dev.size} devices</b> — someone's showing it around`:""}.`:"First open."} Call while it's fresh.</p>${d[3]?`<a class="big" href="tel:+1${d[3]}">${PHONE}Call ${fmtPh(d[3])}</a>`:`<div class="none">${isShop(d[0])?"No number comes with a name link. Look them up on your Call desk.":"No number on this demo."}</div>`}<div class="sub2"><a href="${urlOf(d[0])}" target="_blank" rel="noopener">${isShop(d[0])?"See what they saw":"See their demo"}</a>${hot24.length>1?`<a href="#board">+${hot24.length-1} more today</a>`:""}</div></div>`;
   }else{
     h.className="hero calm";
     const last=recent[0];
@@ -222,7 +229,7 @@ function render(){
   // board
   const heat=t=>now-t<HOUR?"h3":now-t<DAY?"h2":"h1";
   const cb=(p,c="")=>p?`<a class="cb ${c}" href="tel:+1${p}" aria-label="Call ${fmtPh(p)}">${PHONE}</a>`:`<span class="cb x0" title="No number">–</span>`;
-  $("board").innerHTML=recent.length?recent.map(d=>{const b=by[d[0]];return `<div class="lead"><span class="heat ${heat(b.last)}"></span><div><b>${esc(d[1])}</b><small><em>${ago(b.last)}</em> · ${b.n} open${b.n>1?"s":""} · ${b.dev.size} device${b.dev.size>1?"s":""}${d[3]?` · ${fmtPh(d[3])}`:""}</small></div>${cb(d[3])}</div>`}).join(""):`<div class="none">${ok?"No demo opened in the last 7 days.":"Waiting for data."}</div>`;
+  $("board").innerHTML=recent.length?recent.map(d=>{const b=by[d[0]];return `<div class="lead"><span class="heat ${heat(b.last)}"></span><div><b>${esc(d[1])}</b><small><em>${ago(b.last)}</em>${isShop(d[0])?" · name link":""} · ${b.n} open${b.n>1?"s":""} · ${b.dev.size} device${b.dev.size>1?"s":""}${d[3]?` · ${fmtPh(d[3])}`:""}</small></div>${cb(d[3])}</div>`}).join(""):`<div class="none">${ok?"Nothing opened in the last 7 days.":"Waiting for data."}</div>`;
 
   // dead links, and short-link opens logged before Dec 22 without a business name
   const og={};for(const e of odd){const g=og[e.s]||(og[e.s]={n:0,dev:new Set(),last:0});g.n++;g.dev.add(e.v);g.last=Math.max(g.last,e.t)}
@@ -231,17 +238,17 @@ function render(){
   $("odd").innerHTML=oh;$("odd").hidden=!oh;
 
   // list
-  const counts={all:all.filter(d=>d[2]!=="concept").length,opened:real.filter(d=>by[d[0]]).length,never:real.filter(d=>!by[d[0]]).length,concept:all.filter(d=>d[2]==="concept").length};
-  const labels={all:"All",opened:"Opened",never:"Never opened",concept:"Concepts"};
+  const counts={all:all.filter(d=>d[2]!=="concept").length,opened:lead.filter(d=>by[d[0]]).length,shop:all.filter(d=>d[2]==="shop").length,never:real.filter(d=>!by[d[0]]).length,concept:all.filter(d=>d[2]==="concept").length};
+  const labels={all:"All",opened:"Opened",shop:"Name links",never:"Never opened",concept:"Concepts"};
   $("chips").innerHTML=Object.keys(labels).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${labels[k]}<b>${counts[k]}</b></button>`).join("");
-  let rows=all.filter(d=>filter==="concept"?d[2]==="concept":d[2]!=="concept");
+  let rows=all.filter(d=>filter==="concept"||filter==="shop"?d[2]===filter:d[2]!=="concept");
   if(filter==="opened")rows=rows.filter(d=>by[d[0]]);
   if(filter==="never")rows=rows.filter(d=>!by[d[0]]&&d[2]==="real");
   if(q)rows=rows.filter(d=>d[1].toLowerCase().includes(q));
   rows.sort((a,b)=>((by[b[0]]||{}).last||0)-((by[a[0]]||{}).last||0)||a[1].localeCompare(b[1]));
   $("allCount").textContent=rows.length+" shown";
   $("list").innerHTML=rows.map(d=>{const b=by[d[0]];let dots="";if(b){const set=new Set(b.ts.map(t=>Math.floor((startOfDay(t)-t0)/DAY)));dots=`<span class="dots">${Array.from({length:14},(_,i)=>`<i class="${set.has(i)?"on":""}"></i>`).join("")}</span>`}
-    return `<div class="row"><div><a class="nm" href="${urlOf(d[0])}" target="_blank" rel="noopener">${esc(d[1])}</a><small>${b?`${ago(b.last)} · ${b.dev.size} device${b.dev.size>1?"s":""}`:d[2]==="concept"?"concept":"not opened yet"}</small>${dots}</div><span class="cnt ${b?"":"z"}">${b?b.n:0}</span>${d[2]==="real"?cb(d[3],"o"):"<span></span>"}</div>`}).join("")||`<div class="none">No demos match.</div>`;
+    return `<div class="row"><div><a class="nm" href="${urlOf(d[0])}" target="_blank" rel="noopener">${esc(d[1])}</a><small>${b?`${isShop(d[0])?"name link · ":""}${ago(b.last)} · ${b.dev.size} device${b.dev.size>1?"s":""}`:d[2]==="concept"?"concept":"not opened yet"}</small>${dots}</div><span class="cnt ${b?"":"z"}">${b?b.n:0}</span>${d[2]!=="concept"?cb(d[3],"o"):"<span></span>"}</div>`}).join("")||`<div class="none">${filter==="shop"?"Nobody has opened a name link yet.":"No demos match."}</div>`;
 }
 
 const looked={};
@@ -271,7 +278,7 @@ async function load(){
       const clean=(j.events||[]).filter(e=>e&&e.s&&e.t&&!TEAM.has(e.v)).map(e=>({...e,s:ALIAS[e.s]||e.s}));
       odd=clean.filter(e=>e.s==="home"||isBroken(e.s));
       events=clean.filter(e=>e.s!=="home"&&!isBroken(e.s));state="live";
-      const known=new Set(DEMOS.map(d=>d[0]));for(const sl of new Set(events.map(e=>e.s)))if(!known.has(sl)&&/^[a-z0-9-]+$/.test(sl))lookup(sl);
+      const known=new Set(DEMOS.map(d=>d[0]));for(const sl of new Set(events.map(e=>e.s)))if(!known.has(sl)&&!isShop(sl)&&/^[a-z0-9-]+$/.test(sl))lookup(sl);
       setStatus(true,"Live · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));
     }catch(e){state=events.length?"live":"error";setStatus(false,"Offline")}
   }
