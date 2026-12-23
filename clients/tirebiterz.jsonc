@@ -1,0 +1,10 @@
+{
+  // Live site for tirebiterz.ca (Cloudflare Worker "tirebiterz").
+  // Deploy command: npx wrangler deploy -c clients/tirebiterz.jsonc
+  "name": "tirebiterz",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./tirebiterz",
+    "not_found_handling": "404-page"
+  }
+}
