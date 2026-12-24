@@ -4,6 +4,10 @@
   "name": "tirebiterz",
   "compatibility_date": "2026-12-01",
   "workers_dev": true, // temporary check link; turn off once tirebiterz.ca is live
+  "routes": [
+    {"pattern": "tirebiterz.ca", "custom_domain": true},
+    {"pattern": "www.tirebiterz.ca", "custom_domain": true}
+  ],
   "assets": {
     "directory": "./tirebiterz",
     "not_found_handling": "404-page"
