@@ -108,16 +108,16 @@ legend{padding:0 0 .4rem;font-weight:650;font-size:1rem}
 /* 4. cut it open */
 .tread{background:var(--blue);color:#fff}
 .tread .top{padding:clamp(3.5rem,8vw,6.5rem) var(--pad) clamp(1.8rem,3.5vw,3rem);display:grid;grid-template-columns:1.25fr 1fr;gap:1rem clamp(2rem,5vw,5rem);align-items:end}
-.cut{--c:clamp(15.5rem,34vw,31rem);--W:max(100vw,calc(var(--c)*2.93));position:relative;height:var(--c);overflow:hidden;background:var(--face)}
+.cut{--c:clamp(15.5rem,34vw,31rem);--W:max(100vw,calc(var(--c)*2.93));position:relative;height:var(--c);overflow:hidden;background:#4a5057}
 .cut .fr{position:absolute;left:50%;bottom:0;width:var(--W);aspect-ratio:1350/648;transform:translate(-50%,14%)}
 .cut img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .cut img.on{opacity:1}
 /* 67.13% down the picture is exactly 3.5 mm above the groove floor */
-.line{position:absolute;left:0;right:0;bottom:calc(var(--W)*.0906);border-top:3px dashed var(--blue)}
+.line{position:absolute;left:0;right:0;bottom:calc(var(--W)*.0906);border-top:3px dashed #fff}
 .line span{position:absolute;right:var(--pad);top:0;transform:translateY(-50%);background:var(--blue);color:#fff;font-weight:750;font-size:1rem;line-height:1;padding:.5rem .7rem;border-radius:4px;white-space:nowrap}
 .line i{font-style:normal}
 .tread .top p{text-wrap:balance}
-.base{background:var(--face);color:var(--ink);padding:.4rem var(--pad) clamp(3.5rem,7vw,5.5rem)}
+.base{background:var(--face);color:var(--ink);padding:clamp(1.6rem,3vw,2.4rem) var(--pad) clamp(3.5rem,7vw,5.5rem)}
 .base .g{width:min(100%,76rem);margin:auto;display:grid;grid-template-columns:1.25fr 1fr;gap:1.6rem clamp(2rem,5vw,5rem);align-items:start}
 .read{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.1rem}
 .read output{font-weight:900;font-stretch:125%;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;letter-spacing:-.02em;font-feature-settings:"tnum";white-space:nowrap}
@@ -396,7 +396,7 @@ footer .end{width:100%;height:clamp(17rem,42vw,43rem);object-fit:cover;object-po
   /* Tread wear */
   part(function(){
     var fr=$('fr'),mm=$('mm'),im=[],used=false;
-    function load(){if(im.length)return;for(var d=1;d<=10;d++){var i=new Image();i.alt='';i.decoding='async';i.src='tread-'+d+'.webp';fr.appendChild(i);im[d]=i;}show();}
+    function load(){if(im.length)return;for(var d=1;d<=10;d++){var i=new Image();i.alt='';i.decoding='async';i.src='tread-'+d+'b.webp';fr.appendChild(i);im[d]=i;}show();}
     function show(){
       var d=+mm.value;for(var i=1;i<im.length;i++)im[i].className=i===d?'on':'';
       $('mmv').textContent=d+' mm';mm.style.setProperty('--p',(d-1)/9*100+'%');mm.setAttribute('aria-valuetext',d+' millimetres');
