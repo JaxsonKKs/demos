@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ripcord Small Engine Repair | Sample website by Mainfront</title>
+<meta name="description" content="Won’t start? Pull the cord, pick your machine and see what’s likely wrong. A sample small engine repair website by Mainfront.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8fc0a9">
+<meta property="og:title" content="Won’t start? Pull the cord.">
+<meta property="og:description" content="A sample website for a small engine repair shop, by Mainfront.">
+<meta property="og:image" content="https://mainfront.ca/smallengine/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mainfront.ca/smallengine/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="rokkitt.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" media="(max-width:760px)" imagesrcset="bench-p-800.webp 800w, bench-p.webp 1200w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:761px)" imagesrcset="bench-l-1600.webp 1600w, bench-l.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<style>
+/* One object runs the whole page: a pull-start engine and its cord. It sits on the bench in the first picture, you pull
+   it in the second, it comes apart in the fifth. The cord turns up again as the slider, the dividers and the week.
+   Colours are the shop's: machine-shop wall green, engine enamel, the cream on a name plate. */
+@font-face{font-family:RK;src:url(rokkitt.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:BW;src:url(barlow-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:BW;src:url(barlow-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--wall:#93c3ad;--pale:#e4efe8;--ink:#0b211b;--deep:#0f3b31;--night:#08201a;--gold:#f8a41b;--cream:#f7eed8;--soft:#3d574e;--line:#a9c4b7;--pad:max(clamp(1.25rem,5vw,5rem),calc((100vw - 78rem)/2))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--wall)}
+body{margin:0;background:var(--pale);color:var(--ink);font:500 1.125rem/1.5 BW,Arial,sans-serif}
+h1,h2,h3,p,ul,ol,fieldset,figure{margin:0;padding:0;border:0}
+h1,h2,h3,.rk{font-family:RK,Rockwell,Georgia,serif;font-weight:900;line-height:.94;letter-spacing:-.02em;word-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(2.7rem,5.4vw,4.6rem)}
+b{font-weight:700}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
+img{display:block;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #0b57c9;outline-offset:3px}
+.dark :focus-visible,.dark:focus-visible{outline-color:#ffd27a}
+.lede{max-width:34rem;margin-top:1rem;font-size:clamp(1.12rem,1.45vw,1.3rem);line-height:1.42;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.6rem;padding:.6rem 1.6rem;background:var(--ink);color:var(--cream);font-weight:700;font-size:1.15rem;line-height:1.15;text-align:center;text-decoration:none;border:0;border-radius:.6rem;cursor:pointer}
+.btn:hover{background:#16382f}.btn:active{transform:translateY(2px)}
+
+/* 1. on the bench */
+.hero{--pad:clamp(1.25rem,5vw,5rem);--h:max(clamp(46vw,100svh,56.25vw),36rem);position:relative;overflow:hidden;height:var(--h);background:var(--wall)}
+.shot{position:absolute;right:0;bottom:0;width:max(100%,64rem);aspect-ratio:16/9}
+.shot img{position:absolute;inset:0;width:100%;height:100%}
+.shot .eng{-webkit-mask:url(eng-l.webp) 0 0/100% 100%;mask:url(eng-l.webp) 0 0/100% 100%}
+.plate{position:absolute;left:0;top:0;width:706px;height:200px;transform-origin:0 0;pointer-events:none;fill:var(--cream);opacity:.95}
+.plate text{font-family:RK,Rockwell,serif;font-weight:900;text-anchor:middle}
+.run .eng,.run .plate{animation:shake .09s linear infinite}
+@keyframes shake{0%{translate:0 0}25%{translate:1.3px -.9px}50%{translate:-1.1px .6px}75%{translate:.7px 1px}}
+.top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:clamp(1rem,3vh,1.8rem) var(--pad) 0}
+.logo{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.logo b{display:block;flex:none;padding:.42rem .8rem .3rem;background:var(--ink);color:var(--cream);font-size:1.75rem;line-height:1;border-radius:.45rem;box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3.5px var(--cream);white-space:nowrap}
+.logo span{font-weight:700;line-height:1.1;max-width:7rem}
+.by{font-size:1rem}
+.say{position:relative;z-index:1;width:min(47vw,40rem);padding:clamp(1.6rem,6.5vh,4.2rem) 0 0 var(--pad);box-sizing:content-box}
+h1{font-size:clamp(3.1rem,6.3vw,6.6rem);line-height:.86}
+h1 span{display:block;white-space:nowrap}
+.say .lede{max-width:28rem}
+.go{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:1.5rem}
+.call{display:inline-grid;gap:.1rem;padding:.85rem 1.5rem .8rem;background:var(--ink);color:var(--cream);text-decoration:none;border-radius:.7rem;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px var(--cream)}
+.call .rk{font-size:clamp(2rem,2.7vw,2.5rem);line-height:.95;letter-spacing:-.01em}
+.call:hover{background:#16382f}.call:active{transform:translateY(2px)}
+.alt{font-weight:700}
+
+/* 2. pull it */
+.pull{padding:clamp(3.4rem,7vw,6rem) 0 clamp(3rem,6vw,5rem);overflow:clip}
+.pull .g{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(1rem,3vw,3rem);padding:0 var(--pad)}
+.pull .hd{grid-column:2}
+.stage{--s:min(46rem,47vw,86svh);grid-column:1;grid-row:1/3;position:relative;width:var(--s);height:calc(var(--s)*1.02);justify-self:end;margin-right:-1.5rem;-webkit-user-select:none;user-select:none}
+.body{position:absolute;inset:0;pointer-events:none}
+.body>img{width:100%;height:100%}
+.fan{position:absolute;left:32.222%;top:19.047%;width:31.746%;aspect-ratio:1;background:0 0/600% 100% no-repeat;clip-path:circle(45.6%)}
+.near .fan{background-image:url(fan.webp)}
+.cord{position:absolute;left:38.254%;top:54.3%;width:2.5%;margin-left:-1.25%;height:0;background:url(cord-v.webp) 50% 100%/100% auto repeat-y;filter:drop-shadow(9px 16px 7px #0b211b40)}
+.grip{position:absolute;left:38.254%;top:54.3%;width:25%;margin-left:-12.5%;aspect-ratio:1;margin-top:-5.8%;padding:0;border:0;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;will-change:transform}
+.grip:active{cursor:grabbing}
+.grip:focus-visible{outline:none}.grip:focus-visible img{outline:3px solid #0b57c9;outline-offset:-1.2rem;border-radius:2rem}
+.grip img{width:100%;pointer-events:none;filter:drop-shadow(9px 16px 9px #0b211b55)}
+.hint .grip{animation:tug 2.6s ease-in-out 3}
+@keyframes tug{0%,55%,100%{translate:0 0}70%{translate:0 14px}80%{translate:0 0}88%{translate:0 8px}}
+.yell{position:absolute;left:58%;top:76%;width:40%;font-size:clamp(1.5rem,2.5vw,2.2rem);line-height:.95}
+.picks{grid-column:2;margin-top:1.6rem;display:grid;gap:1.3rem;align-content:start}
+legend{padding:0 0 .5rem;font-weight:700}
+.opt{display:grid;gap:.45rem}
+.opt.m{grid-template-columns:repeat(3,1fr)}
+.opt.s{grid-template-columns:1fr 1fr}
+.opt label{position:relative;display:flex;align-items:center;min-height:3.1rem;padding:.4rem .9rem;background:#fff;border-radius:.55rem;font-weight:700;line-height:1.15;cursor:pointer}
+.opt.m label{justify-content:center;text-align:center;padding:.4rem}
+.opt label:hover{background:#f6fbf8}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt label:has(input:checked){background:var(--gold)}
+.opt label:has(input:focus-visible){outline:3px solid #0b57c9;outline-offset:2px}
+.ans{grid-column:1/-1;margin-top:clamp(2rem,4vw,3.4rem);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem clamp(1.5rem,3.4vw,3.4rem);align-items:center}
+.ans img{width:100%;height:auto}
+.ans h3{font-size:clamp(2rem,3.2vw,2.9rem)}
+.ans p{margin-top:.7rem;text-wrap:pretty}
+.txt .bub{margin:0;background:var(--ink);color:var(--cream);border-radius:1.3rem 1.3rem .3rem 1.3rem;padding:.95rem 1.2rem;line-height:1.4;min-height:6.4rem;display:grid;align-items:center}
+.txt .btn{width:100%;margin-top:.8rem;background:var(--gold);color:var(--ink)}
+.txt .btn:hover{background:#ffb338}
+
+/* 3. the shelf */
+.gas{background:var(--deep);color:var(--cream)}
+.gas .hd{padding:clamp(3.2rem,7vw,5.6rem) var(--pad) clamp(1.6rem,3vw,2.6rem);display:grid;grid-template-columns:1.1fr 1fr;gap:.6rem clamp(2rem,5vw,5rem);align-items:end}
+.gas .hd .lede{margin:0}
+.shelf{position:relative;aspect-ratio:2400/860;overflow:hidden;background:#5d9680}
+.shelf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shelf picture:first-child img{filter:brightness(.5) saturate(.85)}
+.shelf .lit{position:absolute;inset:0;--w:24%;-webkit-mask:radial-gradient(closest-side,#000 62%,#0000) no-repeat;mask:radial-gradient(closest-side,#000 62%,#0000) no-repeat;-webkit-mask-size:var(--w) 92%;mask-size:var(--w) 92%;-webkit-mask-position:var(--mx,50%) 40%;mask-position:var(--mx,50%) 40%;transition:-webkit-mask-position .28s,mask-position .28s}
+.shelf button{position:absolute;top:0;bottom:0;width:15%;margin-left:-7.5%;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.age{padding:0 var(--pad) clamp(3rem,6vw,5rem);background:var(--deep)}
+.slide{position:relative;margin:0 calc(-1*var(--pad));padding:0 5.5%;background:url(cord-h.webp) 0 50%/auto .95rem repeat-x}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6.4rem;margin:0;background:none;cursor:grab;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:5.4rem;background:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:3.6rem;height:5.4rem;border:0;background:url(grip-h.webp) 50% 50%/contain no-repeat;filter:drop-shadow(0 5px 5px #0008)}
+input[type=range]::-moz-range-track{height:5.4rem;background:none}
+input[type=range]::-moz-range-thumb{width:3.6rem;height:5.4rem;border:0;border-radius:0;background:url(grip-h.webp) 50% 50%/contain no-repeat}
+.age .g{display:grid;grid-template-columns:1.1fr 1fr;gap:1rem clamp(2rem,5vw,5rem);align-items:start;margin-top:.6rem}
+.age output{display:block;font-size:clamp(3.2rem,7vw,6rem);color:var(--gold);line-height:.85}
+.age #gv{margin-top:.8rem;font-weight:700;font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.3;min-height:2.6em;max-width:32rem;text-wrap:pretty}
+.age .g p+p{margin-top:.8rem}
+
+/* 4. what comes in */
+.what{background:var(--gold);padding:clamp(3.2rem,7vw,5.6rem) 0 clamp(2.4rem,5vw,4rem);overflow:hidden}
+.what .hd{padding:0 var(--pad)}
+.what ul{list-style:none;margin-top:clamp(1.4rem,3vw,2.4rem)}
+.what a{--out:0rem;position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:.1rem clamp(2rem,5vw,5rem);padding:clamp(.9rem,1.5vw,1.25rem) calc(var(--pad) + 5.5rem) clamp(1.6rem,2.3vw,2.1rem) var(--pad);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.what a .rk{font-size:clamp(2.1rem,4.4vw,3.7rem)}
+.what a::before{content:"";position:absolute;left:0;bottom:0;height:.72rem;width:calc(100% - var(--pad) - 5.2rem + var(--out));background:url(cord-h.webp) 0 50%/auto 100% repeat-x;transition:width .22s cubic-bezier(.2,1.4,.4,1)}
+.what a::after{content:"";position:absolute;right:calc(var(--pad) + 2.35rem - var(--out));bottom:-2.05rem;width:3.2rem;height:4.8rem;background:url(grip-h.webp) 50% 50%/contain no-repeat;transition:right .22s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.what a:hover,.what a:focus-visible{--out:1.1rem}.what a:active{--out:2.3rem}
+.what .note{padding:clamp(2.6rem,4vw,3.4rem) var(--pad) 0;max-width:calc(44rem + var(--pad))}
+
+/* 5. in pieces */
+.apart{background:var(--deep);color:var(--cream);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;column-gap:clamp(1rem,4vw,4rem);padding:0 var(--pad)}
+.apart .hd{padding-top:clamp(4rem,10vw,8rem)}
+.stops{grid-column:1;padding:36vh 0 30vh;display:grid;gap:42vh}
+.stops h3{font-size:clamp(2.3rem,4vw,3.6rem);color:var(--gold)}
+.stops p{margin-top:.8rem;max-width:29rem;font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.42;text-wrap:pretty}
+.pic{grid-column:2;grid-row:1/3;position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:clip;-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+.fr{position:relative;width:min(100%,88svh*.842);aspect-ratio:1050/1247;transition:transform .55s cubic-bezier(.3,.1,.2,1)}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.fr img.on{opacity:1}
+.fr .last{transition:filter .3s}
+.fr.pick .last{filter:brightness(.4) saturate(.6)}
+.fr .cut{transition:opacity .3s}
+
+/* 6. when, and what to do first */
+.when{background:var(--pale);padding:clamp(3.4rem,7vw,6rem) var(--pad)}
+.when .g{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem clamp(2rem,5vw,5rem)}
+.week{list-style:none;margin-top:1.8rem}
+.week li{display:grid;grid-template-columns:7rem 9.6rem 1fr;align-items:center;height:3.4rem;font-weight:700}
+.week .t{display:contents}
+.week .t span{justify-self:start;padding:.15rem .55rem;margin-left:-.55rem;border-radius:.35rem;white-space:nowrap;font-feature-settings:"tnum"}
+.week li.on .t span{background:var(--gold)}
+.week .t i{position:relative;height:.66rem;background:url(cord-h.webp) 0 50%/auto 100% repeat-x}
+.week .t i::after{content:"";position:absolute;right:-1.3rem;top:50%;width:1.9rem;height:2.85rem;margin-top:-1.42rem;background:url(grip-h.webp) 50% 50%/contain no-repeat}
+.week .x{color:var(--soft)}
+.load h3{font-size:clamp(1.9rem,2.8vw,2.5rem)}
+.load ul{margin-top:1.1rem;padding-left:1.15rem;display:grid;gap:.8rem}
+.load li::marker{color:var(--ink)}
+.load .btn{margin-top:1.6rem}
+footer{position:relative;background:var(--night);color:var(--cream);overflow:hidden}
+footer .g{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.2rem 3rem;padding:clamp(2.6rem,5vw,4rem) var(--pad) 0}
+footer .g .rk{display:block;font-size:clamp(2.6rem,5vw,4.4rem)}
+footer a.rk{text-decoration:none}
+footer .mf{position:relative;z-index:1;padding:1rem var(--pad) 0;max-width:calc(40rem + var(--pad))}
+footer img{width:100%;height:clamp(17rem,40vw,42rem);object-fit:cover;object-position:60% 40%;margin-top:-1rem;-webkit-mask-image:linear-gradient(#0000,#000 30%);mask-image:linear-gradient(#0000,#000 30%)}
+.bar{display:none}
+.toast{position:fixed;z-index:20;left:50%;bottom:2rem;transform:translate(-50%,150%);visibility:hidden;width:min(26rem,calc(100vw - 2rem));padding:1.1rem 1.3rem;background:var(--cream);color:var(--ink);border-radius:.8rem;box-shadow:0 10px 40px #0007;transition:transform .25s,visibility .25s}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast button{margin-top:.5rem;min-height:2.75rem;padding:0;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+
+@media(max-width:1000px) and (min-width:761px){.opt.m{grid-template-columns:1fr 1fr}.opt.s{grid-template-columns:1fr}.ans{grid-template-columns:.7fr 1fr}.txt{grid-column:1/-1}.hero{--h:39rem}.shot{width:100%}.shot picture:first-child img{-webkit-mask-image:linear-gradient(#0000,#000 24%);mask-image:linear-gradient(#0000,#000 24%)}.say{width:44vw}h1{font-size:6.6vw}.say .lede{max-width:33vw}.alt{display:none}}
+@media(max-width:760px){
+ html{scroll-padding-bottom:5rem}
+ body{padding-bottom:calc(4rem + env(safe-area-inset-bottom));font-size:1.09rem}
+ h2{font-size:min(12.4vw,3.4rem)}
+ .hero{height:max(calc(100svh - 4rem),188vw,44rem)}
+ .shot{width:max(100%,22rem);aspect-ratio:1/2}
+ .shot .eng{-webkit-mask-image:url(eng-p.webp);mask-image:url(eng-p.webp)}
+ .top{padding-top:.9rem}
+ .logo b{font-size:1.4rem}.logo span{font-size:.98rem}
+ .by{font-size:.98rem;text-align:right;line-height:1.15}
+ .say{width:auto;padding:1.35rem 1.25rem 0}
+ h1{font-size:min(15.2vw,4.3rem)}
+ .say .lede{font-size:1.06rem;line-height:1.36;margin-top:.7rem;max-width:none}
+ .go{margin-top:.95rem;gap:.65rem 1.2rem}
+ .call{padding:.75rem 1.35rem .7rem}
+ .pull .g,.ans,.gas .hd,.age .g,.apart,.when .g{display:block}
+ .pull .g{padding:0}
+ .pull .hd,.picks,.ans{padding:0 1.25rem}
+ .stage{--s:min(122vw,34rem);margin:.4rem 0 0 calc(50vw - var(--s)*.485);height:calc(var(--s)*1.03)}
+ .cord{width:3%;margin-left:-1.5%}
+ .grip{width:29%;margin-left:-14.5%;margin-top:-6.6%}
+ .yell{left:57%;top:73%;width:33%;font-size:1.65rem}
+ .picks{margin-top:.6rem}
+ .opt.m{grid-template-columns:1fr 1fr}
+ .opt label{padding:.4rem .75rem}
+ .ans{margin-top:2.2rem}
+ .ans>img{width:78%;margin:0 auto .8rem}
+ .txt{margin-top:1.4rem}
+ .gas .hd .lede{margin-top:.9rem}
+ .shelf{aspect-ratio:1200/760}
+ .shelf .lit{--w:26%}
+ .slide{padding:0 2.2%;background-size:auto .8rem}
+ input[type=range]{height:6rem}
+ .age .g>div+div{margin-top:1.4rem}
+ .what a{display:block;padding:1rem 5.4rem 1.7rem 1.25rem}
+ .what a .rk{display:block;font-size:min(10vw,2.7rem);margin-bottom:.25rem}
+ .what a::before{width:calc(100% - 3.9rem + var(--out))}
+ .what a::after{right:calc(1.05rem - var(--out))}
+ .apart{padding:0}
+ .apart .hd{padding:4rem 1.25rem 1rem}
+ .pic{z-index:2;height:min(52svh,27rem);background:var(--deep);-webkit-mask-image:linear-gradient(#000 94%,#0000);mask-image:linear-gradient(#000 94%,#0000)}
+ .fr{width:min(86vw,49svh*.842,25rem*.842)}
+ .stops{padding:20svh 1.25rem 30svh;gap:24svh;margin:0}
+ .week li{grid-template-columns:6.4rem 9rem 1fr}
+ .load{margin-top:3rem}
+ footer .g{display:block}footer .g>*+*{margin-top:1rem}
+ footer img{height:80vw;object-position:44% 50%;margin-top:.6rem}
+ .toast{bottom:5.2rem}
+ .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr 1.35fr;background:var(--cream);color:var(--ink);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -1px 0 #0b211b33}
+ .bar a{text-align:center;text-decoration:none;font-weight:700;padding:1.2rem .3rem;line-height:1.6rem;white-space:nowrap}
+ .bar a:first-child{background:var(--ink);color:var(--cream)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.run .eng,.run .plate,.hint .grip{animation:none}.shelf .lit,.fr,.what a::before,.what a::after,.toast{transition:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero" id="hero">
+  <div class="shot" id="shot">
+    <picture><source media="(max-width:760px)" srcset="bench-p-800.webp 800w, bench-p.webp 1200w" sizes="100vw"><img src="bench-l.webp" srcset="bench-l-1600.webp 1600w, bench-l.webp 2400w" sizes="100vw" width="2400" height="1350" fetchpriority="high" alt="Illustration: a yellow pull-start engine on wood blocks on a shop bench, its cord pulled out toward you"></picture>
+    <picture><source media="(max-width:760px)" srcset="bench-p-800.webp 800w, bench-p.webp 1200w" sizes="100vw"><img class="eng" src="bench-l.webp" srcset="bench-l-1600.webp 1600w, bench-l.webp 2400w" sizes="100vw" width="2400" height="1350" alt=""></picture>
+    <svg class="plate" id="plate" viewBox="0 0 706 200" aria-hidden="true"><text id="pn" x="353" y="118" font-size="128">RIPCORD</text><text id="ps" x="353" y="168" font-size="46">SMALL ENGINE REPAIR</text></svg>
+  </div>
+  <header class="top"><a class="logo" href="#hero"><b class="rk" data-shop>Ripcord</b><span data-kind>Small engine repair</span></a><a class="by" href="https://mainfront.ca">Sample by Mainfront</a></header>
+  <div class="say">
+    <h1><span>Small engines</span> <span>that start on</span> <span>the first pull.</span></h1>
+    <p class="lede">Mowers, snowblowers, saws and generators, fixed<span data-in></span>. We tell you what was wrong, too.</p>
+    <div class="go">
+      <a class="call" data-tel href="tel:+17805550142"><span class="rk" data-num>780-555-0142</span><span id="status">Monday to Saturday from 8 am</span></a>
+      <a class="alt" href="#pull">Won’t start? Pull the cord</a>
+    </div>
+  </div>
+</section>
+
+<section class="pull" id="pull"><div class="g">
+  <div class="hd"><h2>Won’t start? Pull the cord.</h2><p class="lede">Go on, give it a yank. Then pick your machine and what the cord does on yours.</p></div>
+  <div class="stage" id="stage">
+    <div class="body" id="body"><img src="top.webp" width="1400" height="1400" loading="lazy" alt="The engine from straight above, the way you see it standing behind a mower"><div class="fan" id="fan"></div></div>
+    <div class="cord" id="cord"></div>
+    <button class="grip" id="grip" type="button" aria-label="Pull the cord"><img src="grip.webp" width="520" height="520" alt="" loading="lazy" draggable="false"></button>
+    <p class="yell rk" id="yell" aria-live="polite">Pull it.</p>
+  </div>
+  <div class="picks">
+    <fieldset><legend>What is it?</legend><div class="opt m" id="mach"></div></fieldset>
+    <fieldset><legend>What does it do?</legend><div class="opt s" id="symp"></div></fieldset>
+  </div>
+  <div class="ans" id="ans">
+    <img id="aimg" src="part-plug.webp" width="700" height="560" loading="lazy" alt="">
+    <div aria-live="polite"><h3 id="ah"></h3><p id="aw"></p><p><b>Try this first.</b> <span id="af"></span></p></div>
+    <div class="txt"><p class="bub" id="msg"></p><a class="btn" id="send" href="sms:">Text this to the shop</a></div>
+  </div>
+</div></section>
+
+<section class="gas dark" id="gas">
+  <div class="hd"><h2>How old is your gas?</h2><p class="lede">Gas goes off sitting in the can. Pull the handle along to the last time you filled up.</p></div>
+  <div class="shelf" id="shelf">
+    <picture><source media="(max-width:760px)" srcset="jars-p.webp"><img src="jars-l.webp" width="2400" height="860" loading="lazy" alt="Illustration: six jars of gas on a shelf, from pale straw when it’s new to nearly black after two years"></picture>
+    <picture class="lit" id="lit"><source media="(max-width:760px)" srcset="jars-p.webp"><img src="jars-l.webp" width="2400" height="860" loading="lazy" alt=""></picture>
+  </div>
+  <div class="age">
+    <div class="slide"><input type="range" id="old" min="0" max="5" step="1" value="3" aria-label="Age of your gas"></div>
+    <div class="g">
+      <div><output class="rk" id="go" for="old">6 months</output><p id="gv" aria-live="polite"></p></div>
+      <div><p>Stale gas is the most common reason a small engine won’t start. <a href="https://www.briggsandstratton.com/na/en_ca/support/faqs/browse/engine-problem-solving-tips.html" target="_blank" rel="noopener">Briggs &amp; Stratton</a> says it starts breaking down after about a month.</p><p>Every can ages differently, so trust your nose over the colour. If it smells sour, it’s done. Take old gas to a hazardous waste drop-off, never down a drain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="what" id="what">
+  <div class="hd"><h2>Got a cord? Bring it in.</h2><p class="lede" id="season">Tap yours and it starts the text for you.</p></div>
+  <ul id="list"></ul>
+  <p class="note">No cord? That’s fine. Riding mowers and anything with a key come in too.</p>
+</section>
+
+<section class="apart dark" id="apart">
+  <div class="hd"><h2>Five parts we check first.</h2><p class="lede">Keep scrolling. It comes apart the way it does on our bench.</p></div>
+  <div class="pic"><div class="fr" id="fr" role="img" aria-label="Illustration: the same engine coming apart into its pieces"></div></div>
+  <div class="stops" id="stops">
+    <div data-p="carb"><h3>Carburetor</h3><p>Old gas dries to gum and plugs jets no wider than a needle. We take it apart, clean it and put it back with new gaskets.</p></div>
+    <div data-p="plug"><h3>Spark plug</h3><p>If it’s black, wet or cracked, it won’t light anything. It’s a cheap part and a quick swap, so we look at it early.</p></div>
+    <div data-p="air"><h3>Air filter</h3><p>Packed with grass and dust, it chokes the engine until it smokes and stalls. Clean it or change it and it breathes again.</p></div>
+    <div data-p="cord"><h3>Cord and spring</h3><p>Frayed cord, tired spring, worn catches. We fix what’s broken and wind on fresh cord so it snaps back like it should.</p></div>
+    <div data-p="fly"><h3>Flywheel key</h3><p>Hit a stump? A small soft key under the flywheel shears so the crankshaft doesn’t. After that the spark comes at the wrong time.</p></div>
+  </div>
+</section>
+
+<section class="when" id="hours"><div class="g">
+  <div>
+    <h2>When to bring it by.</h2>
+    <ul class="week" id="week">
+      <li><span>Monday</span><div class="t" data-h="8-17.5"></div></li><li><span>Tuesday</span><div class="t" data-h="8-17.5"></div></li><li><span>Wednesday</span><div class="t" data-h="8-17.5"></div></li><li><span>Thursday</span><div class="t" data-h="8-17.5"></div></li><li><span>Friday</span><div class="t" data-h="8-17.5"></div></li><li><span>Saturday</span><div class="t" data-h="9-14"></div></li><li><span>Sunday</span><div class="t"></div></li>
+    </ul>
+  </div>
+  <div class="load">
+    <h3>Before you load it up</h3>
+    <ul>
+      <li>Let it cool, then shut the fuel valve if it has one.</li>
+      <li>Keep it upright. If you have to tip a mower, tip it with the air filter facing up, or oil gets where it shouldn’t.</li>
+      <li>Take a photo of the model number.</li>
+      <li>Think back to when it last ran, and what it did just before it quit. That helps more than you’d expect.</li>
+    </ul>
+    <a class="btn" data-tel href="tel:+17805550142">Call before you come</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="dark">
+  <div class="g"><span class="rk" data-shop>Ripcord</span><a class="rk" data-tel data-num href="tel:+17805550142">780-555-0142</a></div>
+  <p class="mf" id="mf">This is a sample website by <a href="https://mainfront.ca">Mainfront</a>. The shop, its number and its hours are made up. Want one for your shop? Call or text <a href="tel:+18259772662" style="white-space:nowrap">825-977-2662</a>.</p>
+  <img src="close.webp" width="2000" height="900" loading="lazy" alt="Illustration: the engine after closing, one lamp on, the cord wound back in">
+</footer>
+
+<nav class="bar" aria-label="Contact"><a data-tel href="tel:+17805550142">Call</a><a data-sms href="sms:">Text</a><a href="#pull">Won’t start?</a></nav>
+<div class="toast" id="toast" role="status"><p>This is a sample, so nobody’s at that number. On your site it would ring your shop.</p><button type="button">Got it</button></div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches,q=new URLSearchParams(location.search);
+  function part(f){try{f()}catch(e){if(window.console)console.error(e)}}
+  function clean(s,n){return (s||'').replace(/[^\p{L}\p{N} &'’.,-]/gu,'').replace(/'/g,'’').replace(/\s+/g,' ').trim().slice(0,n)}
+
+  /* ?shop=Bill's&town=Leduc&phone=7805551234 puts a real shop's name on the engine and its number on the buttons */
+  var SHOP=clean(q.get('shop'),30),TOWN=clean(q.get('town'),24),TEL=(q.get('phone')||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+  if(TEL.length!==10)TEL='';var BIG=0;
+  part(function(){
+    if(SHOP){
+      all('[data-shop]').forEach(function(e){e.textContent=SHOP});document.title=SHOP+' | Sample website by Mainfront';
+      if(/engine|repair/i.test(SHOP)){all('[data-kind]').forEach(function(e){e.hidden=true});$('ps').textContent='';$('pn').setAttribute('y',142);}
+      var W=SHOP.toUpperCase().split(' '),one=W.join(' '),two='';
+      if($('ps').textContent===''&&one.length>13&&W.length>1){ /* long names go on two lines, split near the middle */
+        var best=1e9;for(var i=1;i<W.length;i++){var a=W.slice(0,i).join(' '),b=W.slice(i).join(' '),g=Math.max(a.length,b.length);if(g<best){best=g;one=a;two=b;}}
+        BIG=74;$('pn').setAttribute('y',88);$('ps').setAttribute('y',164);$('ps').textContent=two;
+      }
+      $('pn').textContent=one;
+      $('mf').firstChild.data='We built this sample for '+SHOP+'. It isn’t their official site. Made by ';$('mf').childNodes[2].data=TEL?'. The hours are made up. Questions? Call or text ':'. The number and hours are made up. Questions? Call or text ';
+    }
+    if(TOWN)all('[data-in]').forEach(function(e){e.textContent=' in '+TOWN});
+    if(TEL){var n=TEL.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');all('[data-num]').forEach(function(e){e.textContent=n});all('[data-tel]').forEach(function(e){e.href='tel:+1'+TEL});}
+    else{var hide;all('[data-tel]').forEach(function(e){e.addEventListener('click',function(v){v.preventDefault();$('toast').classList.add('on');clearTimeout(hide);hide=setTimeout(function(){$('toast').classList.remove('on')},7000);});});
+      $('toast').querySelector('button').onclick=function(){$('toast').classList.remove('on')};}
+  });
+  function sms(t){return 'sms:'+(TEL?'+1'+TEL:'')+'?&body='+encodeURIComponent(t)}
+  all('[data-sms]').forEach(function(e){e.href=sms('Hi, my ')});
+  part(function(){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('near');o.unobserve(x.target);}});},{rootMargin:'900px'});o.observe($('pull'));});
+
+  /* The name plate: flat lettering, laid onto the plate in the picture by its four corners */
+  part(function(){
+    var C={l:[[0.76588,0.48995],[0.91082,0.48014],[0.90789,0.55392],[0.76395,0.56492]],p:[[0.56175,0.66858],[0.82516,0.66003],[0.82299,0.69752],[0.56132,0.70719]]},pl=$('plate'),sh=$('shot'),W=706,H=200;
+    function fit(){
+      var c=C[innerWidth<=760?'p':'l'],w=sh.clientWidth,h=sh.clientHeight,p=c.map(function(a){return[a[0]*w,a[1]*h]});
+      var x0=p[0][0],y0=p[0][1],x1=p[1][0],y1=p[1][1],x2=p[2][0],y2=p[2][1],x3=p[3][0],y3=p[3][1];
+      var dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/D,k=(dx1*dy3-dx3*dy1)/D;
+      var a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;
+      pl.style.transform='matrix3d('+[a/W,d/W,0,g/W,b/H,e/H,0,k/H,0,0,1,0,x0,y0,0,1].join(',')+')';
+    }
+    function size(){[['pn',BIG||128,620],['ps',BIG||46,BIG?620:560]].forEach(function(r){var t=$(r[0]),s=r[1];t.setAttribute('font-size',s);var L=t.getComputedTextLength();if(L>r[2])t.setAttribute('font-size',s*r[2]/L);});}
+    fit();size();addEventListener('resize',fit);if(document.fonts)document.fonts.load('900 40px RK').then(size);
+  });
+
+  /* Open or closed, by the clock on the phone. When the shop's open, the engine turns over once as you arrive. */
+  part(function(){
+    var H=[0,[8,17.5],[8,17.5],[8,17.5],[8,17.5],[8,17.5],[9,14]],N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],first=true;
+    function say(h){var m=h%1?':30':'';return (Math.floor(h)>12?Math.floor(h)-12:Math.floor(h))+m+(h<12?' am':' pm')}
+    all('#week .t').forEach(function(t){
+      if(!t.dataset.h){t.innerHTML='<span class="x">Closed</span>';return;}
+      var h=t.dataset.h.split('-').map(Number);
+      t.innerHTML='<span>'+say(h[0])+' to '+say(h[1])+'</span><i style="width:calc('+(h[1]-h[0])/9.5*100+'% - 1.4rem)"></i>';
+    });
+    function run(){
+      var x=q.get('t'),d=x?new Date(x):new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60,md=(d.getMonth()+1)*100+d.getDate(),t,open=false,o=H[day];
+      if(md===1225||md===1226||md===101)t='Holiday hours today. Call first.';
+      else if(o&&h>=o[0]&&h<o[1]){open=true;t='Open now, until '+say(o[1]);}
+      else if(o&&h<o[0])t='Closed now. Opens today at '+say(o[0]);
+      else{var n=(day+1)%7;while(!H[n])n=(n+1)%7;t='Closed now. Opens '+(n===(day+1)%7?'tomorrow':N[n])+' at '+say(H[n][0]);}
+      $('status').textContent=t;all('#week li').forEach(function(l,i){l.className=(i+1)%7===day?'on':''});
+      if(first&&open&&!calm)setTimeout(function(){$('shot').classList.add('run');setTimeout(function(){$('shot').classList.remove('run')},1100);},900);
+      first=false;
+    }
+    run();setInterval(run,3e4);
+  });
+
+  /* What it is, what it does, what's likely wrong. Kept to what a mechanic would say over the phone. */
+  var mon=(q.get('t')?new Date(q.get('t')):new Date()).getMonth(),winter=mon>8||mon<3;
+  var MA=[['blower','Snowblower'],['mower','Lawn mower'],['saw','Chainsaw'],['gen','Generator'],['tiller','Tiller'],['wash','Pressure washer']];
+  if(!winter)MA.splice(0,2,MA[1],MA[0]);
+  var SY=[['fire','Pulls fine, never fires'],['stuck','Cord won’t budge'],['slack','Cord won’t go back in'],['free','Cord pulls, engine doesn’t turn'],['quits','Starts, then quits'],['surge','Revs up and down']];
+  var A={
+    fire:{p:'plug',h:'No gas or no spark',w:'It needs both. Old gas gums up the carburetor, and a fouled plug won’t light what does get through.',f:'Drain the old gas, put in fresh and push the plug wire on tight.',m:'The cord pulls fine but it never fires.',y:'Nothing.',
+      o:{blower:'Check the key is pushed all the way in and the fuel valve is open. Then drain the old gas and put in fresh.',saw:'Check the stop switch, then drain it and put in fresh mix. Straight gas with no oil will ruin it.',gen:'Check the oil. Many generators won’t spark when it’s low. Then drain the old gas and put in fresh.',mower:'Hold the bar down against the handle while you pull. Then drain the old gas and put in fresh.'}},
+    stuck:{p:'block',h:'Jammed or seized',w:'Either the cord is caught in its housing or the engine itself can’t turn.',f:'Don’t yank it. That’s how cords snap. Check the oil, then leave it for us.',m:'The cord won’t budge.',y:'Won’t budge.',
+      o:{mower:'Hold the bar down first, because that lets the brake off. Still stuck? Pull the plug wire off, then look for a stick jammed under the deck.',wash:'Squeeze the spray gun to let the pressure out, then pull again. That alone often does it.',blower:'If it got wet and then froze, let it thaw somewhere warm. Don’t yank it.',saw:'Don’t yank it. If it was run on gas with no oil mixed in, the piston may have seized.'}},
+    slack:{p:'cord',h:'A tired recoil spring',w:'A coiled spring winds the cord back in. When it slips or breaks, the cord just hangs there.',f:'Tie the cord up out of the way and leave the housing shut. That spring is wound tight and can cut you.',m:'The cord pulls out but won’t go back in.',y:'And it stays out.'},
+    free:{p:'cord',h:'Worn starter catches',w:'Small catches inside the starter grab the flywheel when you pull. Worn or gummed up, they miss it.',f:'There isn’t much to try in the driveway. Bring it in with the cord still on.',m:'The cord pulls out but the engine doesn’t turn.',y:'Nothing’s catching.'},
+    quits:{p:'carb',h:'A dirty carburetor',w:'It burns the bit of gas sitting in the bowl, then can’t draw any more through a plugged jet.',f:'Loosen the gas cap and start it again. If it keeps running, the vent in the cap is plugged.',m:'It starts, then quits after a few seconds.',y:'It ran! Then it quit.',
+      o:{gen:'Check the oil, because many generators shut off when it’s low. Then loosen the gas cap and try again.',wash:'Turn the water on before you start it. Then loosen the gas cap and try again.'}},
+    surge:{p:'carb',h:'Not enough gas getting in',w:'The engine hunts up and down when it gets too much air for the gas. Usually that’s a dirty jet in the carburetor.',f:'Put in fresh gas. If it only smooths out with the choke half on, the jet needs cleaning.',m:'It revs up and down and won’t settle.',y:'Up, down, up, down.',
+      o:{gen:'Unplug everything from it first, since surging is hard on electronics. Then put in fresh gas.'}}
+  };
+  function radios(el,name,L){L.forEach(function(r,i){var l=document.createElement('label'),n=document.createElement('input');n.type='radio';n.name=name;n.value=r[0];n.checked=!i;l.appendChild(n);l.appendChild(document.createTextNode(r[1]));el.appendChild(l);});}
+  function val(n){return document.querySelector('input[name='+n+']:checked').value}
+  var msg='',PIX={plug:'Spark plug and its boot',block:'Engine block and cylinder',cord:'Recoil starter with its cord',carb:'Carburetor'};
+  part(function(){
+    radios($('mach'),'mach',MA);radios($('symp'),'symp',SY);
+    var send=$('send');if(!touch)send.textContent='Copy this text';
+    function show(){
+      var m=val('mach'),s=val('symp'),a=A[s],n=MA.filter(function(x){return x[0]===m})[0][1].toLowerCase();
+      $('aimg').src='part-'+a.p+'.webp';$('aimg').alt=PIX[a.p];$('ah').textContent=a.h;$('aw').textContent=a.w;$('af').textContent=a.o&&a.o[m]||a.f;
+      msg='Hi, I’ve got a '+n+' that needs a look. '+a.m+' Can I bring it in?';$('msg').textContent=msg;send.href=sms(msg);if(!touch)send.textContent='Copy this text';
+    }
+    all('.picks input').forEach(function(i){i.addEventListener('change',function(){show();if(i.name==='symp')PULL.demo();})});
+    send.addEventListener('click',function(e){if(touch||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText(msg).then(function(){send.textContent='Copied. Paste it in a text';},function(){location.href=send.href;});});
+    show();
+  });
+
+  /* The pull. The flywheel turns as far as the cord comes out, then coasts. Each fault changes how the cord behaves. */
+  var PULL={demo:function(){}};
+  part(function(){
+    var st=$('stage'),gr=$('grip'),co=$('cord'),fan=$('fan'),bo=$('body'),ye=$('yell');
+    var d=0,v=0,drag=null,w=0,ang=0,runT=0,held=false,peak=0,last=0,on=false,auto=null,lastD=0,pulls=0,cur=-1;
+    function S(){return st.clientWidth}
+    function max(){var s=val('symp');return s==='stuck'?S()*.022:S()*.30}
+    function paint(){
+      gr.style.transform='translate3d(0,'+d.toFixed(1)+'px,0)';co.style.height=Math.max(0,d+S()*.012)+'px';
+      var f=((Math.floor(-ang/3)%6)+6)%6;if(f!==cur){cur=f;fan.style.backgroundPosition=f/5*100+'% 0';}
+      var k=runT>0?Math.min(1,w/900)*S()*.0022:0;if(drag&&val('symp')==='stuck'&&d>=max()*.95)k=S()*.0016;
+      bo.style.transform=k&&!calm?'translate('+((Math.random()-.5)*2*k).toFixed(2)+'px,'+((Math.random()-.5)*2*k).toFixed(2)+'px)':'';
+    }
+    function step(t){
+      var dt=Math.min(.04,(t-last)/1e3||.016),s=val('symp');last=t;
+      if(auto){auto.t+=dt;var p=Math.min(1,auto.t/.2);d=auto.a+(max()*.96-auto.a)*(1-Math.pow(1-p,2));if(p===1&&auto.t>.24){auto=null;let_go();}}
+      else if(!drag&&!held){ /* the spring winds it back in */
+        v+=(-190*d-24*v)*dt;d+=v*dt;if(d<.4&&Math.abs(v)<20){d=0;v=0}if(d<0){d=0;v*=-.25}
+      }
+      var out=(d-lastD)/dt;lastD=d;
+      if(s!=='free'&&s!=='stuck'&&out>0)w=Math.max(w,out/(S()*.0873)*57.3);
+      if(runT>0){runT-=dt;var idle=s==='surge'?1000+750*Math.sin(t/230):1300;w+=(idle-w)*Math.min(1,dt*6);if(runT<=0&&s==='quits')ye.textContent=A.quits.y;}
+      else w*=Math.exp(-dt*2.6);
+      if(w<8)w=0;ang+=w*dt;paint();
+      if(drag||auto||d>0&&!held||w||runT>0)requestAnimationFrame(step);else on=false;
+    }
+    function go(){if(!on){on=true;last=performance.now();lastD=d;requestAnimationFrame(step);}}
+    function let_go(){
+      var s=val('symp'),far=peak>=max()*.6;drag=null;peak=0;st.classList.remove('hint');
+      if(!far){go();return;}
+      pulls++;
+      if(s==='slack'){held=true;}
+      if(s==='quits'){runT=1.7;ye.textContent='It’s running!';}else ye.textContent=A[s].y;
+      if(s==='surge')runT=5;
+      go();
+    }
+    gr.addEventListener('pointerdown',function(e){if(e.button)return;auto=null;held=false;drag={y:e.clientY,d:d,moved:0,t:performance.now()};runT=0;try{gr.setPointerCapture(e.pointerId)}catch(_){}st.classList.remove('hint');go();});
+    gr.addEventListener('pointermove',function(e){if(!drag)return;var y=drag.d+e.clientY-drag.y,m=max();drag.moved=Math.max(drag.moved,Math.abs(e.clientY-drag.y));d=Math.max(0,y>m?m+(y-m)*.06:y);d=Math.min(d,m*1.08);peak=Math.max(peak,d);});
+    function up(){if(!drag)return;if(drag.moved<6){drag=null;pull();}else let_go();}
+    gr.addEventListener('pointerup',up);gr.addEventListener('pointercancel',up);
+    gr.addEventListener('click',function(e){if(e.detail===0)pull();}); /* keyboard */
+    gr.addEventListener('contextmenu',function(e){e.preventDefault()});
+    function pull(){held=false;runT=0;auto={t:0,a:d};peak=max();if(calm){auto=null;let_go();return;}go();}
+    PULL.demo=function(){held=false;runT=0;var r=st.getBoundingClientRect();if(r.bottom>innerHeight*.3&&r.top<innerHeight*.6&&!calm)pull();else{ye.textContent='Pull it again.';go();}};
+    addEventListener('resize',function(){d=0;held=false;paint()});paint();
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&!pulls){o.disconnect();st.classList.add('hint');}},{threshold:.6}).observe(st);
+  });
+
+  /* The shelf */
+  part(function(){
+    var o=$('old'),lit=$('lit'),sh=$('shelf'),L=['Brand new','1 month','3 months','6 months','1 year','2 years'];
+    var V=['Good to go. Add stabilizer now if you won’t use it this month.','It’s starting to turn. Use it up or treat it.','It may still run. Don’t put a machine away with this in it.','Drain it and start fresh. That might be all your engine needs.','Drain it, and expect the carburetor to need a cleaning.','That’s closer to varnish than gas. Leave it out of your engine and bring the machine in.'];
+    function xs(i){return innerWidth<=760?10.6+i*15.76:11.78+i*15.29}
+    var b=L.map(function(t,i){var e=document.createElement('button');e.type='button';e.tabIndex=-1;e.setAttribute('aria-hidden','true');e.onclick=function(){o.value=i;show()};sh.appendChild(e);return e;});
+    function show(){var i=+o.value,w=innerWidth<=760?26:24;lit.style.setProperty('--mx',(xs(i)-w/2)/(100-w)*100+'%');$('go').textContent=L[i];$('gv').textContent=V[i];o.setAttribute('aria-valuetext',L[i]);b.forEach(function(e,k){e.style.left=xs(k)+'%'});}
+    o.addEventListener('input',show);addEventListener('resize',show);show();
+  });
+
+  /* What comes in, this season's machines first */
+  part(function(){
+    var R={blower:['Snowblowers','Belts, shear pins, augers and carburetors','snowblower'],mower:['Lawn mowers','Tune-ups, sharp blades, cables and wheels','lawn mower'],saw:['Chainsaws and trimmers','Sharp chains, fuel lines and carburetors','chainsaw'],gen:['Generators','Engine trouble, or it runs but makes no power','generator'],tiller:['Tillers','Tines, belts and engines that sat all winter','tiller'],wash:['Pressure washers','Pumps, hoses and engines that won’t pull','pressure washer']};
+    var M=['January','February','March','April','May','June','July','August','September','October','November','December'],k=winter?['blower','gen','saw','mower','tiller','wash']:['mower','saw','tiller','wash','gen','blower'];
+    $('season').textContent=R[k[0]][0]+' are up top because it’s '+M[mon]+'. Tap yours and it starts the text for you.';
+    k.forEach(function(x){var r=R[x],l=document.createElement('li'),a=document.createElement('a'),h=document.createElement('span'),s=document.createElement('span');h.className='rk';h.textContent=r[0];s.textContent=r[1];a.append(h,s);a.href=touch?sms('Hi, I’ve got a '+r[2]+' that needs a look. It '):'#pull';
+      if(!touch)a.addEventListener('click',function(){var i=document.querySelector('input[name=mach][value='+x+']');i.checked=true;i.dispatchEvent(new Event('change'));});l.appendChild(a);$('list').appendChild(l);});
+    if(!touch)$('season').textContent=R[k[0]][0]+' are up top because it’s '+M[mon]+'. Click yours and we’ll narrow it down.';
+  });
+
+  /* In pieces: scrolling takes it apart, then each stop lights its own part */
+  part(function(){
+    var ap=$('apart'),fr=$('fr'),stops=all('#stops>div'),im=[],cut={},cur=-1,pick='',wait=false,N=10,AT={carb:[26,73],plug:[91,57],air:[13,85],cord:[45,7],fly:[45,43]},pic=fr.parentNode;
+    function load(){
+      for(var i=0;i<=N;i++){var e=new Image();e.alt='';e.decoding='async';e.src='x'+(i<10?'0':'')+i+'.webp';if(i===N)e.className='last';fr.appendChild(e);im.push(e);}
+      stops.forEach(function(s){var e=new Image();e.alt='';e.decoding='async';e.className='cut';e.src='x-'+s.dataset.p+'.webp';fr.appendChild(e);cut[s.dataset.p]=e;});draw();
+    }
+    function draw(){
+      wait=false;if(!im.length)return;var r=ap.getBoundingClientRect(),h=innerHeight,small=innerWidth<=760;if(r.bottom<0||r.top>h)return;
+      var p=small?(h*1.2-stops[0].getBoundingClientRect().top)/(h*.36):(h*.35-r.top)/(h*.62);
+      if(calm)p=1;p=Math.max(0,Math.min(1,p));var f=Math.round(p*N);
+      if(f!==cur){im.forEach(function(e,i){e.classList.toggle('on',i===f)});cur=f;}
+      var line=small?h*.8:h*.62,s='';if(f===N)stops.forEach(function(x){if(x.getBoundingClientRect().top<line)s=x.dataset.p;});
+      if(s!==pick){pick=s;fr.classList.toggle('pick',!!s);for(var k in cut)cut[k].classList.toggle('on',k===s);var c=AT[s];fr.style.transform=c?'translate('+(c[0]-50)*-1.05+'%,'+(c[1]-50)*-1.05+'%) scale(1.45)':'';}
+    }
+    function q2(){if(!wait){wait=true;requestAnimationFrame(draw)}}
+    addEventListener('scroll',q2,{passive:true});addEventListener('resize',q2);
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();load();}},{rootMargin:'1200px'}).observe(ap);
+  });
+})();
+</script>
+<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
+</body>
+</html>
