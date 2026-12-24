@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Used Tires in Prince George, BC | TireBiterz Garage</title>
-<meta name="description" content="Good used tires, flat repairs and changeovers in Prince George. 9208 National Place, open until 9 most nights. Call or text Adam at 250-572-6710.">
+<meta name="description" content="Used tires, changeovers, mechanical work and detailing in Prince George. 9208 National Place, open until 9 most nights. Call or text Adam at 250-572-6710.">
 <link rel="canonical" href="https://tirebiterz.ca/">
 <meta name="theme-color" content="#02040c">
 <meta property="og:title" content="TireBiterz Garage, Prince George">
@@ -20,7 +20,7 @@
 <link rel="preload" href="hubot.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" media="(max-width:760px)" imagesrcset="yard-p-800.webp 800w, yard-p.webp 1200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" media="(min-width:761px)" imagesrcset="yard-l-1600.webp 1600w, yard-l.webp 2400w" imagesizes="100vw" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TireShop","name":"TireBiterz Garage","url":"https://tirebiterz.ca/","image":"https://tirebiterz.ca/card.jpg","telephone":"+1-250-572-6710","address":{"@type":"PostalAddress","streetAddress":"Unit 4, 9208 National Pl","addressLocality":"Prince George","addressRegion":"BC","postalCode":"V2N 5T1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":53.83877,"longitude":-122.73465},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"21:00"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["TireShop","AutoRepair"],"name":"TireBiterz Garage","url":"https://tirebiterz.ca/","image":"https://tirebiterz.ca/card.jpg","telephone":"+1-250-572-6710","address":{"@type":"PostalAddress","streetAddress":"Unit 4, 9208 National Pl","addressLocality":"Prince George","addressRegion":"BC","postalCode":"V2N 5T1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":53.83877,"longitude":-122.73465},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"21:00"}]}</script>
 <style>
 /* One object runs the whole page: a winter tire. It bites the snow in the first picture, wears your size on its
    sidewall in the second, rolls down the third and gets cut open in the fourth. Colours are the shop's own logo:
@@ -61,7 +61,7 @@ h1 span{display:block;white-space:nowrap}
 .alt{font-weight:650}
 
 /* everything below the first picture shares one centred column */
-.size,.road,.tread,.late{--pad:max(clamp(1.25rem,5vw,5rem),calc((100vw - 76rem)/2))}
+.size,.does,.road,.tread,.late{--pad:max(clamp(1.25rem,5vw,5rem),calc((100vw - 76rem)/2))}
 
 /* 2. your size, moulded in */
 .size{background:var(--rub);padding:clamp(3.5rem,8vw,6rem) 0 clamp(3.5rem,8vw,6.5rem);text-align:center;scroll-margin-top:0;overflow:hidden}
@@ -91,6 +91,18 @@ legend{padding:0 0 .4rem;font-weight:650;font-size:1rem}
 .bub{flex:1;position:relative;background:var(--blue);color:#fff;border-radius:1.25rem 1.25rem .3rem 1.25rem;padding:.85rem 1.15rem;font-weight:520;font-size:1.08rem;line-height:1.4;min-height:4.9rem;display:grid;align-items:center}
 .sms .btn{flex:none}
 .tip{margin-top:1rem;color:var(--mute)}
+
+/* what the shop does: the same three bars as on Adam's card */
+.does{background:var(--night);padding:clamp(3.5rem,8vw,6.5rem) 0;overflow:hidden}
+.does h2,.does .lede{padding-inline:var(--pad)}
+.does .lede{max-width:none}
+.does ul{list-style:none;margin-top:clamp(1.8rem,3.5vw,3rem);display:grid;gap:clamp(.6rem,1vw,.9rem)}
+.does li a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.15rem 2rem;min-height:clamp(6rem,9vw,8rem);padding:1.1rem clamp(3.6rem,8vw,8rem) 1.1rem var(--pad);text-decoration:none;clip-path:polygon(0 0,100% 0,calc(100% - clamp(1.8rem,4vw,3.6rem)) 100%,0 100%)}
+.does li b{font-weight:900;font-stretch:125%;font-size:clamp(1.65rem,3.7vw,3.1rem);line-height:1.05;letter-spacing:-.018em}
+.does li span{font-weight:650;text-decoration:underline;text-underline-offset:.22em}
+.does li:nth-child(1){margin-right:clamp(0rem,4vw,9rem)}.does li:nth-child(2){margin-right:clamp(1.2rem,12vw,20rem)}.does li:nth-child(3){margin-right:clamp(2.4rem,20vw,31rem)}
+.does li:nth-child(1) a{background:#dfe7f3;color:var(--ink)}.does li:nth-child(2) a{background:var(--blue);color:#fff}.does li:nth-child(3) a{background:#1b2029;color:#fff}
+.does li a:hover span{text-decoration-thickness:.16em}
 
 /* 3. the road */
 .road{overflow:clip;background:var(--snow);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,370px);column-gap:clamp(1rem,4vw,4rem);padding-left:var(--pad);padding-right:max(clamp(0rem,4vw,5rem),calc((100vw - 76rem)/2 - 3rem))}
@@ -207,7 +219,7 @@ footer .end{width:100%;height:clamp(17rem,42vw,43rem);object-fit:cover;object-po
     <img class="logo" src="tb-logo.webp" width="900" height="190" alt="TireBiterz Garage">
     <div>
       <h1><span>Used tires</span> <span>with plenty</span> <span>of bite left.</span></h1>
-      <p class="lede">Adam sells good used tires in Prince George. He fixes flats, does changeovers, and most nights he’s there till 9.</p>
+      <p class="lede">Good used tires in Prince George, plus mechanical work and detailing. Most nights Adam’s there till 9.</p>
       <div class="go">
         <a class="call" href="tel:+12505726710"><b>250-572-6710</b><span id="status">Monday to Saturday from 9 am</span></a>
         <a class="alt" href="#size">Or text him your size</a>
@@ -242,6 +254,16 @@ footer .end{width:100%;height:clamp(17rem,42vw,43rem);object-fit:cover;object-po
     <div class="sms"><p class="bub" id="msg" aria-live="polite"></p><a class="btn" id="send" href="sms:+12505726710">Text this to Adam</a></div>
     <p class="tip">Can’t read yours? Text him a photo of the sidewall instead.</p>
   </div>
+</section>
+
+<section class="does" id="services">
+  <h2>More than tires.</h2>
+  <p class="lede">Adam does mechanical work and detailing too. Tap one and tell him what you need.</p>
+  <ul>
+    <li><a href="sms:+12505726710?&amp;body=Hi%20Adam%2C%20I%20need%20some%20mechanical%20work%20done.%20It%27s%20a%20"><b>Auto mechanical</b><span>Text Adam about it</span></a></li>
+    <li><a href="sms:+12505726710?&amp;body=Hi%20Adam%2C%20I%27d%20like%20to%20get%20my%20vehicle%20detailed.%20It%27s%20a%20"><b>Auto detail</b><span>Text Adam about it</span></a></li>
+    <li><a href="#size"><b>Auto treadz</b><span>Pick your size</span></a></li>
+  </ul>
 </section>
 
 <section class="road">
