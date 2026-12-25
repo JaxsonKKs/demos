@@ -137,6 +137,7 @@ footer .f>a{{font:400 clamp(1.8rem,4vw,2.6rem)/1 Bevan,Georgia,serif;text-decora
  .bar{{opacity:.999;position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.25fr 1fr;height:var(--bar);padding-bottom:env(safe-area-inset-bottom);background:var(--g)}}
  .bar a{{display:grid;place-items:center;text-decoration:none;font:400 1.3rem/1 Bevan,Georgia,serif;color:#fff}} .bar a:first-child{{background:var(--r)}}
 }}
+@media(max-width:820px) and (max-height:520px){{.side.a{{left:var(--pad);right:auto;text-align:left;bottom:calc(var(--bar) + 1rem)}}}}
 @media(prefers-reduced-motion:reduce){{.open-it svg{{animation:none}}.sp path{{transition:none}}}}
 </style>
 </head>
