@@ -187,6 +187,8 @@ footer .fine{flex-basis:100%;font-size:1rem}
 }
 @media(max-width:350px){.tap{display:none}.days{gap:.2rem}.days li{font-size:1rem}.form{padding-inline:1.1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage img{transition:none}}
+/* Holding a finger on a picture doesn't open the phone's save menu. Links and phone numbers still do. */
+img,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>

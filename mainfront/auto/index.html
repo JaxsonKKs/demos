@@ -250,6 +250,8 @@ footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 2
 .still .apart{height:auto}.still .pin{position:static;height:auto;padding-block:4rem}.still .parts{min-height:0;display:block}.still .parts p{display:block;position:static}.still .parts button{color:#fff;pointer-events:none;border:0}
 @supports not (overflow:clip){html{overflow-x:hidden}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Holding a finger on a picture doesn't open the phone's save menu. Links and phone numbers still do. */
+img,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>

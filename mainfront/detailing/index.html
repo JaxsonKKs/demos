@@ -256,6 +256,8 @@ footer{position:relative;background:var(--ink)}
 @media(max-width:359px){.say{margin-top:-4rem}.now{font-size:1rem;margin-bottom:.4rem}.bay li{padding-inline:.8rem;font-size:1.05rem;white-space:nowrap}.tag .btn{font-size:1.15rem;padding-inline:.6rem}.bar a{font-size:1.1rem}.muck label{padding:.55rem .75rem}.cars label{font-size:1rem}}
 @supports not (overflow:clip){html{overflow-x:hidden}}
 @media(prefers-reduced-motion:reduce){.added,.towel{transition:none}.stage canvas{cursor:pointer}}
+/* Holding a finger on a picture doesn't open the phone's save menu. Links and phone numbers still do. */
+img,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 </style>
 <noscript><style>.wiped{clip-path:none}</style></noscript>
 </head>

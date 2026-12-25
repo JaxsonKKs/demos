@@ -230,6 +230,8 @@ footer img{width:100%;height:clamp(17rem,40vw,42rem);object-fit:cover;object-pos
  .bar a:first-child{background:var(--ink);color:var(--cream)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.run .eng,.run .plate,.hint .grip{animation:none}.shelf .lit,.fr,.what a::before,.what a::after,.toast{transition:none}}
+/* Holding a finger on a picture doesn't open the phone's save menu. Links and phone numbers still do. */
+img,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>

@@ -378,6 +378,8 @@ li.in .more{background:var(--red);box-shadow:none;color:#fff}
  .says li{color:#fff}
 }
 @media(prefers-reduced-motion:reduce) and (max-width:760px),(prefers-reduced-motion:reduce) and (max-aspect-ratio:1/1){.grip .stay{height:auto;min-height:0;padding-bottom:3rem}.says{height:auto;display:grid}.says li{position:static;visibility:visible}}
+/* Holding a finger on a picture doesn't open the phone's save menu. Links and phone numbers still do. */
+img,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>
