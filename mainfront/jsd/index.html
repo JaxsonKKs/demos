@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>JSD Auto Service | Open 7 days in Prince George, BC</title>
+<meta name="description" content="Auto repair at 9231 National Place, Prince George. Open every day, Sunday too. Call 778-890-1836.">
+<meta name="theme-color" content="#f04a1d">
+<meta property="og:title" content="JSD Auto Service, Prince George">
+<meta property="og:description" content="Open every day. Sunday too.">
+<meta property="og:image" content="https://mainfront.ca/jsd/card.jpg">
+<meta property="og:url" content="https://mainfront.ca/jsd/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect width='32' height='9' fill='%23f04a1d'/%3E%3Ctext x='16' y='28' font-size='19' font-weight='900' font-family='Arial' text-anchor='middle'%3E7%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* The calendar on the shop wall. Every square is a day they're open, so every square does something. */
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:BC;src:url(bc500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:BC;src:url(bc700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--o:#f04a1d;--od:#b52f0b;--k:#17181a;--p:#fff;--w:#cfd4d6;--l:#17181a;--pad:clamp(1rem,4vw,4rem)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--k)}
+body{margin:0;background:var(--w);color:var(--k);font:500 1.3rem/1.35 BC,"Arial Narrow",Arial,sans-serif}
+h1,h2,p,ol,fieldset,blockquote,figure{margin:0;padding:0;border:0}
+h1,h2{font:400 1em/1 Anton,Impact,sans-serif;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid #0a58c9;outline-offset:2px}
+.wall{padding:clamp(2.6rem,6vw,4.5rem) var(--pad) clamp(2.5rem,6vw,5rem);background-image:radial-gradient(#a9b0b3 3px,transparent 3.6px);background-size:34px 34px;background-position:center 4px}
+.cal{position:relative;width:min(100%,74rem);margin:auto;background:var(--p)}
+.cal::before{content:"";position:absolute;left:50%;top:-1.7rem;width:3.4rem;height:3.4rem;transform:translateX(-50%) rotate(45deg);border:3px solid var(--k);border-right:0;border-bottom:0}
+.cal::after{content:"";position:absolute;left:50%;top:-2.55rem;width:1rem;height:1rem;transform:translateX(-50%);border-radius:50%;background:var(--k)}
+.head{position:relative;z-index:1;background:var(--o);color:var(--k);padding:clamp(1.1rem,2.6vw,2.2rem) clamp(1rem,3vw,2.6rem) clamp(1.2rem,2.6vw,2.2rem);display:grid;grid-template-columns:1fr auto;gap:1.2rem 3rem;align-items:end;border-top:.9rem solid var(--k)}
+h1{font-size:clamp(3.7rem,11.4vw,10.2rem);line-height:1.02;letter-spacing:-.005em}
+h1 small{display:block;font:700 clamp(1.35rem,2.6vw,2rem)/1.1 BC,"Arial Narrow",sans-serif;margin-bottom:.35rem;letter-spacing:0}
+.info{font-weight:700;font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.25}
+.info a{display:block;font:400 clamp(2.1rem,3.6vw,3.2rem)/1.15 Anton,Impact,sans-serif;text-decoration:none}
+.mon{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem clamp(1rem,3vw,2.6rem) .7rem;font:400 clamp(1.5rem,3vw,2.4rem)/1.1 Anton,Impact,sans-serif}
+.mon span{font:500 1.3rem/1.2 BC,"Arial Narrow",sans-serif;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:3px solid var(--l)}
+.dow{padding:.35rem 0;text-align:center;font-weight:700;border-bottom:3px solid var(--l)}
+.dow:first-child{color:var(--od)}
+.d{position:relative;display:block;min-width:0;aspect-ratio:1/.86;padding:.4rem .6rem;text-align:left;background:none;border:0;border-right:1.5px solid var(--l);border-bottom:1.5px solid var(--l);cursor:pointer}
+.d:nth-child(7n){border-right:0}
+.d b{display:block;font:400 clamp(1.6rem,4.9vw,4.1rem)/1.1 Anton,Impact,sans-serif}
+.d i{font-style:normal;font-size:clamp(.95rem,1.45vw,1.25rem);line-height:1.1;display:block}
+.d.sun b{color:var(--od)}
+.d:not(:disabled):hover{background:#fdeae3}
+.d[aria-pressed=true],.d[aria-pressed=true]:hover{background:var(--k);color:#fff}
+.d[aria-pressed=true] b{color:var(--o)}
+.d:disabled{cursor:default;color:#767c7f}
+.d:disabled b{color:#767c7f}
+.d:disabled svg{position:absolute;inset:12%;width:76%;height:76%;stroke:var(--k);stroke-width:5;fill:none;stroke-linecap:round}
+.d.tod::after{content:"Today";position:absolute;right:.5rem;top:.55rem;font-weight:700;font-size:clamp(.85rem,1.4vw,1.15rem);line-height:1;background:var(--o);color:var(--k);padding:.25rem .4rem}
+.ask{display:grid;grid-template-columns:auto 1fr;border-top:3px solid var(--l);margin-top:-1.5px}
+.pick{background:var(--k);color:#fff;padding:1.4rem clamp(1.2rem,3vw,2.6rem);min-width:min(38vw,19rem);font-weight:700;line-height:1.2}
+.pick b{display:block;font:400 clamp(5rem,13vw,10rem)/1.05 Anton,Impact,sans-serif;color:var(--o)}
+.form{padding:1.5rem clamp(1.1rem,3vw,2.6rem) 1.8rem}
+.form h2{font-size:clamp(1.8rem,3.4vw,2.9rem)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.row label{position:relative;cursor:pointer}
+.row input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.row span{display:block;border:2px solid var(--k);padding:.6rem .95rem;font-weight:700;line-height:1.2}
+.row input:checked+span{background:var(--k);color:#fff}
+.row input:focus-visible+span{outline:4px solid #0a58c9;outline-offset:2px}
+.msg{margin-top:1.2rem;border-left:.5rem solid var(--o);padding:.2rem 0 .2rem 1rem;font-size:1.4rem;min-height:3.7rem;max-width:36rem;text-wrap:pretty}
+.act{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;margin-top:1.2rem}
+.btn{display:inline-block;background:var(--o);color:var(--k);font:400 1.65rem/1 Anton,Impact,sans-serif;text-decoration:none;padding:1.05rem 1.5rem 1.15rem}
+.btn:hover{background:#ff6236}
+.act a:not(.btn){font-weight:700}
+.said{background:var(--o);padding:clamp(3.5rem,8vw,6.5rem) var(--pad)}
+.said>div,.at>div{width:min(100%,74rem);margin:auto}
+.said blockquote{font:400 clamp(2.1rem,5.6vw,5rem)/1.12 Anton,Impact,sans-serif;text-wrap:balance}
+.said figcaption{margin-top:1rem;font-weight:700}
+.said .two{display:grid;grid-template-columns:1.15fr 1fr;gap:1.6rem clamp(2rem,5vw,5rem);margin-top:clamp(2.5rem,5vw,4rem);border-top:3px solid var(--k);padding-top:1.4rem}
+.said .two blockquote{font:500 clamp(1.4rem,2vw,1.7rem)/1.35 BC,"Arial Narrow",sans-serif;text-wrap:pretty}
+.said .stars{font:400 clamp(1.7rem,3vw,2.5rem)/1.2 Anton,Impact,sans-serif}
+.at{background:var(--k);color:#fff;padding:clamp(3.5rem,8vw,6rem) var(--pad) 2.5rem}
+.at h2{font-size:clamp(3rem,9.5vw,8.6rem);color:#fff}
+.at .g{display:flex;flex-wrap:wrap;gap:1.4rem 3rem;align-items:end;justify-content:space-between;margin-top:1.4rem}
+.at .g p{font-size:1.45rem}
+.at .foot{display:flex;flex-wrap:wrap;gap:.6rem 2.5rem;justify-content:space-between;margin-top:clamp(3rem,7vw,5.5rem);color:#c3c8ca}
+.bar{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(4rem + env(safe-area-inset-bottom));background:var(--w)}
+ .wall{padding-inline:.6rem}
+ .head{grid-template-columns:1fr}
+ h1{font-size:17.2vw}
+ .mon{display:block}.mon span{display:block;text-align:left;margin-top:.3rem}
+ .d{aspect-ratio:auto;min-height:4.1rem;padding:.35rem .1rem .3rem;text-align:center}
+ .d b{font-size:1.75rem}
+ .d i{font-size:.95rem}
+ .d.tod::after{content:"";right:0;left:0;top:0;height:.35rem;padding:0}
+ .ask{grid-template-columns:1fr}
+ .pick{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:center;min-width:0;padding-block:.8rem;font-size:1.4rem}
+ .pick b{font-size:4.6rem}
+ .said .two{grid-template-columns:1fr}
+ .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff;border-top:3px solid var(--k);padding-bottom:env(safe-area-inset-bottom)}
+ .bar a{text-align:center;text-decoration:none;font-weight:700;font-size:1.3rem;line-height:1.5rem;padding:1.15rem .3rem}
+ .bar a:first-child{background:var(--o)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="wall">
+  <div class="cal">
+    <div class="head">
+      <h1><small>JSD Auto Service, Prince George</small>Open every day. Sunday too.</h1>
+      <p class="info"><a href="tel:+17788901836">778-890-1836</a><span id="st">Monday to Saturday 9 to 7, Sunday 10 to 5</span></p>
+    </div>
+    <div class="mon"><div id="mon">Pick a day</div><span>Tap the day you want to bring it in.</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="ask" id="ask">
+      <div class="pick" aria-live="polite"><b id="pn"></b><div id="pt"></div></div>
+      <div class="form">
+        <h2>What’s it doing?</h2>
+        <div class="row" id="why">
+          <label><input type="radio" name="y" value="It won’t start."><span>Won’t start</span></label>
+          <label><input type="radio" name="y" value="It’s making a noise."><span>Making a noise</span></label>
+          <label><input type="radio" name="y" value="There’s a warning light on."><span>Warning light</span></label>
+          <label><input type="radio" name="y" value="It’s leaking something."><span>Leaking</span></label>
+          <label><input type="radio" name="y" value="The brakes don’t feel right."><span>Brakes</span></label>
+          <label><input type="radio" name="y" value="" checked><span>Something else</span></label>
+        </div>
+        <p class="msg" id="msg" aria-live="polite"></p>
+        <div class="act"><a class="btn" id="send" href="sms:+17788901836">Text this to JSD</a><a href="tel:+17788901836">Or just call</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="said"><div>
+  <figure><blockquote>“My alternator went out while I was on the road, and these guys took care of it immediately.”</blockquote><figcaption>Google review</figcaption></figure>
+  <div class="two">
+    <figure><blockquote>“They didn’t try to upsell unnecessary repairs, explained the exact problem in plain English, and got our rig running smoother than ever.”</blockquote><figcaption>Google review</figcaption></figure>
+    <div><p class="stars">5.0 stars from 6 reviews</p><a href="https://www.google.com/maps/search/?api=1&amp;query=JSD%20Auto%20Service&amp;query_place_id=ChIJE0d4ZACfiFMROb7HBCXwtJw" target="_blank" rel="noopener">Read them on Google</a></div>
+  </div>
+</div></section>
+
+<section class="at"><div>
+  <h2>9231 National Place</h2>
+  <div class="g"><p>Prince George, BC V2N 5T1<br>Monday to Saturday 9 am to 7 pm<br>Sunday 10 am to 5 pm</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=JSD%20Auto%20Service%2C%209231%20National%20Pl%2C%20Prince%20George%2C%20BC&amp;destination_place_id=ChIJE0d4ZACfiFMROb7HBCXwtJw" target="_blank" rel="noopener">Get directions</a></div>
+  <div class="foot"><span>JSD Auto Service</span><span>Sample site by <a href="https://mainfront.ca">Mainfront</a></span></div>
+</div></section>
+</main>
+<nav class="bar" aria-label="Contact"><a href="tel:+17788901836">Call</a><a href="#ask">Pick a day</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=JSD%20Auto%20Service%2C%209231%20National%20Pl%2C%20Prince%20George%2C%20BC&amp;destination_place_id=ChIJE0d4ZACfiFMROb7HBCXwtJw" target="_blank" rel="noopener">Directions</a></nav>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},DAY=864e5,
+      D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+      M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  /* Prince George is UTC-7 all year since BC stopped changing its clocks in 2026. All dates below are kept in UTC. */
+  var now=new Date(Date.now()-7*36e5),h=now.getUTCHours()+now.getUTCMinutes()/60,
+      today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()),start=today-now.getUTCDay()*DAY,sel;
+  function hol(t){var d=new Date(t),m=(d.getUTCMonth()+1)*100+d.getUTCDate();return m===1225||m===1226||m===101;}
+  function hrs(t){return new Date(t).getUTCDay()?[9,19]:[10,17];}
+  var H=hrs(today),st;
+  if(hol(today))st='Holiday hours today. Call first.';
+  else if(h<H[0])st='Opens today at '+H[0]+' am';
+  else if(h<H[1])st='Open now until '+(H[1]-12)+' pm';
+  else st='Closed now. Opens tomorrow at '+hrs(today+DAY)[0]+' am';
+  $('st').textContent=st;
+  var g=$('grid');
+  D.forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d.slice(0,3);g.appendChild(e);});
+  for(var i=0;i<28;i++)(function(t){
+    var d=new Date(t),b=document.createElement('button'),past=t<today||(t===today&&h>=H[1]);
+    b.type='button';b.className='d'+(d.getUTCDay()?'':' sun')+(t===today?' tod':'');
+    b.innerHTML='<b>'+d.getUTCDate()+'</b><i>'+(past?'':hol(t)?'Call':hrs(t)[0]+' to '+(hrs(t)[1]-12))+'</i>'+(past?'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M8 12Q46 50 93 90M90 8Q56 40 9 93"/></svg>':'');
+    b.setAttribute('aria-label',D[d.getUTCDay()]+', '+M[d.getUTCMonth()]+' '+d.getUTCDate());
+    b.disabled=past;b.setAttribute('aria-pressed','false');
+    b.onclick=function(){pick(t,b);if(innerWidth<=760)$('ask').scrollIntoView({block:'start'});};
+    g.appendChild(b);b.t=t;
+  })(start+i*DAY);
+  var a=new Date(start),z=new Date(start+27*DAY);
+  $('mon').textContent=M[a.getUTCMonth()]+(a.getUTCMonth()!==z.getUTCMonth()?' and '+M[z.getUTCMonth()]:'')+' '+z.getUTCFullYear();
+  function pick(t,b){
+    sel=t;[].forEach.call(g.querySelectorAll('.d'),function(x){x.setAttribute('aria-pressed',x===b)});
+    var d=new Date(t),k=hrs(t);
+    $('pn').textContent=d.getUTCDate();
+    $('pt').innerHTML=D[d.getUTCDay()]+'<br>'+M[d.getUTCMonth()]+'<br>'+(hol(t)?'Holiday, call first':k[0]+' am to '+(k[1]-12)+' pm');
+    say();
+  }
+  function say(){
+    var d=new Date(sel),y=document.querySelector('#why input:checked').value,
+        m='Hi JSD, can I bring my vehicle in on '+D[d.getUTCDay()]+', '+M[d.getUTCMonth()]+' '+d.getUTCDate()+'?'+(y?' '+y:'');
+    $('msg').textContent=m;$('send').href='sms:+17788901836?&body='+encodeURIComponent(m);
+  }
+  $('why').addEventListener('change',say);
+  var f=[].filter.call(g.querySelectorAll('.d'),function(b){return !b.disabled&&!hol(b.t)})[0];pick(f.t,f);
+})();
+</script>
+<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
+</body>
+</html>
