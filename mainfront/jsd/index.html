@@ -31,10 +31,15 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .cal{position:relative;width:min(100%,74rem);margin:auto;background:var(--p)}
 .cal::before{content:"";position:absolute;left:50%;top:-1.7rem;width:3.4rem;height:3.4rem;transform:translateX(-50%) rotate(45deg);border:3px solid var(--k);border-right:0;border-bottom:0}
 .cal::after{content:"";position:absolute;left:50%;top:-2.55rem;width:1rem;height:1rem;transform:translateX(-50%);border-radius:50%;background:var(--k)}
-.head{position:relative;z-index:1;background:var(--o);color:var(--k);padding:clamp(1.1rem,2.6vw,2.2rem) clamp(1rem,3vw,2.6rem) clamp(1.2rem,2.6vw,2.2rem);display:grid;grid-template-columns:1fr auto;gap:1.2rem 3rem;align-items:end;border-top:.9rem solid var(--k)}
-h1{font-size:clamp(3.7rem,11.4vw,10.2rem);line-height:1.02;letter-spacing:-.005em}
+.head{position:relative;z-index:1;background:var(--o);color:var(--k);padding:clamp(1.1rem,2.6vw,2.2rem) clamp(1rem,3vw,2.6rem) clamp(1.2rem,2.6vw,2.2rem);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem 2rem;align-items:end;border-top:.9rem solid var(--k)}
+.pic{display:block;width:100%;max-width:33rem;height:auto;margin-left:auto}
+.up{animation:up 1.6s .25s cubic-bezier(.3,.1,.2,1) both}
+@keyframes up{from{transform:translateY(128px)}}
+.pick b{animation:tear .3s ease-out}
+@keyframes tear{from{transform:translateY(-.25em) rotate(-5deg)}}
+h1{font-size:clamp(3.7rem,8.6vw,7.7rem);line-height:1.02;letter-spacing:-.005em}
 h1 small{display:block;font:700 clamp(1.35rem,2.6vw,2rem)/1.1 BC,"Arial Narrow",sans-serif;margin-bottom:.35rem;letter-spacing:0}
-.info{font-weight:700;font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.25}
+.info{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.2rem 2rem;align-items:baseline;justify-content:space-between;border-top:3px solid var(--k);padding-top:.5rem;font-weight:700;font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.25}
 .info a{display:block;font:400 clamp(2.1rem,3.6vw,3.2rem)/1.15 Anton,Impact,sans-serif;text-decoration:none}
 .mon{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem clamp(1rem,3vw,2.6rem) .7rem;font:400 clamp(1.5rem,3vw,2.4rem)/1.1 Anton,Impact,sans-serif}
 .mon span{font:500 1.3rem/1.2 BC,"Arial Narrow",sans-serif;text-align:right}
@@ -95,12 +100,13 @@ h1 small{display:block;font:700 clamp(1.35rem,2.6vw,2rem)/1.1 BC,"Arial Narrow",
  .ask{grid-template-columns:1fr}
  .pick{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:center;min-width:0;padding-block:.8rem;font-size:1.4rem}
  .pick b{font-size:4.6rem}
+ .pic{max-width:19rem;margin:.2rem auto 0}
  .said .two{grid-template-columns:1fr}
  .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff;border-top:3px solid var(--k);padding-bottom:env(safe-area-inset-bottom)}
  .bar a{text-align:center;text-decoration:none;font-weight:700;font-size:1.3rem;line-height:1.5rem;padding:1.15rem .3rem}
  .bar a:first-child{background:var(--o)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.up,.pick b{animation:none}}
 </style>
 </head>
 <body>
@@ -109,6 +115,19 @@ h1 small{display:block;font:700 clamp(1.35rem,2.6vw,2rem)/1.1 BC,"Arial Narrow",
   <div class="cal">
     <div class="head">
       <h1><small>JSD Auto Service, Prince George</small>Open every day. Sunday too.</h1>
+      <svg class="pic" viewBox="0 0 560 400" role="img" aria-label="Drawing of a white car up on a shop hoist">
+        <path d="M96 40H132V384H96ZM430 40H466V384H430ZM60 384H172V400H60ZM394 384H506V400H394ZM96 40V22H466V40Z" fill="#17181a"/>
+        <g class="up"><path d="M88 236H476V252H88ZM80 220H140V262H80ZM422 220H482V262H422Z" fill="#17181a"/>
+        <path d="M150 218H172V238H150ZM388 218H410V238H388Z" fill="#17181a"/>
+        <path d="M44 196Q38 160 60 150L142 138L196 92Q206 84 222 84H330Q346 84 358 94L410 138L486 150Q516 156 518 186L516 206Q514 212 504 212H56Q46 212 44 196Z" fill="#fff"/>
+        <path d="M168 138L212 102Q218 98 226 98H270V138ZM284 98H328Q338 98 346 105L386 138H284Z" fill="#17181a"/>
+        <path d="M277 98V206M168 142L160 206M392 142L400 206" stroke="#17181a" stroke-width="3" fill="none"/>
+        <path d="M288 154H312M178 154H202" stroke="#17181a" stroke-width="6" stroke-linecap="round"/>
+        <path d="M46 168H66V182H45ZM496 160L514 166L516 180H500Z" fill="#f04a1d" stroke="#17181a" stroke-width="3"/>
+        <path d="M60 212A50 50 0 0 1 160 212ZM398 212A50 50 0 0 1 498 212Z" fill="#17181a"/>
+        <g><circle cx="110" cy="216" r="41" fill="#17181a"/><circle cx="110" cy="216" r="25" fill="#cfd4d6"/><circle cx="110" cy="216" r="8" fill="#17181a"/><circle cx="448" cy="216" r="41" fill="#17181a"/><circle cx="448" cy="216" r="25" fill="#cfd4d6"/><circle cx="448" cy="216" r="8" fill="#17181a"/></g></g>
+        <path d="M222 330H338V384H222ZM246 316H314V330H246Z" fill="#fff"/><path d="M222 347H338M222 365H338M270 339H290M270 356H290M270 375H290" stroke="#17181a" stroke-width="3"/>
+      </svg>
       <p class="info"><a href="tel:+17788901836">778-890-1836</a><span id="st">Monday to Saturday 9 to 7, Sunday 10 to 5</span></p>
     </div>
     <div class="mon"><div id="mon">Pick a day</div><span>Tap the day you want to bring it in.</span></div>
@@ -179,7 +198,7 @@ h1 small{display:block;font:700 clamp(1.35rem,2.6vw,2rem)/1.1 BC,"Arial Narrow",
   function pick(t,b){
     sel=t;[].forEach.call(g.querySelectorAll('.d'),function(x){x.setAttribute('aria-pressed',x===b)});
     var d=new Date(t),k=hrs(t);
-    $('pn').textContent=d.getUTCDate();
+    var o=$('pn'),q=o.cloneNode();q.textContent=d.getUTCDate();o.replaceWith(q);
     $('pt').innerHTML=D[d.getUTCDay()]+'<br>'+M[d.getUTCMonth()]+'<br>'+(hol(t)?'Holiday, call first':k[0]+' am to '+(k[1]-12)+' pm');
     say();
   }
