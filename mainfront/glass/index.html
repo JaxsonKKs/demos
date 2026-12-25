@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<!-- ====================================================================================================
+  THE SHOP. Everything that changes from one shop to the next is in this block.
+  Edit it, then run   python3 src/glass/build.py --sync --out mainfront/this-folder   so the tab title and link preview match.
+
+  name      what the page calls the shop       etched    what's cut into the glass in the pictures. Changing it needs a re-render (see src/glass/README.md)
+  owner     first name, or "" to say "the shop"
+  phone     also used for every call and text button
+  mapQuery  what Google Maps should look up, or "" to use the address
+  utcOffset Alberta is -6 all year since November 2026
+  hours     24-hour times, or null for closed          holidays   month-day, closed all day
+  services  exactly four, in this order: windshield, door glass, back glass, everything else. The car made of glass turns to each one.
+  reviews   real ones only: {"text": "...", "name": "..."}. The section stays hidden while this is empty.
+  area      [town, latitude, longitude], up to seven. Distances and arrows on the road sign work themselves out.
+  local     one fact from your own province with a link to who said it, or null
+===================================================================================================== -->
+<script type="application/json" id="shop">
+{
+  "name": "Loose Gravel Auto Glass",
+  "etched": "Loose Gravel Auto Glass",
+  "trade": "Windshield Repair and Auto Glass",
+  "owner": "",
+  "phone": "780-555-0163",
+  "address": "100 Sample Street, Camrose, AB",
+  "mapQuery": "Camrose, AB",
+  "city": "Camrose",
+  "headline": "It was a chip on Monday.",
+  "intro": "Rock chips, cracks and new windshields in Camrose.",
+  "colours": { "marker": "#c4161c", "ice": "#b7c8d1", "black": "#07080a" },
+  "utcOffset": -6,
+  "hours": { "Monday": ["8:00", "17:30"], "Tuesday": ["8:00", "17:30"], "Wednesday": ["8:00", "17:30"], "Thursday": ["8:00", "17:30"], "Friday": ["8:00", "17:30"], "Saturday": ["9:00", "13:00"], "Sunday": null },
+  "holidays": ["12-25", "12-26", "01-01"],
+  "services": [
+    { "name": "Windshields", "text": "Some damage can be repaired. Some needs new glass. We’ll tell you which once we’ve seen it. If there’s a camera behind your mirror, it may need recalibrating after.", "link": "https://www.mpi.mb.ca/glass-claims/", "linkText": "About cameras", "ask": "I need someone to look at my windshield. It’s on a " },
+    { "name": "Door glass", "text": "It shatters into little cubes, so there’s nothing left to repair. We clean out the door and fit a new pane. Bag the hole and don’t run the window switch.", "link": "https://www.mpi.mb.ca/glass-claims/", "linkText": "Why it can’t be repaired", "ask": "I’ve got a broken door window. It’s on a " },
+    { "name": "Back glass", "text": "The thin lines are heaters that melt your frost. New glass comes with new lines, and we hook them back up.", "ask": "My back window is broken. It’s on a " },
+    { "name": "Sunroofs", "text": "Quarter windows, tractors, semis and campers too. If it’s glass and it rolls, ask.", "ask": "Do you do this kind of glass? It’s on a " }
+  ],
+  "reviews": [],
+  "reviewsLink": "",
+  "area": {
+    "title": "How far out are you?",
+    "home": ["Camrose", 53.0167, -112.8333],
+    "towns": [["Bawlf", 52.9167, -112.4667], ["New Norway", 52.8744, -112.9572], ["Hay Lakes", 53.1983, -113.0561], ["Wetaskiwin", 52.9694, -113.3769], ["Tofield", 53.3703, -112.6667], ["Daysland", 52.8683, -112.2614], ["Bashaw", 52.5833, -112.9667]],
+    "province": "AB"
+  },
+  "local": { "title": "It doesn’t have to be perfect.", "text": "Alberta admits an undamaged windshield is hard to keep here. You do have to see clearly through it, whatever the weather.", "link": "https://www.alberta.ca/system/files/custom_downloaded_images/trans-vehicle-requirements-road-test.pdf", "linkText": "Alberta’s road test rules" },
+  "sample": true
+}
+</script>
+<!-- ======================================== end of the shop block ======================================== -->
+<!-- head:start (written by build.py --sync) -->
+<title>Windshield Repair and Auto Glass in Camrose | Loose Gravel Auto Glass</title>
+<meta name="description" content="Rock chips, cracks and new windshields in Camrose. Call or text 780-555-0163.">
+<meta property="og:title" content="Loose Gravel Auto Glass, Camrose">
+<meta property="og:description" content="It was a chip on Monday. Call or text 780-555-0163.">
+<meta property="og:image" content="https://mainfront.ca/glass/card.jpg">
+<meta property="og:url" content="https://mainfront.ca/glass/">
+<!-- head:end -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" media="(max-width:760px)" imagesrcset="hero-p-800.webp 800w, hero-p.webp 1200w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:761px)" imagesrcset="hero-l-1500.webp 1500w, hero-l.webp 2200w" imagesizes="100vw" fetchpriority="high">
+<style>
+/* One windshield runs the whole page. You look out through it at dawn with a crack that's been dated in red marker,
+   you tap it to show where yours got hit, it turns with the rest of the car's glass, you see one chip up close,
+   the back window keeps the hours, and at the bottom it's new and the frost is gone.
+   Colours: frost, the black band baked around auto glass, and the red marker glass shops write on windows with.
+   Headings are Overpass, drawn from highway sign lettering: the thing you read through a windshield. */
+@font-face{font-family:Overpass;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Marker;src:url(hand.woff2) format("woff2");font-display:swap}
+:root{--marker:#c4161c;--ice:#b7c8d1;--black:#07080a;--frost:#e6edf0;--ink:#0b0f12;--pad:clamp(1.25rem,4.6vw,5rem);--bar:0px;
+ --ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M58 9C20 14 4 33 5 53c2 28 47 42 100 41 52-1 91-17 90-45C194 21 146 5 96 6 70 6 50 9 34 17' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--black)}
+body{margin:0;background:var(--black);color:var(--ink);font:560 1.125rem/1.45 Overpass,"Highway Gothic",Arial,sans-serif;font-feature-settings:"tnum" 0}
+h1,h2,h3,p,ul,ol,figure,blockquote,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3{font-weight:900;line-height:.98;letter-spacing:-.034em;text-wrap:balance}
+h2{font-size:clamp(2.7rem,6.2vw,5.9rem)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.09em}
+button,input,select{font:inherit;color:inherit}
+img,canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.num{font-weight:900;letter-spacing:-.045em;line-height:.8;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.8rem;padding:.75rem 1.7rem .6rem;border:0;border-radius:.5rem;background:var(--marker);color:#fff;font-weight:850;font-size:1.3rem;line-height:1.1;letter-spacing:-.015em;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{background:#a50f15}.btn:active{transform:translateY(2px)}
+input.o{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+/* the black band around auto glass breaks into dots on its way in. Here it joins one section to the next. */
+.frit{position:relative;z-index:3;height:3.6rem;margin-bottom:-3.6rem;pointer-events:none;color:var(--black);--s:.82rem;
+ background:
+ radial-gradient(circle,currentColor .355rem,transparent .39rem) 0 0/var(--s) var(--s) repeat-x,
+ radial-gradient(circle,currentColor .31rem,transparent .345rem) calc(var(--s)/2) .68rem/var(--s) var(--s) repeat-x,
+ radial-gradient(circle,currentColor .25rem,transparent .285rem) 0 1.36rem/var(--s) var(--s) repeat-x,
+ radial-gradient(circle,currentColor .18rem,transparent .215rem) calc(var(--s)/2) 2.04rem/var(--s) var(--s) repeat-x,
+ radial-gradient(circle,currentColor .11rem,transparent .14rem) 0 2.72rem/var(--s) var(--s) repeat-x}
+.frit.up{transform:scaleY(-1);margin:-3.6rem 0 0}
+
+/* 1. the driver's seat, Thursday morning */
+.hero,.end{position:relative;overflow:hidden;background:var(--black);color:#fff;container-type:size;height:clamp(34rem,min(100svh,58vw),70rem)}
+.frame{position:absolute;left:50%;bottom:0;width:max(100cqw,177.7cqh);aspect-ratio:2200/1238;transform:translateX(-50%)}
+.frame img{position:absolute;inset:0;width:100%;height:100%}
+.crack{position:absolute;left:var(--x);top:var(--y);width:var(--cw);height:var(--ch);clip-path:inset(0 calc(100% - var(--run,100%)) 0 0)}
+.hero h1{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:clamp(1.3rem,3.6cqh,2.6rem);font-size:min(8.3cqw,17.5cqh);white-space:nowrap;text-shadow:0 .02em .5em #0a192880}
+.dash{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(1.4rem,4.4cqh,3rem);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.dash .num{flex:none;font-size:min(9.6cqw,17cqh)}
+.dash .num:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}
+.dash p{max-width:24rem;font-size:clamp(1.08rem,1.4cqw,1.35rem);line-height:1.35}
+.now{display:flex;gap:.6rem;align-items:center;font-weight:800;margin-bottom:.45rem}
+.now::before{content:"";flex:none;width:.8rem;height:.8rem;margin-top:-.2rem;border-radius:50%;background:#fff}
+.now.shut::before{background:none;box-shadow:inset 0 0 0 .17rem #fff}
+.dash .go{display:inline-block;margin-top:.7rem;padding:.3rem 0;font-weight:800}
+
+/* 2. show us where */
+.hit{position:relative;background:var(--ice);padding:clamp(5rem,8.5vw,8rem) var(--pad) clamp(6rem,9vw,9rem);overflow:hidden}
+.hit .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 3rem;max-width:80rem;margin:auto}
+.hit .top p{max-width:25rem;font-size:1.25rem;line-height:1.35}
+.shield{position:relative;width:min(100%,64rem);aspect-ratio:1500/1010;margin:clamp(.8rem,2vw,2rem) auto 0;cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.shield>img{width:100%;height:100%;pointer-events:none}
+.mark{position:absolute;width:0;height:0;pointer-events:none}
+.mark .dmg{position:absolute;transform:translate(-50%,-50%) rotate(var(--a,0deg));background:50%/contain no-repeat}
+.mark svg{position:absolute;overflow:visible;transform:translate(-50%,-50%);fill:none;stroke:var(--marker);stroke-width:4.6;stroke-linecap:round}
+.mark svg path{stroke-dasharray:1;stroke-dashoffset:0}
+.mark.new svg path{animation:ring .45s ease-out}
+@keyframes ring{from{stroke-dashoffset:1}}
+.sides{display:flex;justify-content:space-between;width:min(100%,64rem);margin:-.6rem auto 0;font-weight:750}
+.spot{max-width:64rem;margin:1.4rem auto 0;display:grid;grid-template-columns:auto 1fr;gap:.2rem 2.4rem;align-items:baseline;min-height:4.4rem}
+.spot b{font-weight:900;font-size:clamp(1.5rem,2.5vw,2.1rem);letter-spacing:-.03em;line-height:1.05}
+.tell{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2.6rem clamp(2rem,6vw,6rem);max-width:64rem;margin:clamp(1.6rem,3vw,2.6rem) auto 0}
+legend,.lab{display:block;padding:0;font-weight:850;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:.35rem}
+.kind{display:flex;gap:.3rem 1.2rem;margin:0 -1rem}
+.pickable{position:relative;cursor:pointer}
+.pickable::after{content:"";position:absolute;inset:-.25rem -.1rem -.3rem;background:var(--marker);-webkit-mask:var(--ring) 50%/100% 100% no-repeat;mask:var(--ring) 50%/100% 100% no-repeat;opacity:0;pointer-events:none}
+.pickable:hover::after{opacity:.28}
+.pickable:has(:checked)::after{opacity:1}
+.pickable:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.kind label{padding:.95rem 1.15rem .7rem;font-weight:900;font-size:clamp(1.5rem,2.3vw,2rem);letter-spacing:-.03em;line-height:1}
+.coins{display:grid;grid-template-columns:19.5fr 25.5fr 28fr 29.5fr 21.5fr;margin:0 -.4rem;align-items:end}
+.coins .pickable::after{inset:-.35rem -.2rem -.55rem}
+.coins label{display:grid;justify-items:center;padding:.65rem .1rem .55rem;font-weight:750;line-height:1.1;text-align:center;font-size:1.05rem}
+.coin{display:block;width:100%;background:url(coins.webp) no-repeat}
+.coins .big{align-self:end;padding-inline:.2rem}
+.lens{display:flex;align-items:flex-end;gap:.2rem;margin:0 -.5rem;flex-wrap:wrap}
+.lens label{display:grid;justify-items:center;align-content:end;gap:.55rem;padding:.85rem .7rem .5rem;font-weight:750;line-height:1.1;text-align:center;font-size:1.05rem}
+.lens i{display:block;background:var(--ink);border-radius:.3rem}
+.lens .c{border-radius:50%;background:#b98a2f}
+[hidden]{display:none!important}
+.ride input{width:100%;min-height:3.7rem;padding:.7rem 1rem .5rem;border:0;border-radius:.5rem;background:#fff;font-weight:750;font-size:1.25rem}
+.ride input::placeholder{color:#5b6970;font-weight:560;opacity:1}
+.ride input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.kind+.lab{margin-top:0}
+.note{position:relative;width:min(100%,47rem);margin:clamp(3.4rem,6vw,5rem) auto 0}
+.paper{position:relative;background:#fdfcf6;padding:clamp(3.6rem,5vw,4.4rem) clamp(1.3rem,4vw,3rem) clamp(1.4rem,3vw,2.2rem);transform:rotate(-1.1deg);box-shadow:0 1.1rem 1.6rem -.7rem #22343f70,0 .1rem .2rem #22343f40}
+.paper p{font:400 clamp(1.7rem,3.1vw,2.15rem)/1.12 Marker,"Comic Sans MS",cursive;letter-spacing:.005em;min-height:2.3em}
+.wipe{position:absolute;z-index:2;left:50%;top:-2.6rem;width:118%;max-width:none;height:auto;transform:translateX(-49%) rotate(1.5deg);pointer-events:none}
+.send{display:flex;flex-wrap:wrap;gap:.9rem 1.5rem;align-items:center;margin-top:1.3rem}
+.send .btn{flex:1 1 17rem}
+.send span{flex:1 1 14rem;font-weight:700;line-height:1.3}
+.honest{width:min(100%,47rem);margin:2.2rem auto 0;font-weight:700;font-size:1.2rem;line-height:1.38;text-wrap:pretty}
+
+/* 3. a car made of nothing but its glass */
+.car{position:relative;background:var(--marker);color:#fff;height:430vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;container-type:size}
+.words{position:absolute;left:0;top:calc(46cqh - min(96cqw,132cqh)*.102 - min(15.6cqw,33cqh)*.38);display:flex;width:400%;will-change:transform;list-style:none}
+.words li{flex:0 0 25%;text-align:center;font-weight:900;letter-spacing:-.05em;line-height:.8;font-size:min(15.6cqw,33cqh);white-space:nowrap}
+#car{position:absolute;left:50%;top:46%;width:min(96cqw,132cqh);aspect-ratio:1100/660;transform:translate(-50%,-50%)}
+.say{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(1.8rem,5cqh,3.4rem);display:grid}
+.say>div{grid-area:1/1;align-self:end;max-width:36rem;visibility:hidden}
+.say>div.on{visibility:visible}
+.say p{font-size:clamp(1.12rem,1.5cqw,1.35rem);line-height:1.4;text-wrap:pretty}
+.say .lk{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-top:.55rem}
+.say .lk a{padding:.35rem 0;font-weight:850}
+.say .lk a+a{font-weight:600}
+.turn{position:absolute;right:var(--pad);bottom:clamp(1.8rem,5cqh,3.4rem);display:flex;flex-direction:column;align-items:flex-end}
+.turn button{border:0;background:none;padding:.4rem 0 .3rem;font-weight:700;font-size:1.1rem;line-height:1.1;cursor:pointer}
+.turn button[aria-current=true]{font-weight:900;text-decoration:underline;text-decoration-thickness:.14em;text-underline-offset:.24em}
+.turn button:hover{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.24em}
+
+/* 4. one chip, up close */
+.close{position:relative;background:#0a1a28;color:#fff}
+.lens2{position:relative;height:min(100svh,62vw,60rem);min-height:36rem;overflow:hidden;container-type:size}
+.macro{position:absolute;left:50%;top:50%;width:max(100cqw,128.6cqh);aspect-ratio:1800/1400;transform:translate(-50%,-50%)}
+.macro img{position:absolute;inset:0;width:100%;height:100%}
+.macro .after{-webkit-mask-image:radial-gradient(circle at 51% 49.5%,#000 calc(var(--r,0)*1%),transparent calc(var(--r,0)*1% + 5%));mask-image:radial-gradient(circle at 51% 49.5%,#000 calc(var(--r,0)*1%),transparent calc(var(--r,0)*1% + 5%))}
+.lens2 h2{position:absolute;left:var(--pad);top:clamp(5rem,10cqh,7rem);width:min(34cqw,32rem);text-shadow:0 0 .8em #0a1a28}
+.lens2 .btn{position:absolute;right:var(--pad);bottom:clamp(1.8rem,6cqh,4rem);background:#fff;color:var(--ink);min-width:15.5rem}
+.lens2 .btn:hover{background:var(--frost)}
+.under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2.4rem clamp(2rem,7vw,7rem);padding:clamp(2.6rem,5vw,4.4rem) var(--pad) clamp(6.5rem,10vw,9rem);background:var(--black)}
+.under p{line-height:1.48;text-wrap:pretty}
+.under .l{font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.36;font-weight:650}
+.under .r p+p{margin-top:1.1rem}
+.under .r b{font-weight:900}
+
+/* 5. the back window keeps the hours */
+.open{position:relative;background:var(--frost);padding:clamp(5.4rem,9vw,8.5rem) var(--pad) clamp(3.6rem,8vw,7rem);display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:1.8rem clamp(2rem,4.5vw,4.5rem);align-items:end}
+.open h2{grid-column:1/-1}
+.pane{position:relative;aspect-ratio:1700/830;margin-left:calc(-.35*var(--pad))}
+.pane img{position:absolute;inset:0;width:100%;height:100%}
+.pane .warm{clip-path:inset(var(--t,100%) 0 var(--b,0) 0)}
+.days{position:absolute;inset:0;list-style:none}
+.days li{position:absolute;left:11.5%;right:11.5%;display:flex;justify-content:space-between;align-items:flex-end;font-weight:800;font-size:clamp(1rem,1.62vw,1.6rem);line-height:1;letter-spacing:-.015em;padding-bottom:.22em;font-feature-settings:"tnum"}
+.days li.on{color:#fff;font-weight:900}
+.at address{font-style:normal;font-weight:900;font-size:clamp(1.9rem,3.2vw,3.1rem);line-height:1.02;letter-spacing:-.032em;text-wrap:balance}
+.at p{margin:.8rem 0 1.5rem;max-width:25rem}
+
+/* 6. the road sign */
+.far{position:relative;background:#78a3c2;color:var(--ink);overflow:hidden}
+.road{position:relative;aspect-ratio:2000/1200}
+.road>picture>img{width:100%;height:100%}
+.far .t{position:absolute;z-index:1;left:var(--pad);top:clamp(2.6rem,6vw,6rem);width:31vw}
+.far .t h2{font-size:clamp(2.7rem,5.3vw,6.5rem)}
+.far .t p{margin-top:.9rem;font-size:clamp(1.05rem,1.45vw,1.5rem);font-weight:650;line-height:1.35;max-width:22rem}
+.board{position:absolute;left:41.3%;top:25.4%;width:38.9%;height:36.9%;list-style:none;display:flex;flex-direction:column;justify-content:space-between;color:#fff;transform:perspective(120vw) rotateY(5deg) rotateZ(.75deg);padding:.35% 1% 0}
+.board a{display:grid;grid-template-columns:1.25em 1fr auto;gap:.55em;align-items:center;text-decoration:none;font-weight:800;font-size:2.55vw;line-height:1;letter-spacing:-.012em;height:100%;font-feature-settings:"tnum"}
+.board li{flex:1}
+.board a:hover b{text-decoration:underline;text-decoration-thickness:.07em}
+.board b{font-weight:inherit;padding-top:.14em}.board span{padding-top:.14em}
+.board svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linejoin:miter;stroke-linecap:butt}
+
+/* 7. reviews, only once there are some */
+.said{background:var(--ice);padding:clamp(3.5rem,8vw,6.5rem) var(--pad)}
+.said .q{columns:22rem 3;column-gap:3.5rem;margin-top:2.2rem}
+.said figure{break-inside:avoid;padding:0 0 2.2rem;font-size:1.2rem}
+.said figcaption{margin-top:.5rem;font-weight:850}
+
+/* 8. new glass */
+.end{height:clamp(34rem,min(100svh,58vw),70rem)}
+.end h2{position:absolute;z-index:2;left:var(--pad);top:clamp(1.8rem,5cqh,4rem);font-size:min(7.75cqw,8.6rem);text-shadow:0 .02em .6em #1c446980}
+.end small{font-size:1rem;line-height:1.4;font-weight:600;max-width:23rem}
+.bar{display:none}
+
+@media(max-width:1000px) and (min-width:761px){
+ .far .t{position:relative;left:auto;top:auto;width:auto;padding:4rem var(--pad) 0}
+ .road{width:136.5vw;margin:-3rem 0 0 -36vw}
+ .board a{font-size:3.4vw}
+}
+@media(max-width:760px){
+ :root{--bar:4rem}
+ html{scroll-padding-bottom:5rem}
+ body{padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
+ h2{font-size:min(12.4vw,4.2rem)}
+ .hero,.end{height:clamp(35rem,calc(100svh - var(--bar)),54rem)}
+ .frame{width:max(100cqw,52.2cqh);aspect-ratio:1200/2300}
+ .hero h1,.end h2{top:max(1.3rem,6.2cqh);font-size:min(15.2cqw,9.4cqh);white-space:normal;line-height:.93;max-width:6.3em}
+ .hero h1{left:var(--pad)}
+ .dash{flex-direction:column-reverse;align-items:stretch;gap:.55rem;bottom:clamp(.9rem,2.3cqh,1.5rem)}
+ .dash .num{font-size:min(14.3cqw,4.6rem);padding:.12em 0 .02em}
+ .dash p{max-width:none;font-size:1.06rem;line-height:1.35}
+ .now{margin-bottom:.2rem}
+ .dash .go{margin-top:0;padding:.35rem 0}
+ .hit{padding-top:5rem;padding-bottom:4.5rem}
+ .hit .top p{font-size:1.15rem}
+ .shield{width:calc(100% + 1.7rem);margin-left:-.85rem;margin-top:1rem}
+ .sides{margin-top:.2rem}
+ .spot{grid-template-columns:1fr;min-height:8.4rem;align-content:start;margin-top:1.1rem}
+ .tell{grid-template-columns:1fr;gap:1.9rem;margin-top:1rem}
+ .kind{margin:0 -.9rem;gap:.1rem;justify-content:space-between}
+ .kind label{font-size:1.6rem;padding:.95rem .9rem .7rem}
+ .lens{justify-content:space-between}
+ .lens label{padding-inline:.45rem}
+ .note{margin-top:3.9rem}
+ .paper{margin:0 -.35rem;padding-top:3.2rem}
+ .paper p{min-height:4.6em}
+ .wipe{width:134%;top:-1.7rem}
+ .send{display:grid}
+ .car{height:400vh}
+ .stage{height:calc(100vh - var(--bar));height:calc(100svh - var(--bar))}
+ .words{top:calc(31cqh - 15cqw)}
+ .words li{font-size:16.4cqw}
+ #car{width:min(112cqw,80cqh);top:31cqh}
+ .say{top:57cqh;bottom:auto}
+ .say>div{align-self:start}
+ .say p{font-size:min(5.1cqw,2.9cqh,1.4rem)}
+ .say .lk a{font-size:1.15rem}
+ .turn{left:var(--pad);right:var(--pad);bottom:1rem;flex-direction:row;justify-content:space-between}
+ .turn button{font-size:1rem;padding:.7rem 0 .5rem;letter-spacing:-.02em}
+ .lens2{height:calc(100svh - var(--bar));min-height:33rem;max-height:52rem}
+ .macro{top:53%;width:max(172cqw,120cqh)}
+ .lens2 h2{width:auto;right:var(--pad);top:5rem;font-size:min(11.7cqw,3.9rem)}
+ .lens2 .btn{left:var(--pad);bottom:1.8rem}
+ .under{grid-template-columns:1fr;padding-bottom:6.5rem}
+ .open{grid-template-columns:1fr;gap:1.5rem;padding-top:5.6rem}
+ .pane{aspect-ratio:1000/1270;margin:0 -.7rem}
+ .days li{left:12.5%;right:12.5%;font-size:min(4.5vw,1.25rem);padding-bottom:.3em}
+ .at .btn{width:100%}
+ .far .t{position:relative;left:auto;top:auto;width:auto;padding:3.6rem var(--pad) 1.2rem}
+ .far .t p{font-size:1.1rem}
+ .far .t h2{font-size:min(12.4vw,4.2rem)}
+ .road{aspect-ratio:1100/1700}
+ .board{left:12.5%;top:8.5%;width:75.2%;height:67%;transform:rotateZ(.35deg);padding:0}
+ .board a{font-size:min(6.5vw,3rem)}
+ .end small{display:block;margin-top:.1rem;font-size:.95rem;max-width:none}
+ .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.25fr 1fr 1.3fr;background:var(--black);color:#fff;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -1px 0 #ffffff3a}
+ .bar a{display:grid;place-items:center;height:var(--bar);padding-top:.2rem;text-decoration:none;font-weight:850;font-size:1.22rem;letter-spacing:-.015em}
+ .bar a+a{border-left:1px solid #ffffff3a}
+ .bar a:first-child{background:var(--marker)}
+}
+@media(max-width:359px){.dash{gap:.25rem;bottom:.7rem}.dash p{font-size:.96rem}.dash p:not(.now){line-height:1.25}.now{margin-bottom:0;white-space:nowrap}.kind label{font-size:1.4rem}.coins label,.lens label{font-size:.98rem}.turn button{font-size:.88rem;letter-spacing:-.035em;white-space:nowrap}.bar a{font-size:1.1rem}.lens i:not(.c){transform:scale(.86);transform-origin:50% 100%;margin:0 -.4rem}}
+@media(max-height:640px) and (max-width:760px){.say p{font-size:1.02rem;line-height:1.32}#car{top:27cqh}.words{top:calc(27cqh - 15cqw)}.say{top:49cqh}}
+/* people who asked for less motion get the four windows laid out still */
+.still .car{height:auto;padding:4.5rem 0 3rem}
+.still .stage{position:static;height:auto;container-type:inline-size;overflow:visible}
+.still .words,.still #car,.still .turn{display:none}
+.still .say{position:static;padding:0 var(--pad);gap:4rem}
+.still .say>div{grid-area:auto;visibility:visible;max-width:44rem}
+.still .say h3{font-size:min(15.6cqw,8rem);display:block!important;position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+.still .say img{display:block;width:100%;height:auto;margin:-12% 0 -6%}
+@supports not (overflow:clip){html{overflow-x:hidden}}
+@media(prefers-reduced-motion:reduce){.mark.new svg path{animation:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero" id="hero">
+  <div class="frame">
+    <picture>
+      <source media="(max-width:760px)" srcset="hero-p-800.webp 800w, hero-p.webp 1200w" sizes="100vw">
+      <img src="hero-l-1500.webp" srcset="hero-l-1500.webp 1500w, hero-l.webp 2200w" sizes="100vw" fetchpriority="high" id="heroimg" alt="">
+    </picture>
+    <picture class="crack" id="crack">
+      <source media="(max-width:760px)" srcset="crack-p.webp">
+      <img src="crack-l.webp" alt="">
+    </picture>
+  </div>
+  <h1 data-s="headline"></h1>
+  <div class="dash">
+    <div>
+      <p class="now" id="status"></p>
+      <p data-s="intro"></p>
+      <a class="go" href="#hit">Show us where it hit</a>
+    </div>
+    <a class="num" data-tel></a>
+  </div>
+</section>
+<div class="frit" aria-hidden="true"></div>
+
+<section class="hit" id="hit">
+  <div class="top"><h2>Where did it hit?</h2><p>Tap the spot. This is the view from your seat.</p></div>
+  <div class="shield" id="shield" tabindex="0" role="application" aria-label="Windshield, seen from the driver’s seat. Tap where the damage is, or use the arrow keys to move the mark." aria-describedby="where">
+    <img src="shield.webp" width="1500" height="1010" loading="lazy" id="shieldimg" alt="">
+    <div class="mark" id="mark"><i class="dmg" id="dmg"></i><svg id="ring" viewBox="0 0 200 180" aria-hidden="true"><path pathLength="1" d="M62 18C24 28 7 56 9 92c3 48 47 78 97 75 49-3 87-36 85-82C189 39 146 9 98 11 70 12 48 20 33 33"/></svg></div>
+  </div>
+  <div class="sides" aria-hidden="true"><span>Driver’s side</span><span>Passenger side</span></div>
+  <div class="spot" aria-live="polite"><b id="where"></b><p id="hint"></p></div>
+  <div class="tell">
+    <div>
+      <fieldset><legend>Chip or crack?</legend><div class="kind">
+        <label class="pickable"><input class="o" type="radio" name="kind" value="chip" checked>Chip</label>
+        <label class="pickable"><input class="o" type="radio" name="kind" value="crack">Crack</label>
+        <label class="pickable"><input class="o" type="radio" name="kind" value="both">Can’t tell</label>
+      </div></fieldset>
+      <fieldset id="fcoin" style="margin-top:1.5rem"><legend>Which coin would cover it?</legend><div class="coins" id="coins"></div></fieldset>
+      <fieldset id="flen" style="margin-top:1.5rem" hidden><legend>How long is it?</legend><div class="lens">
+        <label class="pickable"><input class="o" type="radio" name="len" value="about as long as a loonie" data-mm="60"><i class="c" style="width:1.9rem;height:1.9rem"></i>A loonie</label>
+        <label class="pickable"><input class="o" type="radio" name="len" value="about as long as a bank card" data-mm="130" checked><i style="width:4.9rem;height:3.1rem"></i>A bank card</label>
+        <label class="pickable"><input class="o" type="radio" name="len" value="about as long as a $20 bill" data-mm="230"><i style="width:8.7rem;height:4rem"></i>A $20 bill</label>
+        <label class="pickable"><input class="o" type="radio" name="len" value="longer than a $20 bill" data-mm="560">Longer</label>
+      </div></fieldset>
+    </div>
+    <div class="ride"><label class="lab" for="ride">What’s it on?</label><input id="ride" type="text" maxlength="50" autocomplete="off" placeholder="2019 F-150"><p style="margin-top:.7rem">Year and model. The right glass depends on it.</p></div>
+  </div>
+  <div class="note">
+    <img class="wipe" src="wiper.webp" width="1500" height="217" loading="lazy" alt="">
+    <div class="paper"><p id="msg" aria-live="polite"></p></div>
+    <div class="send"><a class="btn" id="send" href="#"></a><span>Then add a photo before you hit send. Hold the coin beside the damage.</span></div>
+  </div>
+  <p class="honest" id="honest"></p>
+</section>
+
+<section class="car" id="services" aria-label="What we do">
+  <div class="stage" id="stage">
+    <ul class="words" id="words" aria-hidden="true"></ul>
+    <canvas id="car" width="1100" height="660" role="img" aria-label="A car with everything but its glass taken away, turning as you scroll"></canvas>
+    <div class="say" id="say"></div>
+    <div class="turn" id="turn"></div>
+  </div>
+</section>
+<div class="frit" style="color:var(--marker)" aria-hidden="true"></div>
+
+<section class="close" id="repair">
+  <div class="lens2">
+    <div class="macro" id="macro">
+      <img src="macro.webp" width="1800" height="1400" loading="lazy" alt="A star-shaped rock chip in a windshield, close up, with dawn out of focus behind it">
+      <img class="after" src="macro-after.webp" width="1800" height="1400" loading="lazy" alt="">
+    </div>
+    <h2>Meant to stop it. Not to hide it.</h2>
+    <button class="btn" type="button" id="resin" aria-pressed="false">Put the resin in</button>
+  </div>
+  <div class="under">
+    <p class="l">A chip repair fills the break with clear resin that sets hard. You might still see a small mark, and now and then a chip cracks anyway. <a href="https://www.mpi.mb.ca/glass-claims/" target="_blank" rel="noopener">Manitoba Public Insurance says the same.</a></p>
+    <div class="r">
+      <p><b>Don’t sit on it.</b> Chips can turn into large cracks when it keeps freezing and thawing. <a href="https://icbc.com/about-icbc/newsroom/2021-jan6-windshield-repairs" target="_blank" rel="noopener">ICBC says so too.</a></p>
+      <p><b>Warm the glass up slowly.</b> A sudden change in temperature can turn a chip into a crack, so never pour hot water on frost. <a href="https://caaneo.ca/club-content/automotive/how-avoid-cracked-windshield-summer/" target="_blank" rel="noopener">CAA explains why.</a></p>
+      <p><b>Scrape the whole thing.</b> Transport Canada says to clear <a href="https://tc.canada.ca/en/road-transportation/stay-safe-when-driving/winter-driving/driving-safely-winter" target="_blank" rel="noopener">all the frost off every window</a> before you drive.</p>
+      <p id="local" hidden></p>
+    </div>
+  </div>
+</section>
+<div class="frit" aria-hidden="true"></div>
+
+<section class="open" id="hours">
+  <h2 id="openT"></h2>
+  <div class="pane" id="pane">
+    <picture><source media="(max-width:760px)" srcset="back-p.webp"><img src="back-l.webp" loading="lazy" alt=""></picture>
+    <picture><source media="(max-width:760px)" srcset="back-p-on.webp"><img class="warm" src="back-l-on.webp" loading="lazy" alt=""></picture>
+    <ul class="days" id="days"></ul>
+  </div>
+  <div class="at"><address data-s="address"></address><p>Seven lines in the back window, one for each day. Today’s is the warm one.</p><a class="btn" data-dir>Get directions</a></div>
+</section>
+
+<section class="far" id="area">
+  <div class="t"><h2 id="areaT"></h2><p>Tap your town for the route. Distances are as the crow flies.</p></div>
+  <div class="road">
+    <picture><source media="(max-width:760px)" srcset="sign-p.webp"><img src="sign-l.webp" width="2000" height="1200" loading="lazy" alt="A green highway sign beside a snowy road"></picture>
+    <ul class="board" id="board"></ul>
+  </div>
+</section>
+
+<section class="said" id="reviews" hidden>
+  <h2>What people say</h2>
+  <div class="q" id="quotes"></div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="frame"><picture>
+    <source media="(max-width:760px)" srcset="end-p-800.webp 800w, end-p.webp 1200w" sizes="100vw">
+    <img src="end-l-1500.webp" srcset="end-l-1500.webp 1500w, end-l.webp 2200w" sizes="100vw" loading="lazy" id="endimg" alt="">
+  </picture></div>
+  <h2>There’s the road.</h2>
+  <div class="dash">
+    <small id="small"></small>
+    <a class="num" data-tel></a>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Contact"><a data-tel="Call"></a><a data-sms>Text</a><a data-dir>Directions</a></nav>
+
+<script>
+(function(){
+  var S=JSON.parse(document.getElementById('shop').textContent),$=function(i){return document.getElementById(i)},all=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches,small=matchMedia('(max-width:760px)');
+  var TEL='+1'+S.phone.replace(/\D/g,'').slice(-10),HI=S.owner?'Hi '+S.owner+', ':'Hi, ',US=S.owner||'the shop';
+  var DEST=S.mapQuery||S.name+', '+S.address,MAPS='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(DEST);
+  function part(f){try{f()}catch(e){if(window.console)console.warn(e)}}
+  function sms(t){return 'sms:'+TEL+(t?'?&body='+encodeURIComponent(t):'')}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function near(e,f,m){new IntersectionObserver(function(x,o){if(x[0].isIntersecting){o.disconnect();f();}},{rootMargin:m||'1200px'}).observe(e)}
+  if(calm)document.documentElement.classList.add('still');
+
+  /* put the shop on the page */
+  part(function(){
+    var r=document.documentElement.style;Object.keys(S.colours).forEach(function(k){r.setProperty('--'+k,S.colours[k])});
+    all('[data-s]').forEach(function(e){e.textContent=S[e.dataset.s]});
+    all('[data-tel]').forEach(function(e){e.href='tel:'+TEL;e.textContent=e.dataset.tel||S.phone});
+    all('[data-sms]').forEach(function(e){e.href=sms(HI+'I’ve got a chip or crack in my windshield. It’s on a ')});
+    all('[data-dir]').forEach(function(e){e.href=MAPS;e.target='_blank';e.rel='noopener'});
+    $('heroimg').alt='Illustration: the view from the driver’s seat on a frosty morning. A chip in the windshield is circled in red marker and dated Monday. The crack running out of it is dated Tuesday, Wednesday and Thursday. '+S.name+' is etched in the corner of the glass.';
+    $('endimg').alt='Illustration: the same view in daylight through new, clear glass with '+S.name+' etched in the corner.';
+    $('shieldimg').alt='A whole windshield with '+S.name+' in the black band along the bottom';
+    $('areaT').textContent=S.area.title;
+    var t=$('small');t.append(S.sample?S.name+' is made up, and so are its number, address and hours. Sample site by ':S.name+'. Site by ');var a=el('a','','Mainfront');a.href='https://mainfront.ca';t.append(a,'.');
+    if(S.local){var l=$('local'),q=el('a','',S.local.linkText+'.');q.href=S.local.link;q.target='_blank';q.rel='noopener';l.append(el('b','',S.local.title),' '+S.local.text+' ',q);l.hidden=false;}
+    $('honest').textContent='No website can tell you if a chip can be repaired. '+(S.owner?S.owner+' decides':'The shop decides')+' after seeing it.';
+  });
+
+  /* the crack runs a day at a time */
+  part(function(){
+    var P=/*crack*/{"l":{"x":0.275,"y":0.20598,"w":0.70091,"h":0.33279,"stops":[0.0933,0.3001,0.517,1]},"p":{"x":0.23167,"y":0.37087,"w":0.69833,"h":0.1713,"stops":[0.0825,0.4401,0.7235,1]}}/*crack*/,c=$('crack'),k,i=0;
+    function place(){k=P[small.matches?'p':'l'];c.style.cssText='--x:'+k.x*100+'%;--y:'+k.y*100+'%;--cw:'+k.w*100+'%;--ch:'+k.h*100+'%;--run:'+(calm?100:k.stops[i]*100)+'%';}
+    place();small.addEventListener('change',place);if(calm)return;
+    function step(){       /* glass doesn't crack smoothly. It lets go, then sits. */
+      if(i>=3)return;var a=k.stops[i],b=k.stops[++i],t0=0;
+      requestAnimationFrame(function f(t){t0=t0||t;var q=Math.min(1,(t-t0)/(260+120*i));c.style.setProperty('--run',(a+(b-a)*(1-Math.pow(1-q,3)))*100+'%');if(q<1)requestAnimationFrame(f);else setTimeout(step,i===1?900:700);});
+    }
+    var go=function(){setTimeout(step,1100)},im=$('heroimg');if(im.complete)go();else im.addEventListener('load',go,{once:true});
+  });
+
+  /* open or closed */
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function num(t){var p=t.split(':');return +p[0]+p[1]/60}
+  function say(t){var h=num(t),m=t.split(':')[1];return (h%12<1?12:Math.floor(h%12))+(m==='00'?'':':'+m)+(h<12?' am':' pm')}
+  part(function(){
+    var B=/*lines*/{"l":[0.25456,0.356,0.45744,0.55888,0.66032,0.76176,0.86321],"p":[0.22726,0.33998,0.45271,0.56543,0.67816,0.79088,0.9036]}/*lines*/,O=DAYS.slice(1).concat('Sunday'),ul=$('days'),li=O.map(function(d){var h=S.hours[d],e=el('li');e.append(el('span','',d),el('span','',h?say(h[0])+' to '+say(h[1]):'Closed'));ul.appendChild(e);return e});
+    function run(){
+      var q=/[?&]t=([^&]+)/.exec(location.search),d=new Date((q?Date.parse(decodeURIComponent(q[1])):Date.now())+S.utcOffset*36e5),day=d.getUTCDay(),h=d.getUTCHours()+d.getUTCMinutes()/60;
+      function off(n){var x=new Date(d.getTime()+n*864e5),k=('0'+(x.getUTCMonth()+1)).slice(-2)+'-'+('0'+x.getUTCDate()).slice(-2);return S.holidays.indexOf(k)>=0?null:S.hours[DAYS[x.getUTCDay()]]}
+      var t=off(0),open=t&&h>=num(t[0])&&h<num(t[1]),a,b;
+      if(open){a='We’re open.';b='Open until '+say(t[1]);}
+      else if(t&&h<num(t[0])){a='We open at '+say(t[0])+'.';b='Closed now. Opens today at '+say(t[0]);}
+      else{var n=1;while(n<14&&!off(n))n++;var w=n===1?'tomorrow':(n>6?'next ':'')+DAYS[(day+n)%7];a='Back '+w+'.';b='Closed now. Opens '+w+' at '+say(off(n)[0]);}
+      $('openT').textContent=a;$('status').textContent=b;$('status').className='now'+(open?'':' shut');
+      var L=B[small.matches?'p':'l'],g=L[1]-L[0],i=(day+6)%7;
+      li.forEach(function(e,j){e.style.bottom=(1-L[j])*100+'%';e.style.height=g*100+'%';e.className=j===i?'on':'';var x=off((j-i+7)%7),y=S.hours[O[j]];e.lastChild.textContent=x?say(x[0])+' to '+say(x[1]):y?'Closed, holiday':'Closed';});
+      $('pane').style.setProperty('--t',(L[i]-g*.9)*100+'%');$('pane').style.setProperty('--b',(1-L[i]-g*.1)*100+'%');
+    }
+    run();setInterval(run,3e4);small.addEventListener('change',run);
+  });
+
+  /* where it hit, how big, and the text that says so */
+  part(function(){
+    var sh=$('shield'),mk=$('mark'),dm=$('dmg'),rg=$('ring'),send=$('send'),msg='',P={x:.29,y:.40},SRC='https://www.mpi.mb.ca/glass-claims/';
+    var C=[['a dime',.0205,.1659],['a quarter',.2264,.4190],['a loonie',.4795,.6932],['a toonie',.7537,.9795]],box=$('coins');
+    C.forEach(function(c,i){
+      var l=el('label','pickable'),n=el('input','o'),s=el('i','coin'),w=c[2]-c[1]+.016,x=c[1]-.008;n.type='radio';n.name='coin';n.value='about the size of '+c[0];n.dataset.mm=[18,24,27,28][i];if(i===2)n.checked=true;
+      s.style.cssText='aspect-ratio:'+w*1600+'/'+w*1600*1.12+';background-size:'+100/w+'% auto;background-position:'+x/(1-w)*100+'% 50%';l.append(n,s,c[0].replace('a ','').replace(/^./,function(q){return q.toUpperCase()}));box.appendChild(l);});
+    var l=el('label','pickable big'),n=el('input','o');n.type='radio';n.name='coin';n.value='bigger than a toonie';n.dataset.mm=42;l.append(n,'Bigger');box.appendChild(l);
+    function val(k){return document.querySelector('input[name='+k+']:checked')}
+    /* the glass is curved and wider at the bottom, so turn a tap into how far across and how far up it really is */
+    function glass(x,y){var u=(x-.5)/.46,v=.5;for(var i=0;i<5;i++){var c=Math.max(-1.2,Math.min(1.2,u)),t=.168-.1447*c*c,b=.986-.1215*c*c;v=(b-y)/(b-t);u=(x-.5)/(.4955-.0775*v);}return [u,v]}
+    function fit(x,y){for(var i=0;i<60;i++){var g=glass(x,y),q=0;if(Math.abs(g[0])>.90){x+=(.5-x)*.03;q=1}if(g[1]>.90){y+=.008;q=1}if(g[1]<.115){y-=.008;q=1}if(!q)break;}return {x:x,y:y}}
+    function run(fresh){
+      var g=glass(P.x,P.y),u=g[0],v=g[1],kind=val('kind').value,cr=kind==='crack',W=sh.clientWidth,big=W>600?1.35:1;
+      var side=u<-.28?'driver’s side':u>.28?'passenger side':'middle',high=v>.64?'up high':v<.36?'down low':'halfway up',cam=Math.abs(u)<.17&&v>.66,edge=Math.abs(u)>.80||v>.83||v<.19,view=u>-.72&&u<-.22&&v>.30&&v<.74;
+      var place=cam?'by the mirror':view?'right in front of the driver':(side==='middle'?'in the middle':'on the '+side)+', '+high+(edge?', near the edge':'');
+      $('where').textContent=place.replace(/^on the /,'').replace(/^./,function(q){return q.toUpperCase()})+'.';
+      var h=$('hint');h.textContent=cam?'Newer cars have a camera up here. Manitoba Public Insurance won’t repair damage in front of one, so say if you’ve got one. ':edge?'Edges matter. Manitoba Public Insurance rules out a repair when a crack reaches the edge of the glass. ':view?'You look through this part, so the bar is higher. Manitoba Public Insurance caps how many chips it will repair in here. ':'Where it is counts, and so do size, depth and dirt. A photo shows the shop most of that. ';
+      if(cam||edge||view){var a=el('a','','See their list');a.href=SRC;a.target='_blank';a.rel='noopener';h.append(a,'.');}
+      mk.style.left=P.x*100+'%';mk.style.top=P.y*100+'%';
+      $('fcoin').hidden=cr;$('flen').hidden=!cr;
+      var o=cr?val('len'):val('coin'),mm=+o.dataset.mm,R;
+      if(cr){var w=mm*W/1360*(mm>400?1:1.25);w=Math.max(w,30*big);R=mm>400?74*big:Math.max(64*big,w*1.18);dm.style.cssText='width:'+w+'px;height:'+w*.55+'px;background-image:url(crack.webp);background-size:'+(mm>400?100:Math.max(100,56000/mm))+'% auto;background-position:22% 50%;--a:'+(P.y*37+P.x*23)%28+'deg;'+(mm>400?'margin-left:'+(P.x<.5?1:-1)*w*.47+'px':'');}
+      else{var z=(kind==='both'?44:mm)*2.1*big;R=z*1.02;dm.style.cssText='width:'+z*1.500+'px;height:'+z*1.500+'px;background-image:url(chip.webp);--a:'+(P.x*170)%90+'deg';if(R<62*big)R=62*big;}
+      rg.style.width=R*1.12+'px';rg.style.height=R+'px';
+      if(fresh){mk.classList.remove('new');void mk.offsetWidth;mk.classList.add('new');}
+      var car=$('ride').value.trim(),what=cr?'a crack':kind==='chip'?'a chip':'some damage';
+      msg=HI+'I’ve got '+what+' in my windshield'+(car?' ('+car+')':'')+'. It’s '+place+', '+o.value+'. Photo to follow. Can you take a look?';
+      $('msg').textContent=msg;send.href=sms(msg);send.textContent=touch?'Text this to '+US:'Copy this text';
+    }
+    sh.addEventListener('click',function(e){var r=sh.getBoundingClientRect();P=fit((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);run(true);});
+    sh.addEventListener('keydown',function(e){var d={ArrowLeft:[-.04,0],ArrowRight:[.04,0],ArrowUp:[0,-.05],ArrowDown:[0,.05]}[e.key];if(!d)return;e.preventDefault();P=fit(P.x+d[0],P.y+d[1]);run();});
+    all('.hit input').forEach(function(i){i.addEventListener(i.type==='text'?'input':'change',function(){run(i.type!=='text')})});
+    send.addEventListener('click',function(e){if(touch||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText(msg).then(function(){send.textContent='Copied. Text it to '+S.phone},function(){location.href=send.href});});
+    addEventListener('resize',function(){run()});run();
+  });
+
+  /* the car made of glass: 30 pictures of one turn, and the words slide behind it */
+  part(function(){
+    var N=30,cv=$('car'),x=cv.getContext('2d'),sec=$('services'),im=[],cur=-1,want=0,wait=false,now=-1,K=[[0,0],[.10,0],[.36,1],[.44,1],[.68,2],[.76,2],[1,3]],AT=[.05,.40,.72,1],F=[2,12,21,29],sayb=$('say'),turn=$('turn');
+    S.services.slice(0,4).forEach(function(s,i){
+      $('words').appendChild(el('li','',s.name));var d=el('div'),h=el('h3','vh',s.name),p=el('p','',s.text),k=el('div','lk'),a=el('a','','Text us about it');a.href=sms(HI+s.ask);k.append(a);
+      if(s.link){var b=el('a','',s.linkText);b.href=s.link;b.target='_blank';b.rel='noopener';k.append(b);}
+      d.append(h);if(calm){var g=el('img');g.src='car-'+('0'+F[i]).slice(-2)+'.webp';g.alt='';g.loading='lazy';d.append(g);}d.append(p,k);sayb.appendChild(d);
+      var t=el('button','',s.name);t.type='button';t.onclick=function(){var r=sec.getBoundingClientRect();scrollTo({top:scrollY+r.top+AT[i]*.93*(r.height-$('stage').offsetHeight)+2,behavior:'smooth'})};turn.appendChild(t);
+    });
+    if(calm)return;
+    function draw(){var i=want;while(i>=0&&!(im[i]&&im[i].ok))i--;if(i<0){i=want;while(i<N&&!(im[i]&&im[i].ok))i++;if(i>=N)return;}if(i===cur)return;cur=i;x.clearRect(0,0,cv.width,cv.height);x.drawImage(im[i],0,0,cv.width,cv.height);}
+    function load(){
+      var order=[];[8,4,2,1].forEach(function(s){for(var i=0;i<N;i+=s)if(order.indexOf(i)<0)order.push(i)});
+      (function next(k){for(var j=0;j<4&&order.length;j++)one(order.shift());function one(i){var g=new Image();g.src='car-'+('0'+i).slice(-2)+'.webp';im[i]=g;var done=function(){g.ok=g.naturalWidth>0;draw();if(order.length)one(order.shift())};g.decode?g.decode().then(done,done):g.onload=done;}})();
+    }
+    function run(){
+      wait=false;var r=sec.getBoundingClientRect(),H=$('stage').offsetHeight,p=Math.max(0,Math.min(1,-r.top/(r.height-H)/.93)),s=0;
+      for(var i=1;i<K.length;i++)if(p<=K[i][0]){var q=(p-K[i-1][0])/(K[i][0]-K[i-1][0]);q=q*q*(3-2*q);s=K[i-1][1]+(K[i][1]-K[i-1][1])*q;break;}
+      want=Math.round(p*(N-1));draw();$('words').style.transform='translate3d('+-s*25+'%,0,0)';
+      var n=Math.round(s);if(n!==now){now=n;[].forEach.call(sayb.children,function(e,i){e.className=i===n?'on':''});[].forEach.call(turn.children,function(e,i){e.setAttribute('aria-current',i===n)});}
+    }
+    addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();addEventListener('scroll',function(){near(sec,load,'1600px')},{passive:true,once:true});if(scrollY)near(sec,load,'1600px');
+  });
+
+  /* the resin spreads from the middle out, the way it really goes in */
+  part(function(){
+    var m=$('macro'),b=$('resin'),r=0,to=0,id=0,used=false;
+    function set(v){to=v;b.textContent=v?'Take it back out':'Put the resin in';b.setAttribute('aria-pressed',!!v);if(calm){r=v;m.style.setProperty('--r',r);return;}cancelAnimationFrame(id);var a=r,t0=0;(function f(t){t0=t0||t;var q=Math.min(1,(t-t0)/(to?2400:700));q=to?1-Math.pow(1-q,2.2):q;r=a+(to-a)*q;m.style.setProperty('--r',r);if(q<1)id=requestAnimationFrame(f)})(performance.now());}
+    b.addEventListener('click',function(){used=true;set(to?0:46)});
+    if(!calm)new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();setTimeout(function(){if(!used)set(46)},900)},{threshold:.7}).observe(m.parentNode);
+  });
+
+  /* the road sign */
+  part(function(){
+    var h=S.area.home,ul=$('board'),R=Math.PI/180;
+    S.area.towns.map(function(t){var a=(t[1]-h[1])*R,b=(t[2]-h[2])*R*Math.cos(h[1]*R);return {n:t[0],km:Math.round(6371*Math.sqrt(a*a+b*b)),d:Math.round(Math.atan2(b,a)/R/45)*45}}).sort(function(a,b){return a.km-b.km}).slice(0,7).forEach(function(t){
+      var li=el('li'),a=el('a');a.href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(t.n+', '+S.area.province)+'&destination='+encodeURIComponent(DEST);a.target='_blank';a.rel='noopener';
+      a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate('+t.d+'deg)"><path d="M12 23V4M3.500 12L12 3l8.500 9"/></svg>';a.append(el('b','',t.n),el('span','',t.km));a.setAttribute('aria-label','Directions from '+t.n+', about '+t.km+' kilometres away');li.appendChild(a);ul.appendChild(li);});
+  });
+
+  /* reviews show up once the shop has real ones */
+  part(function(){
+    if(!S.reviews.length)return;$('reviews').hidden=false;
+    S.reviews.forEach(function(r){var f=el('figure');f.append(el('blockquote','','“'+r.text+'”'),el('figcaption','',r.name));$('quotes').appendChild(f)});
+    if(S.reviewsLink){var a=el('a','btn','Read them on Google');a.href=S.reviewsLink;a.target='_blank';a.rel='noopener';$('reviews').appendChild(a);}
+  });
+})();
+</script>
+<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
+</body>
+</html>
