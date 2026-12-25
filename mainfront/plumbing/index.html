@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--stamp-->
+<title>Dryfoot Plumbing &amp; Heating | Leduc, Alberta</title>
+<meta name="description" content="Plumbing and heating in Leduc. Turn the water off, tell us what’s leaking, blocked or cold, and text it in. 780-555-0164.">
+<meta property="og:title" content="Dryfoot Plumbing &amp; Heating, Leduc">
+<meta property="og:description" content="Righty tighty. Then call 780-555-0164.">
+<meta property="og:image" content="https://mainfront.ca/plumbing/card.jpg">
+<meta property="og:url" content="https://mainfront.ca/plumbing/">
+<!--/stamp-->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9cbd8">
+<script>
+/* ================= SETTINGS: everything about the company is in this one block =================
+   The name on the brass is a real render. To change it, run (see src/plumbing/README.md):
+   python3 src/plumbing/build.py "Company Name" --to company-folder                                */
+var SHOP = {
+  name: "Dryfoot Plumbing & Heating",
+  short: "Dryfoot",
+  cast: "Dryfoot|Plumbing & Heating",
+  phone: "780-555-0164",
+  city: "Leduc",
+  province: "Alberta",
+  handle: "#c4161c",
+  wall: "#86d0ee",
+  sample: true,                       // false once it's a real company's site: takes the "made up" line out of the footer
+  utc: -6,                            // Alberta stopped changing its clocks in 2026, so this is fixed on purpose
+  hours: { mon: [8, 17], tue: [8, 17], wed: [8, 17], thu: [8, 17], fri: [8, 17], sat: [9, 14], sun: null },   // 24-hour clock, 17.5 = 5:30 pm, null = closed
+  holidays: ["12-25", "12-26", "01-01"],
+  towns: ["Leduc", "Nisku", "Beaumont", "Devon", "Calmar", "Thorsby", "Millet", "Wetaskiwin", "New Sarepta", "South Edmonton"],
+  map: { // where each town sits on the drawing: [steps east, steps north]
+    "Leduc": [0, 0], "Nisku": [0, 3.6], "Beaumont": [4.8, 9], "Devon": [-5, 6.4], "South Edmonton": [0, 11.6], "Calmar": [-4.2, 0], "Thorsby": [-8.6, 0], "New Sarepta": [6.6, 0], "Millet": [0, -6.2], "Wetaskiwin": [0, -10]
+  },
+  services: [ // [name, what's in it, how the text starts]
+    ["Leaks and burst pipes", "Found, cut out and soldered back in", "I’ve got a leak. It’s "],
+    ["Blocked drains", "Kitchen, tub, floor drain or the main line", "I’ve got a blocked drain. It’s the "],
+    ["Hot water tanks", "Repairs, swaps and tankless", "I need a hand with my hot water tank. It’s "],
+    ["Furnaces and boilers", "No heat, tune-ups and replacements", "I need a hand with my furnace. It’s "],
+    ["Frozen pipes", "Thawed, fixed and kept from freezing again", "I’ve got a frozen pipe. It’s in the "],
+    ["Toilets, taps and sinks", "Running, dripping, wobbling or brand new", "I need a hand with a "],
+    ["Sump pumps", "Tested before the melt, swapped if they’re tired", "I need a hand with my sump pump. It’s "],
+    ["Gas lines", "Stoves, garage heaters and barbecues", "I’d like a gas line run for a "]
+  ],
+  gas: { name: "ATCO Gas", phone: "1-800-511-3447", url: "https://gas.atco.com/en-ca/safety/outages-emergencies.html" },   // the local gas utility's EMERGENCY line. Check it for every new town
+  reviews: []                         // real ones only: { text: "...", by: "First name, where it's from" }. Empty = the section stays hidden
+};
+/* Written by build.py: where things sit in the pictures */
+var FIT = /*fit*/{"hero_p":[0.21189,0.27679,0.78917,0.42411],"hero_l":[0.35897,0,0.64152,0.19147],"air":"#a1c2ce","night":"#01050b","close_l":[0.29781,0.0169,0.60143,0.18649],"close_p":[0.2023,0.08863,0.76102,0.23088],"stage":{"wheel":[0.15520310000000004,0.08447540000000003,0.8447969,0.5442046],"split":[0.5,0.84256],"ends":[[0.5,0.7522],[0.5,0.93022]]},"find_l":{"wheel":[0.09912,0.75496],"valve":[0.17177,0.65759],"street":[0.18111,0.88784],"meter":[0.3613,0.23255],"lever":[0.50427,0.32624],"house":[0.61432,0.12122]},"find_p":{"wheel":[0.1277,0.73625],"valve":[0.21542,0.66197],"street":[0.22332,0.82509],"meter":[0.51978,0.3602],"lever":[0.74778,0.42786],"house":[0.91344,0.27999]},"stone":"#b2afaa"}/*end*/;
+</script>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="changa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" media="(max-width:760px)" imagesrcset="hero-p-800.webp 800w, hero-p.webp 1200w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:761px)" imagesrcset="hero-l-1600.webp 1600w, hero-l.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<style>
+/* One object runs the whole page: a brass shutoff valve on copper pipe. It splits the headline, stops the burst pipe, shows you
+   what to look for in your basement, opens and closes the week, and turns the water back on at the end. The pipe that wraps the
+   services runs straight down into the hours. Colours come from the trade: cold-side blue, handwheel red, copper, porcelain. */
+@font-face{font-family:CO;src:url(changa.woff2) format("woff2");font-display:swap}
+@font-face{font-family:AS;src:url(asap-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:AS;src:url(asap-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--air:#a6c8d5;--ink:#0c2230;--deep:#0d2430;--red:#c4161c;--white:#f5f7f4;--soft:#3b5563;--night:#06121a;--pad:max(clamp(1.25rem,4vw,4rem),calc((100vw - 82rem)/2))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--air)}
+body{margin:0;background:var(--air);color:var(--ink);font:500 1.125rem/1.48 AS,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,fieldset,figure,blockquote{margin:0;padding:0;border:0}
+h1,h2,h3,.co{font-family:CO,Impact,sans-serif;font-weight:400;line-height:.92;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(2.9rem,5.6vw,5rem)}
+b{font-weight:700}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
+img{display:block}
+/* Holding a finger on a picture doesn't open the phone's save menu. Links and phone numbers still do. */
+img,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #0b57c9;outline-offset:3px}
+.dark :focus-visible{outline-color:#ffd9a8}
+.btn{display:flex;align-items:center;justify-content:center;min-height:3.7rem;padding:.6rem 1.5rem;background:var(--red);color:#fff;font-weight:700;font-size:1.15rem;line-height:1.15;text-align:center;text-decoration:none;border:0;border-radius:.5rem;cursor:pointer}
+.btn:hover{background:#a80f15}.btn:active{transform:translateY(2px)}
+.src{font-size:1rem;color:var(--soft)}
+.dark .src{color:#a9c0cb}
+
+/* 1. the pipe splits the headline */
+.hero{position:relative;overflow:hidden;background:var(--air)}
+.shot{position:relative;width:100%;aspect-ratio:2400/1350}
+.shot img{position:absolute;inset:0;width:100%;height:100%}
+.hero .shot picture{position:absolute;inset:0;-webkit-mask:linear-gradient(#000 93%,#0000);mask:linear-gradient(#000 93%,#0000)}
+.whl{position:absolute;background-repeat:no-repeat;background-size:400% 200%;pointer-events:none}
+.top{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;gap:1rem;padding:1.05vw 2.6vw 0;font-weight:700;font-size:clamp(1rem,1.3vw,1.3rem);line-height:1.2;white-space:nowrap}
+.top a{text-decoration:none}
+.top>*{flex:none}
+h1{position:absolute;z-index:1;inset:0}
+h1 .a,h1 .b{position:absolute;top:17.5%;font-size:12.6vw;line-height:.8}
+h1 .a{left:2.3vw}h1 .b{right:2.3vw}
+h1 .c{position:absolute;left:0;right:0;top:73%;text-align:center;white-space:nowrap;font-size:var(--call,8.7vw);line-height:.9}
+h1 .c a{color:var(--red);text-decoration:none}
+h1 .c a:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}
+.hero .foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem 3rem;padding:0 2.6vw 2.2vw;margin-top:-2.4vw}
+.on{font-weight:700}
+.on::before{content:"";display:inline-block;width:.72em;height:.72em;margin-right:.5em;border-radius:50%;border:.17em solid var(--red);vertical-align:-.03em}
+.on.yes::before{background:#17803d;border-color:#17803d}
+
+/* 2. stop the water */
+.shut{position:relative;background:var(--deep);color:var(--white);overflow:hidden}
+.shut .g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(31vw,26rem) minmax(0,1fr);column-gap:clamp(1.4rem,3vw,3.4rem);padding:0 var(--pad);align-items:start}
+.shut .hd{padding-top:clamp(3.4rem,7vw,6rem)}
+.shut .hd p{margin-top:1.1rem;max-width:24rem;font-size:clamp(1.12rem,1.4vw,1.3rem);text-wrap:pretty}
+.stage{position:relative;aspect-ratio:1150/1725;margin-top:clamp(3.4rem,6vw,5rem)}
+.stage::before,.stage::after{content:"";position:absolute;left:0;width:100%;background:0 0/100% 100% no-repeat}
+.near .stage::before{bottom:calc(100% - 1px);height:14rem;-webkit-mask:linear-gradient(#0003,#000);mask:linear-gradient(#0003,#000);background-image:url(run.webp)}
+.near .stage::after{top:calc(100% - 1px);height:46rem;-webkit-mask:linear-gradient(#000,#0004 24rem,#0000);mask:linear-gradient(#000,#0004 24rem,#0000);background-image:url(run.webp)}
+.stage>img{position:absolute;inset:0;width:100%;height:100%}
+.wheel{position:absolute;padding:0;border:0;background:0 0/600% 200% no-repeat;border-radius:50%;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wheel:active{cursor:grabbing}
+.near .wheel{background-image:url(wheel.webp)}
+#spray{position:absolute;pointer-events:none}
+.flow{margin-top:1.8rem;display:grid;gap:.9rem;justify-items:start}
+.flow output{font-size:clamp(2.6rem,4.6vw,4.2rem);color:#9fd6ec;min-height:.95em}
+.flow button{min-height:2.9rem;padding:0;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
+.ask{position:relative;z-index:2;padding:clamp(3.4rem,7vw,6rem) 0 clamp(3rem,6vw,5rem);display:grid;gap:1.35rem}
+legend{padding:0 0 .55rem;font-weight:700}
+.kind{display:grid;grid-template-columns:repeat(2,1fr);border:2px solid #4b6876;border-radius:.6rem;overflow:hidden}
+.kind label{position:relative;display:grid;place-items:center;min-height:3.4rem;padding:.3rem;font-family:CO,Impact,sans-serif;font-size:1.45rem;line-height:1;cursor:pointer;text-align:center}
+.kind label:nth-child(2n){border-left:2px solid #4b6876}.kind label:nth-child(n+3){border-top:2px solid #4b6876}
+.kind input,.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.kind label:has(input:checked){background:var(--white);color:var(--ink)}
+.kind label:last-child:has(input:checked){background:#ffc928;color:#1a1200}
+.kind label:has(input:focus-visible),.opts label:has(input:focus-visible){outline:3px solid #ffd9a8;outline-offset:-3px}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opts label{position:relative;display:flex;align-items:center;min-height:2.9rem;padding:.3rem .95rem;background:#1b3a49;border-radius:.45rem;font-weight:700;line-height:1.15;cursor:pointer}
+.opts label:hover{background:#254a5b}
+.opts label:has(input:checked){background:var(--white);color:var(--ink)}
+.first p+p{margin-top:.35rem}
+.msg{background:#cfe9f3;color:var(--ink);border-radius:1.25rem 1.25rem .3rem 1.25rem;padding:.95rem 1.2rem;line-height:1.42;min-height:6rem;display:grid;align-items:center}
+.go{display:grid;gap:.8rem;justify-items:stretch}
+.go a.alt{justify-self:center;font-weight:700;padding:.4rem}
+.leave{background:#ffc928;color:#1a1200;border-radius:.6rem;padding:1.5rem 1.4rem 1.3rem;display:grid;gap:1rem}
+.leave h3{font-size:clamp(2.4rem,3.6vw,3.2rem)}
+.nb{white-space:nowrap}
+.leave .btn{flex-wrap:wrap;column-gap:.4rem;background:#1a1200;color:#fff;font-size:1.25rem;min-height:4.2rem}
+.leave .btn+.btn{background:var(--red)}
+.leave .src{color:#4a3a00}
+[hidden]{display:none!important}
+
+/* 3. what to look for */
+.find{position:relative;background:#b9b6b0}
+.scene{position:relative;aspect-ratio:2400/1200;overflow:hidden}
+.scene .pic{position:absolute;inset:0}
+.scene picture img{width:100%;height:100%;position:absolute;inset:0}
+.pin{position:absolute;display:flex;flex-direction:column;align-items:flex-start;width:0;font-weight:700;line-height:1.1;pointer-events:none}
+.pin span{background:var(--white);padding:.42rem .65rem;border-radius:.3rem;white-space:nowrap;box-shadow:0 2px 6px #0003}
+.pin.me span{background:var(--red);color:#fff;font-family:CO,Impact,sans-serif;font-weight:400;font-size:clamp(1.3rem,2vw,1.9rem);line-height:1}
+.pin i{width:3px;background:var(--white);order:1}
+.pin.me i{background:var(--red)}
+.pin.up i{order:-1}
+.find .say{position:absolute;right:var(--pad);top:0;bottom:0;width:min(29.5vw,27rem);display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.find h2{font-size:clamp(2.5rem,4.5vw,4.4rem)}
+.find .two{display:grid;gap:.55rem;font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.38}
+.find .two b{font-family:CO,Impact,sans-serif;font-weight:400;font-size:1.22em;letter-spacing:0}
+.find .src{color:#26343c}
+.find .btn{justify-self:start;align-self:flex-start}
+
+/* 4. services, wrapped in one run of pipe. --u is the pipe's thickness */
+.work,.week{--u:clamp(21px,2.5vw,36px);--q:calc(var(--u)*2.7);--hx:46vw}
+.work{background:var(--white);padding:clamp(3.6rem,7vw,6.4rem) 0 0;overflow:hidden}
+.work .hd{padding:0 var(--pad);display:grid;grid-template-columns:1.15fr 1fr;gap:1rem clamp(2rem,5vw,5rem);align-items:end}
+.work .hd p{font-size:clamp(1.12rem,1.4vw,1.3rem);max-width:30rem}
+.run{list-style:none;margin:clamp(2.4rem,4vw,3.4rem) var(--pad) 0;padding-top:var(--u)}
+.run li{position:relative}
+.run a{position:relative;z-index:1;display:block;padding:calc(var(--u)*1.35 + .6rem) 0 calc(var(--u)*1.1 + .8rem);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.run a b{display:block;font-family:CO,Impact,sans-serif;font-weight:400;font-size:clamp(1.85rem,3.1vw,2.9rem);line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+.run a span{display:block;margin-top:.45rem;color:var(--soft);text-wrap:balance}
+.run a:hover b,.run a:active b{color:var(--red)}
+.run li::before{content:"";position:absolute;z-index:0;left:0;right:0;top:calc(var(--u)*-1.7);bottom:calc(var(--u)*1.7 - 1px);pointer-events:none;background-repeat:no-repeat}
+/* .r turns down at the right end, .l at the left end, .one comes in from the edge of the page */
+.near .run .r::before{background-image:url(pipe-bl.webp),url(pipe-h.webp),url(pipe-tr.webp),url(pipe-v.webp);background-position:0 0,var(--q) calc(var(--u)*.7),100% calc(var(--u)*.7),100% calc(var(--u)*3.4);background-size:var(--q) var(--q),calc(100% - var(--q)*2) var(--q),var(--q) var(--q),var(--q) calc(100% - var(--u)*3.4)}
+.near .run .l::before{background-image:url(pipe-br.webp),url(pipe-h.webp),url(pipe-tl.webp),url(pipe-v.webp);background-position:100% 0,var(--q) calc(var(--u)*.7),0 calc(var(--u)*.7),calc(var(--u)*-.7) calc(var(--u)*3.4);background-size:var(--q) var(--q),calc(100% - var(--q)*2) var(--q),var(--q) var(--q),var(--q) calc(100% - var(--u)*3.4)}
+.run .one::before{left:calc(var(--pad)*-1)}
+.near .run .one::before{background-image:url(pipe-h.webp),url(pipe-tr.webp),url(pipe-v.webp);background-position:0 calc(var(--u)*.7),100% calc(var(--u)*.7),100% calc(var(--u)*3.4);background-size:calc(100% - var(--q)) var(--q),var(--q) var(--q),var(--q) calc(100% - var(--u)*3.4)}
+/* the way out: along the bottom, then down into the hours */
+.out{position:relative;height:calc(var(--u)*4.4);margin-left:var(--pad)}
+.out i{position:absolute;pointer-events:none;background:0 0/100% 100% no-repeat}
+.out .o1{left:0;top:calc(var(--u)*-1.7);width:var(--q);height:var(--q)}
+.out .o2{left:var(--q);top:calc(var(--u)*-1);height:var(--q);width:calc(var(--hx) - var(--pad) - var(--u)*4.4)}
+.out .o3{left:calc(var(--hx) - var(--pad) - var(--u)*1.7);top:calc(var(--u)*-1);width:var(--q);height:var(--q)}
+.out .o4{left:calc(var(--hx) - var(--pad) - var(--u)*1.7);top:calc(var(--u)*1.7);width:var(--q);height:calc(var(--u)*2.8)}
+.near .o1{background-image:url(pipe-bl.webp)}.near .o2{background-image:url(pipe-h.webp)}.near .o3{background-image:url(pipe-tr.webp)}.near .o4{background-image:url(pipe-v.webp)}
+
+/* 5. the week on a manifold */
+.week{position:relative;background:var(--air);overflow:hidden;padding:clamp(3rem,6vw,5rem) 0 clamp(3rem,6vw,5rem)}
+.riser{position:absolute;top:0;bottom:0;left:calc(var(--hx) - var(--u)*1.7);width:var(--q);background:0 0/100% 100% no-repeat}
+.near .riser{background-image:url(pipe-v.webp)}
+.week .hd{position:relative;z-index:1;padding:0 var(--pad);width:calc(var(--hx) + 0px);padding-right:calc(var(--u)*1.2)}
+.week .hd p{margin-top:.9rem;max-width:24rem;text-wrap:pretty}
+.days{list-style:none;position:relative}
+.days li{position:relative;height:calc(var(--u)*3.25);display:flex;align-items:center}
+.days .t{display:flex;justify-content:space-between;gap:.2rem 1.2rem;width:calc(var(--hx) - var(--u)*1.3);padding-left:var(--pad);font-weight:700;font-size:clamp(1.06rem,1.6vw,1.45rem);line-height:1.15;white-space:nowrap}
+.days .t span:last-child{font-feature-settings:"tnum"}
+.days .now .t{color:#8c0a10}
+.days .v{position:absolute;left:calc(var(--hx) - var(--u)*.9);top:50%;width:calc(var(--u)*9.6);height:calc(var(--u)*5);margin-top:calc(var(--u)*-2.5);background:0 0/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,#000 80%,#0000 98%);mask:linear-gradient(90deg,#000 80%,#0000 98%)}
+.near .days .v{background-image:url(lever-open.webp)}
+.near .days .v.x{background-image:url(lever-shut.webp)}
+.days .w{-webkit-mask:linear-gradient(90deg,#0000,#000 calc(var(--u)*1.6));mask:linear-gradient(90deg,#0000,#000 calc(var(--u)*1.6));position:absolute;left:calc(var(--hx) + var(--u)*5.1);right:0;top:50%;height:var(--q);margin-top:calc(var(--u)*-1);background:0 0/100% 100% no-repeat}
+.near .days .w{background-image:url(pipe-h.webp)}
+.weekin{display:grid}
+
+/* 6. where the pipe runs: a plumber's isometric sketch */
+.area{background:var(--red);color:#fff;padding:clamp(3.2rem,6vw,5.4rem) var(--pad);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.5rem clamp(2rem,5vw,5rem);align-items:center}
+.area .hd p{margin-top:1rem;max-width:25rem;font-size:clamp(1.12rem,1.4vw,1.3rem)}
+.area .btn{margin-top:1.5rem;background:#fff;color:var(--ink);width:fit-content}
+.iso{position:relative;aspect-ratio:660/600}
+.iso svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.iso button{position:absolute;min-height:2.75rem;min-width:2.75rem;padding:.2rem .5rem;border:0;border-radius:.35rem;background:none;color:#fff;font-weight:700;font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.05;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.iso button{max-width:8.2rem;text-align:left}
+.iso button:hover{text-decoration:underline;text-underline-offset:.2em}
+.iso button[aria-pressed=true]{background:#fff;color:var(--red)}
+.area :focus-visible{outline-color:#fff}
+
+/* reviews stay hidden until there are real ones */
+.said{background:var(--white);padding:clamp(3.2rem,6vw,5.4rem) var(--pad);display:grid;gap:2.4rem}
+.said blockquote{font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.35;max-width:50rem;text-wrap:pretty}
+.said figcaption{margin-top:.6rem;font-weight:700}
+
+/* 7. water's back on */
+.back{position:relative;background:var(--night);color:var(--white);overflow:hidden}
+.back .shot{aspect-ratio:2400/1100;width:103%;margin-left:-3%}
+.back h2{position:absolute;z-index:1;left:var(--padb,2.6vw);top:5vw;font-size:8vw;line-height:.84}
+.back .num{position:absolute;z-index:1;right:2.6vw;bottom:5.6rem;text-align:right}
+.back .num a{display:block;font-size:6.6vw;line-height:.9;text-decoration:none;white-space:nowrap}
+.back .num p{margin-bottom:.5rem;font-size:clamp(1rem,1.4vw,1.3rem);font-weight:700}
+footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2.5rem;padding:1.5rem 2.6vw 1.7rem;color:#a9c0cb;font-size:1rem}
+footer b{color:var(--white)}
+.bar{display:none}
+.toast{position:fixed;z-index:20;left:50%;bottom:6rem;transform:translateX(-50%);background:var(--white);color:var(--ink);padding:.8rem 1.2rem;border-radius:.5rem;font-weight:700;box-shadow:0 6px 24px #0006}
+
+@media(min-width:761px){
+ .run{display:grid;grid-template-columns:1fr 1fr}
+ .run li:nth-child(even)::before{display:none}
+ .run li:nth-child(odd)::before{right:-100%}
+ .run a{padding-inline:calc(var(--u)*1.2)}
+ .run li:nth-child(4n+3) a{padding-left:calc(var(--u)*2.6)}
+ .run li:nth-child(4n+1) a{padding-left:0}
+ .run li:nth-child(4n+2) a{padding-right:calc(var(--u)*2.6)}
+ .weekin{grid-template-columns:var(--hx) 1fr}
+ .weekin .days{grid-column:1/-1}
+ .week .hd{margin-bottom:2rem}
+}
+@media(max-width:1000px) and (min-width:761px){
+ .shut .g{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .shut .hd{grid-column:1;grid-row:1}.stage{grid-column:1;grid-row:2;margin-top:3rem}.g>.ask{grid-column:2;grid-row:1/3}
+ .near .stage::before{height:2.4rem;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000)}
+ .hero .foot{margin-top:0;padding-bottom:1.4rem}
+ .scene{aspect-ratio:auto;overflow:visible}.scene .pic{position:relative;aspect-ratio:2400/1200;overflow:hidden}
+ .find .say{position:static;width:auto;padding:1.6rem var(--pad) 3rem}
+}
+@media(max-width:760px){
+ html{scroll-padding-bottom:5rem}
+ body{padding-bottom:calc(4rem + env(safe-area-inset-bottom));font-size:1.09rem}
+ h2{font-size:min(13.4vw,3.6rem)}
+ .hero .shot{aspect-ratio:1200/2340}
+ .top{padding:3.2vw 5vw 0;font-size:min(4.1vw,1.1rem)}
+ h1 .a,h1 .b{font-size:31.4vw;left:4vw;right:auto;line-height:.74}
+ h1 .a{top:4.35%}h1 .b{top:17.1%}
+ h1 .c{top:75.6%;font-size:var(--callp,14.2vw);white-space:normal;line-height:.95}
+ h1 .c span{display:block;font-size:9.4vw;margin-bottom:.06em}
+ .hero .foot{display:block;padding:0 5vw 6vw;margin-top:-17.5vw;text-align:center}
+ .hero .foot p+p{margin-top:.3rem}
+ .shut .g{display:block;padding:0}
+ .shut .hd{padding:3.6rem 1.25rem 0}
+ .stage{width:min(100%,30rem);margin:3.9rem auto 0}
+ .near .stage::before{height:3rem;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000)}.near .stage::after{height:4rem;-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000)}
+ .flow{position:absolute;z-index:2;left:1.25rem;margin:0;gap:.2rem}
+ .flow output{font-size:2.3rem;max-width:7rem;line-height:.9}
+ .ask{margin-top:0;padding:3.6rem 1.25rem 3.2rem;background:var(--deep)}
+ .kind label{font-size:1.5rem;min-height:3.6rem}
+ .scene{aspect-ratio:auto;overflow:visible}
+ .scene .pic{position:relative;aspect-ratio:1200/1320;overflow:hidden}
+ .scene .pic::after{content:"";position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(#b9b6b000,var(--stone,#b9b6b0))}
+ .find{background:var(--stone,#b9b6b0)}
+ .find .say{position:static;width:auto;padding:1rem 1.25rem 3.4rem}
+ .find .two{font-size:1.1rem}
+ .find .btn{width:100%}
+ .pin span{padding:.35rem .5rem;font-size:1rem}
+ .work .hd,.area{display:block}
+ .work .hd p{margin-top:.9rem}
+ .work,.week{--hx:45vw;--u:min(5.6vw,26px)}
+ .run li:nth-child(odd) a{padding-right:calc(var(--u)*2.4)}
+ .run li:nth-child(even) a{padding-left:calc(var(--u)*2.4)}
+ .run a b{font-size:min(8.6vw,2.4rem)}
+ .week{padding-top:0}
+ .week .hd{width:auto;padding:2.8rem 1.25rem 1.8rem;background:var(--air);z-index:2;position:relative}
+ .riser{top:0}
+ .days{margin-top:0}
+ .days .t{flex-direction:column;justify-content:center;gap:0;font-size:1.06rem}
+ .days .t span:last-child{font-weight:500}
+ .days li{height:calc(var(--u)*3.3)}
+ .area{padding:3.6rem 1.25rem 3.4rem}
+ .iso{margin:1.6rem -.4rem 0;aspect-ratio:400/560}
+ .back .shot{aspect-ratio:1;width:100%;margin-left:0;margin-top:40vw;-webkit-mask:linear-gradient(#0000,#000 14%,#000 84%,#0000);mask:linear-gradient(#0000,#000 14%,#000 84%,#0000)}
+ .back h2{left:1.25rem;top:3.2rem;font-size:20.5vw}
+ .back .num{position:relative;right:auto;bottom:auto;text-align:left;padding:.6rem 1.25rem 0}
+ .back .num a{font-size:calc(var(--callp,14.2vw)*.915)}
+ footer{display:block;padding:1.4rem 1.25rem 1.8rem}footer p+p{margin-top:.3rem}
+ .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.15fr 1fr 1.15fr;background:var(--white);color:var(--ink);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -1px 0 #0c223033}
+ .bar a{text-align:center;text-decoration:none;font-weight:700;padding:1.2rem .3rem;line-height:1.6rem;white-space:nowrap}
+ .bar a:first-child{background:var(--red);color:#fff}
+ .bar.out911{grid-template-columns:1.5fr 1fr}
+ .bar.out911 a{background:#ffc928;color:#1a1200}.bar.out911 a:first-child{background:#1a1200;color:#fff}
+}
+@media(max-width:360px){.hero .foot{font-size:.98rem;margin-top:-15vw}.opts label{padding:.3rem .8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero" id="top">
+  <header class="top"><a href="#top" data-s="name">Dryfoot Plumbing &amp; Heating</a><span class="where"><span data-s="city">Leduc</span><span class="prov">, <span data-s="province">Alberta</span></span></span></header>
+  <div class="shot" id="hshot">
+    <picture><source media="(max-width:760px)" srcset="hero-p-800.webp 800w, hero-p.webp 1200w" sizes="100vw"><img src="hero-l.webp" srcset="hero-l-1600.webp 1600w, hero-l.webp 2400w" sizes="100vw" width="2400" height="1350" fetchpriority="high" id="himg" alt="Illustration: a heavy brass shutoff valve with a red handwheel on copper pipe. Dryfoot Plumbing &amp; Heating is cast into the brass."></picture>
+    <div class="whl" id="hw" aria-hidden="true"></div>
+    <h1><span class="a">Righty</span> <span class="b">tighty.</span> <span class="c"><span>Then call</span> <a href="tel:+17805550164" data-tel data-s="phone">780-555-0164</a></span></h1>
+  </div>
+  <div class="foot"><p class="on" id="status">Monday to Saturday from 8 am</p><p>Water running right now? <a href="#shut"><b>Shut it off first</b></a></p></div>
+</section>
+
+<section class="shut dark lazy" id="shut">
+  <div class="g">
+    <div class="hd">
+      <h2>Stop the water.</h2>
+      <p>This pipe froze and split. Turn the handle to the right until it quits, then go do the same to yours.</p>
+      <div class="flow"><output class="co" id="say" aria-live="polite">Wide open</output><button type="button" id="auto">Turn it for me</button></div>
+    </div>
+    <div class="stage" id="stage">
+      <img src="stage.webp" width="1150" height="1725" loading="lazy" alt="Illustration: a copper pipe split open by ice, with a shutoff valve above it">
+      <button class="wheel" id="wheel" type="button" role="slider" aria-label="Shutoff valve. Right arrow closes it." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Wide open"></button>
+      <canvas id="spray" aria-hidden="true"></canvas>
+    </div>
+    <div class="ask" id="ask">
+      <fieldset><legend>What’s going on?</legend><div class="kind" id="kind"></div></fieldset>
+      <div id="usual" class="ask" style="padding:0;margin:0;background:none">
+        <fieldset><legend id="wl">What’s leaking?</legend><div class="opts" id="what"></div></fieldset>
+        <fieldset id="offq"><legend>Is your water off?</legend><div class="opts" id="off"></div></fieldset>
+        <div class="first" aria-live="polite"><p><b>First,</b> <span id="tip"></span></p><p class="src" id="tsrc"></p></div>
+        <div class="go"><p class="msg" id="msg"></p><a class="btn" id="send" href="sms:+17805550164">Text this to us</a><a class="alt" data-tel href="tel:+17805550164">or call <span data-s="phone">780-555-0164</span></a></div>
+      </div>
+      <div class="leave" id="leave" role="alert" hidden>
+        <h3>Get everyone out. Now.</h3>
+        <p><b>Leave lights, switches and appliances alone.</b> Don’t stop to call from inside. Once you’re outside and away from the building, call one of these.</p>
+        <a class="btn" id="gascall" href="tel:+18005113447">Call ATCO Gas <span class="nb">1-800-511-3447</span></a>
+        <a class="btn" href="tel:911">Call 911</a>
+        <p class="src">Not us, and not by text. <a id="gassrc" href="https://gas.atco.com/en-ca/safety/outages-emergencies.html" target="_blank" rel="noopener">ATCO Gas: if you smell gas</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="find lazy" id="find">
+  <div class="scene">
+    <div class="pic"><picture><source media="(max-width:760px)" srcset="find-p.webp"><img src="find-l.webp" width="2400" height="1200" loading="lazy" alt="Illustration: a basement wall. Copper pipe comes up through the floor to a brass valve with a red handle, then a water meter, then a second valve with a blue lever."></picture>
+      <div class="pin me" id="p1"><span>Main shutoff</span><i></i></div>
+      <div class="pin" id="p2"><span>Water meter</span><i></i></div>
+      <div class="pin up" id="p3"><span>Second valve</span><i></i></div>
+    </div>
+    <div class="say">
+      <h2>Find yours before you need it.</h2>
+      <p>Look for the water meter, usually in the basement. Your main shutoff is on the pipe between the outside wall and the meter. <a class="src" href="https://www.epcor.com/ca/en/ab/edmonton/safety/home/pipes-lines-cables/water-shutoff-valve.html" target="_blank" rel="noopener">EPCOR</a></p>
+      <div class="two"><p><b>Round handle?</b> Turn it right till it stops. <a class="src" href="https://london.ca/waterconservation" target="_blank" rel="noopener">London, Ontario</a></p><p><b>Lever?</b> Quarter turn, till it sits across the pipe. <a class="src" href="https://vancouver.ca/home-property-development/how-to-use-the-water-shut-off-key.aspx" target="_blank" rel="noopener">City of Vancouver</a></p></div>
+      <a class="btn" id="photo" href="sms:+17805550164">Can’t find it? Text us a photo</a>
+    </div>
+  </div>
+</section>
+
+<section class="work lazy" id="services">
+  <div class="hd"><h2>If it runs through a pipe, we fix it.</h2><p>Water, waste, gas and heat. Tap one and it starts the text for you. <a href="#ask" id="smell"><b>Smell gas? Not a text</b></a></p></div>
+  <ol class="run" id="run"></ol>
+  <div class="out" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+</section>
+
+<section class="week lazy" id="hours">
+  <div class="riser" aria-hidden="true"></div>
+  <div class="weekin">
+    <div class="hd"><h2 id="wk">Open six days.</h2><p>Lever along the pipe, open. Lever across it, shut. Handy to know in your own basement, too.</p></div>
+    <ol class="days" id="days"></ol>
+  </div>
+</section>
+
+<section class="area" id="area">
+  <div class="hd"><h2>Where the pipe runs.</h2><p>Tap your town and it goes in your text. Somewhere else nearby? Ask us.</p><a class="btn" id="tosend" href="#ask">Finish my text</a></div>
+  <div class="iso" id="iso"></div>
+</section>
+
+<section class="said" id="said" hidden><h2>What people say</h2></section>
+
+<section class="back dark lazy" id="back">
+  <h2>Lefty<br>loosey.</h2>
+  <div class="shot" id="bshot"><picture><source media="(max-width:760px)" srcset="close-p.webp"><img src="close-l.webp" width="2400" height="1100" loading="lazy" id="bimg" alt="Illustration: the same brass valve at night, lit by one warm lamp"></picture><div class="whl" id="bw" aria-hidden="true"></div></div>
+  <div class="num"><p>Water’s back on. Keep the number.</p><a class="co" data-tel data-s="phone" href="tel:+17805550164">780-555-0164</a></div>
+  <footer><p><b data-s="name">Dryfoot Plumbing &amp; Heating</b> <span id="fake">is made up, and so are its number and hours.</span></p><p><span id="by">Sample site by</span> <a href="https://mainfront.ca">Mainfront</a></p></footer>
+</section>
+</main>
+
+<nav class="bar" id="bar" aria-label="Contact"><a data-tel href="tel:+17805550164">Call</a><a id="btext" href="sms:+17805550164">Text</a><a href="#services">Services</a></nav>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},S=SHOP;
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches,small=function(){return innerWidth<=760};
+  var TEL='+1'+S.phone.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''),T={town:S.city};
+  function part(f){try{f()}catch(e){if(window.console)console.error(e)}}
+  function sms(t){return 'sms:'+TEL+'?&body='+encodeURIComponent(t)}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function radios(box,name,L,cb){box.textContent='';L.forEach(function(r,i){var l=el('label'),n=el('input');n.type='radio';n.name=name;n.value=r[0];n.checked=!i;n.addEventListener('change',cb);l.append(n,document.createTextNode(r[1]));box.appendChild(l);});}
+  function val(n){var e=document.querySelector('input[name='+n+']:checked');return e&&e.value}
+
+  /* settings into the page */
+  part(function(){
+    all('[data-s]').forEach(function(e){e.textContent=S[e.dataset.s]});all('[data-tel]').forEach(function(e){e.href='tel:'+TEL});
+    document.documentElement.style.setProperty('--red',S.handle);if(FIT.air)document.documentElement.style.setProperty('--air',FIT.air);if(FIT.night)document.documentElement.style.setProperty('--night',FIT.night);if(FIT.stone)document.documentElement.style.setProperty('--stone',FIT.stone);
+    $('himg').alt=$('himg').alt.replace('Dryfoot Plumbing & Heating',S.name);
+    var k=12/Math.max(12,S.phone.length);document.documentElement.style.setProperty('--call',8.7*k+'vw');document.documentElement.style.setProperty('--callp',14.2*k+'vw');
+    if(!S.sample){$('fake').remove();$('by').textContent='Site by';}
+    $('gascall').textContent='Call '+S.gas.name+' ';$('gascall').appendChild(el('span','nb',S.gas.phone));$('gascall').href='tel:+'+S.gas.phone.replace(/\D/g,'').replace(/^(?=\d{10}$)/,'1');$('gassrc').href=S.gas.url;$('gassrc').textContent=S.gas.name+': if you smell gas';
+    $('photo').href=sms('Hi '+S.short+', I can’t find my main water shutoff. Here’s a photo of the pipes by my water meter.');
+    /* a long company name gets the whole line, then smaller letters, before it's allowed near the headline */
+    function top(){var t=document.querySelector('.top'),pv=t.querySelector('.prov'),wh=t.querySelector('.where'),z;t.style.fontSize='';pv.hidden=wh.hidden=false;var f=t.firstElementChild,over=function(){var e=t.getBoundingClientRect().right-parseFloat(getComputedStyle(t).paddingRight)+1,a=f.getBoundingClientRect().right;return a>e||!wh.hidden&&(wh.getBoundingClientRect().right>e||a+12>wh.getBoundingClientRect().left)};if(over())pv.hidden=true;if(over())wh.hidden=true;for(z=parseFloat(getComputedStyle(t).fontSize);over()&&z>11;z-=.5)t.style.fontSize=z+'px';}
+    top();addEventListener('resize',top);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(top);
+    if(S.reviews.length){$('said').hidden=false;S.reviews.forEach(function(r){var f=el('figure');f.append(el('blockquote','','“'+r.text+'”'),el('figcaption','',r.by));$('said').appendChild(f);});}
+  });
+  part(function(){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('near');o.unobserve(x.target);}});},{rootMargin:'1000px'});all('.lazy').forEach(function(x){o.observe(x)});});
+
+  /* open or shut, by the company's own clock */
+  part(function(){
+    var K=['sun','mon','tue','wed','thu','fri','sat'],N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],q=/[?&]t=([^&]+)/.exec(location.search);
+    function say(h){var m=Math.round(h%1*60);return (h>=13?Math.floor(h)-12:Math.floor(h)||12)+(m?':'+(m<10?'0':'')+m:'')+(h<12?'\u00a0am':'\u00a0pm')}
+    function hol(d){var p=function(n){return (n<10?'0':'')+n};return S.holidays.indexOf(p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate()))>=0}
+    [1,2,3,4,5,6,0].forEach(function(i){var h=S.hours[K[i]],l=el('li'),t=el('div','t');t.append(el('span','',N[i]),el('span','',h?say(h[0])+' to '+say(h[1]):'Closed'));l.dataset.d=i;l.append(t,el('i','w'),el('i','v'));$('days').appendChild(l);});
+    function run(){
+      var d=new Date((q?Date.parse(decodeURIComponent(q[1])):Date.now())+S.utc*36e5),day=d.getUTCDay(),h=d.getUTCHours()+d.getUTCMinutes()/60,o=hol(d)?null:S.hours[K[day]],open=!!(o&&h>=o[0]&&h<o[1]),t,w,n;
+      if(open){t='Open now, until '+say(o[1]);w='We’re open.';}
+      else if(o&&h<o[0]){t='Closed now. Opens today at '+say(o[0]);w='Open at '+say(o[0])+'.';}
+      else{for(n=1;n<15;n++){var x=new Date(+d+n*864e5),y=hol(x)?null:S.hours[K[x.getUTCDay()]];if(y){var nm=n===1?'tomorrow':N[x.getUTCDay()];t=(hol(d)?'Closed for the holiday. ':'Closed now. ')+'Opens '+nm+' at '+say(y[0]);w='Shut till '+nm+'.';break;}}}
+      $('status').textContent=t;$('status').classList.toggle('yes',open);$('wk').textContent=w;
+      all('#days li').forEach(function(l){var i=+l.dataset.d,now=i===day;l.classList.toggle('now',now);l.querySelector('.v').classList.toggle('x',now?!open:!S.hours[K[i]]);if(now)l.setAttribute('aria-current','date');else l.removeAttribute('aria-current');});
+    }
+    run();setInterval(run,3e4);
+  });
+
+  /* what's wrong, what to do first, and the text. Every "first" links to who says so */
+  var ask={};
+  part(function(){
+    var EP=['EPCOR','https://www.epcor.com/ca/en/ab/edmonton/safety/home/pipes-lines-cables/report-water-leak.html'],ST=['City of St. Albert','https://stalbert.ca/home/utilities/water/leak/troubleshooting/'],FR=['City of St. Albert','https://stalbert.ca/home/utilities/water/leak/frozen-pipes/'],CG=['City of Calgary','https://www.calgary.ca/water/programs/repairing-faucets.html'],MH=['MyHealth Alberta','https://myhealth.alberta.ca/Alberta/pages/Flushing-Your-Water-Heater.aspx'],SB=['EPCOR','https://www.epcor.com/ca/en/ab/other/safety/home/sewer-backups.html'],WB=['Wood Buffalo','https://www.rmwb.ca/utilities-and-water/sewer-backups/'],AT=['ATCO Gas','https://gas.atco.com/en-ca/safety/outages-emergencies.html'];
+    var main='shut off the main valve. It’s near your water meter, usually in the basement or utility room.',one='leave that one alone. When only one is plugged, the clog is usually close by.',stop='stop using every sink, toilet, shower and washer in the house. It all comes up at the lowest drain.';
+    var Q={
+      leak:{h:'What’s leaking?',off:1,o:[['pipe','A pipe',main,EP,'I’ve got a leaking pipe.'],['tank','Hot water tank','close the cold water valve near the top of the tank. Then turn a gas tank down to pilot, or an electric one off at the breaker.',MH,'My hot water tank is leaking.'],['ceiling','Ceiling or wall',main,EP,'Water’s coming through my ceiling or wall.'],['toilet','Toilet','close the small valve near the base, behind it. That shuts off the toilet and nothing else.',ST,'My toilet is leaking.'],['tap','Tap or tub','shut off the water to it. Tubs and showers usually don’t have their own shutoff, so use the main valve for those.',CG,'I’ve got a leak at a tap or tub.']]},
+      block:{h:'What’s blocked?',o:[['sink','Kitchen sink',one,SB,'My kitchen sink is blocked.'],['toilet','Toilet',one,SB,'My toilet is blocked.'],['tub','Tub or shower',one,SB,'My tub or shower won’t drain.'],['floor','Floor drain',stop,WB,'My floor drain is backing up.'],['all','All of them',stop,WB,'All my drains are backing up.']]},
+      cold:{h:'What’s cold?',o:[['heat','The house','check the furnace has power, its filter is clean and its outside pipes aren’t blocked by snow or ice. Blank thermostat? Change the batteries.',AT,'I’ve got no heat.'],['water','The hot water','check the breaker, the thermostat setting and the pilot light. Look for water around the tank, too.',AT,'I’ve got no hot water.'],['pipe','A frozen pipe','shut off the main valve. Then warm the pipe with a hair dryer. Never use an open flame.',FR,'I’ve got a frozen pipe.']]},
+      gas:{}
+    };
+    var send=$('send'),msg='',lbl=touch?'Text this to us':'Copy this text';
+    function row(){var L=Q[val('kind')].o,w=val('what');return L.filter(function(r){return r[0]===w})[0]||L[0]}
+    function show(){
+      var k=val('kind'),gas=k==='gas',bar=$('bar');$('usual').hidden=gas;$('leave').hidden=!gas;bar.classList.toggle('out911',gas);
+      all('a').forEach(function(a){var h=a.getAttribute('href')||'';if(gas&&/^sms:/.test(h)){a.dataset.h=h;a.setAttribute('href','#ask');}else if(!gas&&a.dataset.h){a.setAttribute('href',a.dataset.h);delete a.dataset.h;}});
+      if(gas){ /* nothing on the page leads to a text while this is picked */
+        msg='';send.removeAttribute('href');bar.innerHTML='';var a=el('a','','Call '+S.gas.name),b=el('a','','Call 911');a.href=$('gascall').href;b.href='tel:911';bar.append(a,b);return;}
+      if(!bar.dataset.k||bar.children.length===2){bar.innerHTML='';var c=el('a','','Call'),t=el('a','','Text'),s=el('a','','Services');c.href='tel:'+TEL;t.id='btext';s.href='#services';bar.append(c,t,s);bar.dataset.k=1;}
+      var r=row(),needs=Q[k].off||r[0]==='pipe',o=val('off');$('offq').hidden=!needs;$('tip').textContent=r[2];
+      $('tsrc').textContent='';var l=el('a','','Source: '+r[3][0]);l.href=r[3][1];l.target='_blank';l.rel='noopener';$('tsrc').appendChild(l);
+      if(needs&&o==='lost'){$('tip').textContent+=' ';var f=el('a','','Here’s what it looks like.');f.href='#find';$('tip').appendChild(f);}
+      msg='Hi '+S.short+'. '+r[4]+(needs?{yes:' The water’s shut off.',no:' The water’s still on.',lost:' I can’t find my shutoff.'}[o]:'')+(T.town?' I’m in '+T.town+'.':'')+' When can you come?';
+      $('msg').textContent=msg;send.href=$('btext').href=sms(msg);send.textContent=lbl;
+    }
+    function kind(){var k=val('kind');if(k!=='gas'){$('wl').textContent=Q[k].h;radios($('what'),'what',Q[k].o,show);}show();}
+    radios($('kind'),'kind',[['leak','Leaking'],['block','Blocked'],['cold','Cold'],['gas','Gas smell']],kind);radios($('off'),'off',[['no','Not yet'],['yes','Yes'],['lost','Can’t find it']],show);
+    send.addEventListener('click',function(e){if(!msg){e.preventDefault();return;}if(touch||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText(msg).then(function(){send.textContent='Copied. Text it to '+S.phone;},function(){location.href=send.href;});});
+    $('smell').addEventListener('click',function(){ask.set('gas')});
+    ask.show=show;ask.set=function(k){var i=document.querySelector('input[name=kind][value='+k+']');if(i){i.checked=true;kind();}};kind();
+  });
+
+  /* the handle, and the water. 100% = one and a half turns to the right */
+  part(function(){
+    var FULL=540,w=$('wheel'),st=$('stage'),cv=$('spray'),cx=cv.getContext('2d'),say=$('say'),auto=$('auto'),F=FIT.stage||{wheel:[.22,.2,.78,.5],split:[.5,.86],ends:[[.5,.8],[.5,.92]]};
+    var a=0,v=0,drag=null,goal=null,on=false,last=0,seen=false,cur=-1,word='',P=[],W=0,H=0,D=1,u=1,X=0,Y0=0,Y1=0,hinted=false;
+    var b=F.wheel;w.style.cssText+=';left:'+b[0]*100+'%;top:'+b[1]*100+'%;width:'+(b[2]-b[0])*100+'%;height:'+(b[3]-b[1])*100+'%';
+    function size(){var r=st.getBoundingClientRect(),ow=r.width,oh=r.height;u=ow/4.6;var ml=small()?0:ow*.75,mb=small()?u*.6:ow*.55;D=Math.min(1.5,devicePixelRatio||1);W=ow+ml*2;H=oh*(1-F.wheel[3])+mb;
+      cv.style.left=-ml+'px';cv.style.top=F.wheel[3]*oh+'px';cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*D;cv.height=H*D;X=ml+F.split[0]*ow;Y0=(F.ends[0][1]-F.wheel[3])*oh;Y1=(F.ends[1][1]-F.wheel[3])*oh;
+      if(small()){var fl=document.querySelector('.flow');fl.style.top=(r.top+scrollY-($('shut').getBoundingClientRect().top+scrollY)+oh*.60)+'px';}else document.querySelector('.flow').style.top='';}
+    function flow(){var p=a/FULL;return p>=1?0:Math.pow(1-p,1.35)}
+    function paint(){
+      var f=Math.floor((((a%72)+72)%72)/6+1e-6)%12;if(f!==cur){cur=f;w.style.backgroundPosition=f%6/5*100+'% '+(f/6|0)*100+'%';}
+      var p=Math.round(a/FULL*100),t=p>=100?'Off.':p>88?'Dripping':p>58?'Slowing':p>18?'Keep going':'Wide open';
+      if(t!==word){word=t;say.textContent=t;w.setAttribute('aria-valuetext',t);auto.textContent=p>=100?'Open it again':'Turn it for me';}w.setAttribute('aria-valuenow',p);
+    }
+    /* water: thin sheets out of the split, breaking into streaks that fall */
+    function R(n){return (Math.random()-.5)*2*n}
+    var MAX=0,glow=null;
+    function emit(q,dt){
+      MAX=small()?2600:5200;var rt=Math.sqrt(q),n=q>=.10?q*MAX*3.4*dt:q&&Math.random()<dt*7?1:0;n=Math.floor(n)+(Math.random()<n%1?1:0);
+      while(n--&&P.length<MAX){
+        if(q<.10){P.push({x:X+R(.05*u),y:Y1,vx:R(.12*u),vy:.2*u,b:3,w:1,g:11});continue;}
+        /* pressure throws it sideways off both lips, plus some straight at you, which looks slow and short */
+        var t=Math.random(),mid=1-Math.abs(t-.5)*1.3,s=Math.random()<.5?-1:1,at=Math.random()<.24,big=Math.random()<.025,jet=Math.random()<.5,sp=(at?.5+Math.random()*1.6:jet?6+Math.random()*4.5:2+Math.random()*6)*u*rt*mid,j=Math.random()*9|0,an=jet?-.62+j*.115+Math.sin(last/70+j*2.3+s)*.035+R(.02):-.25+R(.62)+(t-.5)*.7;if(jet)t=.12+j*.095+R(.02);
+        P.push({x:X+s*(.02+.10*mid*Math.random())*u,y:Y0+(Y1-Y0)*t,vx:s*Math.cos(an)*sp,vy:Math.sin(an)*sp,b:big?3:Math.random()*Math.random()*3|0,w:big?1:0,g:at?7:10+Math.random()*4});}
+    }
+    var AL=[.20,.40,.68,.85],WD=[.0078,.022];
+    function water(q,dt,t){
+      cx.setTransform(D,0,0,D,0,0);cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);emit(q,dt);
+      if(q>.02){var rt=Math.sqrt(q),fl=.9+Math.sin(t/41)*.05+Math.sin(t/17)*.05,m=(Y0+Y1)/2;cx.save();cx.translate(X,m);cx.scale(2.9*rt+.2,.62*rt+.2);glow=cx.createRadialGradient(0,0,0,0,0,u);glow.addColorStop(0,'rgba(222,241,250,'+(.78*rt*fl).toFixed(3)+')');glow.addColorStop(.22,'rgba(205,231,243,'+(.30*rt*fl).toFixed(3)+')');glow.addColorStop(1,'rgba(190,222,236,0)');cx.fillStyle=glow;cx.fillRect(-u,-u,2*u,2*u);cx.restore();}
+      cx.globalCompositeOperation='lighter';cx.lineCap='round';var L=[];
+      for(var i=P.length;i--;){var p=P[i];p.vy+=p.g*u*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y>H+20||p.x<-60||p.x>W+60){P[i]=P[P.length-1];P.pop();continue;}var k=p.b*2+p.w;(L[k]||(L[k]=[])).push(p);}
+      for(var k2=0;k2<8;k2++){if(!L[k2])continue;cx.strokeStyle='rgba(222,241,250,'+AL[k2>>1]+')';cx.lineWidth=Math.max(.55,WD[k2&1]*u);cx.beginPath();var e=k2&1?.010:.030;L[k2].forEach(function(p){cx.moveTo(p.x-p.vx*e,p.y-p.vy*e);cx.lineTo(p.x,p.y);});cx.stroke();}
+      cx.globalCompositeOperation='destination-out';var f=(small()?.9:1.6)*u,g2=cx.createLinearGradient(0,H-f,0,H);g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(1,'#000');cx.fillStyle=g2;cx.fillRect(0,H-f,W,f);cx.globalCompositeOperation='source-over';
+    }
+    function still(q){cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);if(q>0){P=[];for(var i=0;i<45;i++)water(q,.02,i*20);P=[];}}
+    function step(t){
+      var dt=Math.min(.04,(t-last)/1e3||.016);last=t;
+      if(goal!=null){var d=goal-a,s=Math.min(Math.abs(d),Math.max(90,Math.min(620,Math.abs(d)*4))*dt);a+=d<0?-s:s;if(Math.abs(goal-a)<.5){a=goal;goal=null;}}
+      else if(!drag&&v){a+=v*dt;v*=Math.exp(-dt*4);if(Math.abs(v)<8)v=0;}
+      if(a>FULL){a=FULL;v=0;}if(a<0){a=0;v=0;}
+      paint();var q=flow();if(!calm)water(q,dt,t);
+      if(seen&&(!calm&&(q>0||P.length)||goal!=null||v||drag))requestAnimationFrame(step);else{on=false;if(calm)still(q);}
+    }
+    function go(){if(!on&&seen){on=true;last=performance.now();requestAnimationFrame(step);}}
+    function to(g){v=0;goal=Math.max(0,Math.min(FULL,g));if(calm){a=goal;goal=null;paint();still(flow());}else go();}
+    function ang(e){var r=w.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*57.2958}
+    /* a mouse turns it like a real wheel. A thumb swipes it sideways, and up-and-down still scrolls the page */
+    w.addEventListener('pointerdown',function(e){if(e.button)return;goal=null;v=0;drag={x:e.clientX,g:ang(e),m:0,t:e.timeStamp,touch:e.pointerType!=='mouse'};hinted=true;try{w.setPointerCapture(e.pointerId)}catch(_){}go();});
+    w.addEventListener('pointermove',function(e){if(!drag)return;var d;if(drag.touch)d=(e.clientX-drag.x)/(w.clientWidth*.30)*57.3;else{var g=ang(e);d=g-drag.g;if(d>180)d-=360;if(d<-180)d+=360;drag.g=g;}
+      drag.x=e.clientX;drag.m+=Math.abs(d);a=Math.max(0,Math.min(FULL,a+d));var dt=Math.max(4,e.timeStamp-drag.t);drag.t=e.timeStamp;v=v*.6+d/dt*1000*.4;if(calm){paint();still(flow());}});
+    function up(e){if(!drag)return;var m=drag.m;drag=null;if(e.type==='pointerup'&&m<5)to(a>=FULL?0:Math.min(FULL,a+180));else if(calm)v=0;go();}
+    w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
+    w.addEventListener('click',function(e){if(e.detail===0)to(a>=FULL?0:a+180);});
+    w.addEventListener('keydown',function(e){var k={ArrowRight:60,ArrowUp:60,ArrowLeft:-60,ArrowDown:-60,End:FULL,Home:-FULL}[e.key];if(k){e.preventDefault();to((goal==null?a:goal)+k);}});
+    w.addEventListener('contextmenu',function(e){e.preventDefault()});w.addEventListener('dragstart',function(e){e.preventDefault()});
+    auto.addEventListener('click',function(){hinted=true;to(a>=FULL-.5?0:FULL)});
+    new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen){size();paint();if(calm)still(flow());else go();}},{rootMargin:'80px'}).observe(st);
+    /* it moves by itself once, so people see that it turns */
+    if(!calm)new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();setTimeout(function(){if(!hinted){to(72);setTimeout(function(){if(!hinted)to(0)},650);}},700);},{threshold:.7}).observe(w);
+    addEventListener('resize',function(){size();paint();if(calm)still(flow());});paint();
+  });
+
+  /* labels on the basement picture */
+  part(function(){
+    function put(){
+      var m=small(),f=FIT[m?'find_p':'find_l'];if(!f)return;var box=$('p1').parentNode,W=box.clientWidth,H=box.clientHeight,tight=f.wheel[0]*W<185;
+      [['p1',f.wheel[0],f.wheel[1]-(m?.085:.118),m?-.06:-.09],['p2',f.meter[0],f.meter[1],-.08],['p3',f.lever[0],f.lever[1],.08]].forEach(function(r){
+        var e=$(r[0]),s=e.firstElementChild,i=e.lastElementChild,down=r[3]>0;i.style.height=Math.max(18,Math.abs(r[3])*H)+'px';s.style.marginLeft=0;e.style.left=r[1]*W-18+'px';e.style.top=r[2]*H+(down?10:-3)+'px';e.style.transform=down?'':'translateY(-100%)';i.style.marginLeft='17px';
+        var w=s.offsetWidth,x=r[1]*W-18,shift=r[0]==='p1'&&!tight?36-w:0;shift=Math.max(8-x,Math.min(W-8-w-x,shift));s.style.marginLeft=shift+'px';});
+    }
+    put();addEventListener('resize',put);
+  });
+
+  /* services. The pipe turns down at the right, then the left, all the way to the hours */
+  part(function(){
+    S.services.forEach(function(s,i){var l=el('li'),a=el('a');a.append(el('b','',s[0]),el('span','',s[1]));a.href=sms('Hi '+S.short+'. '+s[2]);if(!touch)a.title='Opens a text to '+S.phone;l.appendChild(a);$('run').appendChild(l);});
+    function wrap(){var one=small();all('#run li').forEach(function(l,i){var r=one?i:i>>1;l.className=(r%2?'l':'r')+(r?'':' one');});}
+    wrap();addEventListener('resize',wrap);
+  });
+
+  /* service area, drawn the way a plumber sketches a job: straight up is north, the slanted lines are east and west */
+  part(function(){
+    var box=$('iso'),NS='http://www.w3.org/2000/svg',B=[],svg=document.createElementNS(NS,'svg');box.appendChild(svg);
+    function add(t,o,p){var e=document.createElementNS(NS,t);for(var k in o)e.setAttribute(k,o[k]);(p||svg).appendChild(e);return e}
+    function draw(){
+      var m=small(),W=m?400:660,H=m?560:600,k=m?22.5:25,kx=m?19:33,ox=m?196:322,oy=m?312:334,xy=function(p){return [ox+p[0]*kx*.866,oy-p[1]*k+p[0]*kx*.5*(m?.8:.62)]};
+      svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.textContent='';var g=add('g',{fill:'none',stroke:'#fff','stroke-width':m?8:10,'stroke-linecap':'round','stroke-linejoin':'round'});
+      var top=0,bot=0,L=S.towns.filter(function(t){return S.map[t]});L.forEach(function(t){var p=S.map[t];top=Math.max(top,p[1]);bot=Math.min(bot,p[1]);});
+      var a=xy([0,top]),b=xy([0,bot]);add('path',{d:'M'+a+'L'+b},g);
+      L.forEach(function(t){var p=S.map[t];if(p[0]){add('path',{d:'M'+xy([0,p[1]])+'L'+xy(p)},g);}});
+      L.forEach(function(t){var p=S.map[t],c=xy(p),home=t===S.city,s=home?1.55:1,v=p[0]===0;if(home)add('circle',{cx:c[0],cy:c[1],r:m?23:25,fill:'#fff'});
+        /* the drawing symbol for a valve is two triangles, point to point */
+        var y=11*s,x=16*s,d=v?'M'+[c[0]-y,c[1]-x]+'h'+2*y+'L'+[c[0]-y,c[1]+x]+'h'+2*y+'Z':'M'+[c[0]-x,c[1]-y-5]+'v'+2*y+'L'+[c[0]+x,c[1]-y+5]+'v'+2*y+'Z';if(home)d='M'+[c[0]-8,c[1]-12]+'h16L'+[c[0]-8,c[1]+12]+'h16Z';
+        add('path',{d:d,fill:home?S.handle:'#fff',stroke:home?S.handle:'#fff','stroke-width':2,'stroke-linejoin':'round'});});
+      var n=[W-(m?34:60),m?52:60];add('path',{d:'M'+n+'m0 34V-34m-9 14l9-15 9 15',fill:'none',stroke:'#fff','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',transform:''});svg.lastChild.setAttribute('d','M'+n[0]+' '+(n[1]+30)+'V'+(n[1]-14)+'m-8 13l8-14 8 14');
+      var tx=add('text',{x:n[0],y:n[1]-24,fill:'#fff','text-anchor':'middle','font-family':'CO,Impact,sans-serif','font-size':m?22:24});tx.textContent='N';
+      var ns=add('text',{x:m?8:4,y:H-8,fill:'#fff','text-anchor':'start','font-family':'AS,Arial,sans-serif','font-weight':500,'font-size':m?16:15});ns.textContent='Not to scale';
+      L.forEach(function(t,i){var c=xy(S.map[t]),e=B[i],p=S.map[t];if(!e){e=el('button','',t);e.type='button';e.addEventListener('click',function(){T.town=t;mark();ask.show();});box.appendChild(e);B[i]=e;}
+        var left=p[0]<0;e.style.left=c[0]/W*100+'%';e.style.top=c[1]/H*100+'%';e.style.transform=home_(t)?'translate(1.5rem,-108%)':p[0]===0?'translate(1.35rem,-50%)':left?'translate(-50%,-128%)':'translate(-50%,28%)';});
+    }
+    function home_(t){return t===S.city}
+    function mark(){B.forEach(function(e){e.setAttribute('aria-pressed',e.textContent===T.town)});$('tosend').textContent=T.town===S.city?'Finish my text':'Finish my text from '+T.town;}
+    draw();mark();addEventListener('resize',draw);
+  });
+
+  /* the handle turns right as you leave the top, and left again at the bottom */
+  part(function(){
+    function turner(shot,box,files,key,way){
+      var s=$(shot),b=$(box),ready=0,mode='',cur=-1,wait=false;
+      function fit(){var m=small()?'p':'l',f=FIT[key+'_'+m];if(!f||m===mode)return;mode=m;ready=0;b.style.cssText='left:'+f[0]*100+'%;top:'+f[1]*100+'%;width:'+(f[2]-f[0])*100+'%;height:'+(f[3]-f[1])*100+'%;opacity:0';var i=new Image();i.onload=function(){if(m!==mode)return;b.style.backgroundImage='url('+files+m+'.webp)';b.style.opacity=1;ready=1;cur=-1;turn();};i.src=files+m+'.webp';}
+      function turn(){wait=false;if(!ready)return;var r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=way>0?-r.top:innerHeight-r.top,f=((Math.floor(Math.max(0,p)/26)%8)+8)%8;if(f!==cur){cur=f;b.style.backgroundPosition=f%4/3*100+'% '+(f>>2)*100+'%';}}
+      addEventListener('scroll',function(){if(!ready&&!mode)return;if(!wait){wait=true;requestAnimationFrame(turn);}},{passive:true});addEventListener('resize',function(){if(mode)fit();});return fit;
+    }
+    if(calm)return;var h=turner('hshot','hw','spin-','hero',1),k=turner('bshot','bw','cspin-','close',-1);
+    addEventListener('scroll',function go(){removeEventListener('scroll',go);h();},{passive:true});
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();k();}},{rootMargin:'900px'}).observe($('back'));
+  });
+})();
+</script>
+<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
+</body>
+</html>
