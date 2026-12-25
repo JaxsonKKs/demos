@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<!-- ====================================================================================================
+  THE RESTAURANT. Everything that changes from one place to the next is in this block, menu included.
+  Edit it, then run   python3 src/restaurant/render.py --sync --out mainfront/this-folder   so the tab title and link preview match.
+
+  rail      what's stamped into the steel. | starts a second line. Changing it (or ink) needs a re-render: see src/restaurant/README.md
+  texts     true if the number can get texts. false turns every text button into a call button and the ticket into something to read out
+  headline  one string per line. lunch is what it says before lunchUntil, shut is what it says when they're closed. [] shows the headline instead
+  hours     24-hour times, or null for closed          utcOffset Alberta is -6 all year since November 2026
+  lastOrder minutes before closing that the kitchen stops     notice minutes a pickup order needs
+  menu      each dish is ["Name", "what's on it", "price"]. Leave the price out and none shows
+  specials  one per day, or leave a day out
+  reviews   real ones only: {"text": "...", "name": "..."}. The section stays hidden while this is empty
+  map       [town, latitude, longitude]. The pen draws itself. Add "up", "dn", "l" or "r" to move a name. roads are lines through the same coordinates
+===================================================================================================== -->
+<script type="application/json" id="place">
+{
+  "name": "Trivett's",
+  "rail": "Trivett's",
+  "ink": "#c4200f",
+  "trade": "Restaurant and takeout",
+  "city": "Camrose",
+  "address": "100 Sample Street, Camrose, AB",
+  "mapQuery": "Camrose, AB",
+  "phone": "780-555-0163",
+  "texts": true,
+  "headline": ["Ding.", "Supper's up."],
+  "lunch": ["Ding.", "Lunch is up."],
+  "lunchUntil": "15:00",
+  "shut": ["Lights out.", "Order ahead."],
+  "intro": "Burgers, hot turkey and fish and chips in Camrose. For here or to go.",
+  "utcOffset": -6,
+  "hours": { "Monday": null, "Tuesday": ["11:00", "20:00"], "Wednesday": ["11:00", "20:00"], "Thursday": ["11:00", "21:00"], "Friday": ["11:00", "22:00"], "Saturday": ["11:00", "22:00"], "Sunday": ["11:00", "20:00"] },
+  "lastOrder": 30,
+  "notice": 25,
+  "holidays": ["12-25", "12-26", "01-01"],
+  "menu": [
+    { "title": "To start", "items": [
+      ["Dry ribs", "Salt, pepper and a squeeze of lemon"],
+      ["Fried pickles", "Dill spears with a dill dip, because why not"],
+      ["Wings", "Salt and pepper, hot, or honey garlic"],
+      ["Soup of the day", "Comes with a bun. Ask what's on"] ] },
+    { "title": "Burgers and sandwiches", "note": "All come with fries.", "items": [
+      ["Trivett burger", "Two patties, cheddar, fried onions, house sauce"],
+      ["Mushroom burger", "One thick patty, mushrooms, Swiss, gravy on the side"],
+      ["Fried chicken sandwich", "Pickles, slaw and hot honey on a toasted bun"],
+      ["Beef dip", "Shaved roast beef on a baguette with a cup of jus"],
+      ["Hot turkey sandwich", "White bread, real gravy, mashed potatoes and peas"],
+      ["Clubhouse", "Turkey, bacon, tomato and three slices of toast"] ] },
+    { "title": "Plates", "items": [
+      ["Fish and chips", "Two pieces of battered cod, slaw and tartar"],
+      ["Pork schnitzel", "Pounded thin, lemon, mashed potatoes, mushroom gravy"],
+      ["Liver and onions", "Bacon, fried onions, mashed potatoes"],
+      ["Meatloaf", "Two slices, brown gravy, whatever veg is good today"],
+      ["Rib steak", "Ten ounces off the grill, baked potato, garlic toast"] ] },
+    { "title": "On the side", "items": [
+      ["Fries", "Hand cut"],
+      ["Poutine", "Those fries, cheese curds, gravy"],
+      ["Onion rings", "Thick ones"],
+      ["Coleslaw", "Creamy"] ] },
+    { "title": "Something sweet", "items": [
+      ["Butter tart", "Runny in the middle"],
+      ["Rhubarb crisp", "Warm, with ice cream"],
+      ["Milkshake", "Chocolate, vanilla or strawberry"] ] }
+  ],
+  "specials": { "Tuesday": "Meatloaf", "Wednesday": "Wings", "Thursday": "Hot turkey", "Friday": "Fish and chips", "Saturday": "Rib steak", "Sunday": "Pork schnitzel" },
+  "tables": true,
+  "biggest": 40,
+  "reviews": [],
+  "reviewsLink": "",
+  "map": {
+    "home": ["Camrose", 53.017, -112.828, "r"],
+    "towns": [["Wetaskiwin", 52.969, -113.377, "up"], ["New Norway", 52.873, -112.957, "l"], ["Bashaw", 52.584, -112.967, "l"], ["Bawlf", 52.917, -112.467, "up"], ["Daysland", 52.864, -112.259, "dn"], ["Hay Lakes", 53.195, -113.051, "l"], ["Tofield", 53.371, -112.667, "r"]],
+    "roads": { "13": [[52.965, -113.60], [52.969, -113.377], [52.985, -113.18], [53.006, -112.955], [53.017, -112.828], [52.985, -112.69], [52.965, -112.655], [52.917, -112.467], [52.864, -112.259], [52.840, -112.05]], "21": [[53.45, -113.17], [53.205, -113.00], [53.006, -112.955], [52.873, -112.940], [52.584, -112.950], [52.44, -112.955]], "56": [[52.985, -112.69], [52.80, -112.70], [52.44, -112.71]], "_": [[52.985, -112.69], [53.20, -112.69], [53.371, -112.667], [53.45, -112.66]] }
+  },
+  "sample": true
+}
+</script>
+<!-- ======================================== end of the settings ======================================== -->
+<!-- head:start (written by render.py --sync) -->
+<title>Trivett's | Restaurant and takeout in Camrose</title>
+<meta name="description" content="Burgers, hot turkey and fish and chips in Camrose. For here or to go. Call or text 780-555-0163.">
+<meta property="og:title" content="Trivett's, Camrose">
+<meta property="og:description" content="Ding. Supper's up. Call or text 780-555-0163.">
+<meta property="og:image" content="https://mainfront.ca/restaurant/card.jpg">
+<meta property="og:url" content="https://mainfront.ca/restaurant/">
+<!-- head:end -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b9bec0">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="steel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="ticket-tall.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Open or closed decides which kitchen you see, so it's worked out before anything is drawn. */
+var P=JSON.parse(document.getElementById('place').textContent),DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],TEL='+1'+P.phone.replace(/\D/g,'').replace(/^1(?=\d{10})/,'');
+function mins(s){s=s.split(':');return +s[0]*60+ +s[1]}
+function clock(m){m=(m+1440)%1440;var h=Math.floor(m/60),x=m%60;return (h%12||12)+(x?':'+(x<10?'0':'')+x:'')+(h<12?' am':' pm')}
+/* the restaurant's own clock, whatever the phone thinks. ?t=2026-12-26T01:30Z pretends it's another time. */
+function now(){var q=/[?&]t=([^&]+)/.exec(location.search),d=new Date((q?Date.parse(decodeURIComponent(q[1])):Date.now())+P.utcOffset*36e5);return{day:d.getUTCDay(),m:d.getUTCHours()*60+d.getUTCMinutes(),ms:d.getTime()}}
+function dayAt(n){var d=new Date(now().ms+n*864e5),md=('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2),k=d.getUTCDay(),h=P.hours[DAYS[k]],hol=P.holidays.indexOf(md)>-1;return{name:DAYS[k],k:k,hol:hol,md:md,date:d.getUTCDate(),mon:d.getUTCMonth(),open:h&&!hol?mins(h[0]):null,close:h&&!hol?mins(h[1])||1440:null}}
+function state(){
+  var t=now(),d=dayAt(0),s={on:false};
+  if(d.hol)s.say='Holiday hours today. Call first.';
+  else if(d.open!==null&&t.m>=d.open&&t.m<d.close){var l=d.close-P.lastOrder;s.on=true;s.say=t.m<l?'The lamps are on. Last order '+clock(l)+'.':'Kitchen’s closing up. We lock up at '+clock(d.close)+'.'}
+  else{for(var i=t.m<(d.open===null?-1:d.open)?0:1;i<9;i++){var n=dayAt(i);if(n.open!==null){s.say='The lamps are off till '+(i===0?'':i===1?'tomorrow at ':n.name+' at ')+clock(n.open)+'.';break}}}
+  return s}
+document.documentElement.style.cssText='--red:'+P.ink+';--pn:'+P.phone.length;
+var LIT=state().on,small=matchMedia('(max-width:600px)').matches,pre=document.createElement('link');pre.rel='preload';pre.as='image';pre.fetchPriority='high';
+function hero(m,on){m='hero-'+m+(on?'':'-off');return m+(m[5]==='p'?'-800.webp 800w, '+m+'.webp 1200w':'-1700.webp 1700w, '+m+'.webp 2600w')}
+pre.imageSrcset=hero(small?'p':'l',LIT);pre.imageSizes=small?'100vw':'118vw';document.head.appendChild(pre);
+</script>
+<style>
+/* One object runs the whole page: the ticket rail in a restaurant kitchen. In the first picture the headline hangs from it.
+   In the second your order prints on a ticket and slides out from behind it. In the third it's cut open to show the marble
+   that holds the paper. In the fourth it holds the week. The marble turns up again as the slider, the paper as the map.
+   Colours: steel, printer paper, the pink copy underneath, and the red ribbon. */
+@font-face{font-family:Steel;src:url(steel.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Tk;src:url(ticket.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Tk;src:url(ticket-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Tall;src:url(ticket-tall.woff2) format("woff2");font-display:swap}
+:root{--ink:#1c1716;--paper:#fbfaf6;--pink:#f5cbc4;--pale:#e7eaea;--night:#0d0b0a;--lamp:#ffb27a;--mute:#b3a9a3;--pad:max(clamp(1.25rem,5vw,5rem),calc((100vw - 80rem)/2));--bar:0px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--night);scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:450 1.0625rem/1.5 Steel,"Trebuchet MS",Arial,sans-serif}
+h1,h2,h3,p,ul,figure,blockquote,fieldset{margin:0;padding:0;border:0}ul{list-style:none}
+h2{font-weight:800;font-size:clamp(2.55rem,5.9vw,5.2rem);line-height:1;letter-spacing:-.018em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.09em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+img,canvas,svg{display:block}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pass :focus-visible,.grip :focus-visible,.chairs :focus-visible,.last :focus-visible{outline-color:#fff;box-shadow:0 0 0 7px var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.num{font-weight:800;line-height:.95;letter-spacing:-.012em;white-space:nowrap;text-decoration:none;font-feature-settings:"tnum"}a.num{padding:.12em 0;margin:-.12em 0}
+.big{display:flex;align-items:center;justify-content:center;min-height:3.6rem;padding:.7rem 1.5rem;border-radius:.35rem;background:var(--red);color:#fff;font:800 1.2rem/1.15 Steel,Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.big:hover{background:var(--ink)}.big:active{transform:translateY(2px)}
+
+/* 1. the pass. Everything is placed in the picture's own units: one --u is 10 cm of kitchen */
+.pass{--u:calc(100vw/4.2);--w:4.2;--h:8.302;--tx:.4725;--ty:1.26;--tw:3.3425;--th:3.9988;--hs:.5;position:relative;overflow:hidden;height:calc(var(--h)*var(--u));background:#8d9395}
+.pass .shot,.pass .shot img{position:absolute;top:0;left:50%;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));max-width:none}
+.pass .shot{margin-left:calc(var(--w)*var(--u)/-2)}.pass .shot img{left:0}
+.ring{position:absolute;overflow:hidden}
+.ring img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.ring.hit img{opacity:1}
+.pass .ring{left:55%;top:63%;width:37%;height:18%}
+.off .ring img{filter:brightness(.42) saturate(.7)}
+.hang{position:absolute;left:calc(50% + (var(--tx) - var(--w)/2)*var(--u));top:calc(var(--ty)*var(--u));width:calc(var(--tw)*var(--u));height:calc(var(--th)*var(--u));clip-path:inset(0 -20% -20%);perspective:calc(9*var(--u))}
+.tk{position:absolute;inset:0;background:url(ticket-p.webp) 0 0/100% 100% no-repeat;transform-origin:50% -4%;padding:calc(.34*var(--u)) calc(.27*var(--u)) 0 calc(.26*var(--u));font-family:Tk,"Courier New",monospace;color:#231d1c}
+.off .tk{filter:brightness(.80) saturate(.7)}
+h1{font:400 calc(var(--hs)*var(--u))/1.33 Tall,"Courier New",monospace}
+h1 span{display:block}
+.tk p{margin-top:calc(.1*var(--u));font-size:clamp(.9rem,calc(.172*var(--u)),1.5rem);line-height:1.38;letter-spacing:-.01em;text-wrap:pretty}
+.tk a{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:.15rem;font-weight:700;font-size:clamp(1rem,calc(.19*var(--u)),1.6rem);color:var(--red)}
+.apron{position:absolute;left:0;right:0;bottom:0;top:calc(6.75*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(.06*var(--u));text-align:center}
+.apron .num{font-size:calc(3.84*var(--u)/(var(--pn)*.602));color:color-mix(in srgb,var(--red) 86%,#000);text-shadow:0 1px 0 #ffffffb0,0 -1px 1px #0005}
+.apron p{font-weight:700;font-size:max(1rem,calc(.17*var(--u)));line-height:1.25;color:#1a1615}
+.off .apron .num,.off .apron p{color:#fff;text-shadow:0 1px 2px #000a}
+
+/* 2. the menu, printed on the pink copy, with the rail across the top of it */
+.order{background:var(--pink);position:relative}
+.rail{position:sticky;top:0;z-index:5;height:3.9rem;background:url(rail.webp) 50% 0/auto 100% repeat-x;pointer-events:none}
+.rail::after{content:"";position:absolute;inset:100% 0 auto;height:.7rem;background:linear-gradient(#3a15102e,transparent)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) clamp(20rem,28vw,24rem);gap:0 clamp(2.5rem,4.5vw,5rem);padding:0 var(--pad) clamp(4rem,8vw,7rem)}
+.list{padding-top:clamp(3rem,6vw,5.5rem)}
+.list h2{font-size:clamp(2.8rem,6.6vw,6rem)}
+.list .lede{margin-top:1rem;max-width:33rem;font-size:1.2rem}
+.jump{display:flex;flex-wrap:wrap;gap:0 1.4rem;margin-top:1rem;font-weight:700}
+.jump a{padding:.6rem 0}
+.food{columns:2;column-gap:clamp(2rem,4vw,4rem);margin-top:1.6rem}
+.food section{break-inside:avoid;padding-bottom:2.6rem;scroll-margin-top:5.5rem}
+.food h3{font-weight:800;font-size:1.75rem;line-height:1.1;letter-spacing:-.01em;color:var(--red)}
+.food h3+p{margin-top:.2rem}
+.food li{position:relative;display:flex;align-items:center;gap:.6rem;border-bottom:1.5px dashed #1c171640}
+.dish{flex:1;text-align:left;padding:.85rem 0 .9rem;line-height:1.35}
+.dish b{display:block;font-weight:800;font-size:1.2rem;line-height:1.25}
+@media(hover:hover){.dish:hover b{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.18em}.many .more:hover{background:var(--ink);color:var(--pink)}}
+.dish i{font-style:normal;font-weight:700}
+.many{flex:none;display:flex;align-items:center}
+.many output{min-width:1.7rem;text-align:center;font:700 1.35rem/1 Tk,monospace;color:var(--red)}
+.many button{position:relative;width:2.75rem;height:2.75rem;border-radius:50%}
+.many button::before,.many button::after{content:"";position:absolute;left:50%;top:50%;width:1.05rem;height:3px;margin:-1.5px 0 0 -.525rem;background:currentColor}
+.many .more::after{transform:rotate(90deg)}.many .less::after{display:none}
+.many .more{box-shadow:inset 0 0 0 2px var(--ink)}
+.many .more:active{background:var(--ink);color:var(--pink)}
+.many .less,.many output{visibility:hidden}
+li.in .less,li.in output{visibility:visible}
+li.in .more{background:var(--red);box-shadow:none;color:#fff}
+
+/* the ticket itself: the paper is a render, stretched in the middle to fit whatever's printed on it */
+.paper{padding:4rem 1.5rem 2.6rem 1.15rem;background:url(slip.webp) 0 0/100% 100% no-repeat;color:#231d1c;font-family:Tk,"Courier New",monospace}
+.list{grid-row:1;grid-column:1}.slot{grid-row:1;grid-column:2;position:sticky;top:3.6rem;align-self:start;height:calc(100svh - 3.6rem);clip-path:inset(0 -3rem 0);pointer-events:none;margin-top:-.3rem;z-index:4}
+.order .paper{position:absolute;inset:0 0 auto;max-height:calc(100svh - 5rem);display:flex;flex-direction:column;pointer-events:auto;filter:drop-shadow(0 .5rem .6rem #5a201838);transform-origin:50% 0}
+.roll{overflow:auto;margin:-2.7rem -.35rem 0 -.1rem;padding:.2rem .35rem .2rem .1rem;scrollbar-width:none}
+.roll::-webkit-scrollbar{display:none}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:1rem}
+.top b{font:400 1.25rem/1.6 Tall,monospace}
+.lines{border-block:2px dashed #231d1c80;margin:.35rem 0 .6rem;padding:.45rem 0;min-height:3.4rem}
+.lines li{display:grid;grid-template-columns:1.6rem 1fr 2.75rem;align-items:center;font-weight:700;font-size:1.06rem;line-height:1.25;min-height:2.3rem}
+.lines li span:first-child{color:var(--red)}
+.lines li button{height:2.75rem;margin:-.25rem 0;font-weight:400;text-decoration:underline;text-underline-offset:.2em;font-size:.95rem}
+.lines p{padding:.35rem 0;line-height:1.35}
+@keyframes strike{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.lines li.new{animation:strike .34s steps(16)}
+.f{display:grid;grid-template-columns:4.1rem 1fr;align-items:center;min-height:2.75rem;font-size:1rem}
+.f input,.f select{width:100%;height:2.75rem;padding:0 .3rem;border:0;border-bottom:2px dotted #231d1c90;border-radius:0;background:transparent;font:700 1rem/1.2 Tk,monospace;appearance:none;-webkit-appearance:none}
+.f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23231d1c' stroke-width='2'/%3E%3C/svg%3E") right .3rem center/.75rem no-repeat;padding-right:1.4rem;cursor:pointer}
+.f ::placeholder{color:#6d6461;font-weight:400;opacity:1}
+.copy{margin:.9rem -.35rem .8rem;padding:.7rem .8rem .75rem;background:var(--pink);font-size:1rem;line-height:1.35;white-space:pre-line;overflow-wrap:anywhere}
+.paper .big{width:100%}
+.ways{display:grid;gap:.1rem;text-align:center}
+.ways a:not(.big){padding:.75rem 0;font-weight:700}
+.fine{font-size:.95rem;line-height:1.35}
+.order:not(.has) .f,.order:not(.has) .copy,.order:not(.has) .ways,.order:not(.has) .fine{display:none}
+.f input:focus-visible,.f select:focus-visible{outline:0;border-bottom:3px solid var(--red)}
+.tab{display:none}
+
+/* 3. the rail, cut open */
+.grip{background:var(--night);color:#fff;height:320vh}
+.grip .stay{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;padding-right:var(--pad);gap:clamp(1.5rem,4vw,5rem)}
+.cutaway{position:relative;height:100%}
+.cutaway canvas{position:absolute;right:0;top:50%;height:max(100%,calc(100vw*.53));aspect-ratio:1;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent 99%);mask-image:linear-gradient(90deg,#000 70%,transparent 99%)}
+.grip h2{font-size:clamp(2.6rem,5vw,4.9rem)}
+.says{margin-top:clamp(1.4rem,3vw,2.6rem);display:grid;gap:clamp(1rem,2vw,1.7rem)}
+.says li{text-wrap:pretty;color:#9b918b;transition:color .3s;font-size:1.12rem;line-height:1.45;max-width:27rem;text-wrap:balance}
+.says b{display:block;font:400 clamp(1.05rem,1.5vw,1.4rem)/1.75 Tall,monospace}
+.says li.on{color:#fff}.says li.on b{color:var(--lamp)}
+
+/* 4. the week, hung up */
+.week{background:var(--pale);padding:clamp(4rem,8vw,7rem) 0 clamp(3.5rem,7vw,6rem);overflow:hidden}
+.week h2,.week .lede{padding:0 var(--pad)}
+.week .lede{margin-top:.9rem;font-size:1.2rem;font-weight:700}
+.bar7{position:relative;margin-top:clamp(2rem,4vw,3.2rem)}
+.bar7::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:clamp(4.4rem,7vw,6rem);background:url(rail.webp) 50% 0/auto 100% repeat-x;pointer-events:none}
+.days{display:flex;justify-content:center;gap:clamp(.3rem,.8vw,.8rem);padding:clamp(4rem,6.5vw,5.6rem) var(--pad) 1.6rem;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.days::-webkit-scrollbar{display:none}
+.days li{flex:0 1 11.6rem;min-width:9.9rem;scroll-snap-align:center;filter:drop-shadow(0 .35rem .35rem #30383a30);transform-origin:50% 0;padding:2rem 1.05rem 1.9rem .85rem;min-height:14rem;font-size:1rem;line-height:1.4}
+.days h3{font:400 1.02rem/1.75 Tall,monospace}
+.days .hrs{font-weight:700;font-size:.98rem;letter-spacing:-.045em;white-space:nowrap}
+.days .sp{margin-top:.7rem;border-top:2px dashed #231d1c70;padding-top:.6rem}
+.days .no{font:400 4.1rem/1.6 Tall,monospace;color:var(--red)}
+.days .today{min-height:17.4rem}
+.days .today h3,.days .now{color:var(--red)}
+.days .now{font-weight:700;margin-top:.7rem}
+.hol{padding:.4rem var(--pad) 0;font-weight:700}
+
+/* 5. how many chairs */
+.chairs{background:var(--red);color:#fff;padding:clamp(4rem,8vw,7rem) var(--pad) clamp(3.5rem,7vw,6rem)}
+.chairs .head{display:flex;flex-wrap:wrap;gap:0 clamp(1.4rem,4vw,3.5rem);align-items:center}
+.chairs .head output{font:400 clamp(4.4rem,8.4vw,7.6rem)/1.2 Tall,monospace}
+.floor{width:100%;height:auto;margin:clamp(.4rem,2vw,1.6rem) 0}
+.floor rect{transition:opacity .16s}
+.track{position:relative;height:3.75rem;margin:0 calc(-1*var(--pad));background:url(groove.webp) 50% 100%/auto 2.9rem repeat-x}
+.track input{position:absolute;left:var(--pad);right:var(--pad);width:calc(100% - 2*var(--pad));height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}
+.mb{position:absolute;bottom:.42rem;left:0;width:3.1rem;height:3.1rem;margin-left:-1.55rem;background:url(marble.webp) 0 0/1600% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 .3rem .15rem #0007)}
+.track:has(:focus-visible){outline:3px solid #fff;outline-offset:4px}
+.when{display:grid;grid-template-columns:repeat(3,minmax(0,15rem)) 1fr;gap:1rem 1.2rem;margin-top:1.8rem;align-items:end}
+.when label{display:grid;gap:.35rem;font-weight:700}
+.when select,.when input{width:100%;height:3.4rem;padding:0 .9rem;border:0;border-radius:.35rem;background:#fff;color:var(--ink);font:700 1.1rem/1 Steel,Arial,sans-serif;appearance:none;-webkit-appearance:none}
+.when select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231c1716' stroke-width='2'/%3E%3C/svg%3E") right .9rem center/.8rem no-repeat;padding-right:2.2rem;cursor:pointer}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:center;margin-top:1.6rem}
+.ask p{font:400 1.15rem/1.45 Tk,monospace}
+.chairs .big{background:var(--ink);min-width:15rem}.chairs .big:hover{background:#fff;color:var(--ink)}
+.togo{margin-top:1.2rem}
+
+/* 6. a map on the back of a ticket */
+.map{position:relative;background:#a4aaad url(counter.webp) 50%/cover;padding:clamp(3rem,6vw,5.5rem) var(--pad) clamp(3.4rem,7vw,6rem);overflow:hidden}
+.sheet{position:relative;max-width:70rem;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 clamp(1.5rem,4vw,4rem);align-items:center;transform:rotate(-1.1deg);padding:3.6rem 4.4rem 3.6rem 3.2rem;background:url(slip.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 .7rem .7rem #1a1e2066)}
+.sheet h2{font-size:clamp(2.5rem,4.8vw,4.4rem)}
+.sheet .ad{margin:1.2rem 0 1.3rem;font-weight:800;font-size:1.35rem;line-height:1.3}
+.sheet .big{display:inline-flex}
+.sheet button{display:inline-block;padding:.8rem 1.1rem;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.sheet svg{width:100%;height:auto;overflow:visible}
+.sheet .crow{margin-top:.8rem;font-size:1rem}
+.pen{position:absolute;right:max(1rem,calc((100vw - 78rem)/2));bottom:-1rem;width:clamp(7rem,13vw,12.5rem);height:auto;transform:rotate(14deg);pointer-events:none}
+@keyframes draw{0%{stroke-dashoffset:1;opacity:0}2%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+.wait path{opacity:0}.draw path{stroke-dasharray:1;animation:draw calc(var(--d,.5s)*var(--k,1)) linear calc(var(--w,0s)*var(--k,1)) both}
+
+.off7{background:var(--pink);padding:clamp(4rem,8vw,7rem) var(--pad)}
+.off7 ul{columns:3 18rem;column-gap:2.5rem;margin-top:2rem}
+.off7 li{break-inside:avoid;margin-bottom:1.8rem;padding:1.8rem 1.5rem 2.2rem 1.2rem;line-height:1.45;font-size:1.05rem}
+.off7 li b{display:block;margin-top:.6rem}
+
+/* 7. ring us */
+.last{position:relative;background:var(--night);color:#fff;overflow:hidden;min-height:min(50vw,100svh);display:flex;align-items:center}
+.last picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.last .shade{pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#0d0b0ae8,#0d0b0ab0 38%,transparent 62%)}
+.last .stagebox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,calc(min(50vw,100svh)*2));aspect-ratio:2}
+.last .stagebox picture img{object-fit:fill}
+.last .ring{left:56%;top:36%;width:32%;height:56%}
+.last .in{position:relative;padding:3rem var(--pad);pointer-events:none}
+.last .in *{pointer-events:auto}
+.last h2{font-size:clamp(3.4rem,8vw,7.6rem)}
+.last .num{display:block;margin-top:0;font-size:clamp(3rem,6.6vw,6.4rem);color:var(--lamp)}
+.last p{margin-top:1.1rem;max-width:27rem;line-height:1.5}
+.last .made{color:#cfc6c0;font-size:1rem}
+.foot{display:none}
+
+@media(min-width:601px){
+ .pass{--u:max(calc(100vw/13),min(calc(100vw/11),calc(100svh/6.2)));--w:13;--h:6.2;--tx:4.81;--ty:1.11;--tw:3.465;--th:3.265;--hs:.385}
+ .pass .ring{left:calc(50% + 2.08*var(--u));top:55%;width:calc(1.82*var(--u));height:24%}
+ .tk{background-image:url(ticket-l.webp);padding:calc(.33*var(--u)) calc(.28*var(--u)) 0 calc(.3*var(--u))}
+ h1 span{white-space:nowrap}
+ .apron{top:calc(4.86*var(--u))}
+ .apron .num{font-size:calc(.97*var(--u))}
+}
+@media(min-width:601px) and (max-width:1000px){.pass{--u:calc(100vw/8.2)}.tk p{font-size:max(.95rem,calc(.165*var(--u)))}.tk a{min-height:2.9rem}}
+@media(max-width:1180px){.food{columns:1}}
+@media(max-width:1000px){.jump{display:none}.when{grid-template-columns:repeat(3,minmax(0,1fr))}.ask{grid-template-columns:1fr}}
+@media(min-width:1001px){.rail{height:5.25rem}.slot{top:4.75rem;height:calc(100svh - 4.75rem)}.order .paper{max-height:calc(100svh - 6rem)}}
+
+@media(max-width:760px){
+ :root{--bar:calc(3.9rem + env(safe-area-inset-bottom))}
+ body{padding-bottom:var(--bar)}
+ html{scroll-padding-bottom:5rem}
+ .foot{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.15fr 1fr 1.25fr;background:var(--paper);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -1px 0 #0003}
+ .foot a{padding:1.15rem .3rem;text-align:center;text-decoration:none;font-weight:800;line-height:1.6rem}
+ .foot a:first-child{background:var(--red);color:#fff}
+ .foot a+a+a{border-left:1.5px dashed #1c171655}
+ .cols{display:block;padding-inline:1.25rem}
+ .rail{height:3.5rem}
+ .list{padding-top:4.4rem}
+ .food{margin-top:1.2rem}
+ .food section{padding-bottom:2.4rem}
+ /* on a phone the ticket lives behind the rail. Its bottom edge sticks out once there's something on it; tap and it slides down. */
+ .slot{position:sticky;top:3.2rem;height:0;margin:0;clip-path:none;z-index:4}
+ .slot .veil{position:absolute;left:-1.25rem;right:-1.25rem;top:0;height:calc(100svh - 3.2rem - var(--bar));clip-path:inset(0);pointer-events:none}
+ .order .paper{inset:auto .65rem auto;top:0;max-height:calc(100svh - 3.9rem - var(--bar));padding:1.1rem 1.5rem 1rem 1.15rem;transform:translateY(-102%);transition:transform .5s cubic-bezier(.3,1.25,.5,1);visibility:hidden}
+ .roll{margin-top:0}
+ .has .paper{visibility:visible;transform:translateY(calc(-100% + 3.7rem))}
+ .down .paper{visibility:visible;transform:none}
+ .paper:not(.down *) .roll{visibility:hidden}
+ .tab{display:flex;flex:none;align-items:center;justify-content:space-between;width:100%;min-height:2.75rem;font:700 1.05rem/1 Tk,monospace}
+ .tab span:last-child{color:var(--red);text-decoration:underline;text-underline-offset:.25em}
+ .tab span{white-space:nowrap}.down #count{display:none}.down .tab{justify-content:center}
+ .food section{scroll-margin-top:7.6rem}
+
+ .days{justify-content:flex-start;padding-inline:calc(50vw - 5.6rem)}
+ .days li{flex:0 0 11.2rem;min-height:14.4rem}
+ .chairs .head{flex-wrap:nowrap;justify-content:space-between;gap:1rem}.chairs .head h2{max-width:6em}.chairs .head h2{font-size:min(10.4vw,2.7rem)}.chairs .head output{font-size:min(21vw,5.2rem)}
+ .when{grid-template-columns:1fr 1fr}.when label:first-child{grid-column:1/-1}
+ .chairs .big{width:100%}
+ .map{padding-inline:.7rem}
+ .sheet{display:block;padding:2.6rem 1.9rem 3.4rem 1.4rem}
+ .sheet .ad{text-wrap:balance}.sheet button{padding:.9rem 0 0;display:block}
+ .sheet svg{margin:1.4rem 0 .4rem}
+ .pen{right:.2rem;bottom:-2.6rem;width:7.4rem}
+ 
+ .last{display:block;min-height:0;padding-bottom:2rem}
+ .last .stagebox{position:relative;left:0;top:0;transform:none;width:100%;aspect-ratio:1200/1440}
+ .last .shade{bottom:-2px;background:linear-gradient(#0d0b0a00 84%,var(--night) 98%)}
+ .last .ring{left:15%;top:50%;width:70%;height:49%}
+ .last .in{padding:.2rem 1.25rem 1rem}
+ .last .num{font-size:calc((100vw - 2.5rem)/(var(--pn)*.602))}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .grip .stay{display:block;padding:0}
+ .cutaway{--ch:min(136vw,calc(100svh - var(--bar) - 15.6rem));height:var(--ch);width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%)}
+ .cutaway canvas{left:-9vw;right:auto;width:max(110vw,var(--ch));height:auto;top:0;transform:none;-webkit-mask-image:none;mask-image:none}
+ .grip h2{padding:0 1.25rem;font-size:min(10.2vw,2.8rem);margin-top:-.2rem}
+ .says{position:relative;padding:0 1.25rem;margin-top:.9rem;display:block;height:9rem}
+ .says li{position:absolute;inset:0 1.25rem auto;visibility:hidden;font-size:1.18rem;transition:none}
+ .says li.on{visibility:visible}
+}
+@media(min-width:601px) and (max-aspect-ratio:1/1){.grip h2,.says{padding-inline:var(--pad)}.grip h2{font-size:3.6rem}.says li{font-size:1.35rem;inset-inline:var(--pad)}.cutaway canvas{left:0}}
+@media(max-width:350px){h1{line-height:1.2}.tk p{margin-top:0;line-height:1.3}.tk a{margin-top:0}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.lines li.new,.draw path{animation:none}.order .paper{transition:none}
+ .grip{height:auto}.grip .stay{position:relative;min-height:38rem}
+ .says li{color:#fff}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:760px),(prefers-reduced-motion:reduce) and (max-aspect-ratio:1/1){.grip .stay{height:auto;min-height:0;padding-bottom:3rem}.says{height:auto;display:grid}.says li{position:static;visibility:visible}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="pass" id="top">
+  <div class="shot" id="shot"></div>
+  <div class="hang"><div class="tk" id="tk">
+    <h1 id="h1"></h1>
+    <p data-t="intro"></p>
+    <a href="#menu">Start your ticket</a>
+  </div></div>
+  <button class="ring" type="button" aria-label="Ring the bell"><img src="data:," alt="" data-src="ding-p.webp" data-wide="ding-l.webp"></button>
+  <div class="apron"><a class="num" data-tel></a><p id="status"></p></div>
+</section>
+
+<section class="order" id="menu">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="cols">
+    <div class="slot" id="slot"><div class="veil"><form class="paper" id="paper" aria-label="Your pickup ticket" autocomplete="on">
+      <div class="roll">
+        <div class="top"><b>PICKUP</b><span id="stamp"></span></div>
+        <ul class="lines" id="lines" aria-live="polite"></ul>
+        <label class="f">Name<input id="who" name="name" autocomplete="given-name" maxlength="40" placeholder="Who’s picking up"></label>
+        <label class="f">Ready<select id="ready"></select></label>
+        <label class="f">Note<input id="note" maxlength="140" placeholder="No onion, extra gravy"></label>
+        <p class="copy" id="msg"></p>
+        <div class="ways"><a class="big" id="send" href="#menu"></a><a data-tel id="alt"></a></div>
+        <p class="fine">It’s not in till we answer. Got an allergy? Call and talk to the kitchen.</p>
+      </div>
+      <button class="tab" type="button" id="tab" aria-expanded="false" aria-controls="paper"><span id="count"></span><span id="pull">Pull down</span></button>
+    </form></div></div>
+    <div class="list">
+      <h2>What are you having?</h2>
+      <p class="lede">Tap a dish and it prints on your ticket. Then <span class="t1">text the ticket in</span><span class="t0">call and read it out</span>. <span class="smp">This menu is a sample, so there are no prices on it.</span></p>
+      <nav class="jump" id="jump" aria-label="Menu sections"></nav>
+      <div class="food" id="food"></div>
+    </div>
+  </div>
+</section>
+
+<section class="grip" id="grip">
+  <div class="stay">
+    <div class="cutaway"><canvas id="cut" width="960" height="960" role="img" aria-label="The steel rail cut open at the end. A ticket slides up inside it, and a glass marble drops and pins the paper in place."></canvas></div>
+    <div>
+      <h2>It’s not in till it’s on the rail.</h2>
+      <ul class="says" id="says">
+        <li><b>YOU SEND IT</b><span class="t1">Your ticket lands on our phone as a text.</span><span class="t0">Call us and read out your ticket.</span></li>
+        <li><b>WE ANSWER</b><span class="t1">We text you back with a time. That’s how you know we’ve got it.</span><span class="t0">We’ll give you a time before you hang up.</span></li>
+        <li><b>THE MARBLE DROPS</b>There’s a glass marble in there. Push a ticket up, the marble falls against it, and it stays put till you eat.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="week" id="hours">
+  <h2>When the lamps are on.</h2>
+  <p class="lede" id="status2"></p>
+  <div class="bar7"><ul class="days" id="days" tabindex="0" aria-label="Hours and specials for the week"></ul></div>
+  <p class="hol" id="hol" hidden>Holiday hours can be different. Call before you drive over.</p>
+</section>
+
+<section class="chairs" id="table">
+  <div class="head"><h2>How many chairs?</h2><output id="heads" for="n">6</output></div>
+  <svg class="floor" id="floor" viewBox="0 0 1000 250" aria-hidden="true"></svg>
+  <div class="track" id="track"><input type="range" id="n" min="1" value="6" aria-label="How many people"><i class="mb" id="mb"></i></div>
+  <div class="when">
+    <label>Day<select id="day"></select></label>
+    <label>Time<select id="time"></select></label>
+    <label>Name<input id="who2" autocomplete="given-name" maxlength="40"></label>
+  </div>
+  <div class="ask"><p id="ask" aria-live="polite"></p><a class="big" id="book" href="#table"></a></div>
+  <p class="togo">Taking it home instead? <a href="#menu">Start a ticket</a></p>
+</section>
+
+<section class="off7" id="reviews" hidden><h2>Off the spike.</h2><ul></ul><p><a id="more" target="_blank" rel="noopener">Read them all on Google</a></p></section>
+
+<section class="map" id="find">
+  <div class="sheet">
+    <div><h2>Here, I’ll draw you a map.</h2><p class="ad" data-t="address"></p>
+      <p class="acts"><a class="big" data-dir target="_blank" rel="noopener">Get directions</a><button type="button" id="cp">Copy the address</button></p></div>
+    <div><svg id="pen" viewBox="0 0 560 470" role="img"></svg><p class="crow">Kilometres are as the crow flies. The directions button knows the roads.</p></div>
+  </div>
+  <img class="pen" src="pen.webp" width="420" height="600" loading="lazy" alt="">
+</section>
+
+<section class="last" id="call">
+  <div class="stagebox"><picture><source media="(max-width:760px)" srcset="close-p-800.webp 800w, close-p.webp 1200w" sizes="100vw"><img src="close-l.webp" srcset="close-l-1600.webp 1600w, close-l.webp 2400w" sizes="100vw" width="2400" height="1200" loading="lazy" alt="Illustration: a brass counter bell on a steel pass, with tickets hanging from the rail behind it"></picture>
+    <button class="ring" type="button" aria-label="Ring the bell"><img src="data:," alt="" data-src="ding-cp.webp" data-wide="ding-cl.webp"></button><div class="shade"></div></div>
+  <div class="in"><h2>Ring us.</h2><a class="num" data-tel></a>
+    <p><b data-t="name"></b><br><span data-t="address"></span></p>
+    <p class="made"><span class="smp">Sample site by <a href="https://mainfront.ca">Mainfront</a>. The restaurant, number, hours and menu are made up.</span><span class="real">Site by <a href="https://mainfront.ca">Mainfront</a></span></p></div>
+</section>
+</main>
+
+<nav class="foot" aria-label="Quick links"><a data-tel="1">Call</a><a href="#menu">Menu</a><a data-dir target="_blank" rel="noopener">Directions</a></nav>
+
+<script>
+/* one-line letters for the map, two characters a point */
+var PEN="A810m 81gm 3fdf|B010m 0191c2d3e5e7d9ca9b 0b9bccddefeidkcl9m0m|Cf6e4c2a161422416090e1h2j4l6mamclejfh|D010m 0171a2c4d6e9eedhcjal7m0m|E010m 01d1 0b8b 0mdm|F010m 01d1 0b8b|Gf6e4c2a161422416090e1h2j4l6mamclejfhfe aefe|H010m e1em 0beb|I010m|Ja1ah9k8l6m4m2l1k0h0f|K010m e10f 5aem|L010m 0mcm|M010m 018m g18m g1gm|N010m 01em e1em|O61422416090e1h2j4l6mamclejfhgeg9f6e4c2a161|P010m 0191c2d3e5e8dacb9c0c|Q61422416090e1h2j4l6mamclejfhgeg9f6e4c2a161 9ifo|R010m 0191c2d3e5e7d9ca9b0b 7bem|Se4c2915122040618294aaccddeegejcl9m5m2l0j|T717m 01e1|U010g1j3l6m8mbldjege1|V018m g18m|W015m a15m a1fm k1fm|X01em e10m|Y018b8m g18b|Ze10m 01e1 0mem|ac8cm cba98858391b0e0g1j3l5m8malcj|b010m 0b29487899bbcecgbj9l7m4m2l0j|ccba98858391b0e0g1j3l5m8malcj|dc1cm cba98858391b0e0g1j3l5m8malcj|e0ececcbaa98858391b0e0g1j3l5m8malcj|f816142353m 0878|gc8cobras8t5t3s cba98858391b0e0g1j3l5m8malcj|h010m 0c395888a9bcbm|i0112211001 181m|j4152615041 585p4s2t0t|k010m a80i 4ebm|l010m|m080m 0c395888a9bcbm bce9g8j8l9mcmm|n080m 0c395888a9bcbm|o58391b0e0g1j3l5m8malcjdgdecba98858|p080t 0b29487899bbcecgbj9l7m4m2l0j|qc8ct cba98858391b0e0g1j3l5m8malcj|r080m 0e1b395888|sbba97848190b1d3e8fagbibjal7m4m1l0j|t313i4l6m8m 0878|u080i1l3m6m8lbi b8bm|v086m c86m|w084m 884m 88cm g8cm|x08bm b80m|y187m d87m5q3s1t0t|zb80m 08b8 0mbm|06132150a0d1i3l6m8mbldiedead5b28161|10524515m|2161523325191b2c3d5d7c9ac0mem|321d179a9cadbeeegdjbl8m5m2l1k0i|4a10fff a1am|5c1211a295888b9dbeeegdjbl8m5m2l1k0i|6c4b2816132150a0f1j3l6m7malcjdgdfccaa79693a1c0f|7e14m 01e1|85122141628498abbddefeidkcl9m5m2l1k0i0f1d3b6aa9c8d6d4c29151|9d8cbad7e6e3d1b080714326171a2c4d8ddcial7m5m2l1j|'13021122241607|&kak9j8i8h9gbegcjal8m4m2l1k0i0g1e2d99a8b6b4a281625456698cdjflhmjmklkk|-0did|.1h0i1j2i1h";
+(function(){
+  var $=function(i){return document.getElementById(i)},all=function(s,f){[].forEach.call(document.querySelectorAll(s),f)},el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches,phone=matchMedia('(max-width:760px)');
+  function part(f){try{f()}catch(e){if(window.console)console.error(e)}}
+  function near(e,f,m){if(!('IntersectionObserver' in window)){f();return}new IntersectionObserver(function(x,o){if(x[0].isIntersecting){o.disconnect();f()}},{rootMargin:m||'900px'}).observe(e)}
+  function keep(k,v){try{if(v===undefined)return JSON.parse(sessionStorage.getItem('pass:'+k));sessionStorage.setItem('pass:'+k,JSON.stringify(v))}catch(e){return null}}
+  function nice(t){return String(t).replace(/(\w)'(\w)/g,'$1’$2').replace(/(\w)'/g,'$1’')}
+  var DIR='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(P.mapQuery||P.address);
+
+  /* words from the settings */
+  part(function(){
+    all('[data-t]',function(e){e.textContent=nice(P[e.dataset.t])});
+    all('[data-tel]',function(e){e.href='tel:'+TEL;if(!e.dataset.tel&&!e.id)e.textContent=P.phone});
+    all('[data-dir]',function(e){e.href=DIR});
+    all(P.texts?'.t0':'.t1',function(e){e.remove()});all(P.sample?'.real':'.smp',function(e){e.remove()});
+    if(!P.tables)$('table').remove();
+    var t=now(),h=!LIT&&P.shut&&P.shut.length?P.shut:P.lunch&&P.lunch.length&&t.m>=300&&t.m<mins(P.lunchUntil)?P.lunch:P.headline,H=$('h1');
+    h.forEach(function(x,i){if(i)H.appendChild(document.createTextNode(' '));H.appendChild(el('span','',x))});
+    /* as big as it goes in three lines on a phone, or without breaking a line on anything wider */
+    var size=.5,n=function(z){var c=Math.floor(2.8/(.6*z)),k=0;h.forEach(function(x){var w=c+1;x.split(' ').forEach(function(q){if(q.length>c)k+=9;if(w+1+q.length>c){k++;w=q.length}else w+=1+q.length})});return k};
+    if(small)while(size>.2&&n(size)>3)size-=.01;else size=Math.min(.46,2.9/(.625*Math.max.apply(0,h.map(function(x){return x.length}))));
+    H.style.setProperty('--hs',size.toFixed(3));
+  });
+
+  /* the pass, lit or dark */
+  part(function(){
+    var box=$('shot'),im=null,was=null;
+    function look(on){
+      if(on===was)return;was=on;$('top').classList.toggle('off',!on);
+      var p=el('picture'),s=el('source');s.media='(max-width:600px)';s.srcset=hero('p',on);s.sizes='100vw';p.appendChild(s);
+      im=el('img');im.sizes='(max-width:1000px) 159vw, 118vw';im.srcset=hero('l',on);im.width=2600;im.height=1240;im.alt='Illustration: the pass of a restaurant kitchen. '+nice(P.name)+' is stamped into the steel ticket rail in red. Tickets hang from it, and a brass bell sits on the counter below.';im.fetchPriority='high';p.appendChild(im);box.appendChild(p);
+      if(box.children.length>1){var old=box.firstChild;im.onload=function(){old.remove()}}
+    }
+    function tick(){var s=state();$('status').textContent=s.say;$('status2').textContent=s.say;look(s.on);window.dispatchEvent(new Event('minute'))}
+    tick();setInterval(tick,3e4);
+  });
+
+  /* the bell. Struck brass is a handful of tones that don't line up, dying at different speeds */
+  var shove=0;
+  part(function(){
+    var ac=null;
+    function ding(){
+      try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+        var t=ac.currentTime+.01,out=ac.createGain();out.gain.value=.22;out.connect(ac.destination);
+        [[2093,1,2.4],[2099,.5,2.2],[4310,.55,1.5],[5640,.3,.9],[7480,.22,.55],[9900,.12,.25],[1046,.12,1.2]].forEach(function(p){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=p[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p[1],t+.002);g.gain.exponentialRampToValueAtTime(.0004,t+p[2]);o.connect(g);g.connect(out);o.start(t);o.stop(t+p[2]+.05)});
+      }catch(e){}}
+    window.ding=ding;
+    all('.ring',function(b){
+      var im=b.querySelector('img'),set=function(){im.src=(b.closest('.pass')?!matchMedia('(max-width:600px)').matches:!phone.matches)?im.dataset.wide:im.dataset.src};
+      if(b.closest('.pass'))addEventListener('load',function(){setTimeout(set,600)});else near(b,set);
+      b.addEventListener('pointerdown',function(){b.classList.add('hit')});
+      ['pointerup','pointercancel','pointerleave'].forEach(function(v){b.addEventListener(v,function(){setTimeout(function(){b.classList.remove('hit')},90)})});
+      b.addEventListener('click',function(e){if(!e.detail){b.classList.add('hit');setTimeout(function(){b.classList.remove('hit')},140)}ding();shove=1});
+    });
+  });
+
+  /* the big ticket swings: scrolling pushes it, touching it pushes it, the bell makes it jump */
+  part(function(){
+    if(calm)return;
+    var k=$('tk'),a=0,v=0,b=0,w=0,last=scrollY,run=false,seen=true;
+    function go(){if(!run&&seen){run=true;requestAnimationFrame(step)}}
+    function step(){
+      if(shove){v+=2.6;w+=.9;shove=0}
+      v+=-a*.030-v*.045;a+=v;w+=-b*.034-w*.040;b+=w;
+      k.style.transform='rotateX('+Math.max(-16,Math.min(16,a)).toFixed(2)+'deg) rotate('+Math.max(-3,Math.min(3,b)).toFixed(2)+'deg)';
+      if(Math.abs(a)+Math.abs(v)+Math.abs(b)+Math.abs(w)>.02&&seen)requestAnimationFrame(step);else{run=false;if(!seen)a=v=b=w=0}
+    }
+    addEventListener('scroll',function(){var d=scrollY-last;last=scrollY;if(seen){v+=Math.max(-1.6,Math.min(1.6,d*.028));go()}},{passive:true});
+    k.addEventListener('pointermove',function(e){w+=Math.max(-.35,Math.min(.35,(e.movementX||0)*.022));go()},{passive:true});
+    addEventListener('click',go);
+    new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe($('top'));
+    setTimeout(function(){w+=.55;v+=.8;go()},500);
+  });
+
+  /* the menu and the ticket */
+  part(function(){
+    var food=$('food'),jump=$('jump'),order=keep('order')||{},seq=keep('seq')||[],dish={},root=$('menu'),lines=$('lines'),msg='',fresh=null;
+    P.menu.forEach(function(s,i){
+      var c=el('section');c.id='m'+i;c.appendChild(el('h3','',nice(s.title)));if(s.note)c.appendChild(el('p','',nice(s.note)));
+      var u=el('ul');s.items.forEach(function(d){
+        var n=d[0],li=el('li'),b=el('button','dish');b.type='button';b.appendChild(el('b','',nice(n)));if(d[1])b.appendChild(document.createTextNode(nice(d[1])));if(d[2]){b.appendChild(document.createTextNode(' '));b.appendChild(el('i','',d[2]))}
+        b.setAttribute('aria-label','Add '+n+'. '+(d[1]||''));b.onclick=function(){add(n,1)};
+        var q=el('div','many'),less=el('button','less'),o=el('output','','0'),more=el('button','more');less.type=more.type='button';less.setAttribute('aria-label','One less '+n);more.setAttribute('aria-label','One more '+n);less.onclick=function(){add(n,-1)};more.onclick=function(){add(n,1)};
+        q.appendChild(less);q.appendChild(o);q.appendChild(more);li.appendChild(b);li.appendChild(q);u.appendChild(li);dish[n]={li:li,o:o};
+      });
+      c.appendChild(u);food.appendChild(c);var a=el('a','',s.title);a.href='#m'+i;jump.appendChild(a);
+    });
+    seq=seq.filter(function(n){return dish[n]&&order[n]});
+    function add(n,d){
+      var q=Math.max(0,Math.min(50,(order[n]||0)+d));if(!order[n]&&q){seq.push(n)}order[n]=q;if(!q)seq=seq.filter(function(x){return x!==n});fresh=d>0?n:null;keep('order',order);keep('seq',seq);print();
+      if(!seq.length)pull(false);
+    }
+    function print(){
+      var total=0;lines.textContent='';
+      Object.keys(dish).forEach(function(n){var q=order[n]||0;dish[n].li.classList.toggle('in',q>0);dish[n].o.textContent=q||''});
+      seq.forEach(function(n){var q=order[n],li=el('li',n===fresh?'new':''),x=el('button','','less');total+=q;x.type='button';x.setAttribute('aria-label','Take one '+n+' off');x.onclick=function(){add(n,-1)};li.appendChild(el('span','',q));li.appendChild(el('span','',n));li.appendChild(x);lines.appendChild(li);if(n===fresh)setTimeout(function(){var r=lines.parentNode;if(!phone.matches)r.scrollTop=Math.max(0,li.offsetTop-r.clientHeight+90)},20)});
+      if(!seq.length){var e=el('li');e.style.display='block';e.style.fontWeight=400;e.appendChild(el('p','','Nothing on it yet. Tap a dish and it prints here.'));lines.appendChild(e)}
+      root.classList.toggle('has',total>0);$('count').textContent=total+' on your ticket';write();
+    }
+    function write(){
+      var who=$('who').value.trim(),r=$('ready'),note=$('note').value.trim(),o=r.options[r.selectedIndex],when=o?o.dataset.say:'';
+      msg='Pickup order'+(who?' for '+who:'')+'\n'+seq.map(function(n){return order[n]+' '+n}).join('\n')+'\nReady: '+when+(note?'\nNote: '+note:'')+(P.texts?'\nCan you text me back to confirm?':'');
+      $('msg').textContent=msg;
+      var s=$('send');s.textContent=P.texts?(touch?'Text this ticket in':'Copy this ticket'):'Call it in';
+      s.href=P.texts?'sms:'+TEL+'?&body='+encodeURIComponent(msg):'tel:'+TEL;
+      $('alt').textContent='Or call it in: '+P.phone;$('alt').hidden=!P.texts;
+    }
+    $('send').addEventListener('click',function(e){
+      if(!seq.length){pull(false);return}
+      if(P.texts&&!touch&&navigator.clipboard){e.preventDefault();var s=this;navigator.clipboard.writeText(msg).then(function(){s.textContent='Copied. Text it to '+P.phone;setTimeout(write,6e3)},function(){location.href=s.href})}
+    });
+    ['who','note'].forEach(function(i){$(i).value=keep(i)||'';$(i).addEventListener('input',function(){keep(i,this.value);write();if(i==='who'&&$('who2')&&!$('who2').dataset.own){$('who2').value=this.value;$('who2').dispatchEvent(new Event('input'))}})});
+    $('paper').addEventListener('submit',function(e){e.preventDefault();$('send').click()});
+
+    /* times they could really have it: after the notice you need, inside opening hours, today or the next day you're open */
+    var sig='';
+    function times(){
+      var t=now(),out=[],i=0,days=0;
+      for(;i<9&&days<2;i++){var d=dayAt(i);if(d.open===null)continue;var a=Math.max(d.open+P.notice,i?0:t.m+P.notice),z=d.close-(P.lastOrder>15?15:0);a=Math.ceil(a/15)*15;if(!i&&t.m>d.close-P.lastOrder)continue;if(a>z)continue;days++;
+        var lab=i===0?'Today':i===1?'Tomorrow':d.name,g={l:lab,o:[]};if(!i&&t.m>=d.open)g.o.push(['Soon as it’s ready','as soon as you can']);for(;a<=z;a+=15)g.o.push([clock(a),lab.toLowerCase().replace(/^[a-z]+day$/,function(x){return i>1?d.name:x})+' at '+clock(a)]);out.push(g)}
+      var s=JSON.stringify(out);if(s===sig)return;sig=s;var r=$('ready'),had=r.value;r.textContent='';
+      out.forEach(function(g){var og=el('optgroup');og.label=g.l;g.o.forEach(function(x){var o=el('option','',(g.l==='Today'?'':g.l+', ')+x[0]);o.value=x[1];o.dataset.say=x[1];og.appendChild(o)});r.appendChild(og)});
+      if(had)r.value=had;if(r.selectedIndex<0)r.selectedIndex=0;$('stamp').textContent=clock(t.m);write();
+    }
+    $('ready').addEventListener('change',write);addEventListener('minute',times);times();
+
+    function pull(d){root.classList.toggle('down',d);$('tab').setAttribute('aria-expanded',d);$('pull').textContent=d?'Push it back up':'Pull down'}
+    $('tab').addEventListener('click',function(){pull(!root.classList.contains('down'))});
+    addEventListener('keydown',function(e){if(e.key==='Escape')pull(false)});
+    document.querySelector('.list').addEventListener('click',function(e){if(root.classList.contains('down')&&phone.matches){pull(false)}},true);
+    print();
+  });
+
+  /* the marble: 16 pictures, one for every bit you scroll */
+  part(function(){
+    var g=$('grip'),c=$('cut'),x=c.getContext('2d'),im=[],N=16,cur=-1,says=$('says').children,wait=false;
+    function draw(i){var k=i;while(k>=0&&!(im[k]&&im[k].complete&&im[k].naturalWidth))k--;if(k<0)k=im.findIndex(function(q){return q&&q.complete&&q.naturalWidth});if(k<0||k===cur)return;cur=k;x.drawImage(im[k],0,0,960,960)}
+    function at(){wait=false;var r=g.getBoundingClientRect(),h=innerHeight;if(r.top>h||r.bottom<0)return;var p=Math.max(0,Math.min(1,(-r.top+h*.1)/(r.height-h*1.05)));if(calm)p=1;draw(Math.round(p*(N-1)));var s=p<.34?0:p<.70?1:2;for(var i=0;i<3;i++)says[i].className=calm||i===s?'on':''}
+    near(g,function(){var order=[0,15,8,4,12,2,6,10,14,1,3,5,7,9,11,13];if(calm)order=[15];order.forEach(function(i){var m=new Image();m.decoding='async';m.onload=function(){cur=-1;at()};m.src='grip-'+(i<10?'0':'')+i+'.webp';im[i]=m})},'1400px');
+    says[0].className='on';addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(at)}},{passive:true});addEventListener('resize',at);at();
+  });
+
+  /* the week */
+  part(function(){
+    var u=$('days'),last='';
+    function hang(){
+      var t=now(),k=t.day+'|'+state().on;if(k===last)return;last=k;u.textContent='';
+      ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].forEach(function(n,i){
+        var h=P.hours[n],today=DAYS[t.day]===n,li=el('li','paper'+(today?' today':''));li.style.transform='rotate('+[-.7,.5,-.3,.8,-.6,.4,-.8][i]+'deg)';if(today)li.setAttribute('aria-current','date');
+        li.appendChild(el('h3','',n.toUpperCase()));
+        if(h){li.appendChild(el('p','hrs',clock(mins(h[0]))+' to '+(mins(h[1])%1440?clock(mins(h[1])):'midnight')));if(P.specials[n]){var s=el('p','sp','Special');s.appendChild(el('br'));s.appendChild(el('b','',P.specials[n]));li.appendChild(s)}}
+        else{li.appendChild(el('p','no','86'));li.appendChild(el('p','','Closed. 86 is kitchen talk for “we’re out.”'))}
+        if(today)li.appendChild(el('p','now',dayAt(0).hol?'Holiday. Call first':state().on?'On right now':'Today'));u.appendChild(li);
+      });
+      var on=u.querySelector('.today');if(on)requestAnimationFrame(function(){u.scrollLeft=on.offsetLeft-(u.clientWidth-on.offsetWidth)/2});
+    }
+    addEventListener('minute',hang);hang();
+    for(var i=0;i<9;i++)if(dayAt(i).hol)$('hol').hidden=false;
+  });
+
+  /* chairs */
+  part(function(){
+    var n=$('n');if(!n)return;var mb=$('mb'),f=$('floor'),day=$('day'),tm=$('time'),book=$('book'),NS='http://www.w3.org/2000/svg',msg='';n.max=P.biggest;
+    function r(x,y,w,h,k,o){var e=document.createElementNS(NS,'rect');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',h);e.setAttribute('rx',k);e.setAttribute('fill',o?'none':'#fff');if(o){e.setAttribute('stroke','#fff');e.setAttribute('stroke-width',3)}f.appendChild(e)}
+    /* a floor plan like the one taped up by the till: square tables shoved together, a chair for everyone */
+    function plan(v){
+      f.textContent='';var narrow=phone.matches,W=narrow?560:1000,per=narrow?14:22,rows=Math.ceil(v/per),H=rows>1?(narrow?rows*122:rows*150):narrow?230:236;f.setAttribute('viewBox','0 0 '+W+' '+H);
+      for(var q=0;q<rows;q++){
+        var c=Math.floor(v/rows)+(q<v%rows?1:0),ends=c>2?2:0,side=c-ends,k=Math.max(1,Math.ceil(side/2)),S=Math.min(rows>1?(narrow?62:78):narrow?112:124,(W-110)/k),x0=(W-k*S)/2,y0=H/rows*(q+.5)-S/2,cw=S*.5,ch=S*.2,g=S*.12;
+        for(var i=0;i<k;i++)r(x0+i*S,y0,S,S,4,true);
+        for(i=0;i<side;i++){var col=side===1?0:Math.floor(i/2),up=i%2===0;r(x0+col*S+(S-cw)/2,up?y0-g-ch:y0+S+g,cw,ch,S*.06)}
+        if(ends){r(x0-g-ch,y0+(S-cw)/2,ch,cw,S*.06);r(x0+k*S+g,y0+(S-cw)/2,ch,cw,S*.06)}
+      }
+    }
+    function slots(){
+      var d=dayAt(+day.value),t=now(),a=d.open,z=d.close-60,had=tm.value;if(day.value==='0')a=Math.max(a,Math.ceil((t.m+30)/30)*30);tm.textContent='';
+      for(a=Math.ceil(a/30)*30;a<=z;a+=30){var o=el('option','',clock(a));o.value=a;tm.appendChild(o)}
+      tm.value=had;if(tm.selectedIndex<0){tm.value=1080;if(tm.selectedIndex<0)tm.selectedIndex=0}
+    }
+    function days(){
+      var t=now(),had=day.value;day.textContent='';for(var i=0,c=0;i<30&&c<14;i++){var d=dayAt(i);if(d.open===null||(!i&&t.m+30>d.close-60))continue;c++;var o=el('option','',(i===0?'Today':i===1?'Tomorrow':d.name)+(i>1?', '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.mon]+' '+d.date:''));o.value=i;o.dataset.say=i===0?'today':i===1?'tomorrow':d.name+' the '+d.date+(d.date%10===1&&d.date!==11?'st':d.date%10===2&&d.date!==12?'nd':d.date%10===3&&d.date!==13?'rd':'th');day.appendChild(o)}
+      day.value=had;if(day.selectedIndex<0)day.selectedIndex=0;slots()}
+    function run(){
+      var v=+n.value,max=+n.max,p=(v-1)/(max-1),W=n.clientWidth,o=day.options[day.selectedIndex],who=$('who2').value.trim();
+      $('heads').textContent=v;var pad=n.offsetLeft,x=26+p*(W-52);mb.style.left=pad+x+'px';mb.style.backgroundPosition=Math.round(((x/(Math.PI*46))%1)*16)%16/15*100+'% 0';
+      plan(v);n.setAttribute('aria-valuetext',v+(v===1?' person':' people'));
+      msg='Hi, can we get a table for '+v+' '+o.dataset.say+' at '+tm.options[tm.selectedIndex].textContent+'?'+(who?' It’s under '+who+'.':'');
+      $('ask').textContent=msg+(v>16?' ':'');book.textContent=!P.texts?'Call and ask':touch?'Text us this':'Copy this text';book.href=P.texts?'sms:'+TEL+'?&body='+encodeURIComponent(msg):'tel:'+TEL;
+    }
+    book.addEventListener('click',function(e){if(!P.texts||touch||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText(msg).then(function(){book.textContent='Copied. Text it to '+P.phone},function(){location.href=book.href})});
+    days();n.addEventListener('input',run);day.addEventListener('change',function(){slots();run()});tm.addEventListener('change',run);$('who2').addEventListener('input',function(e){if(e.isTrusted)this.dataset.own=1;run()});$('who2').value=$('who').value;addEventListener('resize',run);run();
+  });
+
+  /* the map: roads through real coordinates, drawn with a slightly shaky hand */
+  part(function(){
+    var s=$('pen'),NS='http://www.w3.org/2000/svg',M=P.map,G={},seed=7,wait=0;
+    PEN.split('|').forEach(function(q){G[q[0]]=q.slice(1).split(' ')});
+    function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647-.5}
+    var pts=[M.home].concat(M.towns),la=pts.map(function(t){return t[1]}),lo=pts.map(function(t){return t[2]}),mx=function(a){return Math.max.apply(0,a)},mn=function(a){return Math.min.apply(0,a)},kx=Math.cos(M.home[1]*Math.PI/180),nar=phone.matches,VW=nar?430:560,Z=nar?1.1:1,X0=nar?40:78,X1=nar?372:482,Y0=44,Y1=420,k=Math.min((X1-X0)/((mx(lo)-mn(lo))*kx),(Y1-Y0)/(mx(la)-mn(la))),ox=(X0+X1)/2-(mx(lo)+mn(lo))/2*kx*k,oy=(Y0+Y1)/2+(mx(la)+mn(la))/2*k;
+    function xy(a,o){return[ox+o*kx*k,oy-a*k]}
+    function path(P,w,t,col,hard){var e=document.createElementNS(NS,'path'),d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);if(P.length<3||(hard&&P.length<5))for(var j=1;j<P.length;j++)d+='L'+P[j][0].toFixed(1)+' '+P[j][1].toFixed(1);else{for(var i=1;i<P.length-1;i++)d+='Q'+P[i][0].toFixed(1)+' '+P[i][1].toFixed(1)+' '+((i===P.length-2?P[i+1][0]:(P[i][0]+P[i+1][0])/2)).toFixed(1)+' '+((i===P.length-2?P[i+1][1]:(P[i][1]+P[i+1][1])/2)).toFixed(1)}
+      e.setAttribute('d',d);e.setAttribute('fill','none');e.setAttribute('stroke',col||'#1b3a8f');e.setAttribute('stroke-width',w);e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-linejoin','round');e.setAttribute('pathLength',1);e.style.setProperty('--d',t+'s');e.style.setProperty('--w',wait.toFixed(2)+'s');wait+=t*.72;s.appendChild(e)}
+    function shaky(P,j){var o=[];for(var i=0;i<P.length-1;i++){var a=P[i],b=P[i+1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/26));for(var q=0;q<n;q++)o.push([a[0]+(b[0]-a[0])*q/n+rnd()*j,a[1]+(b[1]-a[1])*q/n+rnd()*j])}o.push(P[P.length-1]);return o}
+    function wide(t,z){var w=0;for(var i=0;i<t.length;i++){var g=G[t[i]];if(!g){w+=9*z;continue}var m=0;g.forEach(function(q){for(var c=0;c<q.length;c+=2)m=Math.max(m,parseInt(q[c],36))});w+=(m+4.6)*z}return w-4.6*z}
+    function write(t,x,y,z,w,col){for(var i=0;i<t.length;i++){var g=G[t[i]];if(!g){x+=9*z;continue}var m=0,r=rnd()*.09,dy=rnd()*1.3;g.forEach(function(q){var P=[];for(var c=0;c<q.length;c+=2){var a=parseInt(q[c],36),b=parseInt(q[c+1],36)-22;m=Math.max(m,a);P.push([x+(a-b*r-b*.10)*z,y+dy+(b+a*r)*z])}path(P,w,.055,col,true)});x+=(m+4.6)*z}}
+    var H=xy(M.home[1],M.home[2]);
+    Object.keys(M.roads).forEach(function(n){var L=M.roads[n].map(function(p){return xy(p[0],p[1])});path(shaky(L,3.2),n==='_'?2.1:3,n==='_'?.4:.8);
+      if(n[0]!=='_'){var c=n==='13'?L[1]:L[L.length-2];var best=null;for(var i=0;i<L.length-1;i++){var len=Math.hypot(L[i+1][0]-L[i][0],L[i+1][1]-L[i][1]),q=[(L[i][0]+L[i+1][0])/2,(L[i][1]+L[i+1][1])/2];if(q[0]>30&&q[0]<VW-30&&q[1]>30&&q[1]<430&&(!best||len>best[2]))best=[q[0],q[1],len]}
+        c=best;var ring=[];for(i=0;i<=9;i++){var an=i/8.6*6.283-.6;ring.push([c[0]+Math.cos(an)*(15+rnd()*1.6),c[1]+Math.sin(an)*(13+rnd()*1.6)])}var bg=document.createElementNS(NS,'circle');bg.setAttribute('cx',c[0]);bg.setAttribute('cy',c[1]);bg.setAttribute('r',14);bg.setAttribute('fill','#fbfaf6');s.appendChild(bg);path(ring,1.9,.16);write(n,c[0]-wide(n,.62)/2,c[1]+6.4,.62,1.9)}});
+    function km(t){var a=(t[1]-M.home[1])*111.2,b=(t[2]-M.home[2])*111.2*kx;return Math.round(Math.sqrt(a*a+b*b))}
+    M.towns.forEach(function(t){var p=xy(t[1],t[2]),z=.80*Z,z2=.64*Z,a=t[0],b=km(t)+' km',w=wide(a,z),w2=wide(b,z2),d=t[3]||'r',x=d==='l'?p[0]-13-w:d==='r'?p[0]+13:p[0]-w/2,y=d==='up'?p[1]-33*Z:d==='dn'?p[1]+29*Z:p[1]+3;
+      var dot=[];for(var i=0;i<8;i++)dot.push([p[0]+Math.cos(i*1.1)*(3.4-i*.35),p[1]+Math.sin(i*1.1)*(3.4-i*.35)]);path(dot,3,.06);x=Math.max(4,Math.min(VW-4-w,x));write(a,x,y,z,2.1);write(b,d==='l'?x+w-w2:d==='r'?x:x+(w-w2)/2,y+18.5*Z,z2,1.8)});
+    var R=P.ink;path([[H[0]-11,H[1]-12],[H[0]+12,H[1]+11]],4.4,.12,R);path([[H[0]+11,H[1]-12],[H[0]-12,H[1]+12]],4.4,.12,R);write("Us",H[0]-7,H[1]-24,1.08,3.4,R);path([[H[0]-14,H[1]-19],[H[0]+4,H[1]-20.500],[H[0]+22,H[1]-18.500]],2.4,.1,R);
+    s.setAttribute('viewBox','0 0 '+VW+' 470');s.setAttribute('aria-label','Hand-drawn map. '+M.home[0]+' in the middle, with '+M.towns.map(function(t){return t[0]+' '+km(t)+' km'}).join(', ')+' around it.');
+    if(!calm&&'IntersectionObserver' in window){s.setAttribute('class','wait');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();s.setAttribute('class','draw')}},{threshold:.2}).observe(s)}s.style.setProperty('--k',(4/wait).toFixed(3));
+    $('cp').addEventListener('click',function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(P.address):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent=P.address})});
+  });
+
+  /* reviews, once there are real ones */
+  part(function(){if(!P.reviews.length)return;var s=$('reviews'),u=s.querySelector('ul');P.reviews.forEach(function(r){var li=el('li','paper','“'+r.text+'”');li.appendChild(el('b','',r.name));u.appendChild(li)});s.hidden=false;if(P.reviewsLink)$('more').href=P.reviewsLink;else $('more').parentNode.remove()});
+})();
+</script>
+<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
+</body>
+</html>
