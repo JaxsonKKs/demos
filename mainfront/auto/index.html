@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* ===================== SETTINGS: change these for a real shop, then run src/auto/build.py ===================== */
+var SHOP={
+  name:   'Coldsnap Auto Repair',
+  cast:   'COLDSNAP|AUTO REPAIR',      /* what gets cast into the caliper. A | picks the line break. Needs a re-render. */
+  owner:  '',                          /* first name. Leave empty and the page says "us" instead */
+  phone:  '780-555-0142',
+  street: '100 Sample Street',
+  city:   'Stony Plain',
+  region: 'AB',
+  lat: 53.5311, lon: -114.0071,
+  mapsLink: '',                        /* paste the shop's Google Maps directions link. Empty = built from the address */
+  hours: [null,[8,17.5],[8,17.5],[8,17.5],[8,17.5],[8,17.5],[9,14]],   /* Sunday first. 17.5 = 5:30 pm. null = closed */
+  utc: -6,                             /* Alberta stopped changing its clocks in 2026, so this never moves */
+  services: [                          /* name, what's in the drawer, how the text to the shop starts */
+    ['Brakes','Pads, discs, calipers, lines and fluid.','I need my brakes looked at.'],
+    ['Battery and starting','Batteries, starters, alternators and block heaters.','I’m having trouble getting it started.'],
+    ['Steering and suspension','Struts, ball joints, tie rods, bushings and wheel bearings.','I need the steering or suspension looked at.'],
+    ['Engine and diagnostics','Check engine lights, belts, misfires, leaks and overheating.','My check engine light is on.'],
+    ['Exhaust','Leaks, mufflers, hangers and heat shields.','I need my exhaust looked at.'],
+    ['Oil and tires','Oil changes, winter changeovers, rotations and flats.','I’d like to book an oil change or a tire changeover.']
+  ],
+  reviews: [],                         /* real ones only: ['What they wrote','Their name']. Empty = the section stays hidden */
+  reviewsLink: '',                     /* link to the Google reviews */
+  area: [['Spruce Grove',53.5450,-113.9008],['Wabamun',53.5597,-114.4733],['Devon',53.3633,-113.7317],['Onoway',53.7011,-114.1981],['Edmonton',53.5461,-113.4938]],
+  roads: [['16',[[53.5597,-114.75],[53.566,-114.47],[53.5701,-114.2286],[53.562,-114.007],[53.561,-113.90],[53.5625,-113.77],[53.5615,-113.62],[53.548,-113.30]]],
+          ['16A',[[53.5685,-114.135],[53.5385,-114.06],[53.5375,-114.007],[53.5425,-113.90],[53.5376,-113.7674],[53.5415,-113.62]]],
+          ['60',[[53.5625,-113.772],[53.5376,-113.7674],[53.42,-113.755],[53.3633,-113.7317],[53.20,-113.74]]],
+          ['779',[[53.80,-114.01],[53.5311,-114.0071],[53.20,-114.01]]]],
+  paint: '#e24a00',                    /* caliper, stripe and buttons. Needs a re-render. */
+  wall:  '#2b5849',                    /* lower half of the shop wall. Needs a re-render. */
+  sample: true                         /* true shows the "Sample site by Mainfront" note */
+};
+/* ============================================================================================================== */
+document.documentElement.style.cssText='--paint:'+SHOP.paint+';--wall:'+SHOP.wall+';--np:'+Math.max(12,SHOP.phone.length)+';--nn:'+(SHOP.name.length+(SHOP.name.length+SHOP.city.length>36?0:SHOP.city.length+2));
+</script>
+<!--stamp-->
+<title>Coldsnap Auto Repair | Stony Plain, AB</title>
+<meta name="description" content="Auto repair in Stony Plain. Tell us where the noise is and when it happens. Call or text 780-555-0142.">
+<meta property="og:title" content="Coldsnap Auto Repair, Stony Plain">
+<meta property="og:description" content="Bring us the noise. Call or text 780-555-0142.">
+<meta property="og:image" content="https://mainfront.ca/auto/card.jpg">
+<meta property="og:url" content="https://mainfront.ca/auto/">
+<!--/stamp-->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d5dccd">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" media="(max-width:760px)" imagesrcset="hero-p-800.webp 800w, hero-p.webp 1200w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:761px)" imagesrcset="hero-l-1600.webp 1600w, hero-l.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<style>
+/* One object runs the page: a brake. It hangs on the shop wall like a sign and turns as you scroll, sits at the corners of
+   the bare car you point at, comes apart to show which part makes which noise, and ends up as the shop clock.
+   Colours: engine enamel orange, the green old shops painted their walls, concrete, and a yellow repair order. */
+@font-face{font-family:Saira;src:url(saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+:root{--ink:#10201a;--pale:#d5dccd;--floor:#a3aaa4;--iron:#14211c;--slip:#f3dc6b;--white:#f6f5ec;--pad:clamp(1.25rem,4.4vw,5rem);--col:max(var(--pad),calc((100vw - 80rem)/2))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--pale)}
+body{margin:0;background:var(--pale);color:var(--ink);font:460 1.0625rem/1.5 Saira,"Arial Narrow",Arial,sans-serif;font-stretch:100%}
+h1,h2,h3,p,ul,ol,figure,blockquote,fieldset,legend{margin:0;padding:0;border:0}ul,ol{list-style:none}
+h1,h2{font-weight:900;font-stretch:87%;line-height:.94;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(2.75rem,5.9vw,5.4rem)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.apart :focus-visible,.time :focus-visible,.low :focus-visible{outline-color:#fff}
+.big{display:inline-flex;align-items:center;justify-content:center;min-height:3.9rem;padding:.7rem 1.7rem;background:var(--paint);color:#fff;font-weight:800;font-size:1.25rem;font-stretch:95%;line-height:1.1;text-decoration:none;text-align:center;border-radius:5px;box-shadow:inset 0 2px 0 #ffffff40,inset 0 -3px 0 #00000030}
+.big:active{transform:translateY(2px)}
+
+/* 1. the brake on the wall. --ih is the drawn height of the picture, so the words can sit on the paint line */
+.hero{--H:clamp(30rem,56.25vw,max(100svh,34rem));--ih:max(var(--H),56.25vw);--off:calc((var(--ih) - var(--H))*.35);--line:calc(var(--ih)*.507 - var(--off));position:relative;height:var(--H);overflow:hidden;background:var(--pale)}
+.pic{position:absolute;right:0;top:calc(-1*var(--off));height:var(--ih);aspect-ratio:16/9}
+.pic picture,.pic picture img{width:100%;height:100%}
+.spin{position:absolute;border-radius:50%;touch-action:pan-y;cursor:grab;background:0 0/400% 300% no-repeat}
+.spin:active{cursor:grabbing}
+.up,.low{position:absolute;left:var(--pad);width:47vw}
+.up{top:0;height:var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.1rem,2.1vw,2rem) 0 clamp(1.1rem,2.3vw,2.4rem)}
+.mark{font-weight:800;font-size:clamp(1.15rem,1.65vw,1.6rem);line-height:1.1;text-decoration:none}
+h1{font-size:clamp(3.4rem,8.5vw,10rem);line-height:.84;margin-left:-.03em}
+h1 span{display:block;white-space:nowrap}
+.low{top:calc(var(--line) + .025*var(--ih));bottom:0;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(.5rem,1.2vw,1.2rem);padding-bottom:1vw}
+.num{font-weight:900;font-stretch:80%;font-size:min(calc(91vw/var(--np)),9rem);line-height:.9;letter-spacing:-.012em;text-decoration:none;white-space:nowrap;margin-left:-.03em}
+.num:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}
+.stat{font-weight:600;font-size:clamp(1.05rem,1.45vw,1.45rem);line-height:1.3}
+.low .big{margin-top:.35rem}
+@media(min-width:761px){.stat{margin-top:-1.2vw}}
+
+/* 2. the bare car on the shop floor, and the repair order */
+.noise{background:var(--floor);padding:clamp(3.2rem,4.6vw,5.5rem) 0 clamp(3.5rem,7vw,7rem);overflow:hidden;overflow:clip}
+.noise .top{padding-inline:var(--col);display:grid;grid-template-columns:1.25fr 1fr;gap:1rem clamp(2rem,5vw,5rem);align-items:end}
+.lede{font-size:clamp(1.12rem,1.4vw,1.3rem);line-height:1.42;text-wrap:pretty}
+.car{position:relative;width:calc(100% + var(--col) + 2.5rem);margin:0 -2.5rem 0 calc(-1*var(--col));aspect-ratio:1800/960}
+.car>img{width:100%;height:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 12%,#000 86%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000) intersect,linear-gradient(#0000,#000 12%,#000 86%,#0000)}
+.car button{position:absolute;transform:translate(-50%,-50%);width:15%;height:27%;border-radius:50%}
+.car button::before{content:"";position:absolute;left:50%;top:50%;width:1.35rem;height:1.35rem;margin:-.675rem;border-radius:50%;background:var(--ink);border:.3rem solid #fff;box-shadow:0 1px 5px #0008}
+.car button:hover::before{background:var(--paint)}
+.car button[aria-pressed=true]::before{opacity:0}
+.ring{position:absolute;transform:translate(-50%,-50%);width:19%;aspect-ratio:1;pointer-events:none;overflow:visible}
+.ring path{fill:none;stroke:var(--paint);stroke-width:5.5;stroke-linecap:round;stroke-dasharray:330;stroke-dashoffset:0}
+.ring.go path{animation:mark .55s cubic-bezier(.5,.1,.3,1)}
+@keyframes mark{from{stroke-dashoffset:330}}
+.car p{position:absolute;font-weight:750;font-size:clamp(.95rem,1.25vw,1.2rem);line-height:1}
+.car .f{left:3%;top:44%;transform:translate(-30%,-50%) rotate(-90deg)}.car .d{left:50%;bottom:4.5%;transform:translateX(-50%)}
+.ask{padding-inline:var(--col);display:grid;grid-template-columns:1.62fr 1fr;gap:0 clamp(2.5rem,4vw,4rem);align-items:start;margin-top:clamp(.6rem,1.4vw,1.6rem)}
+.qs{display:grid;gap:1.6rem}.loc{margin-top:-.9rem}
+legend,.lab{display:block;font-weight:750;font-size:1.2rem;line-height:1.2;margin-bottom:.6rem}
+.loc{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem;font-size:1.2rem;font-weight:750;line-height:1.3}
+.loc button{font-weight:550;font-size:1.0625rem;text-decoration:underline;text-underline-offset:.2em;min-height:2.75rem}
+.snd{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+.snd button{position:relative;display:grid;gap:.1rem;padding:.7rem .8rem .75rem;background:#e7ebe3;border-radius:5px;text-align:left;font-weight:750;font-size:1.12rem;line-height:1.2;box-shadow:inset 0 0 0 2px #10201a30}
+.snd svg{width:100%;height:2.3rem;display:block}.snd path{stroke:currentColor;stroke-width:1.7;stroke-linecap:round;fill:none}
+.snd button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.snd .run path{stroke:var(--paint)}
+.snd i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--paint);border-radius:0 0 0 5px}
+.snd .run i{width:100%;transition:width var(--t,2s) linear}
+.when{display:flex;flex-wrap:wrap;gap:.5rem}
+.when label{position:relative;display:grid;place-items:center;min-height:3rem;padding:.3rem 1rem;background:#e7ebe3;border-radius:5px;font-weight:650;box-shadow:inset 0 0 0 2px #10201a30;cursor:pointer}
+.when input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.when label:has(input:checked){background:var(--ink);color:#fff;box-shadow:none}
+.when label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+input[type=text]{width:100%;min-height:3.5rem;padding:.5rem 1rem;border:0;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 2px #10201a50;font:600 1.15rem/1.2 Saira,Arial,sans-serif;color:var(--ink)}
+input::placeholder{color:#5c6963;opacity:1;font-weight:450}
+.slip{background:var(--slip);padding:2.9rem clamp(1.3rem,2.3vw,2rem) 1.8rem;position:sticky;top:1.6rem;margin-top:.4rem;transform:rotate(-.8deg);box-shadow:0 1px 1px #0003,0 14px 26px -10px #0006;-webkit-mask:radial-gradient(circle at 50% 1.35rem,#0000 .5rem,#000 .54rem);mask:radial-gradient(circle at 50% 1.35rem,#0000 .5rem,#000 .54rem)}
+.slip dl{margin:0;display:grid}
+.slip dl>div{padding:.75rem 0 .85rem;border-bottom:2px solid #10201a38}
+.slip dl>div:first-child{padding-top:0}
+.slip dt{font-weight:600;font-size:1rem;line-height:1.3}
+.slip dd{margin:.15rem 0 0;font-weight:750;font-size:1.24rem;line-height:1.3;text-wrap:pretty}
+.slip .say{min-height:5.2em;font-weight:600}
+.slip .hunch{min-height:2.7em}
+.slip .stop{color:#9c2200}
+.slip .big{width:100%;margin-top:1.2rem}
+.slip small{display:block;margin-top:.9rem;font-size:1rem;line-height:1.4}
+
+/* 3. the brake comes apart */
+.apart{background:var(--iron);color:var(--white);height:430vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1.42fr 1fr;align-items:center;gap:clamp(1rem,3vw,3rem);padding-right:var(--col)}
+.stage{position:relative;justify-self:end;width:min(100%,calc(92svh*1100/790));aspect-ratio:1100/790}
+.stage canvas{width:100%;height:100%;display:block}
+.pin h2{font-size:clamp(2.6rem,5vw,4.7rem)}
+.parts{margin-top:clamp(1rem,3svh,2rem);display:grid}
+.parts li{border-top:2px solid #ffffff2b}
+.parts button{display:block;width:100%;text-align:left;padding:.75rem 0;font-weight:850;font-stretch:90%;font-size:clamp(1.4rem,2vw,1.85rem);line-height:1.1;color:#9fb0a7}
+.parts .on button{color:#fff}
+.parts p{display:none;padding:0 0 1.1rem;font-size:1.12rem;max-width:32rem}
+.parts .on p{display:block}
+
+/* 4. the tool chest */
+.chest{padding:clamp(3.8rem,8vw,7.5rem) var(--col);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:2rem clamp(2rem,5vw,5rem);align-items:start}
+.chest .lede{margin-top:1.1rem;max-width:24rem}
+.box{padding:.85rem;background:#1b2622;border-radius:9px;box-shadow:0 26px 34px -20px #0009,inset 0 2px 0 #ffffff24}
+.dr+.dr{margin-top:.5rem}
+.dr button{position:relative;z-index:1;display:flex;align-items:flex-end;width:100%;min-height:var(--h);padding:2rem 1.2rem .85rem;text-align:left;color:#fff;font-weight:850;font-stretch:92%;font-size:clamp(1.45rem,2.5vw,2.15rem);line-height:1.05;border-radius:3px;background:linear-gradient(#ffffff2e,#fff0 34%,#0000 70%,#0000002e),var(--paint);box-shadow:inset 0 0 0 1px #0000002e;transition:transform .28s,box-shadow .28s}
+.dr button::before{content:"";position:absolute;inset:0 0 auto;height:1.15rem;border-radius:3px 3px 0 0;background:linear-gradient(#8d9591,#eef1ee 16%,#c4cac6 34%,#868e8a 60%,#4c5450 86%,#1d2421);box-shadow:0 3px 5px #0005}
+.dr button[aria-expanded=true]{transform:scale(1.022) translateY(3px);box-shadow:0 16px 16px -7px #000a,inset 0 0 0 1px #0000002e}
+.in{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s}
+.in>div{overflow:hidden;visibility:hidden;transition:visibility .28s}
+.dr.open .in{grid-template-rows:1fr}.dr.open .in>div{visibility:visible}
+.in p{padding:1.7rem 1.2rem .3rem;color:#eef1ea;font-size:1.18rem;font-weight:500}
+.in a{display:inline-flex;align-items:center;min-height:3rem;margin:0 1.2rem .8rem;color:#fff;font-weight:750;font-size:1.12rem}
+
+/* reviews: stays hidden until SHOP.reviews has something in it */
+.said{background:var(--floor);padding:clamp(3.8rem,8vw,7rem) var(--col)}
+.said figure{margin-top:2.6rem;max-width:52rem}.said figure:nth-of-type(even){margin-left:auto}
+.said blockquote{font-size:clamp(1.4rem,2.5vw,2.2rem);line-height:1.28;font-weight:600;font-stretch:92%}
+.said figcaption{margin-top:.6rem;font-weight:750}.said>a{display:inline-block;margin-top:2.4rem;font-weight:750;font-size:1.2rem}
+
+/* 5. shop time */
+.time{overflow:hidden;background:var(--wall);color:#fff;border-top:clamp(.6rem,1.1vw,1rem) solid var(--paint);padding:clamp(3.4rem,6vw,6rem) var(--col);display:grid;grid-template-columns:1fr 1fr;gap:2.4rem clamp(2rem,6vw,6rem);align-items:center}
+.clock{position:relative;width:100%;max-width:36rem;aspect-ratio:1;justify-self:center;filter:drop-shadow(1.1rem 1.7rem 1.2rem #06140fb0)}
+.clock>*{position:absolute;inset:0;width:100%;height:100%}
+.hands{filter:drop-shadow(.3rem .5rem .22rem #000a)}
+.hands img{position:absolute;inset:0;width:100%;height:100%}
+.clock svg{opacity:.86}
+.week{margin-top:1.8rem}
+.week li{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-top:1px solid #ffffff38;font-size:1.2rem;font-weight:520;font-feature-settings:"tnum"}
+.week li.on{font-weight:850;font-size:1.45rem}
+.time .note{margin-top:1rem}
+
+/* 6. the way in */
+.where{padding:clamp(3.8rem,8vw,7.5rem) var(--col) clamp(3rem,6vw,5rem);display:grid;grid-template-columns:1fr 1.45fr;gap:2rem clamp(2rem,5vw,5rem);align-items:center}
+.addr{margin:1.3rem 0 1.5rem;font-weight:750;font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.25}
+.where .lede{margin-top:1.1rem;max-width:27rem}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem}
+.acts button{min-height:3rem;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map text{font-family:Saira,Arial,sans-serif;fill:var(--ink);font-weight:650;paint-order:stroke;stroke:var(--pale);stroke-width:5px;stroke-linejoin:round}
+.map figcaption{font-size:1rem;margin-top:.6rem}
+footer{background:var(--paint);color:#fff;padding:clamp(1.8rem,3.4vw,3.4rem) var(--pad) clamp(1.6rem,3vw,2.6rem)}
+footer .tel{display:block;font-weight:900;font-stretch:80%;font-size:min(calc(208vw/var(--np)),21rem);line-height:.86;letter-spacing:-.018em;text-decoration:none;white-space:nowrap;text-align:center}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 2rem;margin-top:clamp(1.2rem,2vw,2rem);color:var(--ink);font-weight:650}
+.bar{display:none}
+
+@media(max-width:1000px) and (min-width:761px){
+ .hero{--H:56.25vw}.stat{font-size:1rem}.low .big{min-height:3rem;font-size:1.1rem;padding:.5rem 1.2rem}
+ .noise .top,.ask{grid-template-columns:1fr}.slip{margin-top:2.2rem;transform:none;position:static}.car{width:calc(100% + 2*var(--col));margin-right:calc(-1*var(--col))}
+ .pin{grid-template-columns:1.3fr 1fr;padding-right:var(--pad)}.stage{width:118%}
+}
+@media(max-width:760px){
+ html{scroll-padding-bottom:5rem}
+ body{padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
+ .hero{--H:max(calc(100svh - 4rem),186vw,calc(98vw + 22.2rem));--ih:max(var(--H),200vw);--off:0px;--line:calc(var(--ih)*.5)}
+ .pic{aspect-ratio:1/2;right:50%;transform:translateX(50%);top:auto;bottom:0}
+ .pic::after{content:"";position:absolute;inset:0 0 52%;background:linear-gradient(#e6ecd9b8 88%,#e6ecd900);pointer-events:none}
+ .up,.low{position:relative;left:auto;top:auto;bottom:auto;width:auto;height:auto;margin-inline:1.25rem;display:block;color:var(--ink);padding:0}
+ .up{padding-top:1rem}.wide{display:none}.mark{display:block;white-space:nowrap;font-size:min(1.15rem,calc(160vw/var(--nn)))}
+ h1{font-size:min(20.5vw,6.2rem);margin-top:.95rem}
+ .low{margin-top:.95rem;pointer-events:none}.low>*{pointer-events:auto}
+ .num{display:block;font-size:min(calc(175vw/var(--np)),4.4rem);line-height:1}
+ .stat{font-size:1.06rem;margin-top:.15rem}
+ .low .big{display:flex;width:max-content;min-height:3.2rem;margin-top:.8rem;font-size:1.15rem;padding:.5rem 1.3rem}
+ .noise{padding-top:3.4rem}
+ .noise .top,.ask,.chest,.time,.where{grid-template-columns:1fr}
+ .car{width:calc(118% + 2.5rem);margin:.4rem 0 0 calc(-9% - 1.25rem)}.loc{margin-top:-.4rem}
+ .car button{width:19%;height:36%}
+ .car .f{left:7.6%;top:42%}.car .d{bottom:1%}
+ .ring{width:23%}.ring path{stroke-width:7}
+ .ask{margin-top:1.4rem}
+ .snd{grid-template-columns:repeat(3,1fr);gap:.45rem}.snd button{padding:.6rem .65rem}
+ .slip{transform:none;position:static;margin:2.2rem -.35rem 0}
+ .apart{height:400vh}
+ .pin{height:calc(100svh - 4rem);grid-template-columns:1fr;align-content:center;padding:1rem 1.25rem 0;gap:0}
+ .stage{order:2;width:calc(100% + 7rem);margin:0 -3.5rem;justify-self:center}
+ .txt{display:contents}.pin h2{order:1;font-size:min(13vw,3.6rem)}
+ .parts{order:3;margin-top:.2rem;grid-template-columns:repeat(4,auto);justify-content:space-between;position:relative;min-height:11.4rem;align-content:start}
+ .parts li{border:0;position:static}
+ .parts button{padding:.6rem 0;font-size:1.22rem;border-bottom:4px solid #0000}
+ .parts .on button{border-color:var(--paint)}
+ .parts p{position:absolute;left:0;right:0;top:3.6rem;padding:0;font-size:1.0625rem}
+  .box{margin-inline:-.4rem;padding:.6rem}
+ .dr button{padding-inline:1rem}
+ .clock{max-width:22rem}
+ .where{padding-bottom:3rem}.week li{white-space:nowrap}.week li.on{font-size:1.3rem}footer .tel{font-size:calc(200vw/var(--np))}
+ .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.15fr 1fr 1.25fr;background:var(--ink);color:#fff;padding-bottom:env(safe-area-inset-bottom)}
+ .bar a{text-align:center;text-decoration:none;font-weight:800;font-size:1.12rem;padding:1.2rem .2rem;line-height:1.6rem}
+ .bar a:first-child{background:var(--paint)}
+}
+@media(max-width:760px) and (max-height:700px){.pin{padding-top:1.1rem}.stage{width:calc(100% + 1rem);margin:0 -.5rem}}
+.still .apart{height:auto}.still .pin{position:static;height:auto;padding-block:4rem}.still .parts{min-height:0;display:block}.still .parts p{display:block;position:static}.still .parts button{color:#fff;pointer-events:none;border:0}
+@supports not (overflow:clip){html{overflow-x:hidden}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero" id="top">
+  <div class="pic" id="pic">
+    <picture>
+      <source media="(max-width:760px)" srcset="hero-p-800.webp 800w, hero-p.webp 1200w" sizes="100vw" width="1200" height="2400">
+      <img src="hero-l.webp" srcset="hero-l-1600.webp 1600w, hero-l.webp 2400w" sizes="100vw" width="2400" height="1350" fetchpriority="high" alt="" id="heroimg">
+    </picture>
+    <div class="spin" id="spin" aria-hidden="true"></div>
+  </div>
+  <div class="up">
+    <a class="mark" href="#top"><span data-t="name">Coldsnap Auto Repair</span><span id="town"></span></a>
+    <h1><span>Bring us</span> <span>the noise.</span></h1>
+  </div>
+  <div class="low">
+    <a class="num" data-tel data-t="phone">780-555-0142</a>
+    <p class="stat" data-status>Call or text</p>
+    <a class="big" href="#noise">What’s that noise?</a>
+  </div>
+</section>
+
+<section class="noise" id="noise">
+  <div class="top">
+    <h2>Cars always go quiet at the shop.</h2>
+    <p class="lede">So catch it now. Tap where it’s coming from, find the sound that’s closest, and <span data-t="us">we</span>’ll know where to start.</p>
+  </div>
+  <div class="ask">
+    <div class="qs">
+  <div class="car" id="car">
+    <img src="chassis.webp" srcset="chassis-900.webp 900w, chassis.webp 1800w" sizes="(max-width:760px) 118vw, (max-width:1000px) 100vw, 66vw" width="1800" height="960" loading="lazy" alt="A car seen from above with its body off: engine at the front, exhaust down the middle, a brake at each wheel.">
+    <p class="f" aria-hidden="true">Front</p><p class="d" aria-hidden="true">Driver’s side</p>
+    <svg class="ring" id="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M71 9C44-3 9 10 5 45c-4 34 24 52 50 49 29-3 44-28 39-53C89 14 62 3 38 8"/></svg>
+  </div>
+      <p class="loc"><span id="locname" aria-live="polite"></span><button type="button" id="any">I can’t tell where</button></p>
+      <fieldset><legend>Which one is closest? Tap to hear it.</legend><div class="snd" id="snd"></div></fieldset>
+      <fieldset><legend>When does it do it?</legend><div class="when" id="when"></div></fieldset>
+      <label><span class="lab">What do you drive?</span><input type="text" id="ride" placeholder="2016 Ford Escape" autocomplete="off" maxlength="60"></label>
+    </div>
+    <div class="slip">
+      <dl>
+        <div><dt>Customer states</dt><dd class="say" id="say" aria-live="polite"></dd></div>
+        <div><dt>Where <span data-t="us">we</span>’d look first</dt><dd class="hunch" id="hunch"></dd></div>
+        <div><dt>Can it wait?</dt><dd id="wait"></dd></div>
+      </dl>
+      <a class="big" id="send">Text this</a>
+      <small><span id="from"></span>This is a first guess, not a diagnosis. If the pedal goes soft or a wheel wobbles, stop and call.</small>
+    </div>
+  </div>
+</section>
+
+<section class="apart" id="apart">
+  <div class="pin">
+    <div class="stage"><canvas id="cv" width="1100" height="790" role="img" aria-label="The brake coming apart: caliper, pads, disc and hub"></canvas></div>
+    <div class="txt">
+      <h2>The squeal is a part.</h2>
+      <ol class="parts" id="parts">
+        <li><button type="button">Caliper</button><p>Squeezes the pads onto the disc. If it’s seized or leaking brake fluid, <a href="https://www.vsis.ca/s3h-hydraulic-brakes.htm" target="_blank" rel="noopener">it fails inspection in BC</a>.</p></li>
+        <li><button type="button">Pads</button><p>The little steel tab <a href="https://ownersmanual.kia.com/full_webhelp/MQ4A/2026/en_US/topics/t00405.html" target="_blank" rel="noopener">squeals on purpose</a> once the pad wears thin. Leave it and the pad runs out. <a href="https://www.vsis.ca/s3h-hydraulic-brakes.htm" target="_blank" rel="noopener">BC fails a pad</a> at 1.6 mm, unless the maker sets its own limit.</p></li>
+        <li><button type="button">Disc</button><p>When the pads are gone, bare metal grinds into this. One groove deeper than 2.3 mm <a href="https://www.vsis.ca/s3h-hydraulic-brakes.htm" target="_blank" rel="noopener">is a fail in BC</a>.</p></li>
+        <li><button type="button">Hub</button><p>The wheel turns on a bearing in here. A worn one drones, and <a href="https://amainsider.com/car-noises/" target="_blank" rel="noopener">the pitch follows your speed</a>. If it turns rough, <a href="https://sgi.sk.ca/documents/37148/138034/Light%20Vehicle%20Manual.pdf" target="_blank" rel="noopener">Saskatchewan takes the car off the road</a>.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="chest" id="services">
+  <div><h2>Not a noise? Pull a drawer.</h2><p class="lede">Everything else <span data-t="us">we</span> fix.</p></div>
+  <div class="box" id="box"></div>
+</section>
+
+<section class="said" id="said" hidden><h2>What people say</h2></section>
+
+<section class="time" id="hours">
+  <div class="clock" id="clock" role="img" aria-label="Shop clock">
+    <img src="clock-face.webp" width="1000" height="1000" loading="lazy" alt="">
+    <svg viewBox="-175 -175 350 350" aria-hidden="true"><path id="arc" fill="none" stroke-width="15"/></svg>
+    <div class="hands"><img id="hh" src="clock-hour.webp" loading="lazy" alt=""><img id="mh" src="clock-minute.webp" loading="lazy" alt=""><img src="clock-pivot.webp" loading="lazy" alt=""></div>
+  </div>
+  <div>
+    <h2 id="openline">Shop hours</h2>
+    <ul class="week" id="week"></ul>
+    <p class="note" id="hol" hidden>Holidays can change these hours. Call before you drive over.</p>
+  </div>
+</section>
+
+<section class="where" id="where">
+  <div>
+    <h2>Drive it in or tow it in.</h2>
+    <p class="lede">If it’s grinding, don’t risk the drive. Give the tow driver this address.</p>
+    <p class="addr" id="addr"></p>
+    <div class="acts"><a class="big" data-dir target="_blank" rel="noopener">Get directions</a><button type="button" id="copyaddr">Copy the address</button></div>
+  </div>
+  <figure class="map"><div id="map"></div><figcaption>A rough map with straight-line distances. Use the directions button for the real route.</figcaption></figure>
+</section>
+</main>
+
+<footer>
+  <a class="tel" data-tel data-t="phone">780-555-0142</a>
+  <div><span data-t="name">Coldsnap Auto Repair</span><span id="madeby"></span></div>
+</footer>
+
+<nav class="bar" aria-label="Contact"><a data-tel>Call</a><a data-sms>Text</a><a data-dir target="_blank" rel="noopener">Directions</a></nav>
+
+<script>
+(function(){
+  var S=SHOP,$=function(i){return document.getElementById(i)},all=function(q){return [].slice.call(document.querySelectorAll(q))},calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
+  var TEL='+1'+S.phone.replace(/\D/g,''),hi=S.owner?'Hi '+S.owner+', ':'Hi, ',ADDR=S.street+', '+S.city+', '+S.region;
+  var DIR=S.mapsLink||'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(S.sample?S.city+', '+S.region:S.name+', '+ADDR);
+  function part(f){try{f()}catch(e){if(window.console)console.error(e)}}
+  function sms(t){return 'sms:'+TEL+(t?'?&body='+encodeURIComponent(t):'')}
+  function copy(t,ok,no){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,no);else no()}
+  function near(el,m,f){new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();f()}},{rootMargin:m}).observe(el)}
+
+  /* everything that comes straight from the settings */
+  part(function(){
+    all('[data-t]').forEach(function(e){var k=e.dataset.t;e.textContent=k==='us'?'we':S[k]});
+    all('[data-tel]').forEach(function(e){e.href='tel:'+TEL});all('[data-sms]').forEach(function(e){e.href=sms()});all('[data-dir]').forEach(function(e){e.href=DIR});
+    $('heroimg').alt='A brake disc bolted to a painted shop wall like a sign, with '+S.name+' cast into the caliper';
+    $('town').textContent=', '+S.city;if(S.name.length+S.city.length>36)$('town').className='wide';
+    $('addr').innerHTML='';[S.street,S.city+', '+S.region].forEach(function(t,i){if(i)$('addr').appendChild(document.createElement('br'));$('addr').appendChild(document.createTextNode(t))});
+    $('copyaddr').onclick=function(){var b=this;copy(S.name+', '+ADDR+', '+S.phone,function(){b.textContent='Copied'},function(){b.textContent=ADDR})};
+    $('madeby').innerHTML=(S.sample?'Sample site by ':'Site by ')+'<a href="https://mainfront.ca">Mainfront</a>'+(S.sample?'. The shop, number, address and hours are made up.':'');
+    /* long numbers or names never spill */
+    if(S.reviews.length){var s=$('said');s.hidden=false;S.reviews.forEach(function(r){var f=document.createElement('figure'),q=document.createElement('blockquote'),c=document.createElement('figcaption');q.textContent='“'+r[0]+'”';c.textContent=r[1];f.appendChild(q);f.appendChild(c);s.appendChild(f)});
+      if(S.reviewsLink){var a=document.createElement('a');a.href=S.reviewsLink;a.target='_blank';a.rel='noopener';a.textContent='Read them on Google';s.appendChild(a)}}
+  });
+
+  /* open or closed, the clock and the week. ?t=2026-12-28T10:15 pretends it is another time (shop time) */
+  part(function(){
+    var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],H=S.hours;
+    function t12(h){var m=Math.round(h%1*60),n=Math.floor(h);return (n%12||12)+(m?':'+(m<10?'0':'')+m:'')+(n<12?' am':' pm')}
+    function now(){var q=/[?&]t=([^&]+)/.exec(location.search);return q?new Date(decodeURIComponent(q[1])+':00Z'):new Date(Date.now()+S.utc*36e5)}
+    H.forEach(function(h,i){i=(i+1)%7;h=H[i];var l=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=D[i];b.textContent=h?t12(h[0])+' to '+t12(h[1]):'Closed';l.appendChild(a);l.appendChild(b);l.dataset.d=i;$('week').appendChild(l)});
+    function P(h,r){var a=h/12*2*Math.PI;return (r*Math.sin(a)).toFixed(1)+' '+(-r*Math.cos(a)).toFixed(1)}
+    function off(d){var m=(d.getUTCMonth()+1)*100+d.getUTCDate();return m===1225||m===1226||m===101||m===701}
+    function tick(){
+      var d=now(),w=d.getUTCDay(),h=d.getUTCHours()+d.getUTCMinutes()/60,md=(d.getUTCMonth()+1)*100+d.getUTCDate(),o=H[w],line,sub,n;
+      var hol=off(d);
+      if(hol){line='Holiday today. Call first.';sub='Holiday today. Call or text first.'}
+      else if(o&&h>=o[0]&&h<o[1]){line='Open till '+t12(o[1])+'.';sub='Open now, until '+t12(o[1])}
+      else{if(o&&h<o[0])n='at '+t12(o[0])+' today';else for(var k=1;k<10;k++){var e=(w+k)%7;if(H[e]&&!off(new Date(+d+k*864e5))){n=(k===1?'tomorrow':D[e])+' at '+t12(H[e][0]);break}}
+        line=n?'Closed. Back '+n+'.':'Closed for now.';sub=n?'Closed now. Opens '+n:'Closed for now'}
+      $('openline').textContent=line;all('[data-status]').forEach(function(e){e.textContent=sub});
+      all('#week li').forEach(function(l){l.className=+l.dataset.d===w?'on':''});$('hol').hidden=!(md>=1218||md<=102);
+      $('hh').style.transform='rotate('+h*30+'deg)';$('mh').style.transform='rotate('+(h%1)*360+'deg)';$('clock').setAttribute('aria-label','Shop clock, '+t12(h));
+      var a=$('arc'),g=o||null;if(g){var L=Math.min(g[1]-g[0],11.9);a.setAttribute('d','M'+P(g[0],151)+'A151 151 0 '+(L>6?1:0)+' 1 '+P(g[0]+L,151));a.setAttribute('stroke',S.paint)}else a.removeAttribute('d');
+    }
+    tick();setInterval(tick,2e4);
+  });
+
+  /* the hub on the wall turns as you scroll. Flick it and it coasts to a stop. 12 frames cover a fifth of a turn, then it repeats */
+  part(function(){
+    var el=$('spin'),BOX={l:[.60517,.18459,.23759],p:[.29277,1.32479,.50537]},ph=matchMedia('(max-width:760px)'),cur=-1,ang=0,vel=0,drag=null,raf=0,ready=false;
+    function place(){var p=ph.matches,b=BOX[p?'p':'l'],r=p?.5:16/9;el.style.left=b[0]*100+'%';el.style.top=b[1]*r*100+'%';el.style.width=b[2]*100+'%';el.style.height=b[2]*r*100+'%'}
+    function show(){var f=((Math.round(-(ang+(calm?0:scrollY*.16))/6)%12)+12)%12;if(f!==cur&&ready){cur=f;el.style.backgroundPosition=(f%4)/3*100+'% '+(f>>2)/2*100+'%'}}
+    function load(){var i=new Image();i.onload=function(){el.style.backgroundImage='url(spin.webp)';ready=true;show()};i.src='spin.webp'}
+    function coast(){raf=0;ang+=vel;vel*=.975;show();if(Math.abs(vel)>.15)raf=requestAnimationFrame(coast)}
+    function at(e){var r=el.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI}
+    el.addEventListener('pointerdown',function(e){drag=at(e);vel=0;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+    el.addEventListener('pointermove',function(e){if(drag===null)return;var a=at(e),d=a-drag;if(d>180)d-=360;if(d<-180)d+=360;drag=a;ang+=d;vel=vel*.5+d*.5;show()});
+    ['pointerup','pointercancel'].forEach(function(n){el.addEventListener(n,function(){if(drag===null)return;drag=null;if(Math.abs(vel)<.6&&n==='pointerup')vel=9;if(calm)vel=0;if(!raf)raf=requestAnimationFrame(coast)})});
+    place();(ph.addEventListener?ph.addEventListener('change',place):ph.addListener(place));
+    if(document.readyState==='complete')load();else addEventListener('load',load);
+    if(!calm)addEventListener('scroll',function(){if(scrollY<innerHeight*1.3)requestAnimationFrame(show)},{passive:true});
+  });
+
+  /* the noise finder */
+  part(function(){
+    var Q={ama:['Alberta Motor Association','https://amainsider.com/car-noises/'],kia:['Kia owner’s manual','https://ownersmanual.kia.com/full_webhelp/MQ4A/2026/en_US/topics/t00405.html'],bc:['BC inspection manual','https://www.vsis.ca/s3h-hydraulic-brakes.htm'],sgi:['Saskatchewan inspection manual','https://sgi.sk.ca/documents/37148/138034/Light%20Vehicle%20Manual.pdf'],wi:['Wisconsin consumer protection','https://datcp.wi.gov/Pages/Publications/MV-CareTips152.aspx'],per:['The Personal insurance','https://www.thepersonal.com/blog/-/how-to-diagnose-10-common-car-noises'],aaa:['AAA','https://www.aaa.com/autorepair/articles/13-common-car-problems-explained']};
+    var W={fl:[19.2,73.9,'Front left, driver’s side','at the front left wheel'],fr:[21,15.1,'Front right, passenger side','at the front right wheel'],rl:[80.8,73.9,'Back left, driver’s side','at the back left wheel'],rr:[79.3,15.1,'Back right, passenger side','at the back right wheel'],eng:[16.3,37,'Under the hood','under the hood'],mid:[45.6,44,'Underneath, in the middle','from underneath'],back:[86.7,40.3,'At the back, by the muffler','from the back, by the muffler'],any:[0,0,'Not sure where','and I can’t tell where it’s coming from']};
+    var N={squeal:['Squeal','squealing',2.1],grind:['Grind','grinding',2.2],clunk:['Clunk','clunking',1.9],click:['Click','clicking',2.1],hum:['Hum','humming',2.6],rattle:['Rattle','rattling',2.1]};
+    var WAVE={"squeal":"M1.5 10.2V13.8M4.5 7.8V16.2M7.5 2.5V21.5M10.5 2.2V21.8M13.5 6V18M16.5 2.4V21.6M19.5 1.7V22.3M22.5 4.8V19.2M25.5 3.3V20.7M28.5 1.8V22.2M31.5 2.8V21.2M34.5 5.7V18.3M37.5 2.1V21.9M40.5 1.5V22.5M43.5 3.7V20.3M46.5 6.3V17.7M49.5 2.8V21.2M52.5 1V23M55.5 2.4V21.6M58.5 3V21M61.5 6.2V17.8M64.5 6.1V17.9M67.5 4V20M70.5 1.5V22.5M73.5 1.6V22.4M76.5 1.2V22.8M79.5 1.3V22.7M82.5 1.6V22.4M85.5 4V20M88.5 7V17M91.5 9.2V14.8M94.5 10.6V13.4M97.5 11.4V12.6M100.5 11.4V12.6","grind":"M1.5 4.4V19.6M4.5 2.1V21.9M7.5 4.9V19.1M10.5 1.6V22.4M13.5 5.6V18.4M16.5 1.5V22.5M19.5 3.1V20.9M22.5 5.3V18.7M25.5 1V23M28.5 5.2V18.8M31.5 3.6V20.4M34.5 2V22M37.5 5.9V18.1M40.5 2.6V21.4M43.5 1.5V22.5M46.5 5.6V18.4M49.5 3.5V20.5M52.5 1.8V22.2M55.5 4.7V19.3M58.5 5.6V18.4M61.5 1.5V22.5M64.5 1.5V22.5M67.5 4.6V19.4M70.5 6.3V17.7M73.5 2.4V21.6M76.5 1.1V22.9M79.5 3.1V20.9M82.5 6.6V17.4M85.5 4.7V19.3M88.5 3.7V20.3M91.5 5.1V18.9M94.5 8.5V15.5M97.5 11V13M100.5 11.4V12.6","clunk":"M1.5 4.9V19.1M4.5 1V23M7.5 3.7V20.3M10.5 2.8V21.2M13.5 5.7V18.3M16.5 7.9V16.1M19.5 9.6V14.4M22.5 10.6V13.4M25.5 11.2V12.8M28.5 11.4V12.6M31.5 11.4V12.6M34.5 11.4V12.6M37.5 11.4V12.6M40.5 11.4V12.6M43.5 11.4V12.6M46.5 11.4V12.6M49.5 11.4V12.6M52.5 5V19M55.5 1.3V22.7M58.5 3.8V20.2M61.5 5V19M64.5 8.7V15.3M67.5 10.3V13.7M70.5 11.2V12.8M73.5 11.4V12.6M76.5 11.4V12.6M79.5 11.4V12.6M82.5 11.4V12.6M85.5 11.4V12.6M88.5 11.4V12.6M91.5 11.4V12.6M94.5 11.4V12.6M97.5 11.4V12.6M100.5 11.4V12.6","click":"M1.5 1.7V22.3M4.5 9.8V14.2M7.5 11.4V12.6M10.5 3.6V20.4M13.5 11.4V12.6M16.5 1.7V22.3M19.5 11.2V12.8M22.5 3.4V20.6M25.5 5.5V18.5M28.5 11.4V12.6M31.5 2.8V21.2M34.5 11.4V12.6M37.5 2.3V21.7M40.5 11.4V12.6M43.5 3.5V20.5M46.5 10.8V13.2M49.5 11.4V12.6M52.5 1.2V22.8M55.5 11.4V12.6M58.5 1.2V22.8M61.5 9.6V14.4M64.5 11.4V12.6M67.5 3V21M70.5 11.4V12.6M73.5 11.4V12.6M76.5 1.2V22.8M79.5 11.4V12.6M82.5 11.4V12.6M85.5 1.8V22.2M88.5 11.4V12.6M91.5 1V23M94.5 8.7V15.3M97.5 11.4V12.6M100.5 11.4V12.6","hum":"M1.5 11.4V12.6M4.5 10.3V13.7M7.5 8.9V15.1M10.5 6.6V17.4M13.5 1.8V22.2M16.5 2V22M19.5 3.3V20.7M22.5 1.4V22.6M25.5 1.4V22.6M28.5 1.9V22.1M31.5 3.3V20.7M34.5 1.5V22.5M37.5 1.5V22.5M40.5 1V23M43.5 1.9V22.1M46.5 3.2V20.8M49.5 2.5V21.5M52.5 1.4V22.6M55.5 1.7V22.3M58.5 2.1V21.9M61.5 1.9V22.1M64.5 2.4V21.6M67.5 2.3V21.7M70.5 1.6V22.4M73.5 1.6V22.4M76.5 2V22M79.5 1.6V22.4M82.5 1.9V22.1M85.5 1.7V22.3M88.5 4.5V19.5M91.5 7.5V16.5M94.5 9.8V14.2M97.5 11.3V12.7M100.5 11.4V12.6","rattle":"M1.5 5.3V18.7M4.5 5.1V18.9M7.5 2.3V21.7M10.5 2V22M13.5 8.5V15.5M16.5 8.3V15.7M19.5 9.8V14.2M22.5 8.7V15.3M25.5 8.9V15.1M28.5 8.2V15.8M31.5 8V16M34.5 6.3V17.7M37.5 5.6V18.4M40.5 1.6V22.4M43.5 6.9V17.1M46.5 6.4V17.6M49.5 9.4V14.6M52.5 7.8V16.2M55.5 9.1V14.9M58.5 9V15M61.5 8.4V15.6M64.5 8.5V15.5M67.5 6.8V17.2M70.5 7.5V16.5M73.5 6.8V17.2M76.5 2.2V21.8M79.5 1V23M82.5 8.2V15.8M85.5 8V16M88.5 7.8V16.2M91.5 10.3V13.7M94.5 8.3V15.7M97.5 9.4V14.6M100.5 11.4V12.6"};
+    var T={brake:['Braking','when I brake'],turn:['Turning','when I turn'],bumps:['Over bumps','when I go over bumps'],speed:['At speed','at speed'],start:['Starting it','when I start it'],always:['All the time','all the time']};
+    var WAIT={stop:'No. Don’t drive on it. Call first.',pads:'Not really. Carmakers say not to keep driving on worn pads.',soon:'Book it this week.',ride:'If it gets louder, call sooner.'};
+    function guess(w,n,t){
+      var wheel=/^[fr][lr]$/.test(w),front=/^f[lr]$/.test(w),any=w==='any',low=w==='mid'||w==='back',eng=w==='eng';
+      if(n==='squeal'){
+        if(t==='start'||eng)return['A drive belt that’s loose or slipping.','soon','ama'];
+        if((wheel||any)&&t==='brake')return['The wear tab on your brake pads. It’s telling you they’re nearly done.','pads','kia'];
+        if(t==='bumps'||t==='turn')return['Worn suspension bushings, metal on metal.','soon','ama'];
+        if(!eng)return['Your brake pads. The wear tab can squeal with your foot off the pedal too.','pads','kia'];}
+      if(n==='grind'){
+        if(t==='brake'&&!eng)return['Brake pads worn right through to the metal.','stop','bc'];
+        if((wheel||any)&&(t==='speed'||t==='turn'||t==='always'))return['A wheel bearing that’s gone rough.','stop','sgi'];}
+      if(n==='clunk'){
+        if((wheel||any||low)&&t==='bumps')return['A worn strut, or something loose in the suspension.','soon','ama'];
+        if(low)return['A loose exhaust pipe or muffler.','soon','wi'];
+        if(wheel||any)return['Something loose in the suspension or the exhaust.','soon','wi'];}
+      if(n==='click'){
+        if((front||any)&&t==='turn')return['A CV joint. They click on hard turns once the rubber boot tears.','soon','ama'];
+        if((eng||any)&&t==='start')return['A weak battery, if it clicks fast and won’t turn over.','soon','aaa'];
+        if(eng||(any&&t!=='brake'))return['Low oil. Check the dipstick before you drive it again.','stop','wi'];
+        if(wheel)return['Loose wheel nuts, until you’ve checked them. Then a loose wheel cover.','stop','sgi'];}
+      if(n==='hum'){
+        if((wheel||any)&&t!=='start')return['A worn wheel bearing, if the pitch follows your speed.','soon','ama'];
+        if(low)return['An exhaust leak. Fumes can get into the cabin, so don’t sit in it running.','stop','sgi'];}
+      if(n==='rattle'){
+        if(low||(any&&t!=='bumps'))return['A loose tailpipe or muffler.','soon','per'];
+        if((wheel||any)&&(t==='bumps'||t==='turn'))return['Worn suspension bushings.','soon','ama'];}
+      return['Too many suspects from here. This one needs a test drive with you in the car.','ride',null];
+    }
+    var st={w:'fl',n:'squeal',t:'brake'},msg='',car=$('car'),ring=$('ring'),send=$('send'),au=null,label=S.owner?'Text this to '+S.owner:'Text this to the shop';
+    Object.keys(W).forEach(function(k){if(k==='any')return;var b=document.createElement('button');b.type='button';b.dataset.w=k;b.style.left=W[k][0]+'%';b.style.top=W[k][1]+'%';b.setAttribute('aria-label',W[k][2]);b.onclick=function(){st.w=k;run(true)};car.insertBefore(b,ring)});
+    $('any').onclick=function(){st.w='any';run(true)};
+    Object.keys(N).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.n=k;b.style.setProperty('--t',N[k][2]+'s');b.innerHTML='<svg viewBox="0 0 102 24" preserveAspectRatio="none" aria-hidden="true"><path d="'+(WAVE[k]||'M0 12H102')+'"/></svg>'+N[k][0]+'<i></i>';b.onclick=function(){st.n=k;run();play(k,b)};$('snd').appendChild(b)});
+    Object.keys(T).forEach(function(k){var l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='t';i.value=k;i.checked=k===st.t;i.onchange=function(){st.t=k;run()};l.appendChild(i);l.appendChild(document.createTextNode(T[k][0]));$('when').appendChild(l)});
+    $('ride').addEventListener('input',function(){run()});
+    function hush(){if(au){au.pause();au=null}all('.snd .run').forEach(function(x){x.classList.remove('run')})}
+    function play(k,b){var again=b.classList.contains('run');hush();if(again)return;var a=au=new Audio(k+'.mp3');a.volume=.8;a.onended=function(){if(au===a)hush()};var p=a.play();b.offsetWidth;b.classList.add('run');if(p&&p.catch)p.catch(function(){if(au===a)hush()})}
+    function run(moved){
+      var w=W[st.w],g=guess(st.w,st.n,st.t),v=$('ride').value.trim();
+      all('#car button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w===st.w)});all('#snd button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.n===st.n)});
+      ring.style.display=st.w==='any'?'none':'';ring.style.left=w[0]+'%';ring.style.top=w[1]+'%';if(moved){ring.classList.remove('go');ring.getBoundingClientRect();ring.classList.add('go')}
+      $('locname').textContent=w[2];$('any').hidden=st.w==='any';
+      msg=hi+'my '+(v||'car')+' is making a '+N[st.n][1]+' noise '+(st.w==='any'?T[st.t][1]+' '+w[3]:w[3]+' '+T[st.t][1])+'. When can you look at it?';
+      $('say').textContent=msg;$('hunch').textContent=g[0];$('wait').textContent=WAIT[g[1]];$('wait').className=g[1];
+      $('from').innerHTML=g[2]?'Source: <a href="'+Q[g[2]][1]+'" target="_blank" rel="noopener">'+Q[g[2]][0]+'</a>. ':'';
+      send.href=sms(msg);send.textContent=touch?label:'Copy this text';
+    }
+    send.addEventListener('click',function(e){if(touch)return;e.preventDefault();copy(msg,function(){send.textContent='Copied. Text it to '+S.phone},function(){location.href=send.href})});
+    run();
+  });
+
+  /* scroll takes the brake apart */
+  part(function(){
+    var sec=$('apart'),cv=$('cv'),x=cv.getContext('2d'),NF=26,im=[],cur=-1,L=all('#parts li'),STOP=[.0,.25,.51,.77],stage=-1,TAB=[[47.8,37.9],[47.8,39.2],[47.6,42.2],[47.5,45.7],[47.4,48.6],[47.3,50.7],[47.3,51.4],[47.4,51.4],[48.6,51.8],[50.9,52.4],[53.5,53.1],[55.7,53.7],[56.3,53.8],[54.7,53.1],[54.1,52.5],[56.2,52.6],[59.6,53.0],[63.1,53.6],[65.4,53.9],[65.8,54.0],[65.9,54.0],[66.7,54.2],[67.9,54.5],[69.0,54.8],[69.6,55.0],[69.6,55.0]];/* where the wear tab is, frame by frame */
+    if(calm)document.documentElement.classList.add('still');
+    function pick(f){for(var d=0;d<NF;d++){var a=im[f-d],b=im[f+d];if(a&&a.ok)return a;if(b&&b.ok)return b}}
+    function draw(f){var i=pick(f);if(!i)return;x.clearRect(0,0,1100,790);x.drawImage(i,0,0,1100,790);
+      if(stage===1&&!calm){x.save();x.strokeStyle=S.paint;x.lineWidth=9;x.lineCap='round';x.translate(TAB[f][0]*11,TAB[f][1]*7.9);x.rotate(-.5);x.beginPath();x.ellipse(0,0,50,40,0,.35,6.5);x.stroke();x.restore()}}
+    function load(){for(var i=0;i<NF;i++)(function(i){var g=new Image();g.onload=function(){g.ok=true;cur=-1;at()};g.src='apart-'+(i<10?'0':'')+i+'.webp';im[i]=g})(i)}
+    function at(){
+      var r=sec.getBoundingClientRect(),p=calm?1:Math.max(0,Math.min(1,-r.top/(r.height-innerHeight||1))),s=p<.25?0:p<.51?1:p<.77?2:3,f=Math.round(p*(NF-1));
+      if(s!==stage){stage=s;L.forEach(function(l,i){l.className=i===s?'on':'';l.firstChild.setAttribute('aria-current',i===s)});cur=-1}
+      if(f!==cur){cur=f;draw(f)}
+    }
+    L.forEach(function(l,i){l.firstChild.onclick=function(){var r=sec.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(STOP[i]+.20),behavior:calm?'auto':'smooth'})}});
+    near(sec,'650px',load);var w=false;addEventListener('scroll',function(){if(!w){w=true;requestAnimationFrame(function(){w=false;at()})}},{passive:true});addEventListener('resize',function(){cur=-1;at()});at();
+  });
+
+  /* the tool chest */
+  part(function(){
+    S.services.forEach(function(s,i){
+      var d=document.createElement('div'),b=document.createElement('button'),n=document.createElement('div'),k=document.createElement('div'),p=document.createElement('p'),a=document.createElement('a');
+      d.className='dr';d.style.setProperty('--h',4.7+i*.42+'rem');b.type='button';b.textContent=s[0];n.className='in';n.id='dr'+i;p.textContent=s[1];a.href=sms(hi+s[2]+' It’s a ');a.textContent='Text '+(S.owner||'us')+' about it';
+      b.setAttribute('aria-controls','dr'+i);k.appendChild(p);k.appendChild(a);n.appendChild(k);d.appendChild(b);d.appendChild(n);$('box').appendChild(d);
+      b.onclick=function(){var o=!d.classList.contains('open');all('.dr').forEach(function(x){x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')});d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+      b.setAttribute('aria-expanded',i===0);if(!i)d.classList.add('open');
+    });
+  });
+
+  /* the map draws itself from the settings: shop in the middle, highways, towns, real distances */
+  part(function(){var ph=matchMedia('(max-width:760px)'),M=document.createElement('canvas').getContext('2d');function go(){
+    M.font='650 20px Saira';
+    var USED=[],W=ph.matches?430:640,H=430,k=Math.cos(S.lat*Math.PI/180),km=function(a,b){var y=(a-S.lat)*111.2,x=(b-S.lon)*111.2*k;return Math.sqrt(x*x+y*y)};
+    var xs=S.area.map(function(t){return (t[2]-S.lon)*k}).concat(0),ys=S.area.map(function(t){return S.lat-t[1]}).concat(0),a=Math.min.apply(0,xs),b=Math.max.apply(0,xs),c=Math.min.apply(0,ys),d=Math.max.apply(0,ys);
+    var z=Math.min((W-(ph.matches?170:150))/(b-a||.1),(H-110)/(d-c||.1)),ox=W/2-(a+b)/2*z,oy=H/2-(c+d)/2*z,X=function(o){return +((o-S.lon)*k*z+ox).toFixed(1)},Y=function(l){return +((S.lat-l)*z+oy).toFixed(1)};
+    var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Map of the area around '+S.city+'"><defs><clipPath id="mc"><rect width="'+W+'" height="'+H+'" rx="6"/></clipPath></defs><g clip-path="url(#mc)" fill="none" stroke-linejoin="round">';
+    [1,0].forEach(function(o){S.roads.forEach(function(r){g+='<path d="M'+r[1].map(function(p){return X(p[1])+' '+Y(p[0])}).join('L')+'" stroke="'+(o?'#10201a':'#f6f5ec')+'" stroke-width="'+(o?13:8)+'"/>'})});g+='</g>';
+    S.roads.forEach(function(r){var P=r[1].map(function(p){return[X(p[1]),Y(p[0])]}),best=null;/* a clear spot for the road number */
+      for(var i=1;i<P.length;i++)for(var s=.1;s<1;s+=.1){var q=[P[i-1][0]+(P[i][0]-P[i-1][0])*s,P[i-1][1]+(P[i][1]-P[i-1][1])*s];if(q[0]<40||q[0]>W-40||q[1]<28||q[1]>H-28)continue;var m=1e9;S.area.concat([[0,S.lat,S.lon]]).forEach(function(t){m=Math.min(m,Math.hypot((q[0]-X(t[2]))*.6,q[1]-Y(t[1])))});USED.forEach(function(u){m=Math.min(m,Math.hypot(q[0]-u[0],(q[1]-u[1])*1.4))});if(!best||m>best[2])best=[q[0],q[1],m]}
+      if(best){USED.push(best);var w=20+r[0].length*10;g+='<rect x="'+(best[0]-w/2)+'" y="'+(best[1]-15)+'" width="'+w+'" height="30" rx="5" fill="#f6f5ec" stroke="#10201a" stroke-width="2.5"/><text x="'+best[0]+'" y="'+(best[1]+6.5)+'" text-anchor="middle" font-size="18" style="stroke:none;font-weight:800">'+r[0]+'</text>'}});
+    var sx=X(S.lon),sy=Y(S.lat),BX=USED.map(function(u){return[u[0]-24,u[1]-17,u[0]+24,u[1]+17]}).concat([[sx-34,sy-34,sx+34,sy+34],[sx-140,sy+30,sx-14,sy+58]]);
+    S.area.forEach(function(t){var x=X(t[2]),y=Y(t[1]),d=Math.round(km(t[1],t[2])),w=M.measureText(t[0]+' '+d+' km').width+4,best=null;
+      [[-w/2,30],[-w/2,-18],[16,7],[-w-16,7],[-w*.2,-18],[-w*.2,30],[-w*.8,-18],[-w*.8,30],[-w*.2,-34],[-w*.5,-34],[-w*.2,46],[-w*.5,46],[-w*.8,46]].forEach(function(o,i){var l=Math.max(4,Math.min(W-w-4,x+o[0])),r=[l,y+o[1]-18,l+w,y+o[1]+5],c=i;BX.concat([[x-10,y-10,x+10,y+10]]).forEach(function(q){var ax=Math.min(r[2],q[2])-Math.max(r[0],q[0]),ay=Math.min(r[3],q[3])-Math.max(r[1],q[1]);if(ax>0&&ay>0)c+=ax*ay+60});S.roads.forEach(function(q){for(var i=1;i<q[1].length;i++)for(var u=0;u<=1;u+=.02){var m=X(q[1][i-1][1]+(q[1][i][1]-q[1][i-1][1])*u),n=Y(q[1][i-1][0]+(q[1][i][0]-q[1][i-1][0])*u);if(m>r[0]-4&&m<r[2]+4&&n>r[1]-3&&n<r[3]+3)c+=16}});if(r[1]<0||r[3]>H)c+=900;if(!best||c<best[0])best=[c,l,y+o[1],r]});
+      BX.push(best[3]);g+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="#10201a" stroke="#d5dccd" stroke-width="3"/><text x="'+best[1].toFixed(1)+'" y="'+best[2]+'" font-size="20">'+t[0]+'<tspan font-weight="450"> '+d+' km</tspan></text>'});
+    g+='<g transform="translate('+sx+' '+sy+')"><circle r="25" fill="#c9cecb" stroke="#10201a" stroke-width="3"/><circle r="13" fill="#8c9591" stroke="#10201a" stroke-width="2"/><path d="M-19.500-18A26.500 26.500 0 0 1 19.500-18" fill="none" stroke="'+S.paint+'" stroke-width="13"/><circle r="4" fill="#10201a"/></g><text x="'+(sx-16)+'" y="'+(sy+50)+'" text-anchor="end" font-size="22" style="font-weight:850">'+S.city+'</text></svg>';
+    $('map').innerHTML=g}
+    go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);ph.addEventListener?ph.addEventListener('change',go):ph.addListener(go);
+  });
+})();
+</script>
+<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
+</body>
+</html>
