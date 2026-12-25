@@ -6,167 +6,238 @@
 <meta name="robots" content="noindex">
 <title>C&amp;K Truck and Trailer Repair | Prince George, BC</title>
 <meta name="description" content="Truck and trailer repair at 9267 Penn Road, Prince George. Open 7 am, Monday to Friday. Call 250-617-9706.">
-<meta name="theme-color" content="#f5b92e">
+<meta name="theme-color" content="#f5b22b">
 <meta property="og:title" content="C&amp;K Truck and Trailer Repair">
 <meta property="og:description" content="9267 Penn Road, Prince George. Doors open at 7.">
 <meta property="og:image" content="https://mainfront.ca/ck/card.jpg">
 <meta property="og:url" content="https://mainfront.ca/ck/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312452f'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='900' font-family='serif' text-anchor='middle' fill='%23f5b92e'%3ECK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b3a28'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='900' font-family='serif' text-anchor='middle' fill='%23f5b22b'%3ECK%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="bevan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="i/frame.webp" as="image"><link rel="preload" href="i/door-l.webp" as="image"><link rel="preload" href="i/door-r.webp" as="image">
 <style>
-/* A working truck, painted flat: cream trailer, green cab, red and white reflective tape. */
+/* The back doors of a trailer, with the shop's name on them. Scroll and they open. */
 @font-face{font-family:Bevan;src:url(bevan.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Barlow;src:url(barlow500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Barlow;src:url(barlow700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--g:#12452f;--r:#c8321f;--c:#f6efdd;--y:#f5b92e;--k:#191b1a;--pad:clamp(1.25rem,5vw,5rem);--tape:repeating-linear-gradient(90deg,#c8321f 0 3rem,#fff 3rem 5rem)}
+@font-face{font-family:Marker;src:url(marker.woff2) format("woff2");font-display:swap}
+:root{--g:#0b3a28;--r:#cf2413;--c:#f6ecd2;--y:#f5b22b;--k:#141615;--pad:clamp(1.25rem,5vw,5rem);--tape:repeating-linear-gradient(90deg,#cf2413 0 3.4rem,#fff 3.4rem 5.4rem);--bar:0px}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--k);scroll-behavior:smooth}
-body{margin:0;background:var(--y);color:var(--k);font:500 1.125rem/1.5 Barlow,Arial,sans-serif}
-h1,h2,p,ul{margin:0;padding:0}
-h1,h2{font:400 1em/1.02 Bevan,Georgia,serif;text-wrap:balance}
-h2{font-size:clamp(2rem,4.6vw,3.9rem)}
-a{color:inherit}
-:focus-visible{outline:4px solid #1f63b5;outline-offset:3px}
-.hero{--sky:#f5b92e;--h1:#e59f1f;--tr:#c9821a;position:relative;padding-top:clamp(1.6rem,5vh,3.5rem);overflow:hidden;background:var(--sky)}
-.hero.night{--sky:#16263c;--h1:#1d3350;--tr:#0e1a2b}
-.sky{position:absolute;inset:auto 0 1.1rem;height:clamp(9rem,20vw,17rem)}
-.hills{width:100%;height:100%;display:block}.hills .h1{fill:var(--h1)}
-.truck{position:relative;animation:roll 1.9s cubic-bezier(.16,.7,.25,1) both}
-.wh{transform-box:fill-box;transform-origin:center}
-.truck .wh{animation:spin 1.9s cubic-bezier(.16,.7,.25,1) both}
-@keyframes roll{from{transform:translateX(-104%)}}
-@keyframes spin{from{transform:rotate(-900deg)}}
-.mural{position:absolute;right:0;bottom:0;height:100%;width:44%;display:none}
-.box>h1,.box>.meta{position:relative}
-.lamps{position:absolute;top:-.62rem;left:0;right:0;display:flex;gap:7rem;padding-left:3rem;overflow:hidden}
-.lamps i{flex:none;width:1.4rem;height:.5rem;border-radius:.2rem;background:#d97a12}
-.night .lamps i{background:#ffd257} .night .box::before{background:#ff4a30}
-.box{position:relative;margin-left:clamp(1rem,4vw,4rem);background:repeating-linear-gradient(90deg,transparent 0 calc(5.6rem - 2px),#e2d8bd calc(5.6rem - 2px) 5.6rem),var(--c);border-top:.8rem solid #c9ceca;border-left:.9rem solid #aab1ad;padding:clamp(1.8rem,4.5vw,3.6rem) var(--pad) clamp(1.8rem,4vw,3.2rem) clamp(1.1rem,4vw,4rem)}
-.box::before{content:"";position:absolute;left:-1.7rem;bottom:1.2rem;width:.8rem;height:2.6rem;border-radius:3px;background:#e23b25}
-.rail{margin-left:clamp(1rem,4vw,4rem);height:2rem;background:#c9ceca;display:grid;align-items:center}
-.rail i,.tape{display:block;height:.8rem;background:var(--tape)}
-.ck{display:block;font-size:clamp(6.4rem,22vw,20rem);line-height:.84;color:var(--g);text-shadow:.045em .045em 0 var(--r);letter-spacing:-.02em;margin-left:-.03em}
-.nm{display:block;font-size:clamp(1.95rem,4.2vw,4.4rem);margin-top:.42em;color:var(--g)}
-.meta{display:flex;flex-wrap:wrap;gap:1.1rem 2.4rem;align-items:center;margin-top:clamp(1.4rem,3vw,2.2rem)}
-.call{display:inline-block;background:var(--r);color:#fff;text-decoration:none;font:400 clamp(1.45rem,3vw,2.1rem)/1 Bevan,Georgia,serif;padding:1.05rem 1.5rem 1.1rem}
-.call:hover{background:#a92716}
-.meta p{font-weight:700;font-size:1.2rem;line-height:1.3}
-.under{display:block;margin-left:clamp(1rem,4vw,4rem);width:max(1500px,96vw);height:auto;margin-bottom:-6px}
-.road{background:var(--k);height:1.1rem}
-.walk{background:#fbf7ec;padding:clamp(3.5rem,7vw,6rem) 0 0}
-.walk>h2,.walk>p{padding-inline:var(--pad)}
-.walk>p{margin-top:.8rem;max-width:44rem;font-size:1.2rem}
-.strip{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;margin-top:clamp(.5rem,2vw,1.5rem);scrollbar-width:thin;scrollbar-color:var(--g) #e2d8bd;-webkit-overflow-scrolling:touch}
-.rig{position:relative;width:max(1180px,100%);max-width:2100px;margin:auto}
-.rig{padding-bottom:0}.rig>svg{display:block;width:100%;height:auto}
-.rig button{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.rig button svg{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);overflow:visible}
-.rig button path{fill:none;stroke:#1f63b5;stroke-width:6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease-out;opacity:0}
-.rig button[aria-pressed=true] path{stroke-dashoffset:0;opacity:1}
-.rig button span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--k);color:#fff;font:700 1rem/1 Barlow,Arial,sans-serif;padding:.5rem .65rem;white-space:nowrap;opacity:0;pointer-events:none;z-index:2}
-.rig button:hover span,.rig button:focus-visible span{opacity:1}
-.rig button[aria-pressed=true] span{opacity:1;background:#1f63b5;top:auto;bottom:calc(100% + 6px);transform:translateX(-50%)}
-@media(hover:none){.rig button[aria-pressed=false] span{opacity:0}}
-.note{background:var(--k);color:#fff;padding:clamp(1.8rem,4vw,3rem) var(--pad);display:flex;flex-wrap:wrap;gap:1.4rem 3rem;align-items:center;justify-content:space-between}
-.note p{flex:1 1 20rem;max-width:46rem;font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.35;min-height:2.7em;display:grid;align-items:center}
-.note p{flex-basis:100%;max-width:none}
-.q{display:flex;flex-wrap:wrap;gap:1rem 2.6rem} fieldset{border:0;margin:0;padding:0;display:flex;gap:.5rem;flex-wrap:wrap}
-legend{padding:0 0 .45rem;font-weight:700} .q label{position:relative}
-.q input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.q span{display:block;border:2px solid #fff;padding:.6rem 1rem;font-weight:700}
-.q input:checked+span{background:var(--y);border-color:var(--y);color:var(--k)} .q input:focus-visible+span{outline:4px solid #7fb0ff;outline-offset:2px}
-.open{background:var(--g);color:#fff;padding:clamp(3.5rem,7vw,6rem) var(--pad)}
-.open h2{max-width:17em}
-.open h2 em{font-style:normal;color:var(--y)}
-.days{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;margin-top:clamp(1.8rem,4vw,3rem)}
-.days li{padding:.9rem .9rem 1rem;background:#0c3524;border-top:.6rem solid #0c3524;line-height:1.3}
-.days b{display:block;font:400 1.35rem/1.2 Bevan,Georgia,serif}
-.days .shut{background:none;color:#b7cfc3;border-color:transparent}
-.days .on{background:var(--c);color:var(--k);border-top-color:var(--r)}
-.days .on.shut{border-top-color:var(--c)}
-.sign{padding:clamp(3.5rem,8vw,7rem) var(--pad) 0;overflow:hidden}
-.sign a.s{display:block;width:min(100%,46rem);margin:auto;background:#0b6b3f;color:#fff;border:.45rem solid #fff;border-radius:1.6rem;outline:.4rem solid #0b6b3f;padding:clamp(1.4rem,4vw,2.6rem);text-decoration:none;font-weight:700;line-height:1.1}
-.sign .s b{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem;font-size:clamp(2.4rem,8vw,5rem)}
-.sign .s svg{width:.95em;height:.95em}
-.sign .s span{display:block;font-size:clamp(1.2rem,3vw,1.7rem);margin-top:.5rem}
-.posts{width:min(100%,46rem);margin:.35rem auto 0;height:clamp(5rem,12vw,9rem);background:linear-gradient(90deg,transparent 18%,#8d958f 18% 20.5%,transparent 20.5% 79.5%,#8d958f 79.5% 82%,transparent 82%)}
+html{-webkit-text-size-adjust:100%;background:var(--k)}
+body{margin:0;background:var(--c);color:var(--k);font:500 1.15rem/1.5 Barlow,Arial,sans-serif}
+h1,h2,p,ul,figure,fieldset,legend{margin:0;padding:0;border:0}
+h1,h2{font:400 1em/1.03 Bevan,Georgia,serif;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,4.3rem)}
+a{color:inherit} img{display:block}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid #7fb4ff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.call{display:inline-block;background:var(--r);color:#fff;text-decoration:none;font:400 clamp(1.45rem,2.4vw,2rem)/1 Bevan,Georgia,serif;padding:1.05rem 1.5rem 1.15rem;white-space:nowrap}
+.call:hover{background:#a91a0c}
+/* ---- doors ---- */
+.yard{position:relative;height:290svh;background:var(--k)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--k)}
+.photo{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.photo::-webkit-scrollbar{display:none}
+.pan{position:absolute;top:50%;left:0;width:max(100%,150svh);aspect-ratio:3/2;transform:translateY(-50%)}
+.pan img{width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(8,16,12,.92),rgba(8,16,12,.55) 22%,rgba(8,16,12,0) 46%)}
+.dark{position:absolute;inset:0;background:#060908;pointer-events:none}
+.say{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--bar) + clamp(1.3rem,4vh,2.8rem));color:#fff;display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:end;justify-content:space-between;pointer-events:none}
+.say h2{font-size:clamp(2rem,4.6vw,4rem)}
+.say p{margin-top:.45rem;font-size:1.2rem;min-height:1.6em}
+.say a{pointer-events:auto}
+.sp{position:absolute;padding:0;border:0;background:none;cursor:pointer}
+.sp i{position:absolute;left:50%;top:50%;width:1.5rem;height:1.5rem;margin:-.75rem;border-radius:50%;border:3px solid #fff;background:rgba(255,210,40,.9);box-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sp path{fill:none;stroke:#ffdf2e;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:2600;stroke-dashoffset:2600;opacity:0;transition:stroke-dashoffset .4s ease-out}
+.sp b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-5deg);font:400 clamp(1.5rem,2.4vw,2.3rem)/1 Marker,cursive;color:#ffdf2e;white-space:nowrap;opacity:0;text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 2px #000}
+.sp:hover i{background:#fff}
+.sp[aria-pressed=true] path{stroke-dashoffset:0;opacity:1} .sp[aria-pressed=true] b{opacity:1} .sp[aria-pressed=true] i{opacity:0}
+.rig{--w:min(138vw,84svh);position:absolute;left:50%;top:calc((100svh - var(--bar))*.485);width:var(--w);aspect-ratio:2000/2300;margin-left:calc(var(--w)/-2);margin-top:calc(var(--w)*-.575);transform-origin:50% 37.717%;will-change:transform;cursor:pointer}
+.wall{position:absolute;left:-150%;top:-50%;width:400%;height:200%;background:radial-gradient(50% 42% at 50% 52%,#ffc94f,var(--y) 70%);clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,42.388% 29.515%,57.612% 29.515%,57.612% 58.202%,42.388% 58.202%,42.388% 29.515%)}
+.big{position:absolute;top:51%;font:400 min(calc(var(--w)*.34),calc((50vw - var(--w)*.36)/3.25))/.8 Bevan,Georgia,serif;color:var(--g);transform:translateY(-50%);white-space:nowrap}
+.big.l{right:59.6%} .big.r{left:59.6%}
+.rig>img{position:absolute;inset:0;width:100%;height:100%}
+.jamb{position:absolute;left:19.750%;top:9.130%;width:60.500%;height:57.174%;box-shadow:inset 0 0 calc(var(--w)*.05) calc(var(--w)*.012) #000}
+.door{position:absolute;top:9.130%;height:57.174%;width:30.250%;transform-style:preserve-3d}
+.door.l{left:19.750%;transform-origin:0 50%} .door.r{left:50.000%;transform-origin:100% 50%}
+.door img,.door span{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.door span{transform:rotateY(180deg);background:linear-gradient(90deg,#8f8a7c,#c9c2ae 8%,#bdb6a3 60%,#8d8778)}
+.side{position:absolute;z-index:2;bottom:clamp(1.4rem,5vh,3.4rem);font-weight:700;font-size:1.3rem;line-height:1.3}
+.side.a{left:var(--pad)} .side.b{right:var(--pad)}
+.open-it{position:absolute;z-index:2;left:50%;bottom:calc(var(--bar) + .9rem);transform:translateX(-50%);border:0;background:none;font-weight:700;font-size:1.15rem;cursor:pointer;padding:.5rem 1rem;white-space:nowrap}
+.open-it svg{display:block;width:1.5rem;margin:.1rem auto 0;animation:nod 1.8s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(.35rem)}}
+/* ---- list ---- */
+.list{background:var(--g);color:#fff;padding:clamp(3rem,7vw,5.5rem) var(--pad)}
+.list .g{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem clamp(2rem,7vw,7rem)}
+.list legend{font-weight:700;font-size:1.3rem;margin-bottom:.7rem}
+.list fieldset+fieldset{margin-top:1.7rem}
+.ch{display:flex;flex-wrap:wrap;gap:.55rem} .ch label{position:relative}
+.ch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ch span{display:block;border:2px solid #fff;padding:.6rem 1rem;font-weight:700;line-height:1.25}
+.ch input:checked+span{background:#ffdf2e;border-color:#ffdf2e;color:var(--k)} .ch input:focus-visible+span{outline:4px solid #7fb4ff;outline-offset:2px}
+.pad{font:400 clamp(1.7rem,3vw,2.5rem)/1.32 Marker,cursive;color:#ffdf2e;min-height:7.2em;border-bottom:3px solid rgba(255,255,255,.35);padding-bottom:1rem;margin:0;list-style:none;transform:rotate(-1.2deg)}
+.pad .none{font:500 1.25rem/1.5 Barlow,Arial,sans-serif;color:#cfe0d6;transform:rotate(1.2deg)}
+.list .call{margin-top:1.8rem}
+.tape{height:1.1rem;background:var(--tape)}
+/* ---- photos ---- */
+figure{position:relative;overflow:hidden} figure img{width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;right:0;bottom:0;background:rgba(10,12,11,.78);color:#fff;font-size:.9rem;line-height:1.2;padding:.45rem .7rem}
+.in{background:var(--y);padding:clamp(3.5rem,8vw,7rem) 0 0}
+.in h2{white-space:nowrap;font-size:clamp(3.6rem,13.6vw,15rem);line-height:.86;color:var(--g);padding-inline:var(--pad);margin-bottom:-.13em;position:relative;z-index:1}
+.in .g{display:grid;grid-template-columns:2.15fr 1fr;gap:clamp(.6rem,1.4vw,1.3rem);height:clamp(24rem,52vw,50rem)}
+.in .g figure:last-child{margin-top:calc(clamp(24rem,52vw,50rem)*-.16)}
+.hrs{display:grid;grid-template-columns:minmax(0,.82fr) 1fr;background:var(--g);color:#fff}
+.hrs figure{min-height:44rem}
+.hrs .t{padding:clamp(3rem,7vw,6.5rem) var(--pad);align-self:center}
+.hrs em{font-style:normal;color:var(--y)}
+.hrs p{margin-top:1rem;font-size:1.3rem;max-width:30rem}
+.days{list-style:none;margin-top:2rem;max-width:34rem}
+.days li{display:flex;justify-content:space-between;gap:1rem;padding:.72rem 1rem;border-top:1px solid rgba(255,255,255,.28);font-size:1.25rem}
+.days b{font:400 1.35rem/1.35 Bevan,Georgia,serif}
+.days .shut{color:#a9c4b7} .days .on{background:var(--c);color:var(--k);border-color:var(--c)}
+.way{position:relative;min-height:min(54rem,112svh);display:grid;align-items:end;overflow:hidden;background:#38543c}
+.way>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.way a.s{position:relative;display:block;width:min(41rem,100%);margin:4rem 0 -1px var(--pad)}
+.way a.s img{width:100%;height:auto}
+.way .d{position:absolute;right:var(--pad);bottom:clamp(2rem,6vw,5rem);text-align:right;color:#fff;font-weight:700;font-size:1.35rem;line-height:1.35;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.way .d .call{margin-top:1rem;text-shadow:none}
+.way .cap{position:absolute;right:0;top:0;background:rgba(10,12,11,.78);color:#fff;font-size:.9rem;padding:.45rem .7rem;line-height:1.2}
 footer{background:var(--k);color:#fff}
-footer .f{padding:2.2rem var(--pad) 2.6rem;display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;align-items:center}
-footer .f>a{font:400 clamp(1.7rem,4vw,2.5rem)/1 Bevan,Georgia,serif;text-decoration:none}
-.bar{display:none}
-@media(min-width:1000px){.mural{display:block}.box{min-height:33vw}}
-@media(max-width:760px){
- body{padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
- .ck{font-size:32vw} .nm{font-size:10.6vw}
- .under{width:1000px} .rig{width:1560px}
- .days{grid-template-columns:1fr;gap:.35rem}
- .days li{display:grid;grid-template-columns:8rem 1fr;align-items:center;border-top:0;border-left:.6rem solid #0c3524;padding:.65rem .9rem}
- .days .shut{border-left-color:transparent} .days .on,.days .on.shut{border-left-color:var(--r)}
- .days b{font-size:1.15rem}
- .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--k)}
- .bar a{text-align:center;text-decoration:none;font-weight:700;font-size:1.15rem;line-height:1.6rem;padding:1.2rem;color:#fff}
- .bar a:first-child{background:var(--r)}
+footer .f{padding:2.4rem var(--pad) 2.8rem;display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;align-items:center}
+footer .f>a{font:400 clamp(1.8rem,4vw,2.6rem)/1 Bevan,Georgia,serif;text-decoration:none}
+.bar,.sw{display:none}
+@media(max-width:820px){
+ :root{--bar:calc(3.9rem + env(safe-area-inset-bottom))}
+ body{padding-bottom:var(--bar)}
+ .yard{height:270svh}
+ .rig{--w:min(142vw,calc((100svh - var(--bar) - 7.2rem)/1.05));top:calc((100svh - var(--bar))*.44)}
+ .big{display:none}
+ .side.a{left:0;right:0;text-align:center;bottom:calc(var(--bar) + 4rem);font-size:1.1rem;line-height:1.25} .side.b{display:none}
+ .pan{width:max(100%,125svh);top:0;transform:none} .say{gap:.6rem} .say h2{font-size:9vw} .say .call{display:none}
+ .list .g{grid-template-columns:1fr} .list .g>div:last-child{order:-1}
+ .in .g{grid-template-columns:1fr;height:auto} .in .g figure:first-child{height:78vw} .in .g figure:last-child{height:108vw;margin:0 0 0 22vw}
+ .hrs{grid-template-columns:1fr} .hrs figure{min-height:0;height:112vw}
+ .way{min-height:0;padding-top:34vw} .way a.s{width:86vw;margin:0 auto -1px;max-height:78vw;overflow:hidden} .way .d{position:relative;right:auto;bottom:auto;text-align:left;background:var(--g);padding:1.8rem var(--pad) 2rem;text-shadow:none}
+ .sw{display:inline}
+ .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.25fr 1fr;height:var(--bar);padding-bottom:env(safe-area-inset-bottom);background:var(--g)}
+ .bar a{display:grid;place-items:center;text-decoration:none;font:400 1.3rem/1 Bevan,Georgia,serif;color:#fff} .bar a:first-child{background:var(--r)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rig button path{transition:none}.truck,.truck .wh{animation:none}}
+@media(prefers-reduced-motion:reduce){.open-it svg{animation:none}.sp path{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<section class="hero">
-  <div class="sky"><svg class="hills" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 260V150L190 60L330 140L520 30L760 150L980 70L1180 150L1390 50L1600 130V260Z" class="h1"/><path d="M20 151L32 189H27L37 222H30L42 255H23V262H17V255H-2L10 222H3L13 189H8Z" fill="var(--tr)"/><path d="M66 173L76 203H71L79 230H74L84 257H68V262H64V257H48L58 230H53L61 203H56Z" fill="var(--tr)"/><path d="M112 142L125 183H119L130 219H122L136 255H115V262H109V255H88L102 219H94L105 183H99Z" fill="var(--tr)"/><path d="M158 186L166 212H163L169 235H165L173 257H160V262H156V257H143L151 235H147L153 212H150Z" fill="var(--tr)"/><path d="M204 183L213 210H209L216 234H211L220 257H206V262H202V257H188L197 234H192L199 210H195Z" fill="var(--tr)"/><path d="M250 124L265 171H258L271 212H262L277 254H253V262H247V254H223L238 212H229L242 171H235Z" fill="var(--tr)"/><path d="M296 180L305 208H301L308 232H303L312 257H298V262H294V257H280L289 232H284L291 208H287Z" fill="var(--tr)"/><path d="M342 146L355 185H349L360 220H352L365 255H345V262H339V255H319L332 220H324L335 185H329Z" fill="var(--tr)"/><path d="M388 118L404 167H397L410 210H400L417 253H392V262H384V253H359L376 210H366L379 167H372Z" fill="var(--tr)"/><path d="M434 185L442 211H439L446 234H441L449 257H436V262H432V257H419L427 234H422L429 211H426Z" fill="var(--tr)"/><path d="M480 128L494 174H488L500 214H492L507 254H483V262H477V254H453L468 214H460L472 174H466Z" fill="var(--tr)"/><path d="M526 165L536 198H532L541 227H534L545 256H528V262H524V256H507L518 227H511L520 198H516Z" fill="var(--tr)"/><path d="M572 188L580 213H577L583 235H578L587 258H574V262H570V258H557L566 235H561L567 213H564Z" fill="var(--tr)"/><path d="M618 181L627 209H623L630 233H625L634 257H620V262H616V257H602L611 233H606L613 209H609Z" fill="var(--tr)"/><path d="M664 137L678 180H672L683 217H675L689 254H667V262H661V254H639L653 217H645L656 180H650Z" fill="var(--tr)"/><path d="M710 139L723 181H718L729 218H721L734 255H713V262H707V255H686L699 218H691L702 181H697Z" fill="var(--tr)"/><path d="M756 184L764 211H761L768 234H763L771 257H758V262H754V257H741L749 234H744L751 211H748Z" fill="var(--tr)"/><path d="M802 162L813 196H808L817 226H811L822 256H805V262H799V256H782L793 226H787L796 196H791Z" fill="var(--tr)"/><path d="M848 181L857 209H853L860 233H855L864 257H850V262H846V257H832L841 233H836L843 209H839Z" fill="var(--tr)"/><path d="M894 122L909 170H903L915 212H906L922 254H898V262H890V254H866L882 212H873L885 170H879Z" fill="var(--tr)"/><path d="M940 138L953 180H948L959 217H951L965 255H943V262H937V255H915L929 217H921L932 180H927Z" fill="var(--tr)"/><path d="M986 185L994 211H991L998 234H993L1001 257H988V262H984V257H971L979 234H974L981 211H978Z" fill="var(--tr)"/><path d="M1032 120L1047 168H1041L1053 211H1044L1060 253H1036V262H1028V253H1004L1020 211H1011L1023 168H1017Z" fill="var(--tr)"/><path d="M1078 177L1087 206H1083L1091 231H1085L1095 257H1080V262H1076V257H1061L1071 231H1065L1073 206H1069Z" fill="var(--tr)"/><path d="M1124 164L1135 197H1130L1139 227H1132L1143 256H1126V262H1122V256H1105L1116 227H1109L1118 197H1113Z" fill="var(--tr)"/><path d="M1170 112L1186 163H1179L1193 208H1183L1200 253H1174V262H1166V253H1140L1157 208H1147L1161 163H1154Z" fill="var(--tr)"/><path d="M1216 112L1232 163H1225L1239 208H1229L1246 253H1220V262H1212V253H1186L1203 208H1193L1207 163H1200Z" fill="var(--tr)"/><path d="M1262 118L1278 167H1271L1284 210H1274L1291 253H1266V262H1258V253H1233L1250 210H1240L1253 167H1246Z" fill="var(--tr)"/><path d="M1308 185L1316 211H1313L1320 234H1315L1323 257H1310V262H1306V257H1293L1301 234H1296L1303 211H1300Z" fill="var(--tr)"/><path d="M1354 119L1369 168H1363L1376 211H1366L1382 253H1358V262H1350V253H1326L1342 211H1332L1345 168H1339Z" fill="var(--tr)"/><path d="M1400 118L1416 167H1409L1422 210H1412L1429 253H1404V262H1396V253H1371L1388 210H1378L1391 167H1384Z" fill="var(--tr)"/><path d="M1446 142L1459 183H1453L1464 219H1456L1470 255H1449V262H1443V255H1422L1436 219H1428L1439 183H1433Z" fill="var(--tr)"/><path d="M1492 186L1500 212H1497L1503 235H1499L1507 257H1494V262H1490V257H1477L1485 235H1481L1487 212H1484Z" fill="var(--tr)"/><path d="M1538 164L1549 197H1544L1553 227H1546L1557 256H1540V262H1536V256H1519L1530 227H1523L1532 197H1527Z" fill="var(--tr)"/><path d="M1584 187L1592 212H1589L1595 235H1590L1599 258H1586V262H1582V258H1569L1578 235H1573L1579 212H1576Z" fill="var(--tr)"/></svg></div><div class="truck"><div class="box"><svg class="mural" viewBox="0 0 700 600" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><circle cx="455" cy="215" r="92" fill="#f5b92e"/><path d="M60 600L300 250L372 340L480 190L700 440V600Z" fill="#5f8f78"/><path d="M480 190L534 252L508 246L486 272L462 244L440 246ZM300 250L336 296L312 292L296 312L272 290Z" fill="#f6efdd"/><path d="M0 600Q240 430 700 500V600Z" fill="#c8321f"/><path d="M90 486L103 527H97L108 563H100L114 599H93V606H87V599H66L80 563H72L83 527H77Z" fill="#12452f"/><path d="M165 416L186 481H177L194 538H181L203 595H170V606H160V595H127L149 538H136L153 481H144Z" fill="#12452f"/><path d="M240 456L256 507H249L263 552H253L270 597H244V606H236V597H210L227 552H217L231 507H224Z" fill="#12452f"/><path d="M318 366L344 448H333L354 520H339L366 592H324V606H312V592H270L297 520H282L303 448H292Z" fill="#12452f"/><path d="M400 436L418 494H410L426 545H415L434 596H404V606H396V596H366L385 545H374L390 494H382Z" fill="#12452f"/><path d="M470 326L500 421H487L512 505H494L525 589H477V606H463V589H415L446 505H428L453 421H440Z" fill="#12452f"/><path d="M560 406L582 474H572L590 534H577L600 594H565V606H555V594H520L543 534H530L548 474H538Z" fill="#12452f"/><path d="M640 276L676 388H660L690 487H669L705 586H648V606H632V586H575L611 487H590L620 388H604Z" fill="#12452f"/></svg><div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <h1><span class="ck">C&amp;K</span> <span class="nm">Truck &amp; Trailer Repair</span></h1>
-    <div class="meta"><a class="call" href="tel:+12506179706">250-617-9706</a><p>9267 Penn Road, Prince George<br><span id="st">Open 7 am, Monday to Friday</span></p></div>
+<h1 class="sr">C&amp;K Truck and Trailer Repair, Prince George</h1>
+<section class="yard" id="yard">
+  <div class="stage" id="stage">
+    <div class="photo" id="photo" tabindex="-1"><div class="pan" id="pan"><img src="i/truck.webp" srcset="i/truck-m.webp 1500w, i/truck.webp 2600w" sizes="max(100vw,150svh)" alt="A green highway tractor with its hood tipped open and the engine showing"><div id="spots"><button type="button" class="sp" aria-pressed="false" data-n="rad" style="left:17.6%;top:43.5%;width:12.0%;height:34.0%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Rad</b></button><button type="button" class="sp" aria-pressed="false" data-n="boost pipe" style="left:34.6%;top:44.6%;width:13.6%;height:16.0%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Boost pipe</b></button><button type="button" class="sp" aria-pressed="false" data-n="engine" style="left:44.8%;top:53.9%;width:17.2%;height:17.2%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Engine</b></button><button type="button" class="sp" aria-pressed="false" data-n="air intake" style="left:51.2%;top:39.4%;width:18.8%;height:14.0%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Air intake</b></button><button type="button" class="sp" aria-pressed="false" data-n="front tires" style="left:41.1%;top:72.0%;width:24.8%;height:16.0%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Front tires</b></button><button type="button" class="sp" aria-pressed="false" data-n="air cleaner" style="left:72.0%;top:39.4%;width:11.2%;height:30.0%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Air cleaner</b></button><button type="button" class="sp" aria-pressed="false" data-n="wipers" style="left:54.0%;top:23.0%;width:22.0%;height:18.0%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Wipers</b></button><button type="button" class="sp" aria-pressed="false" data-n="mirror" style="left:84.0%;top:15.4%;width:7.2%;height:22.0%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Mirror</b></button><button type="button" class="sp" aria-pressed="false" data-n="exhaust" style="left:49.6%;top:0.0%;width:4.0%;height:24.8%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Exhaust</b></button><button type="button" class="sp" aria-pressed="false" data-n="roof lights" style="left:57.0%;top:7.2%;width:22.0%;height:12.8%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Roof lights</b></button><button type="button" class="sp" aria-pressed="false" data-n="door" style="left:81.6%;top:36.0%;width:16.8%;height:30.0%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Door</b></button><button type="button" class="sp" aria-pressed="false" data-n="steering" style="left:20.6%;top:74.4%;width:14.8%;height:13.2%"><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C24 -3 3 22 3 51C4 83 30 99 57 96C86 92 100 70 97 43C94 17 68 0 36 9"/></svg><b>Steering</b></button></div></div></div>
+    <div class="shade"></div>
+    <div class="say" id="say"><div><h2>Tap what’s wrong with it.</h2><p id="live" aria-live="polite">Then call and read us the list.<span class="sw"> Swipe the photo to see more.</span></p></div><a class="call" href="tel:+12506179706">250-617-9706</a></div>
+    <div class="dark" id="dark"></div>
+    <div class="rig" id="rig">
+      <div class="wall"><span class="big l" aria-hidden="true">Open</span><span class="big r" aria-hidden="true">at 7.</span></div>
+      <div class="jamb"></div>
+      <img src="i/frame.webp" alt="" width="1500" height="1725">
+      <div class="door l" id="dl"><img src="i/door-l.webp" alt=""><span></span></div>
+      <div class="door r" id="dr"><img src="i/door-r.webp" alt=""><span></span></div>
+    </div>
+    <div class="side a" data-out><span id="st">Open 7 am, Monday to Friday</span><br>9267 Penn Road, Prince George</div>
+    <div class="side b" data-out><a class="call" href="tel:+12506179706">250-617-9706</a></div>
+    <button class="open-it" id="openit" type="button" data-out>Open it up<svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 9L22 2" fill="none" stroke="currentColor" stroke-width="4"/></svg></button>
   </div>
-  <div class="rail"><i></i></div>
-  <svg class="under" viewBox="0 0 1500 170" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><path d="M90 0H470V34H90Z" fill="#4a504d"/><rect x="52" y="0" width="13" height="124" fill="#191b1a"/><path d="M1180 0V146M1236 0V146M1180 60L1340 0" stroke="#6b726f" stroke-width="18" fill="none"/><path d="M1150 152H1266" stroke="#6b726f" stroke-width="16"/><g class="wh"><circle cx="170" cy="84" r="80" fill="#191b1a"/><circle cx="170" cy="84" r="64.0" fill="none" stroke="#3a3e3c" stroke-width="2"/><circle cx="170" cy="84" r="48.0" fill="#d9dedb"/><circle cx="170" cy="84" r="37.6" fill="#b9c1bd"/><circle cx="194.0" cy="84.0" r="2.6" fill="#5b625f"/><circle cx="189.4" cy="98.1" r="2.6" fill="#5b625f"/><circle cx="177.4" cy="106.8" r="2.6" fill="#5b625f"/><circle cx="162.6" cy="106.8" r="2.6" fill="#5b625f"/><circle cx="150.6" cy="98.1" r="2.6" fill="#5b625f"/><circle cx="146.0" cy="84.0" r="2.6" fill="#5b625f"/><circle cx="150.6" cy="69.9" r="2.6" fill="#5b625f"/><circle cx="162.6" cy="61.2" r="2.6" fill="#5b625f"/><circle cx="177.4" cy="61.2" r="2.6" fill="#5b625f"/><circle cx="189.4" cy="69.9" r="2.6" fill="#5b625f"/><circle cx="170" cy="84" r="13.6" fill="#f4f6f5"/></g><g class="wh"><circle cx="376" cy="84" r="80" fill="#191b1a"/><circle cx="376" cy="84" r="64.0" fill="none" stroke="#3a3e3c" stroke-width="2"/><circle cx="376" cy="84" r="48.0" fill="#d9dedb"/><circle cx="376" cy="84" r="37.6" fill="#b9c1bd"/><circle cx="400.0" cy="84.0" r="2.6" fill="#5b625f"/><circle cx="395.4" cy="98.1" r="2.6" fill="#5b625f"/><circle cx="383.4" cy="106.8" r="2.6" fill="#5b625f"/><circle cx="368.6" cy="106.8" r="2.6" fill="#5b625f"/><circle cx="356.6" cy="98.1" r="2.6" fill="#5b625f"/><circle cx="352.0" cy="84.0" r="2.6" fill="#5b625f"/><circle cx="356.6" cy="69.9" r="2.6" fill="#5b625f"/><circle cx="368.6" cy="61.2" r="2.6" fill="#5b625f"/><circle cx="383.4" cy="61.2" r="2.6" fill="#5b625f"/><circle cx="395.4" cy="69.9" r="2.6" fill="#5b625f"/><circle cx="376" cy="84" r="13.6" fill="#f4f6f5"/></g></svg></div>
-  <div class="road"></div>
 </section>
 
-<section class="walk" id="walk">
-  <h2>Walk around it. Tap what’s wrong.</h2>
-  <p>Circle the trouble spots, then call and read us the list.<span class="sw"> Swipe to get to the cab.</span></p>
-  <div class="strip" id="strip" tabindex="0" aria-label="Truck and trailer, scroll sideways"><div class="rig" id="rig"><svg viewBox="0 60 2400 580" role="img" aria-label="Drawing of a green highway tractor pulling a cream trailer, seen from the side"><path d="M0 600H2400" stroke="#191b1a" stroke-width="6"/><rect x="40" y="154" width="1749" height="306" fill="#f6efdd"/><path d="M98 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M156 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M214 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M272 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M330 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M388 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M446 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M504 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M562 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M620 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M678 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M736 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M794 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M852 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M910 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M968 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1026 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1084 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1142 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1200 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1258 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1316 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1374 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1432 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1490 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1548 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1606 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1664 166V446" stroke="#ddd2b6" stroke-width="2"/><path d="M1722 166V446" stroke="#ddd2b6" stroke-width="2"/><rect x="40" y="154" width="1749" height="12" fill="#c9ceca"/><rect x="40" y="444" width="1749" height="24" fill="#c9ceca"/><rect x="52" y="452" width="48" height="9" fill="#c8321f"/><rect x="100" y="452" width="30" height="9" fill="#fff"/><rect x="130" y="452" width="48" height="9" fill="#c8321f"/><rect x="178" y="452" width="30" height="9" fill="#fff"/><rect x="208" y="452" width="48" height="9" fill="#c8321f"/><rect x="256" y="452" width="30" height="9" fill="#fff"/><rect x="286" y="452" width="48" height="9" fill="#c8321f"/><rect x="334" y="452" width="30" height="9" fill="#fff"/><rect x="364" y="452" width="48" height="9" fill="#c8321f"/><rect x="412" y="452" width="30" height="9" fill="#fff"/><rect x="442" y="452" width="48" height="9" fill="#c8321f"/><rect x="490" y="452" width="30" height="9" fill="#fff"/><rect x="520" y="452" width="48" height="9" fill="#c8321f"/><rect x="568" y="452" width="30" height="9" fill="#fff"/><rect x="598" y="452" width="48" height="9" fill="#c8321f"/><rect x="646" y="452" width="30" height="9" fill="#fff"/><rect x="676" y="452" width="48" height="9" fill="#c8321f"/><rect x="724" y="452" width="30" height="9" fill="#fff"/><rect x="754" y="452" width="48" height="9" fill="#c8321f"/><rect x="802" y="452" width="30" height="9" fill="#fff"/><rect x="832" y="452" width="48" height="9" fill="#c8321f"/><rect x="880" y="452" width="30" height="9" fill="#fff"/><rect x="910" y="452" width="48" height="9" fill="#c8321f"/><rect x="958" y="452" width="30" height="9" fill="#fff"/><rect x="988" y="452" width="48" height="9" fill="#c8321f"/><rect x="1036" y="452" width="30" height="9" fill="#fff"/><rect x="1066" y="452" width="48" height="9" fill="#c8321f"/><rect x="1114" y="452" width="30" height="9" fill="#fff"/><rect x="1144" y="452" width="48" height="9" fill="#c8321f"/><rect x="1192" y="452" width="30" height="9" fill="#fff"/><rect x="1222" y="452" width="48" height="9" fill="#c8321f"/><rect x="1270" y="452" width="30" height="9" fill="#fff"/><rect x="1300" y="452" width="48" height="9" fill="#c8321f"/><rect x="1348" y="452" width="30" height="9" fill="#fff"/><rect x="1378" y="452" width="48" height="9" fill="#c8321f"/><rect x="1426" y="452" width="30" height="9" fill="#fff"/><rect x="1456" y="452" width="48" height="9" fill="#c8321f"/><rect x="1504" y="452" width="30" height="9" fill="#fff"/><rect x="1534" y="452" width="48" height="9" fill="#c8321f"/><rect x="1582" y="452" width="30" height="9" fill="#fff"/><rect x="1612" y="452" width="48" height="9" fill="#c8321f"/><rect x="1660" y="452" width="30" height="9" fill="#fff"/><rect x="1690" y="452" width="48" height="9" fill="#c8321f"/><rect x="1738" y="452" width="30" height="9" fill="#fff"/><rect x="1768" y="452" width="12" height="9" fill="#c8321f"/><rect x="40" y="154" width="14" height="314" fill="#aab1ad"/><rect x="1775" y="154" width="14" height="314" fill="#aab1ad"/><text x="905" y="345" text-anchor="middle" font-family="Bevan,serif" font-size="128" fill="#c8321f" transform="translate(6 6)">C&amp;K Truck &amp; Trailer</text><text x="905" y="345" text-anchor="middle" font-family="Bevan,serif" font-size="128" fill="#12452f">C&amp;K Truck &amp; Trailer</text><rect x="46" y="447" width="14" height="7" rx="2" fill="#e23b25"/><rect x="900" y="447" width="14" height="7" rx="2" fill="#ff9d1c"/><rect x="1770" y="447" width="14" height="7" rx="2" fill="#ff9d1c"/><rect x="28" y="420" width="14" height="30" rx="3" fill="#e23b25"/><path d="M130 468H380V492H130Z" fill="#4a504d"/><path d="M50 468V536H78" fill="none" stroke="#6b726f" stroke-width="10"/><rect x="100" y="488" width="8" height="78" fill="#191b1a"/><path d="M1290 468V572M1330 468V572M1290 515L1400 470" stroke="#6b726f" stroke-width="13" fill="none"/><path d="M1268 578H1352" stroke="#6b726f" stroke-width="12"/><g class="wh"><circle cx="180" cy="545" r="55" fill="#191b1a"/><circle cx="180" cy="545" r="44.0" fill="none" stroke="#3a3e3c" stroke-width="2"/><circle cx="180" cy="545" r="33.0" fill="#d9dedb"/><circle cx="180" cy="545" r="25.8" fill="#b9c1bd"/><circle cx="196.5" cy="545.0" r="2.6" fill="#5b625f"/><circle cx="193.3" cy="554.7" r="2.6" fill="#5b625f"/><circle cx="185.1" cy="560.7" r="2.6" fill="#5b625f"/><circle cx="174.9" cy="560.7" r="2.6" fill="#5b625f"/><circle cx="166.7" cy="554.7" r="2.6" fill="#5b625f"/><circle cx="163.5" cy="545.0" r="2.6" fill="#5b625f"/><circle cx="166.7" cy="535.3" r="2.6" fill="#5b625f"/><circle cx="174.9" cy="529.3" r="2.6" fill="#5b625f"/><circle cx="185.1" cy="529.3" r="2.6" fill="#5b625f"/><circle cx="193.3" cy="535.3" r="2.6" fill="#5b625f"/><circle cx="180" cy="545" r="9.4" fill="#f4f6f5"/></g><g class="wh"><circle cx="318" cy="545" r="55" fill="#191b1a"/><circle cx="318" cy="545" r="44.0" fill="none" stroke="#3a3e3c" stroke-width="2"/><circle cx="318" cy="545" r="33.0" fill="#d9dedb"/><circle cx="318" cy="545" r="25.8" fill="#b9c1bd"/><circle cx="334.5" cy="545.0" r="2.6" fill="#5b625f"/><circle cx="331.3" cy="554.7" r="2.6" fill="#5b625f"/><circle cx="323.1" cy="560.7" r="2.6" fill="#5b625f"/><circle cx="312.9" cy="560.7" r="2.6" fill="#5b625f"/><circle cx="304.7" cy="554.7" r="2.6" fill="#5b625f"/><circle cx="301.5" cy="545.0" r="2.6" fill="#5b625f"/><circle cx="304.7" cy="535.3" r="2.6" fill="#5b625f"/><circle cx="312.9" cy="529.3" r="2.6" fill="#5b625f"/><circle cx="323.1" cy="529.3" r="2.6" fill="#5b625f"/><circle cx="331.3" cy="535.3" r="2.6" fill="#5b625f"/><circle cx="318" cy="545" r="9.4" fill="#f4f6f5"/></g><path d="M1560 492H2330V512H1560Z" fill="#3a3f3d"/><path d="M1650 492L1690 468H1745L1775 492Z" fill="#6b726f"/><g class="wh"><circle cx="1640" cy="545" r="55" fill="#191b1a"/><circle cx="1640" cy="545" r="44.0" fill="none" stroke="#3a3e3c" stroke-width="2"/><circle cx="1640" cy="545" r="33.0" fill="#d9dedb"/><circle cx="1640" cy="545" r="25.8" fill="#b9c1bd"/><circle cx="1656.5" cy="545.0" r="2.6" fill="#5b625f"/><circle cx="1653.3" cy="554.7" r="2.6" fill="#5b625f"/><circle cx="1645.1" cy="560.7" r="2.6" fill="#5b625f"/><circle cx="1634.9" cy="560.7" r="2.6" fill="#5b625f"/><circle cx="1626.7" cy="554.7" r="2.6" fill="#5b625f"/><circle cx="1623.5" cy="545.0" r="2.6" fill="#5b625f"/><circle cx="1626.7" cy="535.3" r="2.6" fill="#5b625f"/><circle cx="1634.9" cy="529.3" r="2.6" fill="#5b625f"/><circle cx="1645.1" cy="529.3" r="2.6" fill="#5b625f"/><circle cx="1653.3" cy="535.3" r="2.6" fill="#5b625f"/><circle cx="1640" cy="545" r="9.4" fill="#f4f6f5"/></g><g class="wh"><circle cx="1778" cy="545" r="55" fill="#191b1a"/><circle cx="1778" cy="545" r="44.0" fill="none" stroke="#3a3e3c" stroke-width="2"/><circle cx="1778" cy="545" r="33.0" fill="#d9dedb"/><circle cx="1778" cy="545" r="25.8" fill="#b9c1bd"/><circle cx="1794.5" cy="545.0" r="2.6" fill="#5b625f"/><circle cx="1791.3" cy="554.7" r="2.6" fill="#5b625f"/><circle cx="1783.1" cy="560.7" r="2.6" fill="#5b625f"/><circle cx="1772.9" cy="560.7" r="2.6" fill="#5b625f"/><circle cx="1764.7" cy="554.7" r="2.6" fill="#5b625f"/><circle cx="1761.5" cy="545.0" r="2.6" fill="#5b625f"/><circle cx="1764.7" cy="535.3" r="2.6" fill="#5b625f"/><circle cx="1772.9" cy="529.3" r="2.6" fill="#5b625f"/><circle cx="1783.1" cy="529.3" r="2.6" fill="#5b625f"/><circle cx="1791.3" cy="535.3" r="2.6" fill="#5b625f"/><circle cx="1778" cy="545" r="9.4" fill="#f4f6f5"/></g><path d="M1578 520Q1584 478 1640 478H1778Q1834 478 1840 520" fill="none" stroke="#d9dedb" stroke-width="9"/><rect x="1566" y="506" width="8" height="62" fill="#191b1a"/><path d="M1789 330C1812 420 1800 455 1836 372" fill="none" stroke="#c8321f" stroke-width="6"/><path d="M1789 345C1806 450 1812 470 1836 388" fill="none" stroke="#1f63b5" stroke-width="6"/><path d="M1846 480V128Q1846 104 1828 98" fill="none" stroke="#c9d0cc" stroke-width="17"/><rect x="1834" y="250" width="24" height="170" rx="6" fill="#dfe4e1"/><path d="M1838 266H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1838 280H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1838 294H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1838 308H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1838 322H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1838 336H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1838 350H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1838 364H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1838 378H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1838 392H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1838 406H1854" stroke="#9aa29e" stroke-width="3"/><path d="M1862 482V214Q1862 176 1900 172L2070 172Q2096 172 2104 196L2132 306L2296 318Q2330 322 2332 356V470H2318Q2306 452 2292 452L2292 452Q2284 462 2225 462Q2160 462 2146 500H2106V482Z" fill="#12452f"/><path d="M2132 506Q2146 458 2225 458Q2296 458 2310 506H2332V452L2132 440Z" fill="#12452f"/><g class="wh"><circle cx="2225" cy="545" r="55" fill="#191b1a"/><circle cx="2225" cy="545" r="44.0" fill="none" stroke="#3a3e3c" stroke-width="2"/><circle cx="2225" cy="545" r="33.0" fill="#d9dedb"/><circle cx="2225" cy="545" r="25.8" fill="#b9c1bd"/><circle cx="2241.5" cy="545.0" r="2.6" fill="#5b625f"/><circle cx="2238.3" cy="554.7" r="2.6" fill="#5b625f"/><circle cx="2230.1" cy="560.7" r="2.6" fill="#5b625f"/><circle cx="2219.9" cy="560.7" r="2.6" fill="#5b625f"/><circle cx="2211.7" cy="554.7" r="2.6" fill="#5b625f"/><circle cx="2208.5" cy="545.0" r="2.6" fill="#5b625f"/><circle cx="2211.7" cy="535.3" r="2.6" fill="#5b625f"/><circle cx="2219.9" cy="529.3" r="2.6" fill="#5b625f"/><circle cx="2230.1" cy="529.3" r="2.6" fill="#5b625f"/><circle cx="2238.3" cy="535.3" r="2.6" fill="#5b625f"/><circle cx="2225" cy="545" r="9.4" fill="#f4f6f5"/></g><path d="M1862 372H2118Q2200 372 2322 352" fill="none" stroke="#f5b92e" stroke-width="13"/><path d="M1862 390H2118Q2200 390 2326 368" fill="none" stroke="#c8321f" stroke-width="8"/><path d="M1862 358H2118Q2200 358 2316 340" fill="none" stroke="#f6efdd" stroke-width="4"/><path d="M1996 176V482" stroke="#0a2b1d" stroke-width="3"/><path d="M2004 206H2084L2112 312V474H2004Z" fill="none" stroke="#0a2b1d" stroke-width="3"/><path d="M2016 218H2074L2098 306H2016Z" fill="#bfe0e6"/><path d="M2030 218L2016 260M2058 218L2022 306" stroke="#e8f6f8" stroke-width="6"/><rect x="1890" y="212" width="74" height="54" rx="8" fill="#bfe0e6"/><rect x="2016" y="330" width="26" height="8" rx="3" fill="#e8ecea"/><path d="M2070 176L2126 190L2128 202L2084 198Z" fill="#dfe4e1"/><rect x="1990" y="163" width="14" height="9" rx="4" fill="#ff9d1c"/><rect x="2015" y="163" width="14" height="9" rx="4" fill="#ff9d1c"/><rect x="2040" y="163" width="14" height="9" rx="4" fill="#ff9d1c"/><rect x="2065" y="163" width="14" height="9" rx="4" fill="#ff9d1c"/><path d="M2118 224V300" stroke="#e8ecea" stroke-width="14" stroke-linecap="round"/><rect x="2136" y="318" width="34" height="124" rx="12" fill="#dfe4e1"/><path d="M2136 344H2170M2136 416H2170" stroke="#9aa29e" stroke-width="4"/><rect x="2322" y="326" width="16" height="134" rx="4" fill="#e8ecea"/><circle cx="2298" cy="418" r="17" fill="#e8ecea"/><circle cx="2300" cy="418" r="11" fill="#fff6cf"/><path d="M2306 474H2352Q2360 474 2360 486V540Q2360 550 2348 550H2318Z" fill="#e8ecea"/><rect x="1862" y="488" width="242" height="70" rx="26" fill="#dfe4e1"/><path d="M1868 506H2098" stroke="#fff" stroke-width="7"/><path d="M1910 488V558M2050 488V558" stroke="#9aa29e" stroke-width="6"/><path d="M2016 566H2110" stroke="#6b726f" stroke-width="8"/></svg><button type="button" aria-pressed="false" data-n="trailer lights" style="left:0.00%;top:56.21%;width:3.67%;height:15.17%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Trailer lights</span></button><button type="button" aria-pressed="false" data-n="trailer doors" style="left:0.17%;top:14.66%;width:4.83%;height:43.10%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Trailer doors</span></button><button type="button" aria-pressed="false" data-n="trailer brakes or tires" style="left:4.21%;top:70.86%;width:12.33%;height:25.52%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Trailer brakes or tires</span></button><button type="button" aria-pressed="false" data-n="trailer body or roof" style="left:29.79%;top:14.14%;width:15.83%;height:16.55%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Trailer body or roof</span></button><button type="button" aria-pressed="false" data-n="landing gear" style="left:51.42%;top:68.28%;width:7.00%;height:24.83%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Landing gear</span></button><button type="button" aria-pressed="false" data-n="air lines" style="left:73.83%;top:41.90%;width:3.33%;height:28.28%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Air lines</span></button><button type="button" aria-pressed="false" data-n="fifth wheel" style="left:68.33%;top:65.52%;width:6.00%;height:11.72%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Fifth wheel</span></button><button type="button" aria-pressed="false" data-n="drive axles" style="left:65.12%;top:71.72%;width:12.17%;height:24.83%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Drive axles</span></button><button type="button" aria-pressed="false" data-n="exhaust" style="left:75.00%;top:3.45%;width:3.33%;height:31.03%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Exhaust</span></button><button type="button" aria-pressed="false" data-n="cab or electrical" style="left:81.92%;top:15.52%;width:7.00%;height:34.48%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Cab or electrical</span></button><button type="button" aria-pressed="false" data-n="fuel tank" style="left:76.79%;top:71.72%;width:11.00%;height:16.55%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Fuel tank</span></button><button type="button" aria-pressed="false" data-n="engine" style="left:88.25%;top:40.69%;width:9.33%;height:26.21%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Engine</span></button><button type="button" aria-pressed="false" data-n="steering or front end" style="left:89.54%;top:71.55%;width:6.33%;height:24.14%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Steering or front end</span></button><button type="button" aria-pressed="false" data-n="headlights" style="left:94.29%;top:55.52%;width:3.50%;height:13.10%"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 5C22 -1 3 24 4 52C5 82 30 98 56 95C84 92 99 70 96 44C93 18 70 2 40 8" pathLength="1"/></svg><span>Headlights</span></button></div></div>
-  <div class="note"><p id="note" aria-live="polite">Nothing circled yet.</p><div class="q"><fieldset><legend>Can it move?</legend><label><input type="radio" name="mv" value="It still drives."><span>Still drives</span></label><label><input type="radio" name="mv" value="It’s not moving."><span>Not moving</span></label></fieldset><fieldset><legend>Loaded?</legend><label><input type="radio" name="ld" value="It’s loaded."><span>Loaded</span></label><label><input type="radio" name="ld" value="It’s empty."><span>Empty</span></label></fieldset></div><a class="call" href="tel:+12506179706">Call 250-617-9706</a></div>
+<section class="list" id="list">
+  <div class="g">
+    <div>
+      <fieldset><legend>Is it the trailer?</legend><div class="ch"><label><input type="checkbox" name="tr" value="trailer lights"><span>Lights</span></label><label><input type="checkbox" name="tr" value="trailer brakes"><span>Brakes</span></label><label><input type="checkbox" name="tr" value="trailer tires"><span>Tires</span></label><label><input type="checkbox" name="tr" value="trailer doors"><span>Doors</span></label><label><input type="checkbox" name="tr" value="landing gear"><span>Landing gear</span></label><label><input type="checkbox" name="tr" value="air lines"><span>Air lines</span></label><label><input type="checkbox" name="tr" value="trailer body"><span>Body or roof</span></label></div></fieldset>
+      <fieldset><legend>Can it move?</legend><div class="ch"><label><input type="radio" name="mv" value="still drives"><span>Still drives</span></label><label><input type="radio" name="mv" value="not moving"><span>Not moving</span></label></div></fieldset>
+      <fieldset><legend>Loaded?</legend><div class="ch"><label><input type="radio" name="ld" value="loaded"><span>Loaded</span></label><label><input type="radio" name="ld" value="empty"><span>Empty</span></label></div></fieldset>
+    </div>
+    <div>
+      <ul class="pad" id="pad" aria-live="polite"><li class="none">Nothing on the list yet. Tap the truck, or pick from here.</li></ul>
+      <a class="call" href="tel:+12506179706">Call 250-617-9706</a>
+    </div>
+  </div>
+</section>
+<div class="tape"></div>
+
+<section class="in">
+  <h2>Bring it in.</h2>
+  <div class="g"><figure><img src="i/bay.webp" alt="A red highway tractor parked inside a bright shop" loading="lazy"><figcaption>Stand-in photo. Yours goes here.</figcaption></figure><figure><img src="i/yellow.webp" alt="A yellow tractor with its door open and exhaust coming off the stack" loading="lazy"><figcaption>Stand-in photo. Yours goes here.</figcaption></figure></div>
 </section>
 
-<section class="open" id="hours">
-  <h2>Doors open at <em>7&nbsp;am.</em> Get in before the day gets going.</h2>
-  <ul class="days" id="days">
-    <li><b>Monday</b>7 to 4:30</li><li><b>Tuesday</b>7 to 4:30</li><li><b>Wednesday</b>7 to 4:30</li><li><b>Thursday</b>7 to 4:30</li><li><b>Friday</b>7 to 4:30</li><li class="shut"><b>Saturday</b>Closed</li><li class="shut"><b>Sunday</b>Closed</li>
-  </ul>
+<section class="hrs" id="hours">
+  <figure><img src="i/white.webp" alt="A white highway tractor nosed into a shop bay" loading="lazy"><figcaption>Stand-in photo. Yours goes here.</figcaption></figure>
+  <div class="t">
+    <h2>Doors open at <em>7&nbsp;am.</em></h2>
+    <p>Get in before the day gets going.</p>
+    <ul class="days" id="days"><li><b>Monday</b>7 to 4:30</li><li><b>Tuesday</b>7 to 4:30</li><li><b>Wednesday</b>7 to 4:30</li><li><b>Thursday</b>7 to 4:30</li><li><b>Friday</b>7 to 4:30</li><li class="shut"><b>Saturday</b>Closed</li><li class="shut"><b>Sunday</b>Closed</li></ul>
+  </div>
 </section>
 
-<section class="sign">
-  <a class="s" href="https://www.google.com/maps/dir/?api=1&amp;destination=C%26K%20Truck%20and%20Trailer%20Repair%2C%209267%20Penn%20Rd%2C%20Prince%20George%2C%20BC&amp;destination_place_id=ChIJCcnJbt6fiFMRx9qrQo2grOs" target="_blank" rel="noopener"><b>Penn Road <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 52V34Q8 20 22 20H38V6L56 26L38 46V32H24Q20 32 20 36V52Z" fill="#fff"/></svg></b><span>9267 Penn Road, Prince George, BC V2N 5T6</span><span>Tap for directions</span></a>
-  <div class="posts"></div>
+<section class="way">
+  <img src="i/road.webp" alt="" loading="lazy"><span class="cap">Stand-in photo</span>
+  <a class="s" href="https://www.google.com/maps/dir/?api=1&amp;destination=C%26K%20Truck%20and%20Trailer%20Repair%2C%209267%20Penn%20Rd%2C%20Prince%20George%2C%20BC&amp;destination_place_id=ChIJCcnJbt6fiFMRx9qrQo2grOs" target="_blank" rel="noopener" aria-label="Directions to 9267 Penn Road"><img src="i/sign.webp" alt="Green road sign: Penn Road, C&amp;K Truck and Trailer Repair, 9267" width="1140" height="1300" loading="lazy"></a>
+  <div class="d">9267 Penn Road<br>Prince George, BC V2N 5T6<br><a class="call" href="https://www.google.com/maps/dir/?api=1&amp;destination=C%26K%20Truck%20and%20Trailer%20Repair%2C%209267%20Penn%20Rd%2C%20Prince%20George%2C%20BC&amp;destination_place_id=ChIJCcnJbt6fiFMRx9qrQo2grOs" target="_blank" rel="noopener">Get directions</a></div>
 </section>
 </main>
 <footer><div class="tape"></div><div class="f"><a href="tel:+12506179706">250-617-9706</a><span>C&amp;K Truck and Trailer Repair Ltd.</span><span>Sample site by <a href="https://mainfront.ca">Mainfront</a></span></div></footer>
 <nav class="bar" aria-label="Contact"><a href="tel:+12506179706">Call</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=C%26K%20Truck%20and%20Trailer%20Repair%2C%209267%20Penn%20Rd%2C%20Prince%20George%2C%20BC&amp;destination_place_id=ChIJCcnJbt6fiFMRx9qrQo2grOs" target="_blank" rel="noopener">Directions</a></nav>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)};
+  var $=function(i){return document.getElementById(i)},qa=function(s){return [].slice.call(document.querySelectorAll(s))};
+  /* ---- doors ---- */
+  var yard=$('yard'),stage=$('stage'),rig=$('rig'),dl=$('dl'),dr=$('dr'),dark=$('dark'),say=$('say'),photo=$('photo'),pan=$('pan'),spots=$('spots'),outs=qa('[data-out]'),
+      calm=matchMedia('(prefers-reduced-motion:reduce)').matches,peek=0,last=-1,cx=.5,cy=0.37717,ow=0.60500,oh=0.57174;
+  function cl(v){return v<0?0:v>1?1:v} function io(v){v=cl(v);return v*v*(3-2*v)}
+  function draw(){
+    var H=stage.offsetHeight,W=stage.offsetWidth,t=cl(-yard.getBoundingClientRect().top/(yard.offsetHeight-H));
+    if(calm)t=t>.3?1:0;
+    var key=t+peek*2+W+H*.001;if(key===last)return;last=key;
+    var a=Math.max(io(t/.46)*118,peek),z=io((t-.16)/.46),rw=rig.offsetWidth,rh=rig.offsetHeight,
+        s=1+(Math.max(W/(rw*ow),H/(rh*oh))*1.03-1)*z,dy=(H/2-(rig.offsetTop+rh*cy))*z,done=t>=.64;
+    rig.style.transform='translateY('+dy.toFixed(2)+'px) scale('+s.toFixed(4)+')';
+    var P='perspective('+(rw*1.9).toFixed(0)+'px) rotateY(',sh=1-.45*Math.sin(Math.min(a,90)*Math.PI/180);
+    dl.style.transform=P+(-a).toFixed(2)+'deg)';dr.style.transform=P+a.toFixed(2)+'deg)';
+    dl.firstElementChild.style.filter=dr.firstElementChild.style.filter=a>.5&&a<92?'brightness('+sh.toFixed(3)+')':'';
+    dark.style.opacity=(1-io((t-.02)/.36))*.86;
+    outs.forEach(function(o){o.style.opacity=1-cl(t/.1);o.style.visibility=t>.1?'hidden':'visible'});
+    rig.style.visibility=done?'hidden':'visible';
+    say.style.opacity=spots.style.opacity=cl((t-.58)/.08);spots.style.visibility=say.style.visibility=t>.58?'visible':'hidden';
+  }
+  function centre(){photo.scrollLeft=(pan.offsetWidth-photo.offsetWidth)*.47}
+  addEventListener('scroll',function(){requestAnimationFrame(draw)},{passive:true});addEventListener('resize',function(){last=-1;draw();centre()});
+  function go(){scrollTo({top:yard.offsetTop+(yard.offsetHeight-stage.offsetHeight)*.72,behavior:calm?'auto':'smooth'})}
+  rig.addEventListener('click',go);$('openit').addEventListener('click',go);
+  draw();centre();addEventListener('load',centre);
+  /* the doors shift a little once, so people know they open */
+  if(!calm)setTimeout(function(){var b=performance.now();(function f(n){var q=(n-b)/1500;if(q>=1||scrollY>40){peek=0;last=-1;draw();return}peek=Math.sin(q*Math.PI)*15;draw();requestAnimationFrame(f)})(b)},900);
+  /* ---- the list ---- */
+  var sp=qa('.sp');
+  function list(){
+    var n=sp.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.dataset.n}).concat(qa('.ch input[type=checkbox]:checked').map(function(i){return i.value})),
+        q=qa('.ch input[type=radio]:checked').map(function(i){return i.value}),all=n.concat(q.length?[q.join(', ')]:[]),p=$('pad');
+    p.textContent='';
+    if(!all.length){var e=document.createElement('li');e.className='none';e.textContent='Nothing on the list yet. Tap the truck, or pick from here.';p.appendChild(e)}
+    all.forEach(function(x){var e=document.createElement('li');e.textContent=x.charAt(0).toUpperCase()+x.slice(1);p.appendChild(e)});
+    $('live').textContent=n.length?'On your list: '+n.join(', ')+'.':'Then call and read us the list.';
+  }
+  sp.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');list()})});
+  document.querySelector('.list').addEventListener('change',list);
   /* Open or closed. Prince George is UTC-7 all year since BC stopped changing its clocks in 2026. */
   function st(){
     var d=new Date((+new URLSearchParams(location.search).get('t')||Date.now())-7*36e5),w=d.getUTCDay(),h=d.getUTCHours()+d.getUTCMinutes()/60,m=(d.getUTCMonth()+1)*100+d.getUTCDate(),wk=w>0&&w<6,t;
     if(m===1225||m===1226||m===101)t='Holiday hours. Call first';
     else if(wk&&h>=7&&h<16.5)t='Open now until 4:30 pm';
     else if(wk&&h<7)t='Opens today at 7 am';
-    else t='Closed now. Opens '+(w>=5||w===6?'Monday':'tomorrow')+' at 7 am';
+    else t='Closed now. Opens '+(w>=5?'Monday':'tomorrow')+' at 7 am';
     $('st').textContent=t;
-    var nt=h<7||h>=17;document.querySelector('.hero').classList.toggle('night',nt);document.querySelector('meta[name=theme-color]').content=nt?'#16263c':'#f5b92e';
     [].forEach.call($('days').children,function(l,i){l.classList.toggle('on',(i+1)%7===w)});
   }
   st();setInterval(st,3e4);
-  var b=[].slice.call($('rig').querySelectorAll('button'));
-  function note(){
-    var n=b.filter(function(x){return x.getAttribute('aria-pressed')==='true'}).map(function(x){return x.dataset.n});
-    var q=[].map.call(document.querySelectorAll('.q input:checked'),function(x){return x.value}).join(' ');
-    $('note').textContent=((n.length?'Trouble with: '+n.join(', ')+'. ':q?'':'Nothing circled yet.')+q).trim();
-  }
-  document.querySelector('.q').addEventListener('change',note);
-  b.forEach(function(x){x.addEventListener('click',function(){x.setAttribute('aria-pressed',x.getAttribute('aria-pressed')!=='true');note();});});
-  if(innerWidth>=1180)document.querySelector('.sw').hidden=true;
 })();
 </script>
 <script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
