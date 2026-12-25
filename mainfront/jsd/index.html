@@ -46,12 +46,15 @@ h1{font-size:min(8.05vw,9.4rem);line-height:1.12;color:#ea3d0c;mix-blend-mode:mu
 .now{text-align:center;text-wrap:balance;font-weight:700;font-size:1.45rem;line-height:1.2;margin-top:.2rem}
 .tools{width:min(122%,25rem);justify-self:center;margin-top:1rem} .tools img{width:100%;height:auto}
 /* ---- the calendar ---- */
-.cal{position:relative;grid-column:2;perspective:2600px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)) drop-shadow(14px 26px 26px rgba(0,0,0,.38))}
+.cal{position:relative;grid-column:2;perspective:2600px}
+/* the shadow is its own still layer, so flipping a page never redraws it */
+.shd{position:absolute;inset:0 0 -9px;border-radius:0 0 3px 3px;box-shadow:0 2px 3px rgba(0,0,0,.35),14px 26px 46px rgba(0,0,0,.42);will-change:transform}
 .cal::before{content:"";position:absolute;left:50%;top:-1.5rem;width:3.2rem;height:3.2rem;transform:translateX(-50%) rotate(45deg);border:3px solid #26282a;border-right:0;border-bottom:0}
 .cal::after{content:"";position:absolute;left:50%;top:-2.25rem;width:.95rem;height:.95rem;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8d8d6,#55585a 60%,#2a2c2e)}
 .stack{position:absolute;inset:auto 0 -9px;height:40px;background:repeating-linear-gradient(0deg,#d8d6cf 0 1px,#fbfaf6 1px 3px);border-radius:0 0 3px 3px}
 .page{position:relative;background:#fdfcf8;transform-origin:50% 0;border-radius:0 0 3px 3px;overflow:hidden}
-.page.fly{position:absolute;inset:0;z-index:4;backface-visibility:visible}
+.fly .dim{position:absolute;inset:0;z-index:9;background:#000;opacity:0;pointer-events:none;will-change:opacity}
+.page.fly{will-change:transform,opacity;position:absolute;inset:0;z-index:4;backface-visibility:visible}
 .wire{position:absolute;z-index:6;left:0;right:0;top:-15px;height:36px;background:url(i/wire.webp) 50% 0/40px 36px repeat-x;pointer-events:none}
 .pic{position:relative;aspect-ratio:16/9.6;overflow:hidden;background:#222} .pic img{width:100%;height:100%;object-fit:cover}
 .imp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem 1.5rem;background:var(--o);padding:.7rem clamp(.9rem,2vw,1.6rem) .75rem;font-weight:700;line-height:1.2}
@@ -133,7 +136,7 @@ footer{background:var(--k);color:#c9cdcf;padding:1.6rem var(--pad) 2rem;display:
   <h1><span>Open</span> <span>every day.</span> <span>Sunday too.</span></h1>
   <div class="hang">
     <div class="side"><div class="clock" role="img" aria-label="Shop clock showing the time in Prince George"><img src="i/clock.webp" alt="" width="900" height="900"><svg viewBox="0 0 380 380" aria-hidden="true"><g filter="url(#sh)" stroke-linecap="round" fill="none"><path id="hh" d="M196 196V118" stroke="#17181a" stroke-width="10"/><path id="mh" d="M196 200V84" stroke="#17181a" stroke-width="6.5"/><path id="sh2" d="M196 220V74" stroke="#f04a1d" stroke-width="2.6"/></g><circle cx="196" cy="182" r="7" fill="#f04a1d"/><defs><filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="3" dy="5" stdDeviation="2.5" flood-opacity=".4"/></filter></defs></svg></div><p class="now" id="st">Monday to Saturday 9 to 7, Sunday 10 to 5</p></div>
-    <div class="cal"><div class="stack"></div><div id="pages"></div><div class="wire"></div></div>
+    <div class="cal"><div class="shd"></div><div class="stack"></div><div id="pages"></div><div class="wire"></div></div>
     <div class="tools"><img src="i/wrench.webp" alt="" width="1200" height="960"></div>
   </div>
 </section>
@@ -202,9 +205,10 @@ footer{background:var(--k);color:#c9cdcf;padding:1.6rem var(--pad) 2rem;display:
     busy=true;var old=live,top=dir>0?old:nx;
     if(dir>0){box.insertBefore(nx,old)}else box.appendChild(nx);
     top.classList.add('fly');live=nx;
-    var up=[{transform:'rotateX(0deg)',opacity:1,filter:'brightness(1)'},{transform:'rotateX(62deg)',opacity:1,filter:'brightness(.86)',offset:.7},{transform:'rotateX(98deg)',opacity:0,filter:'brightness(.7)'}];
+    var up=[{transform:'rotateX(0deg)',opacity:1},{transform:'rotateX(62deg)',opacity:1,offset:.7},{transform:'rotateX(98deg)',opacity:0}];
     var a=top.animate(up,{duration:760,easing:'cubic-bezier(.45,.05,.55,.95)',direction:dir>0?'normal':'reverse',fill:'both'});
-    a.onfinish=function(){a.cancel();top.classList.remove('fly');if(old.parentNode)old.remove();busy=false};
+    var dim=document.createElement('i');dim.className='dim';top.appendChild(dim);dim.animate([{opacity:0},{opacity:.14,offset:.7},{opacity:.3}],{duration:760,easing:'cubic-bezier(.45,.05,.55,.95)',direction:dir>0?'normal':'reverse',fill:'both'});
+    a.onfinish=function(){a.cancel();dim.remove();top.classList.remove('fly');if(old.parentNode)old.remove();busy=false};
   }
   box.addEventListener('click',function(e){
     var g=e.target.closest('[data-go]'),b=e.target.closest('button.d');

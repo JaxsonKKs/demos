@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://mainfront.ca/ck/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b3a28'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='900' font-family='serif' text-anchor='middle' fill='%23f5b22b'%3ECK%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="bevan.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="i/frame.webp" as="image"><link rel="preload" href="i/door-l.webp" as="image"><link rel="preload" href="i/door-r.webp" as="image">
+<link rel="preload" href="i/frame.webp" as="image" media="(min-width:821px)"><link rel="preload" href="i/frame-m.webp" as="image" media="(max-width:820px)"><link rel="preload" href="i/wall.webp" as="image"><link rel="preload" href="i/door-l.webp" as="image"><link rel="preload" href="i/door-r.webp" as="image">
 <style>
 /* The back doors of a trailer, with the shop's name on them. Scroll and they open. */
 @font-face{font-family:Bevan;src:url(bevan.woff2) format("woff2");font-display:swap}
@@ -54,14 +54,19 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .sp:hover i{background:#fff}
 .sp[aria-pressed=true] path{stroke-dashoffset:0;opacity:1} .sp[aria-pressed=true] b{opacity:1} .sp[aria-pressed=true] i{opacity:0}
 .rig{--w:min(138vw,84svh);position:absolute;left:50%;top:calc((100svh - var(--bar))*.485);width:var(--w);aspect-ratio:2000/2300;margin-left:calc(var(--w)/-2);margin-top:calc(var(--w)*-.575);transform-origin:50% 37.717%;will-change:transform;cursor:pointer}
-.wall{position:absolute;left:-150%;top:-50%;width:400%;height:200%;background:radial-gradient(50% 42% at 50% 52%,#ffc94f,var(--y) 70%);clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,42.388% 29.515%,57.612% 29.515%,57.612% 58.202%,42.388% 58.202%,42.388% 29.515%)}
+.wall{position:absolute;left:-150%;top:-50%;width:400%;height:200%}
+.wall img{width:100%;height:100%}
+/* everything that moves is its own layer and only ever changes transform or opacity, so nothing is repainted while the doors swing */
+.wall img,.big,.rig>picture img,.door,.side,.open-it{will-change:transform} .dark,.say,#spots,.door i{will-change:opacity}
 .big{position:absolute;top:51%;font:400 min(calc(var(--w)*.34),calc((50vw - var(--w)*.36)/3.25))/.8 Bevan,Georgia,serif;color:var(--g);transform:translateY(-50%);white-space:nowrap}
 .big.l{right:59.6%} .big.r{left:59.6%}
-.rig>img{position:absolute;inset:0;width:100%;height:100%}
-.jamb{position:absolute;left:19.750%;top:9.130%;width:60.500%;height:57.174%;box-shadow:inset 0 0 calc(var(--w)*.05) calc(var(--w)*.012) #000}
+.gl .rig>*,.gl .rig img,.gl .dark{visibility:hidden!important}
+#skin{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;display:none} .gl #skin{display:block}
+.rig>picture img{position:absolute;inset:0;width:100%;height:100%}
 .door{position:absolute;top:9.130%;height:57.174%;width:30.250%;transform-style:preserve-3d}
 .door.l{left:19.750%;transform-origin:0 50%} .door.r{left:50.000%;transform-origin:100% 50%}
-.door img,.door span{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.door img,.door span,.door i{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.door i{background:#000;opacity:0}
 .door span{transform:rotateY(180deg);background:linear-gradient(90deg,#8f8a7c,#c9c2ae 8%,#bdb6a3 60%,#8d8778)}
 .side{position:absolute;z-index:2;bottom:clamp(1.4rem,5vh,3.4rem);font-weight:700;font-size:1.3rem;line-height:1.3}
 .side.a{left:var(--pad)} .side.b{right:var(--pad)}
@@ -121,7 +126,7 @@ footer .f>a{font:400 clamp(1.8rem,4vw,2.6rem)/1 Bevan,Georgia,serif;text-decorat
  .hrs{grid-template-columns:1fr} .hrs figure{min-height:0;height:112vw}
  .way{min-height:0;padding-top:34vw} .way a.s{width:86vw;margin:0 auto -1px;max-height:78vw;overflow:hidden} .way .d{position:relative;right:auto;bottom:auto;text-align:left;background:var(--g);padding:1.8rem var(--pad) 2rem;text-shadow:none}
  .sw{display:inline}
- .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.25fr 1fr;height:var(--bar);padding-bottom:env(safe-area-inset-bottom);background:var(--g)}
+ .bar{opacity:.999;position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.25fr 1fr;height:var(--bar);padding-bottom:env(safe-area-inset-bottom);background:var(--g)}
  .bar a{display:grid;place-items:center;text-decoration:none;font:400 1.3rem/1 Bevan,Georgia,serif;color:#fff} .bar a:first-child{background:var(--r)}
 }
 @media(prefers-reduced-motion:reduce){.open-it svg{animation:none}.sp path{transition:none}}
@@ -136,12 +141,12 @@ footer .f>a{font:400 clamp(1.8rem,4vw,2.6rem)/1 Bevan,Georgia,serif;text-decorat
     <div class="shade"></div>
     <div class="say" id="say"><div><h2>Tap what’s wrong with it.</h2><p id="live" aria-live="polite">Then call and read us the list.<span class="sw"> Swipe the photo to see more.</span></p></div><a class="call" href="tel:+12506179706">250-617-9706</a></div>
     <div class="dark" id="dark"></div>
+    <canvas id="skin" aria-hidden="true"></canvas>
     <div class="rig" id="rig">
-      <div class="wall"><span class="big l" aria-hidden="true">Open</span><span class="big r" aria-hidden="true">at 7.</span></div>
-      <div class="jamb"></div>
-      <img src="i/frame.webp" alt="" width="1500" height="1725">
-      <div class="door l" id="dl"><img src="i/door-l.webp" alt=""><span></span></div>
-      <div class="door r" id="dr"><img src="i/door-r.webp" alt=""><span></span></div>
+      <div class="wall"><img src="i/wall.webp" alt=""><span class="big l" aria-hidden="true">Open</span><span class="big r" aria-hidden="true">at 7.</span></div>
+      <picture><source media="(max-width:820px)" srcset="i/frame-m.webp"><img src="i/frame.webp" alt="" width="1500" height="1725"></picture>
+      <div class="door l" id="dl"><img src="i/door-l.webp" alt=""><i></i><span></span></div>
+      <div class="door r" id="dr"><img src="i/door-r.webp" alt=""><i></i><span></span></div>
     </div>
     <div class="side a" data-out><span id="st">Open 7 am, Monday to Friday</span><br>9267 Penn Road, Prince George</div>
     <div class="side b" data-out><a class="call" href="tel:+12506179706">250-617-9706</a></div>
@@ -191,30 +196,100 @@ footer .f>a{font:400 clamp(1.8rem,4vw,2.6rem)/1 Bevan,Georgia,serif;text-decorat
   var $=function(i){return document.getElementById(i)},qa=function(s){return [].slice.call(document.querySelectorAll(s))};
   /* ---- doors ---- */
   var yard=$('yard'),stage=$('stage'),rig=$('rig'),dl=$('dl'),dr=$('dr'),dark=$('dark'),say=$('say'),photo=$('photo'),pan=$('pan'),spots=$('spots'),outs=qa('[data-out]'),
-      calm=matchMedia('(prefers-reduced-motion:reduce)').matches,peek=0,last=-1,cx=.5,cy=0.37717,ow=0.60500,oh=0.57174;
+      calm=matchMedia('(prefers-reduced-motion:reduce)').matches,peek=0,cx=.5,cy=0.37717,ow=0.60500,oh=0.57174;
   function cl(v){return v<0?0:v>1?1:v} function io(v){v=cl(v);return v*v*(3-2*v)}
-  function draw(){
-    var H=stage.offsetHeight,W=stage.offsetWidth,t=cl(-yard.getBoundingClientRect().top/(yard.offsetHeight-H));
-    if(calm)t=t>.3?1:0;
-    var key=t+peek*2+W+H*.001;if(key===last)return;last=key;
-    var a=Math.max(io(t/.46)*118,peek),z=io((t-.16)/.46),rw=rig.offsetWidth,rh=rig.offsetHeight,
-        s=1+(Math.max(W/(rw*ow),H/(rh*oh))*1.03-1)*z,dy=(H/2-(rig.offsetTop+rh*cy))*z,done=t>=.64;
-    rig.style.transform='translateY('+dy.toFixed(2)+'px) scale('+s.toFixed(4)+')';
-    var P='perspective('+(rw*1.9).toFixed(0)+'px) rotateY(',sh=1-.45*Math.sin(Math.min(a,90)*Math.PI/180);
-    dl.style.transform=P+(-a).toFixed(2)+'deg)';dr.style.transform=P+a.toFixed(2)+'deg)';
-    dl.firstElementChild.style.filter=dr.firstElementChild.style.filter=a>.5&&a<92?'brightness('+sh.toFixed(3)+')':'';
-    dark.style.opacity=(1-io((t-.02)/.36))*.86;
-    outs.forEach(function(o){o.style.opacity=1-cl(t/.1);o.style.visibility=t>.1?'hidden':'visible'});
-    rig.style.visibility=done?'hidden':'visible';
-    say.style.opacity=spots.style.opacity=cl((t-.58)/.08);spots.style.visibility=say.style.visibility=t>.58?'visible':'hidden';
+  var il=dl.children[1],ir=dr.children[1],skin=$('skin'),G=null,W,H,rw,rh,rt,y0,len,vw=0,want=0,now=0,run=0,then=0,p0=0,shut=null,fine=1,slow=0,seen=0,forced=/[?&]chip/.test(location.search);
+  /* measure once, not on every frame */
+  function size(hard){
+    var w=innerWidth;if(hard!==1&&w===vw&&stage.offsetHeight===H)return; /* a phone's address bar sliding away is not a resize */
+    W=stage.offsetWidth;H=stage.offsetHeight;rw=rig.offsetWidth;rh=rig.offsetHeight;rt=rig.offsetTop;
+    y0=yard.offsetTop;len=yard.offsetHeight-H;if(w!==vw){vw=w;centre()}
+    if(G)G.size();where();now=want;draw(now);
   }
+  function where(){want=cl((scrollY-y0)/len);if(calm)want=want>.3?1:0}
+  function draw(t){
+    var a=Math.max(io(t/.46)*118,peek),z=io((t-.16)/.46),s=1+(Math.max(W/(rw*ow),H/(rh*oh))*1.03-1)*z,dy=(H/2-(rt+rh*cy))*z,
+        P='perspective('+(rw*1.9).toFixed(0)+'px) rotateY(',sh=.45*Math.sin(Math.min(a,90)*Math.PI/180),o=1-cl(t/.1),q=cl((t-.58)/.08);
+    var k=(o>0?1:0)+(q>0?2:0)+(t>=.64?4:0);
+    if(k!==shut){shut=k;outs.forEach(function(e){e.style.visibility=o>0?'visible':'hidden'});spots.style.visibility=say.style.visibility=q>0?'visible':'hidden';skin.style.visibility=rig.style.visibility=t>=.64?'hidden':'visible'}
+    outs.forEach(function(e){e.style.opacity=o});say.style.opacity=spots.style.opacity=q;
+    if(G){if(t<.64)G.draw(a,s,dy,sh,(1-io((t-.02)/.36))*.86);return}
+    rig.style.transform='translate3d(0,'+dy.toFixed(2)+'px,0) scale('+s.toFixed(4)+')';
+    dl.style.transform=P+(-a).toFixed(2)+'deg)';dr.style.transform=P+a.toFixed(2)+'deg)';
+    il.style.opacity=ir.style.opacity=sh.toFixed(3);
+    dark.style.opacity=((1-io((t-.02)/.36))*.86).toFixed(3);
+  }
+  /* glide to where the scroll is, so a mouse wheel that jumps still looks smooth */
+  function step(n){
+    var d=Math.min(60,Math.max(0,n-then));then=n;
+    if(p0){var q=(n-p0)/1500;if(q>=1||scrollY>40)p0=peek=0;else peek=Math.sin(Math.max(0,q)*Math.PI)*15}
+    now+=(want-now)*(1-Math.exp(-d/65));if(calm||Math.abs(want-now)<.0005)now=want;
+    draw(now);
+    if(G&&d&&!forced){seen++;slow+=d;if(seen===12){if(slow/12>42){if(fine>.45){fine*=.7;G.size();draw(now)}else{G=null;stage.classList.remove('gl');draw(now)}}seen=slow=0}}
+    if(now!==want||p0)requestAnimationFrame(step);else run=seen=slow=0;
+  }
+  function kick(){if(!run){run=1;then=performance.now();requestAnimationFrame(step)}}
   function centre(){photo.scrollLeft=(pan.offsetWidth-photo.offsetWidth)*.47}
-  addEventListener('scroll',function(){requestAnimationFrame(draw)},{passive:true});addEventListener('resize',function(){last=-1;draw();centre()});
+  addEventListener('scroll',function(){where();if(now!==want)kick()},{passive:true});addEventListener('resize',size);
   function go(){scrollTo({top:yard.offsetTop+(yard.offsetHeight-stage.offsetHeight)*.72,behavior:calm?'auto':'smooth'})}
-  rig.addEventListener('click',go);$('openit').addEventListener('click',go);
-  draw();centre();addEventListener('load',centre);
-  /* the doors shift a little once, so people know they open */
-  if(!calm)setTimeout(function(){var b=performance.now();(function f(n){var q=(n-b)/1500;if(q>=1||scrollY>40){peek=0;last=-1;draw();return}peek=Math.sin(q*Math.PI)*15;draw();requestAnimationFrame(f)})(b)},900);
+  rig.addEventListener('click',go);skin.addEventListener('click',go);$('openit').addEventListener('click',go);
+  size(1);addEventListener('load',function(){vw=0;size(1)});
+  /* The trailer drawn on the graphics chip: five flat pictures, one canvas, nothing for the browser to repaint.
+     Same numbers as the CSS version above it, which stays as the backup. */
+  function chip(){
+    var g=skin.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,failIfMajorPerformanceCaveat:!forced});if(!g)return null;
+    function sh(t,c){var x=g.createShader(t);g.shaderSource(x,c);g.compileShader(x);return x}
+    var p=g.createProgram();
+    g.attachShader(p,sh(g.VERTEX_SHADER,'#version 300 es\nin vec4 p;in vec2 u;out vec2 v;void main(){v=u;gl_Position=p;}'));
+    g.attachShader(p,sh(g.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;in vec2 v;out vec4 o;uniform sampler2D t;uniform vec4 k;void main(){o=texture(t,v,-.6)*k;}'));
+    g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return null;g.useProgram(p);
+    var b=new Float32Array(24),k=g.getUniformLocation(p,'k'),lp=g.getAttribLocation(p,'p'),lu=g.getAttribLocation(p,'u'),an=g.getExtension('EXT_texture_filter_anisotropic');
+    g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,b.byteLength,g.DYNAMIC_DRAW);
+    g.enableVertexAttribArray(lp);g.vertexAttribPointer(lp,4,g.FLOAT,false,24,0);g.enableVertexAttribArray(lu);g.vertexAttribPointer(lu,2,g.FLOAT,false,24,16);
+    g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+    function tex(i,old){
+      var t=old||g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,i);g.generateMipmap(g.TEXTURE_2D);
+      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+      if(an)g.texParameterf(g.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);return t;
+    }
+    function cv(w,h,f){var c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));f(c.getContext('2d'),c);return c}
+    var wall=tex(rig.querySelector('.wall img')),frame=tex(rig.querySelector('picture img')),front=[tex(dl.children[0]),tex(dr.children[0])],
+        back=tex(cv(256,4,function(x){var l=x.createLinearGradient(0,0,256,0);l.addColorStop(0,'#8f8a7c');l.addColorStop(.08,'#c9c2ae');l.addColorStop(.6,'#bdb6a3');l.addColorStop(1,'#8d8778');x.fillStyle=l;x.fillRect(0,0,256,4)})),
+        words=[].map.call(rig.querySelectorAll('.big'),function(e){return {e:e,t:0}}),S=1,DY=0,cxp=0;
+    /* c = four corners in trailer pixels as x,y,w: top left, bottom left, top right, bottom right */
+    function quad(t,c,u0,u1,r,m){
+      for(var i=0;i<4;i++){
+        var w=c[i*3+2],X=cxp+(c[i*3]-rw/2)*S,Y=rt+rh*cy+(c[i*3+1]-rh*cy)*S+DY,o=i*6;
+        b[o]=(X/W*2-1)*w;b[o+1]=(1-Y/H*2)*w;b[o+2]=0;b[o+3]=w;b[o+4]=i<2?u0:u1;b[o+5]=i%2;
+      }
+      g.bindTexture(g.TEXTURE_2D,t);g.uniform4f(k,r,r,r,m);g.bufferSubData(g.ARRAY_BUFFER,0,b);g.drawArrays(g.TRIANGLE_STRIP,0,4);
+    }
+    function flat(t,x,y,w,h){quad(t,[x,y,1,x,y+h,1,x+w,y,1,x+w,y+h,1],0,1,1,1)}
+    function door(i,a,sh){
+      var r=a*Math.PI/180,P=Math.round(rw*1.9),w=rw*ow/2,d=i?-1:1,hx=rw*(i?0.80250:0.19750),top=rh*0.09130,mid=top+rh*oh/2,f=1-w*Math.sin(r)/P,x=hx+d*w*Math.cos(r)/f,v=rh*oh/2,
+          A=[hx,mid-v,1,hx,mid+v,1],B=[x,mid-v/f,f,x,mid+v/f,f],c=i?B.concat(A):A.concat(B);
+      if(a<90)quad(front[i],c,0,1,1-sh,1);else quad(back,c,1,0,1,1);
+    }
+    return {
+      size:function(){
+        var q=Math.min(devicePixelRatio||1,Math.sqrt(4.4e6/(W*H)))*fine;skin.width=Math.round(W*q);skin.height=Math.round(H*q);g.viewport(0,0,skin.width,skin.height);cxp=rig.offsetLeft+rw/2;
+        words.forEach(function(o){
+          var e=o.e,w=e.offsetWidth,h=e.offsetHeight;o.w=w;if(!w)return;var fs=parseFloat(getComputedStyle(e).fontSize),pd=fs*.35;
+          o.t=tex(cv((w+pd*2)*q,(h+pd*2)*q,function(x){x.scale(q,q);x.font='400 '+fs+'px Bevan,Georgia,serif';x.fillStyle='#0b3a28';var m=x.measureText(e.textContent),A=m.fontBoundingBoxAscent,D=m.fontBoundingBoxDescent;x.fillText(e.textContent,pd,pd+(h-A-D)/2+A)}),o.t||null);
+          o.x=e.offsetLeft-rw*1.5-pd;o.y=e.offsetTop-h/2-rh*.5-pd;o.W=w+pd*2;o.H=h+pd*2;
+        });
+      },
+      draw:function(a,s,dy,sh,dk){
+        g.clearColor(6/255*dk,9/255*dk,8/255*dk,dk);g.clear(g.COLOR_BUFFER_BIT);S=s;DY=dy;
+        flat(wall,-1.5*rw,-.5*rh,4*rw,2*rh);words.forEach(function(o){if(o.w)flat(o.t,o.x,o.y,o.W,o.H)});flat(frame,0,0,rw,rh);door(0,a,sh);door(1,a,sh);
+      }
+    };
+  }
+  function boot(){try{G=chip()}catch(e){G=null}stage.classList.toggle('gl',!!G);size(1)}
+  skin.addEventListener('webglcontextlost',function(e){e.preventDefault();G=null;stage.classList.remove('gl');draw(now)});skin.addEventListener('webglcontextrestored',boot);
+  /* once every picture is ready, the doors shift a little so people know they open */
+  function ready(i){return i.decode?i.decode().catch(function(){}):0}
+  if(window.Promise)Promise.all(qa('.stage img').map(ready).concat(document.fonts?document.fonts.ready:0)).then(function(){boot();if(!calm)setTimeout(function(){if(scrollY<40){p0=performance.now();kick()}},500)});
   /* ---- the list ---- */
   var sp=qa('.sp');
   function list(){
