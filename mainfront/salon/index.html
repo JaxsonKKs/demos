@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- SETTINGS. Everything a real salon changes is in this block.
+     After editing it, run: python3 src/salon/render.py --to your-folder --text
+     hours: Sunday first, 24-hour clock, null for closed.  takes: hours a cut and a colour need, for the "still time today" line.
+     utc: Alberta stays on -6 all year.  reviews: {"words":"...","who":"...","link":"..."}. The section stays hidden until there's a real one. -->
+<script type="application/json" id="shop">
+{
+  "sample": true,
+  "name": "Pennyloop",
+  "trade": "Hair salon",
+  "town": "Camrose",
+  "headline": "An inch|means|an inch.",
+  "intro": "Cuts, colour and curls in Camrose. Try a shade on a real-looking lock of hair and text it to the salon.",
+  "phone": "780-555-0168",
+  "address": "100 Sample Street, Camrose, AB",
+  "directions": "",
+  "utc": -6,
+  "hours": [null, null, [10, 18], [10, 18], [10, 20], [10, 18], [9, 16]],
+  "takes": {"cut": 1, "colour": 3},
+  "hoursNote": "Holidays can change these. Text before you drive in.",
+  "services": [
+    {"lock": "cut", "name": "Cuts", "words": "Long, short, bangs, kids. You say how much comes off and we say it back before we start.", "ask": "a cut"},
+    {"lock": "colour", "name": "Colour", "words": "Roots, all over, or something your boss will notice.", "ask": "colour"},
+    {"lock": "highlights", "name": "Highlights and balayage", "words": "Foils or painted by hand. Tell us how often you want to come back and we’ll place them for that.", "ask": "highlights or balayage"},
+    {"lock": "curls", "name": "Curls and perms", "words": "Cuts for the curl you have. Perms for the curl you want.", "ask": "a curl cut or a perm"},
+    {"lock": "blowout", "name": "Blowouts", "words": "Wash, dry and shape. For tonight, or for no reason at all.", "ask": "a blowout"},
+    {"lock": "braid", "name": "Braids and updos", "words": "Weddings, grad, skating carnival. Bring a photo and the thing you’re wearing.", "ask": "a braid or an updo"}
+  ],
+  "map": {
+    "home": [53.0167, -112.8333],
+    "view": [52.80, -113.45, 53.24, -112.42],
+    "roads": [
+      {"name": "13", "sign": [52.985, -113.22], "line": [[52.955, -113.60], [52.9694, -113.3769], [53.0045, -113.059], [53.02, -112.93], [53.0167, -112.8333], [52.98, -112.68], [52.9175, -112.4661], [52.8633, -112.2536]]},
+      {"name": "21", "sign": [53.135, -112.988], "line": [[53.34, -113.20], [53.1925, -113.0553], [53.11, -112.965], [53.02, -112.93], [52.8694, -112.955], [52.74, -112.98]]}
+    ],
+    "towns": [["Wetaskiwin", 52.9694, -113.3769, "below"], ["Bittern Lake", 53.0045, -113.059, "above"], ["Hay Lakes", 53.1925, -113.0553, "right"], ["New Norway", 52.8694, -112.955, "right"], ["Bawlf", 52.9175, -112.4661, "below"]]
+  },
+  "reviews": []
+}
+</script>
+<!-- head:start, written by src/salon/render.py --text -->
+<title>Hair salon in Camrose | Pennyloop</title>
+<meta name="description" content="Cuts, colour and curls in Camrose. Try a shade on a real-looking lock of hair and text it to the salon. Call or text 780-555-0168.">
+<meta property="og:title" content="Pennyloop, Camrose">
+<meta property="og:description" content="An inch means an inch. Call or text 780-555-0168.">
+<meta property="og:image" content="https://mainfront.ca/salon/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mainfront.ca/salon/">
+<!-- head:end -->
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9c7d5">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="gravitas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="albert.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" media="(max-width:599px)" imagesrcset="hero-p-800.webp 800w, hero-p.webp 1200w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:600px)" imagesrcset="hero-d-1600.webp 1600w, hero-d.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<style>
+/* One object runs the page: a lock of hair on a steel swatch ring, the kind on every colour counter. It sweeps through
+   the first screen, changes shade, grows out, gets cut to the inch, turns through the services, and an inch of it ends
+   up on the floor. Colours: a powder-blue counter, copper, the inside of a dye tube, and the pink of the bowl. The headings are
+   a fat face, thick strokes and hairlines, the same letters that are stamped into the ring. */
+@font-face{font-family:Gravitas;src:url(gravitas.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Albert;src:url(albert.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--sky:#a9c7d5;--ink:#2a0d11;--copper:#b2430f;--pink:#ecc2b8;--white:#f2f6f7;--steel:#c3ccd1;--pad:clamp(1.25rem,5vw,5rem);--wide:max(var(--pad),calc((100vw - 78rem)/2))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--white)}
+body{margin:0;background:var(--white);color:var(--ink);font:450 1.0625rem/1.5 Albert,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,fieldset,blockquote,figure,table{margin:0;padding:0;border:0}
+h1,h2,.num,.big{font-family:Gravitas,"Bodoni 72",Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.01em}
+h2{font-size:clamp(2.15rem,4.3vw,3.7rem);line-height:1.04;text-wrap:balance}
+h3{font-size:1.2rem;line-height:1.25;font-weight:780}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}
+img,canvas{display:block}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button,label,a,input{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lede{font-size:clamp(1.06rem,1.35vw,1.22rem);max-width:34rem;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.7rem 1.6rem;background:var(--ink);color:#fff;font-weight:750;font-size:1.1rem;line-height:1.2;text-decoration:none;text-align:center;border-radius:2px;cursor:pointer}
+.btn:hover{background:#45161c}.btn:active{transform:translateY(2px)}
+.link{font-weight:700;text-decoration:underline;padding:.5rem 0}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* 1. the sweep: words above it, number below it */
+.hero{position:relative;background:var(--sky);height:min(100svh,57vw);min-height:37rem;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1rem,2.6vh,1.6rem) var(--pad) clamp(1.2rem,3.6vh,2.4rem);overflow:hidden}
+.shot{position:absolute;inset:0}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.hero>div{position:relative}
+.who{font-weight:750;font-size:1.05rem}
+h1{white-space:nowrap;font-size:7vw;margin-top:clamp(.5rem,1.8vh,1.2rem)}
+h1 span+span::before{content:" "}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem 3rem}
+.num{display:block;text-decoration:none;white-space:nowrap;font-size:clamp(3rem,7.6vw,9rem);line-height:.95}
+.now{font-weight:700;font-size:clamp(1.05rem,1.4vw,1.25rem);margin-bottom:.9rem;text-align:right;text-wrap:balance}
+.side{display:grid;justify-items:end}
+
+/* 2. the shade tool: the lock, the swatches, and the salon's client card */
+.try{padding:clamp(3.8rem,8vw,7rem) var(--wide);display:grid;grid-template-columns:minmax(0,1fr) clamp(15rem,24vw,20.5rem) minmax(0,1.12fr);grid-template-rows:auto 1fr;column-gap:clamp(1.5rem,3.5vw,3.5rem);align-items:start}
+.try .a{grid-column:1}.try .lede{margin-top:1rem}
+.lock{position:relative;width:100%;aspect-ratio:600/1312}
+.lock>*{position:absolute;inset:0;width:100%;height:100%}
+.try .lock{grid-column:2;grid-row:1/3;margin-top:-1.5rem}
+.shades{grid-column:1;display:grid;grid-template-columns:1fr 1fr;gap:.15rem 1rem;margin-top:1.8rem}
+.shades label{position:relative;display:flex;align-items:center;gap:.75rem;min-height:3.4rem;font-weight:620;cursor:pointer}
+.shades input,.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.shades i{flex:none;width:2.7rem;height:2.7rem;border-radius:50%;background:url(chips.webp) 0 0/1200% 100%;transition:border-radius .2s}
+.shades label:has(input:checked){font-weight:850}
+.shades label:has(input:checked) i{box-shadow:0 0 0 3px var(--white),0 0 0 7px var(--ink)}
+.shades label:has(input:focus-visible),.opt label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.card{grid-column:3;grid-row:1/3;background:#fff;border-top:.7rem solid var(--copper);box-shadow:0 1px 0 #2a0d1130,0 18px 30px -22px #2a0d1180;padding:1.4rem clamp(1.1rem,2vw,1.8rem) 1.6rem}
+.card .q{display:grid;grid-template-columns:6.4rem 1fr;align-items:start;padding:.55rem 0;border-bottom:1px solid #a9c7d5}
+.card .q>b{padding:.62rem 0 0;font-weight:750}
+.opt{display:flex;flex-wrap:wrap;gap:0 .3rem}
+.opt label{position:relative;display:grid;place-items:center;min-height:2.85rem;padding:0 .7rem;font-weight:560;cursor:pointer;border-radius:2px}
+.opt label:has(input:checked){background:var(--ink);color:#fff;font-weight:700}
+.guess{padding:.95rem 0;border-bottom:1px solid #a9c7d5;min-height:6.6em}
+.guess b{font-weight:750}
+.msg{font-weight:620;font-size:1.16rem;line-height:1.42;margin:1.05rem 0 1.15rem;min-height:7.1em;text-wrap:pretty}
+.card .btn{width:100%;background:var(--copper)}.card .btn:hover{background:#983709}
+.patch{margin-top:1rem;font-size:1rem}
+
+/* 3. day one, then the months after */
+.grow{background:var(--pink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;overflow:hidden}
+.grow .w{padding:clamp(2.5rem,4.5vw,4.5rem) var(--wide) clamp(2.5rem,4.5vw,4.5rem) clamp(2rem,5vw,5rem);grid-column:2}
+.zoom{position:relative;overflow:hidden;align-self:stretch;min-height:clamp(34rem,54vw,48rem);background:#dfa99d;grid-column:1;grid-row:1}
+.zoom canvas{position:absolute;top:0;left:50%;height:97%;width:auto;aspect-ratio:600/902;transform:translateX(-50%)}
+.when{display:block;margin-top:1.7rem;font-size:clamp(2.4rem,4vw,4rem);white-space:nowrap;line-height:1.02;color:#8e2f08}
+.grow .say{margin-top:.6rem;font-weight:620;font-size:1.12rem;min-height:3em;max-width:32rem}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4.4rem;margin:.6rem 0 .8rem;background:none;cursor:grab;touch-action:pan-y}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ink) var(--p,0%),#2a0d1155 var(--p,0%))}
+input[type=range]::-moz-range-track{height:4px;background:linear-gradient(90deg,var(--ink) var(--p,0%),#2a0d1155 var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:4.2rem;height:4.2rem;margin-top:calc(2px - 2.1rem);border:0;border-radius:50%;background:url(thumb.webp) center/100% no-repeat}
+input[type=range]::-moz-range-thumb{width:4.2rem;height:4.2rem;border:0;border-radius:50%;background:url(thumb.webp) center/100% no-repeat}
+input[type=range]:focus-visible{outline-offset:-4px}
+
+/* 4. show us the inch */
+.cut{background:var(--ink);color:#fbeee9;padding:clamp(3.8rem,8vw,6.5rem) 0;overflow:hidden}
+.cut .t{padding:0 var(--wide);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem}
+.cut :focus-visible{outline-color:#fff}
+.bed{--w:max(100vw,60rem);--tip:3.846%;position:relative;width:var(--w);aspect-ratio:2080/656;margin:clamp(1.5rem,3vw,2.5rem) 0 0 calc(100vw - var(--w))}
+.bed>img,.bed .piece{position:absolute;inset:0;width:100%;height:100%}
+.keep{clip-path:inset(0 calc(var(--tip) + var(--in)*9.769%) 0 0)}
+.piece{clip-path:inset(-60% 0 -60% calc(96.154% - var(--in)*9.769%));transition:transform .18s}
+.piece img{width:100%;height:100%}
+.bed.held .piece{transform:translateX(.5rem)}
+.bed.snip .piece{animation:drop .8s cubic-bezier(.5,.05,.85,.6) both;transform-origin:92% 50%}
+@keyframes drop{12%{transform:translate(.7rem,0) rotate(0)}100%{transform:translate(1.4rem,34vh) rotate(9deg);opacity:0}}
+.bed input{position:absolute;margin:0;height:100%;top:-8%;direction:rtl;left:calc(96.154% - 5*9.769% - 2.1rem);width:calc(5*9.769% + 4.2rem);touch-action:pan-y}
+.bed input::-webkit-slider-runnable-track{background:none}.bed input::-moz-range-track{background:none}
+.bed .mark{position:absolute;top:2%;bottom:6%;width:3px;margin-left:-1.5px;left:calc(96.154% - var(--in)*9.769%);background:#fff;pointer-events:none}
+.cut .b{padding:clamp(1.2rem,2.5vw,2rem) var(--wide) 0;display:grid;grid-template-columns:auto 1fr auto;gap:1rem clamp(1.5rem,4vw,4rem);align-items:center}
+.cut .big{font-size:clamp(3rem,7vw,6.4rem);white-space:nowrap}
+.cut .btn{background:#fbeee9;color:var(--ink)}.cut .btn:hover{background:#fff}
+
+/* 5. give it a spin */
+.spin{background:var(--sky);position:relative}
+.spin .t{padding:clamp(3.8rem,8vw,6.5rem) var(--wide) 0}
+.spin .t .lede{margin-top:.8rem}
+.turn{height:calc(100svh + 6*46vh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;--lw:min(26svh,19vw)}
+.wheel{position:absolute;left:31%;top:49%;width:0;height:0}
+.wheel>div{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.wheel img{position:absolute;max-width:none}
+.wheel .r{width:calc(var(--lw)*1.3542);height:calc(var(--lw)*1.3542);left:calc(var(--lw)*-.6771);top:calc(var(--lw)*-.6771)}
+.wheel .l{width:var(--lw);height:calc(var(--lw)*2.1867);left:calc(var(--lw)*-.5);top:calc(var(--lw)*-.4113);transform-origin:50% 18.81%}
+.list{position:absolute;list-style:none;left:62%;right:var(--wide);top:49%;transform:translateY(-50%);display:grid}
+.list li{grid-area:1/1;align-self:center;visibility:hidden;opacity:0;transition:opacity .18s}
+.list li.on{visibility:visible;opacity:1}
+.list p{margin:1rem 0 1.2rem;font-size:clamp(1.08rem,1.45vw,1.3rem);max-width:26rem}
+.dots{position:absolute;left:62%;bottom:9svh;display:flex;gap:.1rem;margin-left:-.5rem}
+.dots button{width:2.75rem;height:2.75rem;display:grid;place-items:center}
+.dots button::before{content:"";width:1.1rem;height:1.1rem;border-radius:50%;border:.24rem solid var(--ink);opacity:.45;transition:border-width .15s,opacity .15s}
+.dots button[aria-current=true]::before{border-width:.55rem;opacity:1}
+
+/* 6. is there still time today */
+.time{padding:clamp(3.8rem,8vw,7rem) var(--wide)}
+.time h2{font-size:clamp(2.3rem,6vw,5.4rem);max-width:15em}
+.time .lede{margin-top:1.1rem}
+table{width:100%;border-collapse:collapse;margin-top:clamp(2rem,4vw,3.4rem);font-size:clamp(1.05rem,1.4vw,1.25rem);font-variant-numeric:tabular-nums}
+th,td{white-space:nowrap;text-align:left;padding:.85rem .6rem .85rem 0;border-bottom:1px solid var(--steel);font-weight:480}
+thead th{font-weight:750;font-size:1rem;vertical-align:bottom}
+tbody th{font-weight:650}
+tr.on th,tr.on td{font-weight:850;border-bottom:4px solid var(--copper)}
+.off td{color:#6b5558}
+.small{margin-top:1.1rem;font-size:1rem}
+
+/* reviews: hidden until a real one is added */
+.said{background:var(--pink);padding:clamp(3.5rem,7vw,6rem) var(--wide);columns:2 20rem;column-gap:4rem}
+.said figure{break-inside:avoid;margin-bottom:2.4rem}.said blockquote{font-size:1.25rem;line-height:1.45}.said figcaption{font-weight:750;margin-top:.6rem}
+
+/* 7. all strands lead here */
+.where{background:var(--sky);padding:clamp(3.8rem,7vw,6rem) 0 0;overflow:hidden}
+.where .t{padding:0 var(--wide);display:grid;grid-template-columns:1.3fr 1fr;gap:1.4rem clamp(2rem,6vw,6rem);align-items:end}
+.addr{font-weight:750;font-size:1.25rem;line-height:1.3;margin-bottom:1rem}
+.act{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center}
+#map{display:block;width:100%;margin-top:1rem;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+#map text{font:650 1rem Albert,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sky);stroke-width:5px;stroke-linejoin:round}
+#map .h{font:400 1.6rem Gravitas,Georgia,serif}
+#map .s{font-weight:800;stroke:none;text-anchor:middle}
+#map .k{font-weight:480}
+
+/* the inch */
+footer{position:relative;background:#b75b37;color:var(--ink)}
+footer .pic{width:100%;height:clamp(17rem,42vw,40rem);object-fit:cover;object-position:62% 40%}
+footer .f{padding:clamp(1.6rem,3.5vw,3rem) var(--wide) clamp(2rem,4vw,3rem)}
+footer .f p{font-weight:600}
+footer .row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 3rem}
+footer .num{margin:1.1rem 0 1.4rem;font-size:clamp(2.2rem,8.6vw,9.4rem)}
+.bar{display:none}
+
+/* Holding a finger on a picture doesn't open the phone's save menu. Links and phone numbers still do. */
+img,canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+
+@media(max-width:1020px){
+ .hero{height:auto;min-height:0;display:block;padding-bottom:1.6rem}
+ .shot{position:relative;inset:auto;display:block;height:60vw;margin:-4.5vw calc(-1*var(--pad)) -5.5vw}
+ .hero{display:flex;flex-direction:column}.hero .top{order:0;z-index:1}.hero .shot{order:1}.hero .foot{order:2}
+ .try{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);grid-template-rows:none}
+ .try .a{grid-column:1/3}.try .lock{grid-column:1;grid-row:2;margin-top:1rem}.shades{grid-column:2;grid-row:2;align-self:center}
+ .card{grid-column:1/3;grid-row:3;margin-top:1.6rem}
+ .cut .b{grid-template-columns:auto 1fr}.cut .btn{grid-column:1/3;justify-self:start}
+ .when{font-size:3.7vw}
+}
+@media(max-width:1020px) and (orientation:portrait){
+ .stage{--lw:min(40vw,21svh)}
+ .wheel{left:50%;top:40%}
+ .list{left:var(--pad);right:var(--pad);top:auto;bottom:11svh;transform:none}.list li{align-self:end}.list p{margin:.6rem 0 .4rem;max-width:34rem}
+ .dots{left:var(--pad);bottom:5svh}
+}
+@media(max-width:599px){
+ html{scroll-padding-bottom:5rem}
+ body{padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
+ .hero{padding-top:.95rem;padding-bottom:0}
+ h1{font-size:14.8vw;line-height:.95;margin-top:.55rem;margin-left:-.02em}
+ h1 span{display:block}h1 span+span::before{content:""}
+ .hero .foot{order:1;z-index:1;margin-top:.95rem;display:block}
+ .hero .shot{order:2;height:auto;aspect-ratio:1200/2010;margin:-26vw calc(-1*var(--pad)) 0}
+ .shot img{object-position:0 0;-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
+ .num{font-size:9.7vw}
+ .now{text-align:left;margin:.3rem 0 0;font-size:1.05rem}
+ .side{display:block;justify-items:normal}
+ .hero .btn{position:absolute;left:0;top:calc(100% + 63vw);z-index:2}
+ .try{grid-template-columns:47% minmax(0,1fr);column-gap:.9rem;padding-top:3.4rem}
+ .try .lock{margin:1.2rem 0 0 -.6rem;align-self:start}
+ .shades{grid-template-columns:1fr;gap:0;margin-top:1rem}
+ .shades label{min-height:2.75rem;gap:.6rem}.shades i{width:2.05rem;height:2.05rem}
+ .shades label:has(input:checked) i{box-shadow:0 0 0 2px var(--white),0 0 0 5px var(--ink)}
+ .card{margin:1.4rem calc(-1*var(--pad)) 0;padding-inline:1.25rem}
+ .card .q{grid-template-columns:5.3rem 1fr}
+ .opt label{padding:0 .6rem}
+ .grow{padding-top:3.6rem}
+ .grow .w{display:contents}
+ .grow h2,.grow .lede,.grow .ctl{margin-inline:1.25rem}
+ .grow{display:flex;flex-direction:column;align-items:stretch}
+ .grow h2{order:0}.grow .lede{order:1;margin-top:.8rem}.zoom{order:2;min-height:0;height:98vw;margin-top:1.3rem}.grow .ctl{order:3;padding-bottom:3.4rem}
+ .when{margin-top:1.3rem;font-size:min(8.7vw,3rem)}
+ .bed{--w:168vw;margin-top:1.6rem}
+ .cut .b{grid-template-columns:1fr;gap:.8rem}.cut .btn{grid-column:1;width:100%}
+ .turn{height:calc(100svh + 6*38vh)}
+ .stage{--lw:min(48vw,19.5svh);-webkit-mask:linear-gradient(transparent,#000 7%);mask:linear-gradient(transparent,#000 7%)}
+ .wheel{left:50%;top:21.5%}
+ .list{left:1.25rem;right:1.25rem;top:auto;bottom:calc(7.4rem + env(safe-area-inset-bottom));transform:none}
+ .list li{align-self:end}.list h3{font-size:1.75rem!important}
+ .list p{margin:.45rem 0 .2rem}
+ .dots{left:1.25rem;bottom:calc(4.1rem + env(safe-area-inset-bottom))}
+ .hideS{display:none}
+ .where .t{grid-template-columns:1fr}
+ footer .num{font-size:10.6vw}
+ .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.15fr 1fr 1.25fr;background:var(--ink);color:#fff;padding-bottom:env(safe-area-inset-bottom)}
+ .bar a{text-align:center;text-decoration:none;font-weight:750;font-size:1.06rem;padding:1.2rem .3rem;line-height:1.6rem}
+ .bar a:first-child{background:var(--copper)}
+ .bar :focus-visible{outline-color:#fff;outline-offset:-5px}
+}
+.list h3{font-family:Gravitas,Georgia,serif;font-weight:400;font-size:clamp(2rem,3.9vw,3.4rem);line-height:1.02}
+@media(max-width:599px) and (max-height:600px){.stage{--lw:16.5svh}.wheel{top:18%}.list h3{font-size:1.5rem!important}}
+@media(max-width:374px){td,th{padding-right:.55rem}table{letter-spacing:-.01em}table{font-size:1rem}thead th{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.bed.snip .piece{animation:none;opacity:0}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" id="top">
+  <picture class="shot">
+    <source media="(max-width:599px)" srcset="hero-p-800.webp 800w, hero-p.webp 1200w" sizes="100vw" width="1200" height="2160">
+    <img src="hero-d.webp" srcset="hero-d-1600.webp 1600w, hero-d.webp 2400w" sizes="100vw" width="2400" height="1350" fetchpriority="high" id="heroimg" alt="">
+  </picture>
+  <div class="top"><p class="who" id="who"></p><h1 id="h1"></h1></div>
+  <div class="foot">
+    <a class="num" data-tel></a>
+    <div class="side"><p class="now" id="now"></p><a class="btn" href="#shade">Try a shade on</a></div>
+  </div>
+</section>
+
+<section class="try" id="shade">
+  <div class="a"><h2>Try it on before you dye.</h2><p class="lede">Pick a shade and it runs down the lock. Fill in the card and the text writes itself.</p></div>
+  <div class="lock" id="lock"><img src="ring.webp" width="600" height="1312" loading="lazy" id="ringimg" alt=""><canvas id="dye" width="600" height="1312" role="img"></canvas></div>
+  <div class="shades" id="shades" role="radiogroup" aria-label="Shade"></div>
+  <div class="card">
+    <div class="q" role="radiogroup" aria-labelledby="lq-now"><b id="lq-now">Now</b><div class="opt" id="q-now"></div></div>
+    <div class="q" role="radiogroup" aria-labelledby="lq-len"><b id="lq-len">Length</b><div class="opt" id="q-len"></div></div>
+    <div class="q" role="radiogroup" aria-labelledby="lq-box"><b id="lq-box">Box dye?</b><div class="opt" id="q-box"></div></div>
+    <p class="guess" id="guess" aria-live="polite"></p>
+    <p class="msg" id="msg"></p>
+    <a class="btn" id="send" data-msg="Text this to the salon"></a>
+    <p class="patch">Allergies can turn up after years of colouring. Health Canada says to <a href="https://www.canada.ca/en/health-canada/services/cosmetics/hair-dyes.html" target="_blank" rel="noopener">do a patch test 24 hours before</a>, every time.</p>
+  </div>
+</section>
+
+<section class="grow" id="grow">
+  <div class="zoom"><canvas id="roots" width="600" height="902" role="img"></canvas></div>
+  <div class="w">
+    <h2>Every colour looks good on day one.</h2>
+    <p class="lede" style="margin-top:1rem">Slide the ring to see yours later on.</p>
+    <div class="ctl">
+      <output class="when big" id="when" for="mo"></output>
+      <p class="say" id="say"></p>
+      <input type="range" id="mo" min="0" max="12" step="1" value="4" aria-label="Time since colouring, in half months">
+      <button class="btn" id="soft" aria-pressed="false">Ask for a softer grow-out</button>
+    </div>
+  </div>
+</section>
+
+<section class="cut" id="trim">
+  <div class="t"><h2>How much is “just a trim”?</h2><p class="lede">Drag the ring along the comb. That’s where we stop.</p></div>
+  <div class="bed" id="bed" style="--in:1">
+    <img src="comb.webp" width="2080" height="656" loading="lazy" alt="">
+    <img class="keep" src="cut.webp" width="2080" height="656" loading="lazy" alt="A straight lock of blonde hair lying on a steel comb marked in inches">
+    <div class="piece"><img src="cut.webp" width="2080" height="656" loading="lazy" alt=""></div>
+    <i class="mark"></i>
+    <input type="range" id="inch" min="0" max="5" step="0.5" value="1" aria-label="How much to cut off, in inches">
+  </div>
+  <div class="b"><output class="big" id="inches" for="inch"></output><p class="lede" id="back" aria-live="polite"></p><a class="btn" id="sendcut" data-msg="Text us the number"></a></div>
+</section>
+
+<section class="spin" id="services">
+  <div class="t"><h2>Give it a spin.</h2><p class="lede">Six locks, six reasons to come in. Keep scrolling and the ring turns.</p></div>
+  <div class="turn" id="turn"><div class="stage">
+    <div class="wheel" aria-hidden="true"><div id="wheel"><img class="r" src="ring0.webp" width="820" height="820" loading="lazy" alt=""></div></div>
+    <ul class="list" id="list"></ul>
+    <div class="dots" id="dots"></div>
+  </div></div>
+</section>
+
+<section class="time" id="hours">
+  <h2 id="still"></h2><p class="lede" id="still2"></p>
+  <table><thead><tr><th scope="col">Day</th><th scope="col">Open</th><th scope="col">Last colour</th><th scope="col" class="hideS">Last cut</th></tr></thead><tbody id="week"></tbody></table>
+  <p class="small" id="note"></p>
+</section>
+
+<section class="said" id="reviews" hidden></section>
+
+<section class="where" id="where">
+  <div class="t"><h2 id="lead"></h2><div><p class="addr" id="addr"></p><div class="act"><a class="btn" data-dir target="_blank" rel="noopener">Get directions</a><button class="link" id="copyaddr">Copy the address</button></div></div></div>
+  <svg id="map" role="img"></svg>
+</section>
+
+<footer>
+  <img class="pic" src="end.webp" width="2000" height="860" loading="lazy" alt="One inch of blonde hair, cut and lying on the comb against the 1 inch mark">
+  <div class="f"><h2>That’s the inch.</h2><a class="num" data-tel></a><div class="row"><p id="foot1"></p><p id="foot2"></p></div></div>
+</footer>
+</main>
+<nav class="bar" aria-label="Contact"><a data-tel="Call"></a><a data-sms="Text"></a><a data-dir target="_blank" rel="noopener">Directions</a></nav>
+
+<script>
+(function(){
+  var S=JSON.parse(document.getElementById('shop').textContent),$=function(i){return document.getElementById(i)},all=function(q){return [].slice.call(document.querySelectorAll(q))};
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches,TEL='+1'+S.phone.replace(/\D/g,'').slice(-10);
+  function part(f){try{f()}catch(e){if(window.console)console.error(e)}}
+  function el(t,a,h){var e=document.createElement(t);for(var k in a||{})e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e}
+  function sms(t){return 'sms:'+TEL+(t?'?&body='+encodeURIComponent(t):'')}
+  var ease=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+
+  /* names, numbers, links */
+  var DIR=S.directions||'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(S.address);
+  $('who').textContent=S.name+(/salon|hair|studio/i.test(S.name)?'':' '+S.trade)+', '+S.town;
+  $('who').textContent=$('who').textContent.replace('Hair salon','Hair Salon');
+  S.headline.split('|').forEach(function(w,i){if(i)$('h1').appendChild(document.createTextNode(' '));$('h1').appendChild(el('span',{},w))});
+  all('[data-tel]').forEach(function(a){a.href='tel:'+TEL;a.textContent=a.dataset.tel||S.phone});
+  all('[data-sms]').forEach(function(a){a.href=sms();a.textContent=a.dataset.sms});
+  all('[data-dir]').forEach(function(a){a.href=DIR});
+  $('heroimg').alt='A long lock of copper hair on a steel ring stamped '+S.name;
+  $('ringimg').alt='A steel swatch ring stamped '+S.name;
+  $('lead').textContent='All strands lead to '+S.town+'.';$('addr').textContent=S.address;$('note').textContent=S.hoursNote;
+  $('foot1').textContent=S.name+', '+S.town;
+  $('foot2').innerHTML=S.sample?'Sample site by <a href="https://mainfront.ca">Mainfront</a>. The salon, number, address and hours are made up.':'Site by <a href="https://mainfront.ca">Mainfront</a>';
+
+  /* phones get a real text message. Computers get a copy button, since most can't send one */
+  function wire(a,get){
+    function set(){a.textContent=touch?a.dataset.msg:'Copy this text'}
+    set();a.addEventListener('click',function(e){
+      if(touch)return;e.preventDefault();copy(get(),function(){a.textContent='Copied. Text it to '+S.phone;setTimeout(set,3500)},function(){a.textContent='Call '+S.phone;setTimeout(set,3500)});
+    });
+    return function(){a.href=sms(get())};
+  }
+  function copy(t,ok,no){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,no);else no()}
+  $('copyaddr').addEventListener('click',function(){var b=this;copy(S.address,function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy the address'},2500)},function(){b.textContent=S.address})});
+
+  /* SHADES: file, name on the button, words in the text, how light it is from 1 (black) to 10 (lightest blonde), bright or not */
+  var SH=[['copper','Copper','copper',6],['espresso','Dark brown','dark brown',3],['honey','Honey blonde','honey blonde',8],['black','Jet black','jet black',1],['chestnut','Chestnut','chestnut brown',5],['auburn','Auburn','auburn',4],['cherry','Cherry','cherry red',5,1],['ash','Ash blonde','ash blonde',8],['platinum','Platinum','platinum',10],['silver','Silver','silver',10],['rose','Rose','rose pink',9,1],['teal','Teal','teal',7,1]];
+  var NOW=[['black','Black',1],['espresso','Dark brown',3],['chestnut','Light brown',5],['ash','Blonde',8],['auburn','Red',5],['silver','Grey',9]],LEN=['Short','Shoulder','Long'],BOX=['No','Yes','Not sure'];
+  var st={shade:0,now:1,len:1,box:0,soft:false,mo:4,inch:1},upd=[];
+  function changed(){upd.forEach(function(f){f()})}
+  function radios(box,name,list,key){list.forEach(function(t,i){var l=el('label'),n=el('input',{type:'radio',name:name,value:i});if(i===st[key])n.checked=true;n.addEventListener('change',function(){st[key]=i;changed()});l.appendChild(n);l.appendChild(document.createTextNode(t));box.appendChild(l)})}
+  radios($('q-now'),'now',NOW.map(function(n){return n[1]}),'now');radios($('q-len'),'len',LEN,'len');radios($('q-box'),'box',BOX,'box');
+  SH.forEach(function(s,i){var l=el('label'),n=el('input',{type:'radio',name:'shade',value:i}),d=el('i');if(i===st.shade)n.checked=true;d.style.backgroundPosition=(i/11*100)+'% 0';n.addEventListener('change',function(){st.shade=i;changed()});l.appendChild(n);l.appendChild(d);l.appendChild(el('span',{},s[1]));$('shades').appendChild(l)});
+
+  function text(){
+    var s=SH[st.shade],n=NOW[st.now][1].toLowerCase(),len=['short','shoulder length','long'][st.len],box=['no box dye in it','box dye in it','maybe some old box dye in it'][st.box];
+    return 'Hi, I’d like to go '+s[2]+'. My hair is '+n+' now, '+len+', with '+box+'.'+(st.soft?' I want it to grow out without a hard line.':'')+' When could you fit me in, and about how much?';
+  }
+  var hair=' <a href="https://www.hair.com/brunette-to-blonde.html" target="_blank" rel="noopener">Matrix colourist</a>',wella='<a href="https://us.wella.professionalstore.com/en-US/blog/hair-color/the-foolproof-way-to-go-from-brown-to-blonde-hair" target="_blank" rel="noopener">Wella</a>';
+  function guess(){
+    var s=SH[st.shade],lift=s[3]-NOW[st.now][2];
+    if(st.box&&lift>0)return (st.box===1?'Coloured hair can’t go lighter without bleach, says a':'If there’s old colour in there, it can’t go lighter without bleach, says a')+hair+'. Expect us to test a strand first.';
+    if(/blonde|platinum/.test(s[2])&&NOW[st.now][2]<=5)return 'Most brown hair needs at least two visits to reach blonde, and darker hair can take more, says '+wella+'.';
+    if(s[4])return 'Bright shades depend on what’s underneath. We’d look at yours before saying how many visits.';
+    if(lift>0)return 'That’s a step or more lighter. We’d want to see it before saying how many visits.';
+    return 'No lightening to plan for, by the look of it. We’d still check in person.';
+  }
+  var sendA=wire($('send'),text);
+  upd.push(function(){$('msg').textContent=text();$('guess').innerHTML='<b>First guess:</b> '+guess();sendA()});
+
+  /* the dye. Every shade is a render of the same lock, hair for hair, so one can run into the next along an uneven, stranded edge */
+  var cache={};
+  function load(k,cb){var c=cache[k]||(cache[k]={i:new Image(),q:[]});if(c.ok)return cb(c.i);c.q.push(cb);if(!c.i.src){c.i.onload=function(){c.ok=1;c.q.splice(0).forEach(function(f){f(c.i)})};c.i.src='shade-'+k+'.webp'}}
+  function strands(w,h,depth,soft){                          /* a mask, solid at the top, breaking into strands over the last `depth` pixels */
+    var c=el('canvas');c.width=w;c.height=h;var x=c.getContext('2d'),r=7,rnd=function(){r=(r*16807)%2147483647;return r/2147483647},a=0,b=0;rnd();
+    for(var i=0;i<w;i+=2){if(i%14===0)a=rnd();if(i%6===0)b=rnd();var o=depth*(.45*a+.3*b+.25*rnd()),y=h-depth+o,g=x.createLinearGradient(0,y-depth*soft,0,y);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(i,0,2,y)}
+    return c;
+  }
+  var tmp=el('canvas');tmp.width=600;tmp.height=1312;
+  function blend(ctx,under,over,line,mask,sy,H){        /* draws `under`, then `over` from the top down to `line` */
+    ctx.clearRect(0,0,600,H);if(under&&line<H+mask.depth)ctx.drawImage(under,0,-sy);
+    if(line<=0)return;var t=tmp.getContext('2d');t.globalCompositeOperation='source-over';t.clearRect(0,0,600,1312);t.drawImage(mask,0,line-mask.height);t.globalCompositeOperation='source-in';t.drawImage(over,0,-sy);
+    if(under){ctx.globalCompositeOperation='destination-out';ctx.drawImage(mask,0,line-mask.height);ctx.globalCompositeOperation='lighter'}
+    ctx.drawImage(tmp,0,0);ctx.globalCompositeOperation='source-over';
+  }
+  part(function(){
+    var c=$('dye'),x=c.getContext('2d'),mask=strands(600,1700,260,.55),shown=null,from=null,raf=0,want;mask.depth=260;
+    function go(){
+      var k=SH[st.shade][0];c.setAttribute('aria-label','A lock of hair in '+SH[st.shade][2]);if(k===want)return;want=k;
+      load(k,function(img){
+        if(k!==want)return;cancelAnimationFrame(raf);from=shown;shown=img;
+        if(calm||!from){x.clearRect(0,0,600,1312);x.drawImage(img,0,0);return}
+        var t0=performance.now();(function f(t){var p=Math.max(0,Math.min(1,(t-t0)/1000)),y=230+(1312+260-230)*(p*p*(1.9-.9*p));if(p>=1){x.clearRect(0,0,600,1312);x.drawImage(img,0,0)}else{blend(x,from,img,y,mask,0,1312);raf=requestAnimationFrame(f)}})(t0);
+      });
+    }
+    var near=false;new IntersectionObserver(function(e,o){if(e[0].isIntersecting){near=true;o.disconnect();go()}},{rootMargin:'700px'}).observe($('lock'));
+    upd.push(function(){if(near)go()});
+  });
+
+  /* growing out: half an inch a month, drawn to the lock’s own scale (62.5 pixels to the centimetre) */
+  part(function(){
+    var c=$('roots'),x=c.getContext('2d'),mask=strands(600,1100,70,1.15),near=false,cur=null,raf=0,sy=410,root=153,CM=1312/21,line=function(q){return q?root+q*.635*CM+35:0};mask.depth=70;
+    var frac=['','¼','½','¾'],M='January February March April May June July August September October November December'.split(' ');
+    function amount(q){var w=Math.floor(q/4),f=frac[q%4];return (w||'')+f+(q>4?' inches':' inch')}
+    function draw(y){var a=SH[st.shade][0],b=NOW[st.now][0];load(a,function(A){load(b,function(B){blend(x,A,B,y,mask,sy,902);var g=$('ringimg');function under(){x.globalCompositeOperation='destination-over';x.drawImage(g,0,-sy);x.globalCompositeOperation='source-over'}if(g.complete&&g.naturalWidth)under();else{g.loading='eager';g.addEventListener('load',under,{once:true})}})})}
+    function to(){var y=line(st.mo);cancelAnimationFrame(raf);if(cur===null||calm){cur=y;draw(y);return}(function f(){cur+=(y-cur)*.22;if(Math.abs(y-cur)<.6)cur=y;draw(cur);if(cur!==y)raf=requestAnimationFrame(f)})()}
+    function words(){
+      var q=st.mo,d=new Date(Date.now()+S.utc*36e5+q*15.2*864e5),s=SH[st.shade],n=NOW[st.now],day=d.getUTCDate(),same=s[0]===n[0]||(s[2]===n[1].toLowerCase());
+      $('when').textContent=q?(day<11?'Early ':day<21?'Mid ':'Late ')+M[d.getUTCMonth()]:'Day one';
+      $('say').textContent=same?'You picked the colour you already have, so there’s no line to see.':q?'About '+amount(q)+' of your own '+n[1].toLowerCase()+' under the '+s[2]+'.':'Nothing but '+s[2]+'. Now slide it.';
+      $('mo').style.setProperty('--p',q/12*100+'%');$('mo').setAttribute('aria-valuetext',$('when').textContent+'. '+$('say').textContent);
+      c.setAttribute('aria-label','Close-up of the lock. '+$('say').textContent);
+      $('soft').textContent=st.soft?'Added to your text':'Ask for a softer grow-out';$('soft').setAttribute('aria-pressed',st.soft);
+    }
+    $('mo').addEventListener('input',function(){st.mo=+this.value;words();if(near)to()});
+    $('soft').addEventListener('click',function(){st.soft=!st.soft;changed()});
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){near=true;o.disconnect();to()}},{rootMargin:'600px'}).observe(c);
+    upd.push(function(){words();if(near){draw(cur)}});
+  });
+
+  /* the trim */
+  part(function(){
+    var bed=$('bed'),r=$('inch'),num=function(v){var w=Math.floor(v),h=v%1;return (w||'')+(h?'½':'')},unit=function(v){return v>1?' inches':' inch'};
+    function msg(){return 'Hi, I’d like a trim. '+num(st.inch)+unit(st.inch)+' off, no more. When could you fit me in?'}
+    var set=wire($('sendcut'),msg);
+    function show(){
+      var v=st.inch,m=v*2;bed.style.setProperty('--in',v);$('inches').textContent=num(v)+unit(v);
+      $('back').innerHTML='That’s '+(Math.round(v*25.4)/10)+' cm, or about '+(m===1?'a month':m+' months')+' of growing. Hair does roughly <a href="https://medlineplus.gov/hairdiseasesandhairloss.html" target="_blank" rel="noopener">half an inch a month</a>.';
+      r.setAttribute('aria-valuetext',num(v)+unit(v));set();
+    }
+    r.addEventListener('input',function(){if(+r.value<.5)r.value=.5;st.inch=+r.value;bed.className='bed held';show()});
+    r.addEventListener('change',function(){void bed.offsetWidth;bed.className='bed snip'});
+    r.addEventListener('pointerdown',function(){bed.className='bed held'});
+    show();
+  });
+
+  /* the ring of services. Scrolling turns it, a little spring makes the locks swing to a stop */
+  part(function(){
+    var W=$('wheel'),turn=$('turn'),N=S.services.length,A=360/N,at=-1,rot=0,vel=0,goal=0,raf=0,seen=false;
+    S.services.forEach(function(s,i){
+      var g=el('img',{'class':'l',width:600,height:1312,alt:''});g.style.transform='rotate('+(i*A)+'deg)';g.dataset.src='fan-'+s.lock+'.webp';W.appendChild(g);
+      var l=el('li'),a=el('a',{'class':'link',href:sms('Hi, I’d like to book '+s.ask+'. ')},touch?'Text us about it':'Call '+S.phone);if(!touch)a.href='tel:'+TEL;
+      l.appendChild(el('h3',{},s.name));l.appendChild(el('p',{},s.words));l.appendChild(a);$('list').appendChild(l);
+      var b=el('button',{'aria-label':s.name});b.addEventListener('click',function(){var h=turn.offsetHeight-innerHeight;scrollTo({top:turn.getBoundingClientRect().top+pageYOffset+h*(i+.5)/N,behavior:calm?'auto':'smooth'})});$('dots').appendChild(b);
+    });
+    function paint(){W.style.transform='rotate('+rot.toFixed(2)+'deg)'}
+    function spring(){vel=vel*.86+(goal-rot)*.045;rot+=vel;if(Math.abs(vel)<.02&&Math.abs(goal-rot)<.05){rot=goal;vel=0;paint();raf=0;return}paint();raf=requestAnimationFrame(spring)}
+    function tick(){
+      var b=turn.getBoundingClientRect(),h=b.height-innerHeight,p=Math.max(0,Math.min(.9999,-b.top/h))*N,i=Math.floor(p),f=p-i,g=i+(i<N-1?ease((f-.72)/.28)*.5:0)-(i>0?ease((.28-f)/.28)*.5:0);
+      if(calm)g=i;goal=-g*A;if(i!==at){at=i;[].forEach.call($('list').children,function(l,k){l.className=k===i?'on':''});[].forEach.call($('dots').children,function(d,k){d.setAttribute('aria-current',k===i)})}
+      if(calm){rot=goal;paint()}else if(!raf)raf=requestAnimationFrame(spring);
+    }
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();all('#wheel [data-src]').forEach(function(g){g.src=g.dataset.src});}},{rootMargin:'900px'}).observe(turn);
+    new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)tick()},{}).observe(turn);
+    addEventListener('scroll',function(){if(seen)tick()},{passive:true});tick();rot=goal;paint();
+  });
+
+  /* open or closed, and whether there's still time to start something. Add ?t=2026-07-16T15:10 to the address to test another time */
+  part(function(){
+    var D='Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' '),clock=function(h){var m=Math.round(h%1*60),k=Math.floor(h);return (k%12||12)+(m?':'+('0'+m).slice(-2):'')+(k<12?' am':' pm')};
+    function next(d,skip){for(var i=skip?1:0;i<8;i++){var k=(d+i)%7;if(S.hours[k])return {in:i,day:k,at:S.hours[k][0]}}}
+    [1,2,3,4,5,6,0].forEach(function(d){var h=S.hours[d],r=el('tr',{id:'d'+d});r.appendChild(el('th',{scope:'row'},D[d]));if(!h){r.className='off';r.appendChild(el('td',{colspan:3},'Closed'))}else{r.appendChild(el('td',{},clock(h[0])+' to '+clock(h[1])));r.appendChild(el('td',{},clock(h[1]-S.takes.colour)));r.appendChild(el('td',{'class':'hideS'},clock(h[1]-S.takes.cut)))}$('week').appendChild(r)});
+    function run(){
+      var q=/[?&]t=([^&]+)/.exec(location.search),n=q?new Date(decodeURIComponent(q[1])+':00Z'):new Date(Date.now()+S.utc*36e5),d=n.getUTCDay(),h=n.getUTCHours()+n.getUTCMinutes()/60,o=S.hours[d],a,b,c,md=(n.getUTCMonth()+1)*100+n.getUTCDate(),hol=md===1225||md===1226||md===101||md===701;
+      if(o&&h>=o[0]&&h<o[1]){
+        var left=o[1]-h;a='Open till '+clock(o[1])+' today';
+        if(left>=S.takes.colour){b='There’s still time for colour today.';c='If a chair’s free. Call or text and we’ll tell you straight.'}
+        else if(left>=S.takes.cut){b='Too late to start colour. Not too late for a cut.';c='If a chair’s free. We close at '+clock(o[1])+'.'}
+        else{var x=next(d,true);b='Last chairs of the day.';c='We close at '+clock(o[1])+'. Text us for '+(x.in===1?'tomorrow':D[x.day])+'.'}
+      }else{var x=next(d,!o||h>=o[1]),w=x.in===0?'today':x.in===1?'tomorrow':D[x.day];a='Closed. Back '+w+' at '+clock(x.at);b='Closed. Back '+w+' at '+clock(x.at)+'.';c='Text now and we’ll answer when we’re in.'}
+      if(hol){a='Holiday. Text before you come';b='It’s a holiday, so check first.';c='Text us and we’ll tell you when we’re back in.'}
+      $('now').textContent=a;$('still').textContent=b;$('still2').textContent=c;all('#week tr').forEach(function(r){r.classList.toggle('on',r.id==='d'+d)});
+    }
+    run();setInterval(run,3e4);
+  });
+
+  part(function(){S.reviews.forEach(function(r){var f=el('figure');f.appendChild(el('blockquote',{},'“'+r.words+'”'));var c=el('figcaption');c.appendChild(r.link?el('a',{href:r.link,target:'_blank',rel:'noopener'},r.who):document.createTextNode(r.who));f.appendChild(c);$('reviews').appendChild(f)});$('reviews').hidden=!S.reviews.length});
+
+  /* the map: highways as strands of hair, gathered by the ring where the salon is */
+  part(function(){
+    var G=S.map,NS='http://www.w3.org/2000/svg',m=$('map'),col=['#7d2a07','#a43c0c','#c05518','#8e3208','#d06f30','#b2430f','#96370a'],lastW=0;
+    function sv(t,a,h){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;m.appendChild(e);return e}
+    function km(a,b){var r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.round(6371*Math.sqrt(x*x+y*y))}
+    function draw(){
+      var W=m.clientWidth;if(Math.abs(W-lastW)<2)return;lastW=W;m.textContent='';var v=G.view,k=Math.cos((v[0]+v[2])/2*Math.PI/180),side=W<600?18:Math.max(40,(W-1248)/2),s=(W-side*2)/((v[3]-v[1])*k),H=Math.max(W<600?390:0,Math.min((v[2]-v[0])*s+60,W<600?420:560)),sy=(H-60)/(v[2]-v[0]),P=function(q){return [side+(q[1]-v[1])*k*s,30+(v[2]-q[0])*sy]};
+      m.setAttribute('viewBox','0 0 '+W+' '+H);m.style.height=H+'px';m.setAttribute('aria-label','Map of the highways into '+S.town+', with straight-line distances: '+G.towns.map(function(t){return t[0]+' '+km(G.home,[t[1],t[2]])+' km'}).join(', '));
+      var seed=3,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647-.5},hm=P(G.home);
+      G.roads.forEach(function(r){var p=r.line.map(P),n=W<600?16:30,wd=W<600?11:20;for(var j=0;j<n;j++){var o=(j/(n-1)-.5)*wd,stray=rnd()>.42,q=p.map(function(a,i){var b=p[Math.max(0,i-1)],c=p[Math.min(p.length-1,i+1)],L=Math.hypot(c[0]-b[0],c[1]-b[1])||1,t=Math.min(1,Math.hypot(a[0]-hm[0],a[1]-hm[1])/60),f=(o+rnd()*wd*(stray?.9:.35))*(.35+.65*t);return [a[0]-(c[1]-b[1])/L*f,a[1]+(c[0]-b[0])/L*f]});
+        var d='M'+q[0];for(var i=0;i<q.length-1;i++){var a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],e=q[Math.min(q.length-1,i+2)];d+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(function(z){return z.toFixed(1)})}
+        sv('path',{d:d,fill:'none',stroke:col[Math.floor((rnd()+.5)*6.99)],'stroke-width':(W<600?.9:1.15)+rnd()*.5})}});
+      G.roads.forEach(function(r){var p=P(r.sign);sv('rect',{x:p[0]-18,y:p[1]-14,width:36,height:28,rx:3,fill:'#f2f6f7'});sv('text',{x:p[0],y:p[1]+6,'class':'s'},r.name)});
+      G.towns.forEach(function(t){var p=P([t[1],t[2]]),w=t[3],end=p[0]>W-90?'end':p[0]<60?'start':(W<600&&w==='above'&&p[0]<hm[0])?'end':'middle',x=p[0]+(end==='end'?10:end==='start'?-8:0);sv('circle',{cx:p[0],cy:p[1],r:6,fill:'#f2f6f7',stroke:'#2a0d11','stroke-width':3});var e=sv('text',w==='right'&&W<600&&p[1]>hm[1]?{x:p[0]-14,y:p[1]+6,'text-anchor':'end'}:w==='right'?{x:p[0]+18,y:p[1]+6}:{x:x,y:p[1]+(w==='above'?-20:34),'text-anchor':end},t[0]+' '),z=document.createElementNS(NS,'tspan');z.setAttribute('class','k');z.textContent=km(G.home,[t[1],t[2]])+' km';e.appendChild(z)});
+      var R=W<600?27:44;sv('image',{href:'thumb.webp',x:hm[0]-R,y:hm[1]-R,width:R*2,height:R*2});sv('text',W<600?{x:W-14,y:hm[1]-R-12,'class':'h','text-anchor':'end'}:{x:hm[0]-(W<1100?26:60),y:hm[1]+R+30,'class':'h'},S.town);
+    }
+    draw();addEventListener('resize',draw);if(document.fonts)document.fonts.ready.then(function(){lastW=0;draw()});
+  });
+
+  changed();
+
+  /* a longer headline or number shrinks to fit its line */
+  function fit(){[['h1',$('h1')]].concat(all('.num').map(function(e){return ['n',e]})).forEach(function(q){var e=q[1];e.style.fontSize='';var cs=getComputedStyle(e.parentNode),box=e.parentNode.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),r=document.createRange(),w=0;r.selectNodeContents(e);[].forEach.call(r.getClientRects(),function(c){w=Math.max(w,c.width)});if(getComputedStyle(e.firstElementChild||e).display==='inline')w=Math.max(w,e.scrollWidth);if(w>box)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*box/w*.99+'px'})}
+  part(function(){fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)});
+})();
+</script>
+</body>
+</html>
