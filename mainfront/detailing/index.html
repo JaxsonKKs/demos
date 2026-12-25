@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<!-- ====================================================================================================
+  THE SHOP. Everything that changes from one shop to the next is in this block.
+  Edit it, then run   python3 src/detailing/render.py --sync --out mainfront/this-folder   so the tab title and link preview match.
+
+  owner     first name, or "" to say "the shop"        phone     also used for every call and text button
+  mapQuery  what Google Maps should look up, or "" to use the address
+  hours     24-hour times, or null for closed          utcOffset Alberta is -6 all year since November 2026
+  headline  what's written in the mud, | for a new line. Changing it, the name or the paint colour needs a re-render.
+  look      which picture a service shows: foam, inside, gloss or beads
+  reviews   real ones only: {"text": "...", "name": "..."}. The section stays hidden while this is empty.
+  area      [town, latitude, longitude]. The map draws itself. Add "up" or "dn" if a name sits on a road. roads are lines through the same coordinates.
+===================================================================================================== -->
+<script type="application/json" id="shop">
+{
+  "name": "Gumbo & Gloss",
+  "trade": "Auto detailing",
+  "owner": "",
+  "phone": "403-555-0142",
+  "address": "Bay 4, 100 Sample Street, Red Deer, AB",
+  "mapQuery": "Red Deer, AB",
+  "city": "Red Deer",
+  "headline": "There's a|truck under|there",
+  "intro": "Auto detailing in Red Deer, inside and out. Mud, dog hair, road salt, whatever got spilled.",
+  "colours": { "paint": "#00747d", "cloth": "#ffc81f", "ink": "#15110d" },
+  "utcOffset": -6,
+  "hours": { "Monday": ["8:00", "18:00"], "Tuesday": ["8:00", "18:00"], "Wednesday": ["8:00", "18:00"], "Thursday": ["8:00", "18:00"], "Friday": ["8:00", "18:00"], "Saturday": ["9:00", "16:00"], "Sunday": null },
+  "holidays": ["12-25", "12-26", "01-01"],
+  "services": [
+    { "name": "Outside", "look": "foam", "text": "Foam goes on first and lifts the grit off, so nothing gets rubbed into your paint. Then a hand wash, the wheels, and a soft towel dry." },
+    { "name": "Inside", "look": "inside", "text": "Vacuum, shampoo, vents, cup holders and door pockets. All the places fries go to live." },
+    { "name": "Paint correction", "look": "gloss", "text": "Machine polishing takes out the fine swirls that dull your paint. The colour comes back deeper." },
+    { "name": "Ceramic coating", "look": "beads", "text": "A hard, clear layer over the paint. Water beads up and runs off, and the next round of mud lets go easier." }
+  ],
+  "reviews": [],
+  "reviewsLink": "",
+  "area": {
+    "title": "Where are you coming from?",
+    "text": "Tap your town and it goes in your text.",
+    "home": ["Red Deer", 52.268, -113.811],
+    "towns": [["Blackfalds", 52.383, -113.790], ["Lacombe", 52.468, -113.737], ["Sylvan Lake", 52.308, -114.096, "up"], ["Penhold", 52.134, -113.871], ["Innisfail", 52.033, -113.950], ["Delburne", 52.195, -113.233, "dn"], ["Bentley", 52.467, -114.048, "up"]],
+    "roads": [[[51.93, -114.03], [52.03, -113.935], [52.14, -113.855], [52.23, -113.835], [52.29, -113.85], [52.385, -113.81], [52.47, -113.765], [52.56, -113.69]], [[52.36, -114.4], [52.308, -114.2], [52.305, -113.85]], [[52.268, -113.811], [52.2, -113.6], [52.195, -113.233], [52.2, -113.1]], [[52.47, -113.765], [52.468, -114.048], [52.468, -114.4]]]
+  },
+  "local": { "title": "Your driveway drains to the river.", "text": "In Red Deer, whatever goes down a storm drain runs straight into the Red Deer River without being treated. The City asks people to wash their cars at a car wash instead.", "link": "https://reddeer.ca/city-services/environment-and-conservation/your-community/only-rain-in-the-storm-drain/", "linkText": "City of Red Deer" },
+  "sample": true
+}
+</script>
+<!-- ======================================== end of the shop block ======================================== -->
+<!-- head:start (written by render.py --sync) -->
+<title>Auto Detailing in Red Deer | Gumbo &amp; Gloss</title>
+<meta name="description" content="Auto detailing in Red Deer, inside and out. Mud, dog hair, road salt, whatever got spilled. Call or text 403-555-0142.">
+<meta property="og:title" content="Gumbo &amp; Gloss, Red Deer">
+<meta property="og:description" content="There's a truck under there. Call or text 403-555-0142.">
+<meta property="og:image" content="https://mainfront.ca/detailing/card.jpg">
+<meta property="og:url" content="https://mainfront.ca/detailing/">
+<!-- head:end -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15110d">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" media="(max-width:900px)" imagesrcset="hero-p0-800.webp 800w, hero-p0.webp 1200w" imagesizes="112vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:901px)" imagesrcset="hero-d0-1600.webp 1600w, hero-d0.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<style>
+/* One truck door runs the whole page. It's filthy with the headline written in the mud, you wipe it clean in the
+   second section and turn it around to see the inside, it gets foamed and coated as you scroll the third, and the
+   whole truck is clean at the bottom. Colours: the paint, a yellow microfibre, wet black rubber. */
+@font-face{font-family:Saira;src:url(saira.woff2) format("woff2");font-weight:400 900;font-stretch:62% 100%;font-display:swap}
+:root{--paint:#00747d;--cloth:#ffc81f;--ink:#15110d;--foam:#eaf0ef;--pad:clamp(1.25rem,5vw,5rem);--bar:0px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{margin:0;background:var(--ink);color:#fff;font:450 1.125rem/1.5 Saira,"Arial Narrow",Arial,sans-serif;font-stretch:94%}
+h1,h2,h3,p,ul,figure,blockquote,fieldset{margin:0;padding:0;border:0}
+h2,h3{font-weight:850;font-stretch:66%;line-height:.95;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(3.1rem,7.4vw,7rem)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.09em}
+button{font:inherit;color:inherit}
+img,canvas{display:block}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.num{font-weight:850;font-stretch:72%;line-height:.86;letter-spacing:-.012em;font-feature-settings:"tnum";text-decoration:none;white-space:nowrap}
+
+/* 1. the door, as it rolled in */
+.hero{position:relative;overflow:hidden;background:var(--ink);--ih:min(56.25vw,calc(100svh - 7.5rem))}
+.shot{position:relative;height:var(--ih);overflow:hidden}
+.shot picture,.shot img{position:absolute;inset:0;width:100%;height:100%}
+.shot img{object-fit:cover;object-position:50% 66%}
+.shot::after{content:"";position:absolute;inset:auto 0 -1px;height:33%;background:linear-gradient(transparent,#15110dcc 48%,var(--ink) 96%)}
+.wiped{clip-path:inset(0 calc(100% - var(--w,100%)) 0 0)}
+.rag{position:absolute;z-index:2;left:0;top:0;width:13%;aspect-ratio:42/38;margin:-6% 0 0 -6.5%;background:url(cloth.webp) 50%/contain no-repeat;opacity:0;pointer-events:none;filter:drop-shadow(0 .5rem .5rem #0008)}
+.say{position:relative;z-index:3;display:grid;grid-template-columns:auto minmax(0,30rem);justify-content:space-between;align-items:end;gap:1rem 4rem;padding:0 var(--pad) 2.2rem;margin-top:-4.2rem}
+.say .num{display:block;font-size:clamp(4rem,9.4vw,10rem);color:var(--cloth)}
+.say .num:hover{color:#fff}
+.now{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem;font-weight:650}
+.now::before{content:"";flex:none;width:1.9rem;height:.95rem;border-radius:1rem;background:radial-gradient(circle at 72% 50%,var(--ink) .3rem,transparent .33rem) var(--cloth)}
+.now.shut::before{background:radial-gradient(circle at 28% 50%,var(--ink) .3rem,transparent .33rem) #a39a90}
+.say p+a,.say .txt{display:inline-block;margin-top:.7rem;font-weight:700}
+
+/* 2. wipe it yourself */
+.wipe{background:var(--cloth);color:var(--ink);padding:clamp(3.2rem,7vw,6rem) var(--pad) clamp(3.5rem,7vw,6rem);overflow:hidden}
+.wipe .g{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 clamp(2rem,5vw,5.5rem);max-width:84rem;margin:auto;align-items:start}
+.stage{position:sticky;top:1rem;grid-row:1/4;margin-left:calc(-1*var(--pad)*.6)}
+.stage canvas{width:100%;height:auto;aspect-ratio:1160/1200;touch-action:pan-y;cursor:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.towel{position:absolute;left:0;top:0;width:clamp(5.2rem,9vw,8rem);height:auto;pointer-events:none;opacity:0;transition:opacity .15s;filter:drop-shadow(0 .5rem .35rem #0006);will-change:transform}
+.under{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-left:calc(var(--pad)*.6);min-height:3rem;font-weight:650}
+.under button{border:0;background:none;padding:.7rem 0;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.09em;font-weight:700;cursor:pointer;white-space:nowrap}
+.wipe .lede{margin-top:1rem;max-width:28rem;font-size:1.2rem}
+.side{display:flex;margin-top:clamp(1.6rem,3vw,2.6rem);gap:clamp(1rem,2.2vw,2rem);flex-wrap:nowrap}
+.side label{position:relative;cursor:pointer;font-weight:850;font-stretch:66%;font-size:clamp(2rem,3.4vw,3.3rem);line-height:1.15;color:#15110d8f;border-bottom:.13em solid transparent}
+.side label:hover{color:var(--ink)}
+.side label:has(:checked){color:var(--ink);border-color:var(--paint)}
+input.o{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+legend{padding:0;font-weight:750}
+.cars{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.35rem}
+.cars label{position:relative;display:grid;justify-items:center;gap:.1rem;padding:.5rem .2rem .45rem;border-radius:.5rem;font-weight:700;cursor:pointer;line-height:1.2}
+.cars svg{width:100%;max-width:6.4rem;height:auto;fill:#15110d66}
+.cars label:hover svg{fill:#15110daa}
+.cars label:has(:checked){background:var(--ink);color:#fff}
+.cars label:has(:checked) svg{fill:var(--cloth)}
+.wipe fieldset+fieldset{margin-top:1.5rem}
+.muck{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.muck label{position:relative;padding:.6rem .95rem;border:2px solid var(--ink);border-radius:.5rem;font-weight:700;line-height:1.2;cursor:pointer}
+.muck label:has(:checked){background:#6f5a41;color:#fff;border-color:#6f5a41}
+.muck label:has([type=radio]:checked){background:var(--ink);border-color:var(--ink)}
+.tag{position:relative;margin-top:2.2rem;background:#fffdf6;border-radius:.3rem;padding:1.5rem 1.4rem 1.4rem 4.6rem;transform:rotate(-.8deg);filter:drop-shadow(0 .5rem .6rem #5a430040);clip-path:polygon(2.2rem 0,100% 0,100% 100%,2.2rem 100%,0 calc(100% - 2.2rem),0 2.2rem)}
+.tag::before{content:"";position:absolute;left:1.35rem;top:50%;width:1.7rem;height:1.7rem;margin-top:-.85rem;border-radius:50%;background:var(--cloth);box-shadow:0 0 0 .42rem #c7452b}
+.tag p{font-weight:550;font-size:1.2rem;line-height:1.4;min-height:5.6em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.7rem;padding:.6rem 1.7rem;border:0;border-radius:.45rem;background:var(--paint);color:#fff;font-weight:800;font-stretch:80%;font-size:1.35rem;line-height:1.1;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{background:var(--ink)}.btn:active{transform:translateY(2px)}
+.tag .btn{width:100%;margin-top:1rem}
+.tip{margin-top:1rem}
+
+/* 3. what happens to it here */
+.wash{background:var(--foam);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pane{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#8d7c64}
+.pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.pane img+img{clip-path:inset(0 0 100% 0)}
+.blade{position:absolute;left:0;right:0;top:0;height:1.5rem;margin-top:-1rem;background:linear-gradient(#5d6468 0,#c9d0d3 22%,#8a9296 60%,#4a5053 62%,#0c0d0e 64%);opacity:0}
+.jobs{padding:0 var(--pad) 0 clamp(2rem,5vw,5rem)}
+.jobs li{list-style:none;min-height:88svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.jobs h2,.jobs h3{font-size:clamp(3rem,6.6vw,6.6rem)}
+.jobs p{margin:1.1rem 0 1.3rem;max-width:29rem;font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.42}
+.jobs a{font-weight:750;font-size:1.15rem;padding:.35rem 0}
+
+/* 4. the light test */
+.lamp{position:relative;background:#03191b;height:min(100svh,54rem);min-height:36rem;overflow:hidden;color:#fff}
+.lamp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.lamp .t{position:absolute;inset:clamp(2.6rem,6vw,5rem) var(--pad) auto;pointer-events:none;max-width:60rem}
+.lamp .b{position:absolute;inset:auto var(--pad) clamp(1.8rem,4vw,3.4rem);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.3rem 3rem;pointer-events:none}
+.lamp .b>*{pointer-events:auto}
+.lamp p{max-width:27rem;text-shadow:0 0 1rem #03191b,0 0 .3rem #03191b}
+.lamp a{font-weight:750}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:.5rem;overflow:hidden;background:#0a2a2d;box-shadow:0 0 0 2px #ffffff55}
+.sw label{position:relative;padding:1rem 1.3rem;font-weight:750;text-align:center;line-height:1.15;cursor:pointer}
+.sw label:has(:checked){background:#fff;color:var(--ink)}
+
+/* 5. where from */
+.from{background:var(--paint);color:#fff;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
+.from .l{padding:clamp(3.5rem,7vw,6.5rem) clamp(1.5rem,4vw,4rem) clamp(3.5rem,7vw,6.5rem) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:3.5rem}
+.from h2{font-size:clamp(2.9rem,6vw,5.8rem)}
+.from h2+p{margin-top:1rem;font-size:1.2rem}
+.from h3{font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1}
+.from h3+p{margin-top:.6rem;max-width:32rem}
+.map{position:relative;min-height:34rem;overflow:hidden;background:color-mix(in srgb,var(--paint) 78%,#000)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map button{position:absolute;transform:translate(-.95rem,-50%);display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.2rem .5rem;border:0;background:none;font-weight:700;font-size:1.1rem;cursor:pointer;white-space:nowrap}
+.map button::before{content:"";width:.9rem;height:.9rem;border-radius:50%;border:3px solid #fff;background:var(--paint)}
+.map button.f{flex-direction:row-reverse;transform:translate(calc(-100% + .95rem),-50%)}
+.map button.up{flex-direction:column-reverse;gap:.05rem;transform:translate(-50%,calc(-100% + 1rem));padding-block:.5rem .55rem}
+.map button.dn{flex-direction:column;gap:.05rem;transform:translate(-50%,-1rem);padding-block:.55rem .5rem}
+.map button.home{font-weight:850;font-stretch:72%;font-size:1.7rem}
+.map button.home::before{width:1.3rem;height:1.3rem;margin-left:-.2rem}
+.map button[aria-pressed=true]{color:var(--cloth)}
+.map button[aria-pressed=true]::before{background:var(--cloth);border-color:var(--cloth)}
+.added{position:absolute;left:0;right:0;bottom:0;padding:1rem var(--pad) 1.1rem 1.4rem;background:var(--ink);font-weight:650;transform:translateY(101%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.added.on{transform:none;visibility:visible;transition:transform .25s}
+
+/* 6. reviews, only once there are some */
+.said{background:var(--foam);color:var(--ink);padding:clamp(3.5rem,8vw,6.5rem) var(--pad)}
+.said .q{columns:22rem 3;column-gap:3.5rem;margin-top:2.2rem}
+.said figure{break-inside:avoid;padding:0 0 2.2rem;font-size:1.2rem}
+.said figcaption{margin-top:.5rem;font-weight:750}
+
+/* 7. the shop's overhead door */
+.shop{background:#c9cfce;color:var(--ink);padding:clamp(3.5rem,8vw,6.5rem) var(--pad)}
+.shop .g{max-width:84rem;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem clamp(2rem,5vw,5.5rem);align-items:end}
+.bay{list-style:none;background:#2c2f30;padding:.9rem .9rem 0;border-radius:.3rem .3rem 0 0;box-shadow:0 .55rem 0 #8c9392}
+.bay li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.72rem 1.2rem;font-weight:650;font-size:1.15rem;background:linear-gradient(#fbfcfb,#e3e8e6 78%,#b9c1be 94%,#7d8683);border-bottom:2px solid #555c5a}
+.bay li span+span{font-feature-settings:"tnum"}
+.bay li.no{color:#59605e}
+.bay li.on{background:linear-gradient(#ffd95d,var(--cloth) 78%,#d9a200 94%,#8a6700);font-weight:850}
+.shop address{font-style:normal;font-weight:850;font-stretch:66%;font-size:clamp(2.2rem,5vw,4.8rem);line-height:.98;margin:0 0 1.6rem;text-wrap:balance}
+.shop h2{grid-column:1/-1}
+
+/* 8. told you */
+footer{position:relative;background:var(--ink)}
+.end{position:relative;height:clamp(20rem,45.8vw,min(92svh,64rem));overflow:hidden}
+.end img{width:100%;height:100%;object-fit:cover;object-position:35% 100%}
+.end::after{content:"";position:absolute;inset:auto 0 -1px;height:22%;background:linear-gradient(transparent,var(--ink))}
+.bye{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.2rem 3rem;padding:0 var(--pad) 2.4rem;margin-top:-1.6rem;z-index:1}
+.bye h2{font-size:clamp(3.4rem,8vw,8rem)}
+.bye .num{font-size:clamp(3.4rem,8vw,8rem);color:var(--cloth)}
+.bye small{width:100%;font-size:1rem;color:#c2bbb1}
+
+.bar{display:none}
+@media(max-width:900px){
+ :root{--bar:4rem}
+ html{scroll-padding-bottom:5rem}
+ body{padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
+ .hero{--ih:min(123.2vw,max(100vw,calc(100svh - 21rem)))}
+ .shot picture{width:112%;left:-6%;right:auto}
+ .shot img{object-position:50% 40%}
+ .shot::after{height:27%}
+ .rag{width:27%;margin:-12.5% 0 0 -13.5%}
+ .say{grid-template-columns:1fr;gap:.9rem;margin-top:-5.4rem;padding-bottom:1.8rem}
+ .say .num{font-size:min(17.6vw,9rem)}
+ .say .txt{margin-top:.6rem;padding:.3rem 0}
+ .wipe .g{display:flex;flex-direction:column;align-items:stretch}
+ .stage{position:relative;top:0;margin:.6rem calc(-1*var(--pad)) 0;order:1}
+ .under{padding:0 var(--pad)}
+ .pickers{order:2;margin-top:1rem}
+ .side{margin-top:0;justify-content:space-between}
+ .side label{font-size:min(11.4vw,4.6rem)}
+ .wipe fieldset{margin-top:1.4rem}
+ .cars{gap:.15rem}
+ .wash{display:block}
+ .pane{height:44svh;z-index:2}
+ .pane img{object-position:60% 28%}
+ .jobs{padding:0 var(--pad)}
+ .jobs li{min-height:clamp(20rem,46svh,26rem);padding:1.6rem 0}
+ .jobs li:last-child{padding-bottom:3.4rem}
+ .lamp{height:min(calc(100svh - var(--bar)),48rem)}
+ .lamp .b{gap:1rem}
+ .sw{width:100%}
+ .from{display:block}
+ .from .l{padding-right:var(--pad);padding-bottom:2.4rem;display:block}
+ .map{min-height:0;height:min(112vw,40rem)}
+ .local{padding:2.6rem var(--pad) 3.2rem}
+ .shop .g{grid-template-columns:1fr}
+ .end{height:min(96vw,40rem)}
+ .end img{object-position:41% 100%}
+ .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.25fr 1fr 1.25fr;background:var(--ink);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -1px 0 #ffffff30}
+ .bar a{display:grid;place-items:center;height:var(--bar);text-decoration:none;font-weight:800;font-stretch:78%;font-size:1.25rem}
+ .bar a+a{border-left:1px solid #ffffff30}
+ .bar a:first-child{background:var(--cloth);color:var(--ink)}
+}
+@media(max-width:359px){.say{margin-top:-4rem}.now{font-size:1rem;margin-bottom:.4rem}.bay li{padding-inline:.8rem;font-size:1.05rem;white-space:nowrap}.tag .btn{font-size:1.15rem;padding-inline:.6rem}.bar a{font-size:1.1rem}.muck label{padding:.55rem .75rem}.cars label{font-size:1rem}}
+@supports not (overflow:clip){html{overflow-x:hidden}}
+@media(prefers-reduced-motion:reduce){.added,.towel{transition:none}.stage canvas{cursor:pointer}}
+</style>
+<noscript><style>.wiped{clip-path:none}</style></noscript>
+</head>
+<body>
+<main>
+
+<section class="hero" id="hero">
+  <h1 class="vh" data-s="headline"></h1>
+  <div class="shot" id="shot">
+    <picture>
+      <source media="(max-width:900px)" srcset="hero-p0-800.webp 800w, hero-p0.webp 1200w" sizes="112vw">
+      <img src="hero-d0-1600.webp" srcset="hero-d0-1600.webp 1600w, hero-d0.webp 2400w" sizes="100vw" fetchpriority="high" alt="Illustration: a truck door caked in dried mud. Someone has written on it with a finger: there's a truck under there.">
+    </picture>
+    <picture>
+      <source media="(max-width:900px)" srcset="hero-p-800.webp 800w, hero-p.webp 1200w" sizes="112vw">
+      <img class="wiped" id="wiped" style="--w:0%" src="hero-d-1600.webp" srcset="hero-d-1600.webp 1600w, hero-d.webp 2400w" sizes="100vw" alt="">
+    </picture>
+    <i class="rag" id="rag" aria-hidden="true"></i>
+  </div>
+  <div class="say">
+    <div>
+      <p class="now" id="status"></p>
+      <a class="num" data-tel></a>
+    </div>
+    <div><p data-s="intro"></p><a class="txt" href="#wipe">Wipe the door, then text us</a></div>
+  </div>
+</section>
+
+<section class="wipe" id="wipe">
+  <div class="g">
+    <div><h2>Go on, wipe it.</h2><p class="lede">Rub the door clean, then tell us about yours. We’ll write the text for you.</p></div>
+    <div class="stage" id="stage">
+      <canvas id="door" width="1160" height="1200" role="img" aria-label="A muddy truck door you can wipe clean with your finger or mouse"></canvas>
+      <img class="towel" id="towel" src="cloth.webp" width="420" height="380" alt="" loading="lazy">
+      <div class="under"><span id="done" aria-live="polite"></span><button type="button" id="auto">Wipe it for me</button></div>
+    </div>
+    <div class="pickers">
+      <fieldset><legend class="vh">What needs doing?</legend><div class="side">
+        <label><input class="o" type="radio" name="side" value="outside" checked>Outside</label>
+        <label><input class="o" type="radio" name="side" value="inside">Inside</label>
+        <label><input class="o" type="radio" name="side" value="both">Both</label>
+      </div></fieldset>
+      <fieldset style="margin-top:1.6rem"><legend>What is it?</legend><div class="cars">
+        <label><input class="o" type="radio" name="car" value="car"><svg viewBox="0 0 120 46" aria-hidden="true"><path d="M7 33q-3-9 6-11l17-3Q42 8 56 8h12q12 0 24 11l13 3q9 2 8 11l-3 2h-6a11 11 0 0 0-22 0H40a11 11 0 0 0-22 0h-8zM39 19h20v-6h-4q-8 0-16 6zm25 0h20q-8-6-16-6h-4z"/><circle cx="29" cy="36" r="8"/><circle cx="93" cy="36" r="8"/></svg>Car</label>
+        <label><input class="o" type="radio" name="car" value="SUV"><svg viewBox="0 0 120 46" aria-hidden="true"><path d="M7 33V23q1-4 7-5l14-2 12-11q2-2 6-2h50q6 0 9 5l5 10q2 4 2 9v5l-2 3h-6a11 11 0 0 0-22 0H40a11 11 0 0 0-22 0H9zM37 17h19V8h-9zm24 0h20V8H61zm25 0h18l-4-7q-1-2-4-2H86z"/><circle cx="29" cy="36" r="8.500"/><circle cx="93" cy="36" r="8.500"/></svg>SUV</label>
+        <label><input class="o" type="radio" name="car" value="pickup" checked><svg viewBox="0 0 120 46" aria-hidden="true"><path d="M5 33V22q1-4 6-5l15-2L36 5q2-2 5-2h23q4 0 4 4v10h46v16l-2 2h-7a11 11 0 0 0-22 0H39a11 11 0 0 0-22 0H7zM33 16h15V8h-7zm19 0h11V8H52z"/><circle cx="28" cy="36" r="8.500"/><circle cx="94" cy="36" r="8.500"/></svg>Pickup</label>
+        <label><input class="o" type="radio" name="car" value="van"><svg viewBox="0 0 120 46" aria-hidden="true"><path d="M5 33V24q1-4 6-6l6-2L29 4q2-2 6-2h72q6 0 6 6v25l-2 2h-7a11 11 0 0 0-22 0H38a11 11 0 0 0-22 0H7zM25 17h18V7h-7zm23 0h18V7H48z"/><circle cx="27" cy="36" r="8"/><circle cx="93" cy="36" r="8"/></svg>Van</label>
+      </div></fieldset>
+      <fieldset><legend>What’s the worst of it?</legend><div class="muck">
+        <label><input class="o" type="checkbox" name="muck" value="mud" checked>Mud</label>
+        <label><input class="o" type="checkbox" name="muck" value="dog hair">Dog hair</label>
+        <label><input class="o" type="checkbox" name="muck" value="road salt">Road salt</label>
+        <label><input class="o" type="checkbox" name="muck" value="spills and stains">Spills</label>
+        <label><input class="o" type="checkbox" name="muck" value="swirls in the paint">Swirls</label>
+        <label><input class="o" type="checkbox" name="muck" value="a smell">A smell</label>
+      </div></fieldset>
+      <fieldset><legend>How soon?</legend><div class="muck">
+        <label><input class="o" type="radio" name="soon" value="How soon can you fit me in, and how much?">Soon as you can</label>
+        <label><input class="o" type="radio" name="soon" value="Can you fit me in this week, and how much?" checked>This week</label>
+        <label><input class="o" type="radio" name="soon" value="No rush. When works for you, and how much?">No rush</label>
+      </div></fieldset>
+      <div class="tag" id="tag"><p id="msg" aria-live="polite"></p><a class="btn" id="send" href="#"></a></div>
+      <p class="tip">Add a photo if it’s really bad. We’ve got a hose.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wash" id="services">
+  <div class="pane" id="pane" aria-hidden="true"><img src="mud.webp" width="1000" height="1000" loading="lazy" alt=""></div>
+  <ul class="jobs" id="jobs"></ul>
+</section>
+
+<section class="lamp" id="lamp">
+  <canvas id="gl" role="img" aria-label="Car paint under an inspection light. Moving the light shows circular scratches in the paint."></canvas>
+  <div class="t"><h2>Drag the light. See the swirls?</h2></div>
+  <div class="b">
+    <p>Fine scratches hide until light hits them. Try your own hood tonight with your phone’s flashlight. <a id="swirl" href="#">Text us what you find</a></p>
+    <div class="sw" role="group" aria-label="Paint before or after polishing">
+      <label><input class="o" type="radio" name="pol" value="0" checked>Before polishing</label>
+      <label><input class="o" type="radio" name="pol" value="1">After</label>
+    </div>
+  </div>
+</section>
+
+<section class="from" id="area">
+  <div class="l">
+    <div><h2 id="areaT"></h2><p id="areaP"></p></div>
+    <div class="local" id="local" hidden><h3></h3><p></p></div>
+  </div>
+  <div class="map" id="map"><div class="added" id="added" role="status"></div></div>
+</section>
+
+<section class="said" id="reviews" hidden>
+  <h2>What people say</h2>
+  <div class="q" id="quotes"></div>
+</section>
+
+<section class="shop" id="hours">
+  <div class="g">
+    <h2 id="shopT"></h2>
+    <ul class="bay" id="bay"></ul>
+    <div><address data-s="address"></address><a class="btn" data-dir>Get directions</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="end"><img src="end.webp" width="2400" height="1100" loading="lazy" id="endimg" alt=""></div>
+  <div class="bye">
+    <h2>Told you.</h2>
+    <a class="num" data-tel></a>
+    <small id="small"></small>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Contact"><a data-tel="Call"></a><a data-sms>Text</a><a data-dir>Directions</a></nav>
+
+<script>
+(function(){
+  var S=JSON.parse(document.getElementById('shop').textContent),$=function(i){return document.getElementById(i)},all=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
+  var TEL='+1'+S.phone.replace(/\D/g,'').slice(-10),US=S.owner||'us',HI=S.owner?'Hi '+S.owner+', ':'Hi, ';
+  var MAPS='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(S.mapQuery||S.name+', '+S.address);
+  function part(f){try{f()}catch(e){if(window.console)console.warn(e)}}
+  function sms(t){return 'sms:'+TEL+(t?'?&body='+encodeURIComponent(t):'')}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+  /* put the shop on the page */
+  part(function(){
+    var r=document.documentElement.style;Object.keys(S.colours).forEach(function(k){r.setProperty('--'+k,S.colours[k])});
+    all('[data-s]').forEach(function(e){e.textContent=S[e.dataset.s].replace(/\|/g,' ')});
+    all('[data-tel]').forEach(function(e){e.href='tel:'+TEL;e.textContent=e.dataset.tel||S.phone});
+    all('[data-sms]').forEach(function(e){e.href=sms(HI+'I’d like to get my vehicle detailed. It’s a ')});
+    all('[data-dir]').forEach(function(e){e.href=MAPS;e.target='_blank';e.rel='noopener'});
+    $('swirl').href=sms(HI+'I tried the flashlight test and there are swirls in my paint. Can you polish them out, and how much?');
+    $('endimg').alt='Illustration: the same truck, clean and shining, with '+S.name+' in chrome on the door';
+    var s=$('small'),a=el('a','','Mainfront');a.href='https://mainfront.ca';
+    if(S.sample){s.append(S.name+' is a made-up shop. Sample site by ',a,'.')}else{s.append(S.name+', '+S.address+'. Site by ',a,'.')}
+    all('.hero .txt')[0].textContent='Wipe the door, then text '+US;
+    if(S.owner)all('.wipe .lede')[0].textContent='Rub the door clean, then tell '+S.owner+' about yours. The text writes itself.';
+  });
+
+  /* the cloth goes over the name once, when the page opens */
+  part(function(){
+    var im=$('wiped'),rag=$('rag'),box=$('shot'),done=false,PH=innerWidth<=900;
+    /* where the cloth travels, as a share of the picture: x, y */
+    var P=PH?[[-.12,.655],[.12,.645],[.35,.635],[.62,.635],[.86,.632],[1.16,.60]]:[[.02,.655],[.10,.645],[.3,.612],[.5,.605],[.66,.59],[.76,.55],[.86,.47],[.955,.375]];
+    function end(){im.style.setProperty('--w','101%');rag.style.opacity=0}
+    function go(){
+      if(done)return;done=true;if(calm||!rag.animate)return end();
+      var W=im.clientWidth,H=im.clientHeight,R=PH?1200/1320:2400/1350,w=W,h=H,ox=im.parentNode.offsetLeft,oy=0;
+      if(W/H>R){h=W/R;oy=(H-h)*(PH?.40:.66)}else{w=H*R;ox+=(W-w)/2}
+      var t0=0,T=1500;
+      function at(q){var x=P[0][0]+(P[P.length-1][0]-P[0][0])*q,i=1;while(i<P.length-1&&P[i][0]<x)i++;var a=P[i-1],b=P[i],k=(x-a[0])/(b[0]-a[0]);return[x,a[1]+(b[1]-a[1])*k]}
+      function f(t){
+        if(!t0)t0=t;var q=Math.min(1,(t-t0)/T),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2,p=at(e);
+        rag.style.opacity=q<.03||q>.97?0:1;rag.style.transform='translate('+(ox+p[0]*w)+'px,'+(oy+p[1]*h+Math.sin(q*26)*h*.008)+'px) rotate('+(-8-Math.sin(q*13)*7)+'deg)';
+        im.style.setProperty('--w',(ox-im.parentNode.offsetLeft+p[0]*w)/W*100+'%');
+        if(q<1)requestAnimationFrame(f);else end();
+      }
+      requestAnimationFrame(f);
+    }
+    function ready(){var n=function(){setTimeout(go,650)};(im.decode?im.decode():Promise.resolve()).then(n,n)}
+    if(im.complete&&im.naturalWidth)ready();else{im.onload=ready;im.onerror=end}
+  });
+
+  /* open or closed */
+  part(function(){
+    var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],bay=$('bay');
+    function n(s){var p=s.split(':');return +p[0]+p[1]/60}
+    function say(s){var p=s.split(':'),h=+p[0];return (h%12||12)+(+p[1]?':'+p[1]:'')+(h<12?' am':' pm')}
+    [1,2,3,4,5,6,0].forEach(function(i){var h=S.hours[D[i]],l=el('li',h?'':'no');l.dataset.d=i;l.append(el('span','',D[i]),el('span','',h?say(h[0])+' to '+say(h[1]):'Closed'));bay.append(l)});
+    function tick(){
+      var q=/[?&]t=([^&]+)/.exec(location.search),d=new Date((q?Date.parse(decodeURIComponent(q[1])):Date.now())+S.utcOffset*36e5);
+      function off(k){var z=new Date(+d+k*864e5);return (S.holidays||[]).indexOf(('0'+(z.getUTCMonth()+1)).slice(-2)+'-'+('0'+z.getUTCDate()).slice(-2))>=0}
+      var day=d.getUTCDay(),h=d.getUTCHours()+d.getUTCMinutes()/60,t=S.hours[D[day]],open=false,s;
+      if(off(0))s='Holiday hours today. Call first.';
+      else if(t&&h>=n(t[0])&&h<n(t[1])){open=true;s='Open now, until '+say(t[1])}
+      else if(t&&h<n(t[0]))s='Closed. Opens today at '+say(t[0]);
+      else{var k=1;while(k<12&&(!S.hours[D[(day+k)%7]]||off(k)))k++;s=k>11?'Call for hours':'Closed. Opens '+(k===1?'tomorrow':D[(day+k)%7])+' at '+say(S.hours[D[(day+k)%7]][0])}
+      $('status').textContent=s;$('status').classList.toggle('shut',!open);$('shopT').textContent=open?'The bay’s open.':'The bay’s closed right now.';
+      all('li',bay).forEach(function(l){l.classList.toggle('on',+l.dataset.d===day)});
+    }
+    tick();setInterval(tick,3e4);
+  });
+
+  /* the text that writes itself */
+  var town='',write=function(){};
+  part(function(){
+    var send=$('send'),msg='',label='Text this to '+(S.owner||'the shop');
+    function val(k){return document.querySelector('input[name='+k+']:checked').value}
+    write=function(){
+      var side=val('side'),car=val('car'),m=all('input[name=muck]:checked').map(function(i){return i.value});
+      msg=HI+'I’ve got '+(car==='SUV'?'an ':'a ')+car+' that needs '+(side==='both'?'the inside and outside':'the '+side)+' done.';
+      if(m.length)msg+=' The worst of it is '+(m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0])+'.';
+      if(town)msg+=' I’m in '+town+'.';
+      msg+=' '+val('soon');
+      $('msg').textContent=msg;send.href=sms(msg);send.textContent=touch?label:'Copy this text';
+    };
+    send.addEventListener('click',function(e){if(touch||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText(msg).then(function(){send.textContent='Copied. Text it to '+S.phone},function(){location.href=send.href})});
+    all('.pickers input').forEach(function(i){i.addEventListener('change',write)});write();
+  });
+
+  /* The door. Clean picture underneath, dirty picture on top, and the cloth rubs holes in the dirty one.
+     touch-action:pan-y means an up-and-down swipe always scrolls the page; only sideways rubbing wipes. */
+  part(function(){
+    var cv=$('door'),c=cv.getContext('2d'),W=1160,H=1200,IH=1300,towel=$('towel'),pics={},sides={},mode='outside',flip=1,busy=false,used=false,near=false;
+    function pic(n){return pics[n]||(pics[n]=new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=n+'.webp'}))}
+    function side(k){
+      if(sides[k])return sides[k];var o=sides[k]={p:0,ok:false};
+      o.wait=Promise.all([pic(k+'-clean'),pic(k+'-dirty')]).then(function(r){o.clean=r[0];o.dirty=r[1];o.l=el('canvas');o.l.width=870;o.l.height=975;o.x=o.l.getContext('2d');muddy(o);o.ok=true;draw()});return o;
+    }
+    function muddy(o){o.x.globalCompositeOperation='source-over';o.x.globalAlpha=1;o.x.clearRect(0,0,870,975);o.x.drawImage(o.dirty,0,0,870,975);o.p=0}
+    /* one dab of the cloth: soft in the middle, streaky at the edges */
+    var dab=el('canvas');dab.width=dab.height=200;(function(){var x=dab.getContext('2d'),s=7;function r(){s=(s*16807)%2147483647;return s/2147483647}
+      for(var i=0;i<100;i++){var y=i*2,d=Math.abs(i-50)/50,a=d<.62?.92:.92*(1-(d-.62)/.38)*(r()>.35?1:.15);a*=.72+.28*r();var g=x.createLinearGradient(0,0,200,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.3,'rgba(0,0,0,'+a+')');g.addColorStop(.7,'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,y,200,2)}})();
+    function views(){return mode==='both'?[{o:side('out'),x:-22,y:20,s:.57},{o:side('in'),x:506,y:452,s:.57}]:[{o:side(mode==='inside'?'in':'out'),x:0,y:-62,s:1}]}
+    function draw(){
+      c.clearRect(0,0,W,H);
+      views().forEach(function(v){if(!v.o.ok)return;c.save();c.translate(v.x+W*v.s/2,v.y);c.scale(flip,1);c.translate(-W*v.s/2,0);c.drawImage(v.o.clean,0,0,W*v.s,IH*v.s);c.drawImage(v.o.l,0,0,W*v.s,IH*v.s);c.restore()});
+    }
+    function rub(x,y,ang){views().forEach(function(v){
+      if(!v.o.ok)return;var k=870/W/v.s,X=(x-v.x)*k,Y=(y-v.y)*k,r=(mode==='both'?1.15:1)*(cv.clientWidth<620?1.12:.86),g=v.o.x;
+      g.save();g.globalCompositeOperation='destination-out';g.translate(X,Y);g.rotate(ang);g.scale(r,r);g.drawImage(dab,-100,-100);g.restore();})}
+    function line(a,b){var d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/34)),an=d>2?Math.atan2(b[1]-a[1],b[0]-a[0]):0;for(var i=1;i<=n;i++)rub(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n,an)}
+    var mini=el('canvas');mini.width=58;mini.height=65;var mx=mini.getContext('2d',{willReadFrequently:true});
+    function solid(i){mx.clearRect(0,0,58,65);mx.drawImage(i,0,0,58,65);var d=mx.getImageData(0,0,58,65).data,n=0;for(var k=3;k<d.length;k+=4)n+=d[k]>200?1:0;return n}
+    function score(){var t=0,l=0;views().forEach(function(v){if(!v.o.ok)return;if(!v.o.n)v.o.n=solid(v.o.dirty);t+=v.o.n;l+=Math.min(v.o.n,solid(v.o.l))});
+      var p=t?Math.round((1-l/t)*100):0;if(p>=78&&used&&!busy)finish();tell(p)}
+    function tell(p){$('done').textContent=p<6?(touch?'Rub it side to side':'Rub it with your mouse'):p<78?p+'% clean':'That’s the easy part. We’ll get the rest.';$('auto').textContent=p<78?'Wipe it for me':'Muddy it up again'}
+    function finish(){busy=true;var n=0;(function f(){views().forEach(function(v){if(!v.o.ok)return;v.o.x.globalCompositeOperation='destination-out';v.o.x.globalAlpha=1;v.o.x.fillStyle='rgba(0,0,0,.2)';v.o.x.fillRect(0,0,870,975)});draw();if(++n<20)requestAnimationFrame(f);else{views().forEach(function(v){if(v.o.ok){v.o.x.globalCompositeOperation='source-over';v.o.x.clearRect(0,0,870,975)}});draw();busy=false;tell(100)}})()}
+    function hold(x,y,on){var k=cv.clientWidth/W,w=towel.offsetWidth;towel.style.opacity=on?1:0;towel.style.transform='translate('+(x*k-w*.5)+'px,'+(y*k-w*(touch?.72:.45))+'px) rotate('+Math.sin(x/90)*9+'deg)'}
+    function pt(e){var b=cv.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
+    var last=null,cnt=0,sc=0;
+    cv.addEventListener('pointerdown',function(e){if(busy)return;used=true;last=pt(e);if(!touch||e.pointerType==='mouse')rub(last[0],last[1],0);draw();hold(last[0],last[1],e.pointerType==='mouse')});
+    cv.addEventListener('pointermove',function(e){
+      var p=pt(e);if(e.pointerType==='mouse'){hold(p[0],p[1],true);if(!last){last=p;return}used=true}else if(!last)return;
+      if(busy)return;(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]).forEach(function(q){var z=pt(q);line(last,z);last=z});
+      hold(last[0],last[1],true);draw();if(!sc)sc=setTimeout(function(){sc=0;score()},160);
+    });
+    function up(e){last=null;if(e.pointerType!=='mouse'||e.type!=='pointerup')hold(0,0,false);if(!busy)score()}
+    ['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,up)});
+    /* the button does the wiping for anyone who can't, or doesn't feel like it */
+    function path(P,ms,then){busy=true;var t0=0,a=null,L=[0];for(var i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));var T=L[L.length-1];
+      (function f(t){if(!t0&&t)t0=t;var q=t?Math.min(1,(t-t0)/ms):0,s=q*T,i=1;while(i<P.length-1&&L[i]<s)i++;var k=(s-L[i-1])/(L[i]-L[i-1]),p=[P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k];if(a)line(a,p);a=p;hold(p[0],p[1],true);draw();if(q<1)requestAnimationFrame(f);else{busy=false;last=null;hold(0,0,false);then&&then()}})(0)}
+    $('auto').addEventListener('click',function(){
+      if(busy)return;if(/again/.test(this.textContent)){views().forEach(function(v){if(v.o.ok)muddy(v.o)});used=false;draw();tell(0);return}
+      used=true;if(calm)return finish();var P=[];for(var i=0;i<8;i++){var y=90+i*145;P.push(i%2?[1120,y]:[40,y],i%2?[40,y+60]:[1120,y+60])}path(P,2400,finish);
+    });
+    function show(){mode=document.querySelector('input[name=side]:checked').value;used=false;Promise.all(views().map(function(v){return v.o.wait})).then(function(){draw();score()})}
+    all('input[name=side]').forEach(function(i){i.addEventListener('change',function(){
+      if(!near){near=true}if(calm)return show();var t0=0,sw=false;busy=true;                                   /* the door swings around */
+      (function f(t){if(!t0&&t)t0=t;var q=t?Math.min(1,(t-t0)/420):0;if(q>=.5&&!sw){sw=true;show()}flip=Math.max(.02,Math.abs(Math.cos(q*Math.PI)));draw();if(q<1)requestAnimationFrame(f);else{flip=1;busy=false;draw()}})(0);
+    })});
+    new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();near=true;side('out');tell(0)},{rootMargin:'500px'}).observe(cv);
+    new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();side('in')},{threshold:.4}).observe(cv);
+    /* one demonstration swipe, so people see that it moves */
+    if(!calm)new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();side('out').wait.then(function(){setTimeout(function(){if(!used&&!busy&&mode==='outside')path([[230,640],[430,585],[680,600],[930,690]],900,function(){score()})},350)})},{threshold:.55}).observe(cv);
+  });
+
+  /* services: one door, four jobs. The squeegee drags the next picture down as you scroll. */
+  part(function(){
+    var ul=$('jobs'),pane=$('pane'),im=[pane.querySelector('img')],li=[];
+    S.services.forEach(function(s,i){
+      var l=el('li'),a=el('a','','Text '+US+' about it'),h=el('h3','',s.name);l.append(h,el('p','',s.text),a);a.href=sms(HI+'I’m interested in '+s.name.toLowerCase()+' for my ');a.setAttribute('aria-label','Text '+US+' about '+s.name.toLowerCase());
+      if(s.name==='Outside'||s.name==='Inside')a.href=sms(HI+'I’d like to get the '+s.name.toLowerCase()+' of my vehicle done. It’s a ');
+      ul.append(l);li.push(l);var g=new Image(1000,1000);g.alt='';g.loading='lazy';g.src=s.look+'.webp';pane.append(g);im.push(g);
+    });
+    var b=el('i','blade');pane.append(b);var wait=false;
+    function run(){
+      wait=false;var P=pane.getBoundingClientRect(),V=innerHeight;if(P.bottom<-50||ul.getBoundingClientRect().top>V)return;var show=0,at=0;
+      var phone=innerWidth<=900;
+      li.forEach(function(l,i){
+        var r=l.getBoundingClientRect(),from=phone?V*.98:V*(i?.86:.62),to=phone?V*.52:V*.18,p=Math.min(1,Math.max(0,(from-r.top)/(from-to)));if(calm)p=p>.5?1:0;
+        im[i+1].style.clipPath='inset(0 0 '+(1-p)*100+'% 0)';if(p>0&&p<1){show=1;at=p}
+      });
+      b.style.opacity=show;b.style.transform='translateY('+at*P.height+'px)';
+    }
+    addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();
+  });
+
+  /* The light test. Every scratch knows which way it runs; it only glints when it's square to the light, which is why
+     real swirl marks look like a spider web around the bulb. Drawn live, no pictures. */
+  part(function(){
+    var box=$('lamp');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();part(lamp)}},{rootMargin:'1800px'}).observe(box);
+    function lamp(){
+    var cv=$('gl'),g=cv.getContext('webgl',{antialias:false,alpha:false});if(!g)return;
+    var N=2048,t=el('canvas');t.width=t.height=N;var x=t.getContext('2d'),s=11;function r(){s=(s*16807)%2147483647;return s/2147483647}
+    x.fillStyle='rgb(128,128,0)';x.fillRect(0,0,N,N);
+    var i=0;(function slice(){var until=performance.now()+7;
+    for(;i<15000;i++){if((i&31)===0&&performance.now()>until)return setTimeout(slice,8);
+      var cx=r()*N,cy=r()*N,R=40+r()*r()*560,a=r()*6.283,len=(.12+r()*.7)*Math.min(1,150/R+.2),b=70+r()*r()*185|0,k=Math.max(3,Math.ceil(len/.12));x.lineWidth=.8+r()*r()*1.2;
+      for(var j=0;j<k;j++){var a0=a+len*j/k,a1=a+len*(j+1.06)/k,th=(a0+a1)/2+Math.PI/2;x.strokeStyle='rgb('+(128+127*Math.cos(2*th)|0)+','+(128+127*Math.sin(2*th)|0)+','+b+')';
+        for(var ox=-1;ox<=1;ox++)for(var oy=-1;oy<=1;oy++){var X=cx+ox*N,Y=cy+oy*N;if(X+R<0||X-R>N||Y+R<0||Y-R>N)continue;x.beginPath();x.arc(X,Y,R,a0,a1);x.stroke()}}
+    }
+    light()})();
+    function light(){
+    var hx=S.colours.paint.replace('#',''),col=[0,2,4].map(function(i){return Math.pow(parseInt(hx.substr(i,2),16)/255,2.2)});
+    function sh(k,src){var o=g.createShader(k);g.shaderSource(o,src);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw g.getShaderInfoLog(o);return o}
+    var p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+    g.attachShader(p,sh(g.FRAGMENT_SHADER,'precision highp float;uniform vec2 R,L;uniform float D,O,U;uniform vec3 C;uniform sampler2D T;'+
+      'float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}'+
+      'void main(){vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D;vec2 d=f-L;float l=length(d),u=U;vec2 n=d/max(l,1.);'+
+      'vec3 s=texture2D(T,f/1024.).rgb;vec2 q=s.xy*2.-1.;float m=length(q);q/=max(m,.01);vec2 w=vec2(-n.y,n.x);float c=dot(q,vec2(w.x*w.x-w.y*w.y,2.*w.x*w.y));'+
+      'float near=exp(-l*l/(u*u*.11)),mid=exp(-l/(u*.33));float gl=pow(max(0.,c),14.)*s.b*smoothstep(.3,.8,m);'+
+      'vec3 base=C*(.05+.07*smoothstep(R.y/D,0.,f.y)+.55*mid+.75*near);'+
+      'float k=h(floor(f*1.6));base+=C*2.2*step(.965,k)*mid*h(floor(f*1.6)+7.);'+                             /* metal flake */
+      'float bulb=smoothstep(u*.068,u*.058,l);float halo=exp(-l/(u*.055));float ring=smoothstep(u*.078,u*.070,l)-bulb;'+
+      'vec3 o=base+vec3(1.,.95,.86)*(gl*(3.2*near+1.3*mid*mid+.12*mid)*(1.-O*.985)+halo*.8+bulb*2.6)+vec3(.5)*ring*.2;'+
+      'o=1.-exp(-o*1.5);gl_FragColor=vec4(pow(o,vec3(1./2.2)),1.);}'));
+    g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');g.vertexAttribPointer(g.getAttribLocation(p,'a'),2,g.FLOAT,false,0,0);
+    g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,t);
+    [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]].forEach(function(z){g.texParameteri(g.TEXTURE_2D,z[0],z[1])});
+    var un={};['R','L','D','O','U','C'].forEach(function(k){un[k]=g.getUniformLocation(p,k)});g.uniform3fv(un.C,col);
+    var W,H,D,lx=.62,ly=.46,tx=lx,ty=ly,o=0,to=0,on=false,mine=false;
+    function size(){D=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*D;cv.height=H*D;g.viewport(0,0,cv.width,cv.height)}
+    function paint(){g.uniform2f(un.R,cv.width,cv.height);g.uniform2f(un.L,lx*W,ly*H);g.uniform1f(un.D,D);g.uniform1f(un.O,o);g.uniform1f(un.U,Math.min(900,Math.max(430,Math.max(W,H)*.72)));g.drawArrays(g.TRIANGLES,0,3)}
+    function f(z){if(!on)return;if(!mine&&!calm){tx=.5+.27*Math.sin(z/2600);ty=.50+.07*Math.sin(z/1700)}lx+=(tx-lx)*.14;ly+=(ty-ly)*.14;o+=(to-o)*.08;paint();requestAnimationFrame(f)}
+    function mv(e){var b=cv.getBoundingClientRect();mine=true;tx=(e.clientX-b.left)/b.width;ty=(e.clientY-b.top)/b.height}
+    cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);
+    all('input[name=pol]').forEach(function(i){i.addEventListener('change',function(){to=+i.value;if(calm)o=to})});
+    size();addEventListener('resize',function(){size();paint()});paint();
+    new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(f)}on=v}).observe(box);
+    }}
+  });
+
+  /* the map draws itself from the towns in the settings */
+  part(function(){
+    var A=S.area,box=$('map'),ns='http://www.w3.org/2000/svg',L=S.local;$('areaT').textContent=A.title;$('areaP').textContent=A.text;
+    var loc=$('local');if(L&&L.title){loc.hidden=false;loc.querySelector('h3').textContent=L.title;var a=el('a','',L.linkText);a.href=L.link;a.target='_blank';a.rel='noopener';loc.querySelector('p').append(L.text+' ',a,'.')}
+    if(innerWidth<=900)box.after(loc);
+    addEventListener('resize',function(){if(innerWidth<=900){if(loc.previousElementSibling!==box)box.after(loc)}else if(loc.parentNode!==$('area').firstElementChild)$('area').firstElementChild.append(loc);draw()});
+    var pts=[A.home].concat(A.towns),svg=document.createElementNS(ns,'svg'),btn=[],k=Math.cos(A.home[1]*Math.PI/180);svg.setAttribute('aria-hidden','true');box.prepend(svg);
+    pts.forEach(function(p,i){var b=el('button',i?'':'home',p[0]);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=function(){
+      var off=town===p[0];town=off?'':p[0];btn.forEach(function(q){q.setAttribute('aria-pressed',String(!off&&q===b))});write();var m=$('added');m.classList.toggle('on',!off);if(!off){m.textContent=p[0]+' is in your text. ';var a=el('a','','Go and send it');a.href='#tag';m.append(a)}};box.append(b);btn.push(b)});
+    function draw(){
+      var W=box.clientWidth,H=box.clientHeight,xs=pts.map(function(p){return p[2]*k}),ys=pts.map(function(p){return -p[1]}),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+      var mx=Math.min(W*.17,110),my=54,s=Math.min((W-2*mx)/(x1-x0),(H-2*my-20)/(y1-y0)),ox=(W-(x1-x0)*s)/2-x0*s,oy=(H-20-(y1-y0)*s)/2-y0*s,X=function(p){return p*k*s+ox},Y=function(p){return -p*s+oy};
+      svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.textContent='';
+      A.roads.forEach(function(r,i){var q=document.createElementNS(ns,'path'),d=r.map(function(p){return [X(p[1]),Y(p[0])]}),z='M'+d[0];for(var j=1;j<d.length-1;j++)z+='Q'+d[j]+' '+[(d[j][0]+d[j+1][0])/2,(d[j][1]+d[j+1][1])/2];z+='L'+d[d.length-1];q.setAttribute('d',z);q.setAttribute('fill','none');q.setAttribute('stroke','#fff');q.setAttribute('stroke-opacity',i?.28:.5);q.setAttribute('stroke-width',i?5:9);q.setAttribute('stroke-linecap','round');svg.append(q)});
+      btn.forEach(function(b,i){b.style.left=X(pts[i][2])+'px';b.style.top=Y(pts[i][1])+'px';if(pts[i][3])return b.classList.add(pts[i][3]);b.classList.remove('f');if(X(pts[i][2])+b.offsetWidth>W-6)b.classList.add('f')});
+    }
+    draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  });
+
+  part(function(){if(!S.reviews.length)return;$('reviews').hidden=false;S.reviews.forEach(function(r){var f=el('figure');f.append(el('blockquote','','“'+r.text+'”'),el('figcaption','',r.name));$('quotes').append(f)});if(S.reviewsLink){var a=el('a','','Read them all on Google');a.href=S.reviewsLink;a.target='_blank';a.rel='noopener';$('reviews').append(a)}});
+})();
+</script>
+<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
+</body>
+</html>
