@@ -13,16 +13,16 @@
 <meta property="og:url" content="https://mainfront.ca/jsd/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect width='32' height='9' fill='%23f04a1d'/%3E%3Ctext x='16' y='28' font-size='19' font-weight='900' font-family='Arial' text-anchor='middle'%3E7%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="i/shop-m.webp" as="image" media="(max-width:820px)"><link rel="preload" href="i/shop.webp" as="image" media="(min-width:821px)"><link rel="preload" href="i/veil.webp" as="image">
+<link rel="preload" href="i/shop-m.webp" as="image" media="(max-width:820px)"><link rel="preload" href="i/shop.webp" as="image" media="(min-width:821px)">
 <style>
-/* The shop before opening. Your finger is the work light, then you hit the switch and the tubes come on. */
+/* A real shop with the lights on, because they're open every day. */
 @font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
 @font-face{font-family:BC;src:url(bc500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:BC;src:url(bc700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Marker;src:url(marker.woff2) format("woff2");font-display:swap}
 :root{--o:#f4511c;--k:#14161a;--w:#efeee8;--n:#0b0d11;--pad:clamp(1.1rem,4vw,4.5rem);--bar:0px}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--n)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--n)}
 body{margin:0;background:var(--n);color:var(--k);font:500 1.3rem/1.35 BC,"Arial Narrow",Arial,sans-serif;padding-bottom:var(--bar)}
 h1,h2,p,ul,fieldset,legend,blockquote,figure{margin:0;padding:0;border:0}
 h1,h2,blockquote{font:400 1em/1.04 Anton,Impact,sans-serif}
@@ -32,20 +32,17 @@ a{color:inherit} img{display:block} button{font:inherit;color:inherit;-webkit-ta
 .btn{display:inline-block;border:0;cursor:pointer;background:var(--o);color:var(--k);font:400 clamp(1.5rem,1.9vw,2rem)/1 Anton,Impact,sans-serif;text-decoration:none;padding:1rem 1.4rem 1.1rem;text-align:center}
 .btn:hover{background:#ff7446} .btn.w{background:#fff} .btn.w:hover{background:#dcdcd6}
 section{position:relative}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 picture{display:contents}
 /* ---- the shop ---- */
-.shop{height:100svh;min-height:34rem;overflow:hidden;overflow:clip;background:var(--n);color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.shop{height:100svh;min-height:34rem;overflow:hidden;overflow:clip;background:var(--n);color:#fff}
 .shop>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
 .floor{position:absolute;inset:42% 0 0;background:linear-gradient(0deg,rgba(9,10,14,.9),rgba(9,10,14,.62) 42%,rgba(9,10,14,0));pointer-events:none}
-.veil,.z{position:absolute;pointer-events:none;will-change:transform,opacity}
-.veil{left:0;top:0;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;max-width:none}
-.z{inset:0;opacity:0;--d:rgba(7,9,14,.95)}
-.z1{background:linear-gradient(90deg,transparent 22%,var(--d) 38%,var(--d) 58%,transparent 74%)} .z2{background:linear-gradient(90deg,var(--d) 22%,transparent 38%)} .z3{background:linear-gradient(90deg,transparent 58%,var(--d) 74%)}
 .top{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:clamp(1rem,2.2vw,2rem);display:flex;justify-content:space-between;gap:1rem;align-items:baseline;font-weight:700;font-size:clamp(1.15rem,1.5vw,1.5rem)}
 .top b{font:400 clamp(1.7rem,2.5vw,2.7rem)/1 Anton,Impact,sans-serif}
 .up{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:calc(var(--bar) + clamp(1.2rem,3vw,3rem));display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;pointer-events:none} .up>*{pointer-events:auto}
 h1{font-size:min(11.6vw,27svh);line-height:1.02;letter-spacing:-.005em;white-space:nowrap;pointer-events:none!important}
-.sw{position:absolute;right:0;bottom:.4rem;max-width:min(21rem,38%);text-align:right} .sw p{margin-top:.7rem;font-weight:700;font-size:1.25rem;line-height:1.25;min-height:2.5em}
+.sw{position:absolute;right:0;bottom:.4rem;max-width:min(21rem,38%);text-align:right}
 /* ---- what's it doing ---- */
 .ask{background:var(--w);padding:clamp(2.6rem,5.4vw,6rem) var(--pad) clamp(2.6rem,5.4vw,6rem);display:grid;grid-template-columns:minmax(0,1.75fr) minmax(19rem,1fr);gap:clamp(1.4rem,3vw,3.4rem);align-items:start}
 .ask h2{grid-column:1/-1;font-size:clamp(3.6rem,9vw,10.5rem)}
@@ -89,10 +86,10 @@ footer{background:var(--k);color:#fff;padding:1.8rem var(--pad);display:flex;fle
 .bar{display:none}
 @media(max-width:820px){
  :root{--bar:calc(3.9rem + env(safe-area-inset-bottom))}
- .shop{min-height:0} .shop>picture img{object-position:50% 40%} .z1{background:linear-gradient(90deg,var(--d) 58%,transparent 86%)} .z2{display:none}
+ .shop{min-height:0} .shop>picture img{object-position:50% 40%}
  .floor{inset:36% 0 0}
  .top{font-size:1.1rem} .top span{text-align:right;max-width:10.5rem;line-height:1.15}
- .up{display:block} h1{font-size:14.3vw} .sw{position:static;max-width:none;text-align:left;margin-top:1rem;display:flex;align-items:center;gap:1rem} .sw .btn{flex:none;font-size:1.35rem;padding:.85rem 1.05rem .95rem} .sw p{margin:0;font-size:1.12rem;line-height:1.2;min-height:0}
+ .up{display:block} h1{font-size:14.3vw} .sw{position:static;max-width:none;text-align:left;margin-top:1rem}
  .ask{grid-template-columns:1fr;gap:1.2rem} .ask h2{font-size:15.4vw} .ts{grid-template-columns:1fr 1fr} .t span{font-size:1.32rem;white-space:nowrap} .pn{position:static;margin-top:.8rem;scroll-margin-top:1rem}
  .alt{display:block;min-height:0;padding-top:104vw} .alt>picture img{height:124vw;object-position:50% 50%} .alt::before{height:124.5vw;inset:0 0 auto;background:radial-gradient(66vw 58vw at 48% 47%,rgba(8,9,12,0) 45%,rgba(8,9,12,.5) 80%,rgba(8,9,12,.72)),linear-gradient(0deg,#08090c,rgba(8,9,12,0) 34%)} .alt blockquote{margin:0 var(--pad);padding-bottom:3.2rem;font-size:9.4vw} .mk{left:30%;top:7vw} .alt .tag{bottom:auto;top:0}
  .rig{min-height:0;padding-bottom:80vw;background:#a7a9ae} .rig>picture img{top:auto;height:116vw;object-position:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)} .rig div{width:auto} .rig h2{font-size:22vw}
@@ -101,18 +98,17 @@ footer{background:var(--k);color:#fff;padding:1.8rem var(--pad);display:flex;fle
  .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1.25fr 1.15fr;height:var(--bar);padding-bottom:env(safe-area-inset-bottom);background:var(--k);opacity:.999}
  .bar a{display:grid;place-items:center;text-decoration:none;font:400 1.45rem/1 Anton,Impact,sans-serif;color:#fff} .bar a:nth-child(2){background:var(--o);color:var(--k)}
 }
-@media(max-height:520px) and (min-width:560px){h1{font-size:min(10vw,24svh)} .sw p{display:none}}
+@media(max-height:520px) and (min-width:560px){h1{font-size:min(10vw,24svh)}}
 </style>
 </head>
 <body>
 <main>
 <section class="shop" id="shop">
   <picture><source media="(max-width:820px)" srcset="i/shop-m.webp"><img src="i/shop.webp" alt="Inside a repair shop: workbenches, shelves of oil and rows of tube lights" fetchpriority="high"></picture>
-  <div class="floor"></div><div class="z z1"></div><div class="z z2"></div><div class="z z3"></div>
-  <img class="veil" id="veil" src="i/veil.webp" alt="" draggable="false">
+  <div class="floor"></div>
   <div class="top"><b>JSD Auto Service</b><span id="st">Open 7 days</span></div>
   <div class="up"><h1>Open every day.<br>Sunday too.</h1>
-  <div class="sw"><button class="btn" id="sw" type="button">Lights on</button><p id="hint">That’s your work light. Move it around, or hit the switch.</p></div></div>
+  <div class="sw"><a class="btn" href="#ask">Tell us what’s wrong</a></div></div>
 </section>
 
 <section class="ask" id="ask">
@@ -151,32 +147,6 @@ footer{background:var(--k);color:#fff;padding:1.8rem var(--pad);display:flex;fle
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},qa=function(s){return [].slice.call(document.querySelectorAll(s))},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  /* ---- work light, then the switch ---- */
-  var shop=$('shop'),veil=$('veil'),zs=qa('.z'),sw=$('sw'),hint=$('hint'),W=0,H=0,lit=false,run=0,held=0,x=0,y=0,tx=0,ty=0,last=0,t0=0,can=!!veil.animate;
-  function size(){W=shop.offsetWidth;H=shop.offsetHeight}
-  function put(){veil.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'}
-  function step(n){
-    if(lit||scrollY>H){run=0;return}
-    var d=Math.min(50,Math.max(0,n-last));last=n;
-    if(n>held){var q=(n-t0)/1000;tx=W*(.5+.33*Math.sin(q*.62+.4));ty=H*(.42+.17*Math.sin(q*1.05))}   /* nobody holding it: it swings on its cord */
-    var k=1-Math.exp(-d/(n>held?420:70));x+=(tx-x)*k;y+=(ty-y)*k;put();requestAnimationFrame(step);
-  }
-  function start(){if(run||lit)return;run=1;last=t0=performance.now();requestAnimationFrame(step)}
-  function aim(e){if(lit)return;var r=shop.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;held=performance.now()+2600;start()}
-  shop.addEventListener('pointermove',aim,{passive:true});shop.addEventListener('pointerdown',aim,{passive:true});
-  var seq=[[1,.15,.9,.1,.75,0],[1,.3,1,.5,0],[1,.1,.85,0]],wait=[140,520,860];
-  function on(fast){
-    if(lit)return;lit=true;sw.textContent='Lights off';sw.setAttribute('aria-pressed','true');hint.textContent='Come on in.';
-    if(calm||!can||fast===1){veil.style.opacity=0;return}
-    veil.style.opacity=0;
-    zs.forEach(function(z,i){z.animate(seq[i].map(function(v){return {opacity:v,easing:'steps(1,end)'}}),{duration:[520,430,380][i],delay:wait[i],fill:'backwards'})});
-  }
-  function off(){lit=false;sw.textContent='Lights on';sw.setAttribute('aria-pressed','false');hint.textContent='That’s your work light. Move it around, or hit the switch.';veil.style.opacity=1;start()}
-  sw.addEventListener('click',function(){lit?off():on()});
-  size();x=W*.5;y=H*.42;put();addEventListener('resize',size);
-  if(calm)on(1);else start();
-  var auto=setInterval(function(){if(lit||scrollY>60){clearInterval(auto);on()}else if(performance.now()-t0>9000&&performance.now()>held){clearInterval(auto);on()}},250);
-  addEventListener('scroll',function(){if(!lit&&scrollY>H*.12)on()},{passive:true});
   /* ---- dates. Prince George is UTC-7 all year since BC stopped changing its clocks in 2026. ---- */
   var DAY=864e5,D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
   var n=new Date((+new URLSearchParams(location.search).get('t')||Date.now())-7*36e5),h=n.getUTCHours()+n.getUTCMinutes()/60,today=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate());
