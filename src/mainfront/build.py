@@ -25,7 +25,7 @@ def page(slug):
     def out(u): return u.replace('~', BASE if PREVIEW else r)
     def ext(u): return ' target="_blank" rel="noopener"' if PREVIEW or not u.startswith('~') else ''
     def door(i, eager=False):
-        s = BY[i]; tag = {'client': 'Client', 'sample': 'Sample', 'real': 'Sample'}[s['kind']]
+        s = BY[i]; tag = {'client': 'Client', 'sample': 'Sample'}[s['kind']]
         return (f'<a class="door" href="{out(s["url"])}"{ext(s["url"])}><span class="pic" data-door="{html.escape(s["door"])}" data-long="{r}s/long-{i}.webp"><img src="{r}s/door-{i}.webp" width="900" height="1260" alt="The {html.escape(s["name"])} website on a phone, seen through an open red door"{"" if eager else " loading=lazy"}></span>'
                 f'<span class="tx"><b>{html.escape(s["name"], False)}</b><span>{s["does"]}</span></span></a>')
     def pick():

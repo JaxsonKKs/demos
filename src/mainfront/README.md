@@ -24,7 +24,7 @@ Commit `src/mainfront` and `mainfront` together. Pushing to main puts it live. D
 
 ## Add a site
 
-1. Add an entry to `sites.json`. `kind` is `client`, `sample` (made-up shop) or `real` (sample for a real shop). `~auto/` means mainfront.ca/auto/.
+1. Add an entry to `sites.json`. `kind` is `client` or `sample` (a business we made up). `~auto/` means mainfront.ca/auto/.
 2. `python3 src/mainfront/assets.py its-id` then `python3 src/mainfront/build.py`
 
 The count on the work page updates by itself.
