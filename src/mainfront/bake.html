@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Mf;src:url(/mainfront/s/mf.woff2) format("woff2");font-weight:400 800;font-stretch:75% 125%}
+body{margin:0;background:#0f0e0e;color:#fff;font-family:Mf}canvas{display:block}
+#h{position:absolute;left:62px;top:0;height:630px;width:600px;display:grid;align-content:center;gap:34px}#h b{display:block;text-wrap:balance;font:590 74px/.98 Mf;font-stretch:104%;letter-spacing:-.036em}#h svg{height:34px;width:226px;overflow:visible}#h span{font:560 31px/1 Mf;letter-spacing:-.02em}</style>
+<canvas id="c"></canvas><div id="h" hidden></div><script src="door.js"></script><script>
+/* used by assets.py to photograph the door for places that show a still picture */
+var c=document.getElementById('c'),o={},d;
+function size(w,h,k,x,y,dw,ex,ez,fd){c.style.width=w+'px';c.style.height=h+'px';o={debug:1,keep:1,fade:fd==null?.07:fd,scale:k,rect:function(){return{x:x,y:y,w:dw,h:dw*2.164}},eye:function(){return{x:ex,y:1.25,z:ez}}};d=Door(c,o)}
+window.bake=async function(src,angle,name,s){await document.fonts.load('640 40px Mf');s=s||[800,1120,1.125,60,168,330,.2,2.9];if(JSON.stringify(s)!==window.last){var n=c.cloneNode();c.replaceWith(n);c=n;size.apply(0,s);window.last=JSON.stringify(s)}
+ var i=new Image();i.src=src;await i.decode();d.site(i);d.name(name||'');d.angle(angle);d.draw(true);return c.toDataURL('image/png')};
+</script>
