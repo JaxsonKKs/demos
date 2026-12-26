@@ -1,292 +1,93 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA" data-s="s/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mainfront | Websites for shops. See yours before you pay.</title>
-<meta name="description" content="Mainfront builds websites for shops. We make you a free sample first, and you only pay if you want to keep it. $500 to build. Call or text (825) 977-2662.">
+<title>Mainfront | Website design and development for shops in Canada</title>
+<meta name="description" content="We design and build websites for shops, and make yours free before you pay. $500 to go live, $50 a month if you want us to run it. Call (825) 977-2662.">
 <link rel="canonical" href="https://mainfront.ca/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://mainfront.ca/">
-<meta property="og:title" content="Mainfront. See your website before you pay for it.">
-<meta property="og:description" content="We build your shop a free sample site. $500 if you want to keep it.">
-<meta property="og:image" content="https://mainfront.ca/a/card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mainfront"><meta property="og:url" content="https://mainfront.ca/">
+<meta property="og:title" content="Customers try your website before they try your door."><meta property="og:description" content="We design and build websites for shops, and make yours free before you pay. $500 to go live, $50 a month if you want us to run it. Call (825) 977-2662.">
+<meta property="og:image" content="https://mainfront.ca/s/card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A red door open onto a tire shop’s website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0908">
+<meta name="theme-color" content="#0f0e0e">
 <link rel="icon" href="a/door.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="a/door.png">
-<link rel="preload" href="a/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="a/m-lit.webp" as="image" media="(max-width:599px)"><link rel="preload" href="a/d-lit.webp" as="image" media="(min-width:600px)">
-<style>
-@font-face{font-family:Archivo;src:url(a/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--night:#0a0908;--red:#b80f27;--lit:#fff1d8;--ink:#15110d;--pad:max(1.15rem,env(safe-area-inset-left,0px))}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--night)}
-body{margin:0;background:var(--night);color:#efe7da;font:400 1.0625rem/1.5 Archivo,"Helvetica Neue",Arial,sans-serif}
-h1,h2,h3,p,dl,dd{margin:0}
-h1,h2{font-stretch:88%;font-weight:800;letter-spacing:-.016em;word-spacing:.05em;line-height:.99;text-wrap:balance}
-h2{font-size:clamp(2.35rem,5.6vw,4.4rem)}
-a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.in{width:min(100% - 2*var(--pad),84rem);margin-inline:auto}@media (min-width:1000px){.in{width:min(100% - 6rem,84rem)}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:3.4rem;padding:.4rem 1.35rem;border:0;border-radius:3px;background:var(--red);color:#fff;font:700 1.0625rem/1.15 Archivo,sans-serif;text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none}
-.b:hover{background:#d3152f}.b.w{background:#fff;color:var(--ink)}.b.w:hover{background:var(--lit)}
-
-/* top */
-.top{position:absolute;z-index:5;inset:0 0 auto;padding:calc(1rem + env(safe-area-inset-top,0px)) max(var(--pad),calc((100vw - 84rem)/2)) 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.logo{display:block;color:#fff}.logo svg{display:block;height:1.45rem;width:auto;overflow:visible}
-.top nav{display:flex;align-items:center;gap:1.7rem;font-weight:600}
-.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline}
-.top .n{font-weight:700;font-variant-numeric:tabular-nums}
-
-/* the shop */
-.hero{position:relative;overflow:hidden;background:var(--night)}
-.scene{position:relative;overflow:hidden}
-.stage img,.lit{position:absolute;inset:0;width:100%;height:100%;display:block}
-.lit{transition:opacity .5s}
-.off .lit{opacity:0}
-.door{position:absolute;background:url(a/door.webp) 0 0/800% 200% no-repeat;opacity:0;
- -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 86%,transparent)}
-.sign{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;container-type:size;text-transform:uppercase}
-.sign b{display:block;flex:none;font-weight:800;font-size:58cqh;line-height:1;letter-spacing:.012em;color:var(--lit)}
-.sign i{font-style:normal;white-space:pre;color:#4b4741;text-shadow:0 .022em 0 #2b2826,0 .05em 0 #1a1817,0 .09em .04em #000}
-.sign i.on{color:var(--lit);text-shadow:0 .02em 0 #d0a870,0 .05em 0 #6a4a2a,0 .085em .02em #000,0 0 .16em rgba(255,205,135,.75),0 0 .55em rgba(255,176,90,.42)}
-.sign i.hit{animation:hit .42s steps(1,end)}
-@keyframes hit{0%,22%,58%{color:#4b4741;text-shadow:0 .022em 0 #2b2826,0 .05em 0 #1a1817}10%,40%{color:#fff}}
-.say p{max-width:27rem;color:#d9cfc0}
-form{display:grid;gap:.6rem}
-label{font-weight:700;color:#fff}
-.fld{display:grid;gap:.6rem}
-input{width:100%;min-height:3.4rem;padding:.4rem 1rem;border:0;border-radius:3px;background:#fff;color:var(--ink);font:600 1.15rem/1.2 Archivo,sans-serif;-webkit-appearance:none;appearance:none}
-input::placeholder{color:#6d655b;font-weight:500;opacity:1}
-.msg{background:#fff;color:var(--ink);padding:1rem;border-radius:3px;display:grid;gap:.75rem;max-width:30rem}
-.msg[hidden]{display:none}.msg:not([hidden])+p{display:none}.msg p{color:inherit}.msg .r{display:flex;flex-wrap:wrap;gap:.5rem}.msg .b{min-height:2.8rem;font-size:1rem}.msg .b.w{box-shadow:inset 0 0 0 2px var(--ink)}
-
-@media (max-width:599px){
- .scene{aspect-ratio:656/1210}
- .sign{left:5.954%;top:33.031%;width:88.093%;height:6.251%}
- .door{left:32.927%;top:40.496%;width:35.061%;height:39.256%}
- .scene::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:33%;background:linear-gradient(rgba(10,9,8,.88) 55%,rgba(10,9,8,0))}
- .scene::after{content:"";position:absolute;inset:70% 0 0;background:linear-gradient(rgba(10,9,8,0),var(--night) 92%)}
- .say{display:contents}
- h1{position:absolute;z-index:2;top:15.2vw;left:var(--pad);right:var(--pad);font-size:min(9.35vw,2.9rem);font-stretch:80%}
- .ask{position:relative;z-index:2;margin:-52vw var(--pad) 0;padding-bottom:3.2rem;display:grid;gap:1.1rem}
- .top nav a:not(.n){display:none}
-}
-@media (min-width:600px){
- .scene{aspect-ratio:16/9}
- .sign{left:47.895%;top:21.483%;width:45.148%;height:10.506%}
- .door{left:61.719%;top:34.028%;width:17.969%;height:65.972%}
-}
-@media (min-width:600px) and (max-width:999px){
- .scene{width:188vw;margin-left:-88vw;height:92vw;aspect-ratio:auto}
- .scene>*{height:auto}
- .scene .stage{height:105.75vw}
- .say{position:relative;margin:-10vw var(--pad) 0;padding-bottom:4rem;display:grid;gap:1.2rem}
- h1{font-size:4.2rem}.fld{grid-template-columns:1fr auto}
- .scene::after{content:"";position:absolute;inset:72% 0 0;background:linear-gradient(rgba(10,9,8,0),var(--night) 90%)}
-}
-@media (min-width:1000px){
- .top{padding-top:1.6rem;padding-inline:max(3rem,calc((100vw - 84rem)/2))}
- .hero{height:clamp(35rem,100svh,56.25vw)}
- .scene{position:absolute;left:0;right:0;bottom:0;width:100%}
- .say{position:relative;z-index:2;height:100%;width:calc(max(3rem,(100vw - 84rem)/2) + min(37vw,34rem));padding:5.5rem 0 2.2rem max(3rem,calc((100vw - 84rem)/2));display:grid;align-content:center;gap:1.8rem}
- h1{font-size:clamp(3.1rem,5vw,5.2rem)}
- .ask{display:grid;gap:1.3rem}
-}
-.stage{position:absolute;inset:0}
-
-/* the red door */
-.red{background:#a90d23;color:#fff;padding:clamp(3rem,7vw,5.5rem) 0;box-shadow:inset 0 1px 0 #d6344a}
-.red h2{margin-bottom:clamp(1.8rem,4vw,3rem)}
-.pan{display:grid;gap:clamp(1rem,2.4vw,1.9rem)}
-.p{border:.62rem solid;border-color:#6f0716 #c01e36 #d23a51 #850a1c;background:#a90d23;padding:.62rem}
-.p>div{height:100%;border:.34rem solid;border-color:#d23a51 #860a1c #760817 #bd1c34;background:#b10f26;padding:clamp(1.1rem,2.6vw,2rem)}
-.p h3{font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:800;font-stretch:90%;line-height:1.1;letter-spacing:-.012em;margin-bottom:.5rem}
-.p p{max-width:33rem}
-.slot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.1rem 1.4rem;text-align:center;text-decoration:none;color:#23150a;padding:1rem 2.6rem;border-radius:4px;background:linear-gradient(#e7c37b,#c3924a 48%,#b4823b 52%,#cfa059);box-shadow:0 1px 0 #f3d999 inset,0 -2px 0 #7a5320 inset,0 4px 7px rgba(50,0,8,.55);position:relative}
-.slot::before,.slot::after{content:"";position:absolute;top:50%;width:.62rem;height:.62rem;margin-top:-.31rem;border-radius:50%;background:linear-gradient(135deg,#8d632a 44%,#3c270d 45% 55%,#d9b167 56%);box-shadow:0 0 0 1px #7a5320}
-.slot::before{left:.85rem}.slot::after{right:.85rem}
-.slot b{font-size:clamp(1.7rem,4.4vw,2.7rem);font-weight:800;font-stretch:88%;line-height:1.1;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #f0d08d}
-.slot span{font-weight:600}
-@media (min-width:760px){.pan{grid-template-columns:1fr 1fr}.slot{grid-column:1/-1}}
-
-/* first client */
-.one{padding:clamp(3.4rem,8vw,6rem) 0 clamp(.5rem,2vw,1.5rem)}
-.one .in{display:grid;gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
-.one .w1{display:block;background:#000;border:.8rem solid;border-color:#2c2824 #1d1a17 #131110 #1d1a17;box-shadow:0 0 0 1px #3a342e}
-.one .w1 img{display:block;width:100%;height:auto}
-.one .tx{display:grid;gap:1.1rem;justify-items:start}.one p{max-width:30rem;color:#cfc5b6}
-@media (min-width:900px){.one .in{grid-template-columns:1.55fr 1fr}.one h2{font-size:clamp(2.6rem,4.3vw,3.9rem)}}
-
-/* the street */
-.st{padding:clamp(3.4rem,8vw,6rem) 0 0}
-.st .in{display:grid;gap:.9rem}.st .in p{max-width:35rem;color:#cfc5b6}
-.walk{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:clamp(1.2rem,3vw,2.2rem);scroll-snap-type:x proximity;scroll-padding-inline:.4rem}
-.walk::-webkit-scrollbar{display:none}
-.row{position:relative;width:max(100%,72rem);aspect-ratio:2720/1425}
-.row>img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.shop{position:absolute;top:0;width:24.6%;height:100%;color:#fff;text-decoration:none;scroll-snap-align:start;display:block}
-.win{position:absolute;overflow:hidden;background:#222;container-type:size}
-.win img{display:block;width:100%;height:auto}
-.win::after{content:"";position:absolute;inset:0;box-shadow:inset 0 .5rem .7rem -.3rem rgba(0,0,0,.6),inset .3rem 0 .5rem -.3rem rgba(0,0,0,.45),inset -.3rem 0 .5rem -.3rem rgba(0,0,0,.45)}
-.shop .t{position:absolute;left:14%;right:9%;top:87.2%;font-size:1rem;line-height:1.3}
-.shop .t b{display:block;font-weight:700}
-.shop:hover .t b,.shop:focus-visible .t b{text-decoration:underline;text-underline-offset:.18em}
-.shop:focus-visible{outline-offset:-4px}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.win img{transition:transform 1.1s ease-out}.shop:hover .win img,.shop:focus-visible .win img{transform:translateY(calc(-100% + 100cqh));transition:transform 7s linear .15s}}
-
-/* price in the window */
-.pr{position:relative;color:var(--ink);background:#d9c3a0 url(a/window.webp) 50%/cover;border-block:1rem solid #0d0c0b;box-shadow:inset 0 .7rem .8rem -.5rem rgba(0,0,0,.5)}
-.pr .in{padding:clamp(3rem,7vw,5.6rem) 0;display:grid;gap:2.2rem}
-.big{color:#a20c21;font-weight:900;font-stretch:78%;font-size:clamp(9rem,29vw,18.5rem);line-height:.74;letter-spacing:-.045em;margin-left:-.02em;font-variant-numeric:lining-nums}
-.big+p{font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:800;font-stretch:90%;line-height:1.15;letter-spacing:-.012em;margin-top:1.4rem;max-width:22rem}
-.pr h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.6rem}
-.two{display:grid;gap:1.9rem;align-content:center}
-.two p+p{margin-top:.6rem}
-.pr p{font-weight:500}
-@media (min-width:900px){.pr .in{grid-template-columns:1.12fr .88fr;align-items:center;gap:4rem}}
-
-/* small print */
-html .sm{background:#f4f4f3;color:var(--ink);padding:clamp(3rem,7vw,5.2rem) 0}
-.sm .in{display:grid;gap:2rem}
-.sm dl{display:grid;gap:1.6rem}
-.sm dt{font-weight:800;font-size:1.2rem;line-height:1.25}.sm dd{margin-top:.25rem;max-width:36rem}
-@media (min-width:900px){.sm .in{grid-template-columns:.8fr 1.2fr;gap:4rem}.sm dl{grid-template-columns:1fr 1fr;gap:2.2rem 2.6rem}}
-
-/* the door again */
-.end{position:relative;background:var(--night) url(a/close.webp) 78% 50%/cover;overflow:hidden}
-.end .in{position:relative;display:grid;gap:1.2rem;align-content:center;min-height:min(46rem,88svh);padding:5rem 0}
-.end p{max-width:25rem}
-.end .num{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;font-stretch:88%;letter-spacing:-.015em;line-height:1;text-decoration:none;color:#fff;font-variant-numeric:tabular-nums;justify-self:start}
-.act{display:flex;flex-wrap:wrap;gap:.6rem}
-footer{padding:1.4rem 0 calc(1.6rem + env(safe-area-inset-bottom,0px));color:#b9afa1;font-size:.95rem}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.4rem}
-.bar{display:none}
-@media (max-width:759px){
- .end{background-position:0 0;background-image:linear-gradient(rgba(10,9,8,0) 34vw,var(--night) 78vw),url(a/close.webp);background-size:100% 100%,auto 82vw;background-repeat:no-repeat;background-position:0 0,72% 0}
- .end .in{min-height:0;padding:66vw 0 3rem}
- .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;z-index:9;inset:auto 0 0;padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
- .bar.up{transform:none;visibility:visible}
- .bar a{display:flex;align-items:center;justify-content:center;min-height:3.6rem;font-weight:700;text-decoration:none;background:var(--red);color:#fff}.bar a+a{background:#fff;color:var(--ink)}
- footer{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-</style>
-<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
+<link rel="preload" href="s/mf.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="s/site-tirebiterz.webp" as="image">
+<link rel="stylesheet" href="s/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mainfront.ca/#org","name":"Mainfront","url":"https://mainfront.ca/","logo":"https://mainfront.ca/a/door.png","telephone":"+1-825-977-2662","email":"mainfront.ca@gmail.com","areaServed":{"@type":"Country","name":"Canada"}},{"@type":"WebSite","@id":"https://mainfront.ca/#site","name":"Mainfront","url":"https://mainfront.ca/","inLanguage":"en-CA","publisher":{"@id":"https://mainfront.ca/#org"}}]}</script>
+<script src="s/door.js" defer></script><script src="s/site.js" defer></script><script src="https://jaxsonkks.github.io/demos/track.js" defer></script>
 </head>
 <body>
-<header class="top"><a class="logo" href="./" aria-label="Mainfront, home"><svg viewBox="0 -12 824.8 124" role="img" aria-label="Mainfront"><path fill="currentColor" d="M9.2 100H27.7V25L53.9 100H69L95.1 25V100H113.7V0H88.2L61.6 75.8L34.6 0H9.2ZM128.1 100H148.6L159.7 74.2H195.3L206 100H226.4L184.4 0H169.8ZM166.4 56.4 177.1 26.1 187.8 56.4ZM292.8 100H311.3V27.3L353.1 100H373.8V0H355.3V72.8L313.9 0H292.8ZM398.3 100H416.9V59H447.7V41.3H416.9V17.7H449.2V0H398.3ZM468.7 100H487.2V61.7L513.5 100H536.3L509.3 63.1C527.3 58.6 535.4 47.6 535.4 32.1C535.4 21.9 531.7 13.3 524.8 7.4C518.3 1.9 511.2 0 497.5 0H468.7ZM487.2 47.8V17.7H495.5C513.1 17.7 516.7 23.7 516.7 32.6C516.7 43.2 510.6 47.8 496.3 47.8ZM547.4 50.1C547.4 78.9 570.7 101.8 600.1 101.8C629.2 101.8 651.6 79.2 651.6 49.9C651.6 21.4 628.8 -1.8 600.2 -1.8C570.4 -1.8 547.4 20.8 547.4 50.1ZM566.1 50.1C566.1 30.7 580.7 16.1 599.9 16.1C618.5 16.1 633 31 633 50.2C633 69.4 618.9 83.9 599.9 83.9C581 83.9 566.1 69 566.1 50.1ZM671.7 100H690.2V27.3L732 100H752.7V0H734.2V72.8L692.8 0H671.7ZM769 17.7H787.5V100H806V17.7H824.6V0H769Z"/><path fill="#d3122f" d="M235.5 0 L275.5 -12 V112 L235.5 100Z"/><circle cx="268.5" cy="52" r="3.4" fill="#0b0b0c"/></svg></a>
-<nav aria-label="Main"><a href="#work">Our work</a><a href="#price">Price</a><a class="n" href="tel:+18259772662">(825) 977-2662</a></nav></header>
-<main>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="logo" href="./" aria-label="Mainfront, home"><svg viewBox="0 -12 824.8 124" role="img" aria-label="Mainfront"><path fill="currentColor" d="M9.2 100H27.7V25L53.9 100H69L95.1 25V100H113.7V0H88.2L61.6 75.8L34.6 0H9.2ZM128.1 100H148.6L159.7 74.2H195.3L206 100H226.4L184.4 0H169.8ZM166.4 56.4 177.1 26.1 187.8 56.4ZM292.8 100H311.3V27.3L353.1 100H373.8V0H355.3V72.8L313.9 0H292.8ZM398.3 100H416.9V59H447.7V41.3H416.9V17.7H449.2V0H398.3ZM468.7 100H487.2V61.7L513.5 100H536.3L509.3 63.1C527.3 58.6 535.4 47.6 535.4 32.1C535.4 21.9 531.7 13.3 524.8 7.4C518.3 1.9 511.2 0 497.5 0H468.7ZM487.2 47.8V17.7H495.5C513.1 17.7 516.7 23.7 516.7 32.6C516.7 43.2 510.6 47.8 496.3 47.8ZM547.4 50.1C547.4 78.9 570.7 101.8 600.1 101.8C629.2 101.8 651.6 79.2 651.6 49.9C651.6 21.4 628.8 -1.8 600.2 -1.8C570.4 -1.8 547.4 20.8 547.4 50.1ZM566.1 50.1C566.1 30.7 580.7 16.1 599.9 16.1C618.5 16.1 633 31 633 50.2C633 69.4 618.9 83.9 599.9 83.9C581 83.9 566.1 69 566.1 50.1ZM671.7 100H690.2V27.3L732 100H752.7V0H734.2V72.8L692.8 0H671.7ZM769 17.7H787.5V100H806V17.7H824.6V0H769Z"/><path class="dr" fill="#d3122f" d="M235.5 0 L275.5 -12 V112 L235.5 100Z"/></svg></a>
+<nav aria-label="Main"><a href="work/">Work</a><a href="website-design/">Design</a><a href="website-development/">Development</a><a href="pricing/">Pricing</a><a href="about/">About</a><a class="call" href="tel:+18259772662"><span>(825) 977-2662</span></a></nav><button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<div class="menu" id="menu"><div><nav aria-label="Menu"><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="work/">Work</a></li><li><a href="website-design/">Website design</a></li><li><a href="website-development/">Development</a></li><li><a href="pricing/">Pricing</a></li><li><a href="about/">About</a></li><li><a href="contact/">Contact</a></li></ul></nav><div><a class="n" href="tel:+18259772662">Call (825) 977-2662</a><div class="t"><a data-sms href="sms:+18259772662">Text us</a><a data-mail href="mailto:mainfront.ca@gmail.com">Email us</a></div></div></div></div>
+<main id="main">
 <section class="hero" id="top">
- <div class="scene" id="scene" aria-hidden="true"><div class="stage">
-  <picture><source media="(max-width:599px)" srcset="a/m-dark.webp"><img src="a/d-dark.webp" alt=""></picture>
-  <div class="lit"><picture><source media="(max-width:599px)" srcset="a/m-lit.webp"><img src="a/d-lit.webp" alt="" fetchpriority="high"></picture><div class="door" id="door"></div></div>
-  <div class="sign"><b id="sign">Your shop</b></div>
- </div></div>
- <div class="say">
-  <h1>See your website before you pay for it.</h1>
-  <div class="ask">
-   <form id="f">
-    <label for="shop">What’s your shop called?</label>
-    <div class="fld"><input id="shop" name="shop" maxlength="34" autocomplete="organization" autocapitalize="words" enterkeyhint="done" spellcheck="false" placeholder="Type it, then look up"><button class="b">Get my free sample</button></div>
-   </form>
-   <div class="msg" id="msg" hidden role="status"><p id="mt"></p><div class="r"><a class="b" id="me">Email it</a><button class="b w" type="button" id="mc">Copy it</button></div><p>To text it, send it to <strong>(825) 977-2662</strong>.</p></div>
-   <p>Mainfront builds websites for shops. We make you a sample first, for free. If you like it, it’s $500 to put it live. If you don’t, you owe nothing.</p>
-  </div>
- </div>
+<div class="say"><h1>Customers try your website before they try your door.</h1>
+<p class="big">Mainfront designs and builds websites for shops. We make yours first, for free. You only pay if you want to keep it.</p>
+<div class="act" data-nobar><a class="call" href="tel:+18259772662"><span>Call (825) 977-2662</span></a><a class="go" data-sms href="sms:+18259772662">Text us</a><a class="go" href="work/">See our work</a></div></div>
+<div class="scene"><a class="way" href="https://tirebiterz.ca/" aria-label="Open the TireBiterz Garage website" target="_blank" rel="noopener"><img src="s/site-tirebiterz.webp" width="560" height="1212" alt="TireBiterz Garage website on a phone: Used tires with plenty of bite left" fetchpriority="high"></a><canvas aria-hidden="true"></canvas></div>
+<div class="foot"><div class="pick" role="group" aria-label="See what’s behind the door for each kind of shop"><button type="button" aria-pressed="true" data-door="TIREBITERZ" data-name="TireBiterz Garage" data-src="s/site-tirebiterz.webp" data-url="https://tirebiterz.ca/" data-cap="&lt;b&gt;TireBiterz Garage&lt;/b&gt;&lt;br&gt;Our first client. &lt;a href=&quot;https://tirebiterz.ca/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Go in&lt;/a&gt;">Tires</button><button type="button" aria-pressed="false" data-door="COLDSNAP" data-name="Coldsnap Auto Repair" data-src="s/site-auto.webp" data-url="auto/" data-cap="&lt;b&gt;Coldsnap Auto Repair&lt;/b&gt;&lt;br&gt;A sample we made up. &lt;a href=&quot;auto/&quot;&gt;Go in&lt;/a&gt;">Auto repair</button><button type="button" aria-pressed="false" data-door="PENNYLOOP" data-name="Pennyloop" data-src="s/site-salon.webp" data-url="salon/" data-cap="&lt;b&gt;Pennyloop&lt;/b&gt;&lt;br&gt;A sample we made up. &lt;a href=&quot;salon/&quot;&gt;Go in&lt;/a&gt;">Hair salon</button><button type="button" aria-pressed="false" data-door="TRIVETT’S" data-name="Trivett’s" data-src="s/site-restaurant.webp" data-url="restaurant/" data-cap="&lt;b&gt;Trivett’s&lt;/b&gt;&lt;br&gt;A sample we made up. &lt;a href=&quot;restaurant/&quot;&gt;Go in&lt;/a&gt;">Diner</button><button type="button" aria-pressed="false" data-door="STUBBLEJACK" data-name="Stubblejack Barbershop" data-src="s/site-barber.webp" data-url="barber/" data-cap="&lt;b&gt;Stubblejack Barbershop&lt;/b&gt;&lt;br&gt;A sample we made up. &lt;a href=&quot;barber/&quot;&gt;Go in&lt;/a&gt;">Barber</button><button type="button" aria-pressed="false" data-door="FIRST PUSH" data-name="First Push Snow &amp; Lawn" data-src="s/site-yard.webp" data-url="yard/" data-cap="&lt;b&gt;First Push Snow &amp;amp; Lawn&lt;/b&gt;&lt;br&gt;A sample we made up. &lt;a href=&quot;yard/&quot;&gt;Go in&lt;/a&gt;">Snow and lawn</button><button type="button" aria-pressed="false" data-door="DRYFOOT" data-name="Dryfoot Plumbing &amp; Heating" data-src="s/site-plumbing.webp" data-url="plumbing/" data-cap="&lt;b&gt;Dryfoot Plumbing &amp;amp; Heating&lt;/b&gt;&lt;br&gt;A sample we made up. &lt;a href=&quot;plumbing/&quot;&gt;Go in&lt;/a&gt;">Plumbing</button><button type="button" aria-pressed="false" data-door="GUMBO &amp; GLOSS" data-name="Gumbo &amp; Gloss" data-src="s/site-detailing.webp" data-url="detailing/" data-cap="&lt;b&gt;Gumbo &amp;amp; Gloss&lt;/b&gt;&lt;br&gt;A sample we made up. &lt;a href=&quot;detailing/&quot;&gt;Go in&lt;/a&gt;">Detailing</button><button type="button" aria-pressed="false" data-door="LOOSE GRAVEL" data-name="Loose Gravel Auto Glass" data-src="s/site-glass.webp" data-url="glass/" data-cap="&lt;b&gt;Loose Gravel Auto Glass&lt;/b&gt;&lt;br&gt;A sample we made up. &lt;a href=&quot;glass/&quot;&gt;Go in&lt;/a&gt;">Auto glass</button><button type="button" aria-pressed="false" data-door="RIPCORD" data-name="Ripcord Small Engine" data-src="s/site-smallengine.webp" data-url="smallengine/" data-cap="&lt;b&gt;Ripcord Small Engine&lt;/b&gt;&lt;br&gt;A sample we made up. &lt;a href=&quot;smallengine/&quot;&gt;Go in&lt;/a&gt;">Small engines</button></div>
+<p class="cap" aria-live="polite"><b>TireBiterz Garage</b><br>Our first client. <a href="https://tirebiterz.ca/" target="_blank" rel="noopener">Go in</a></p></div>
 </section>
 
-<section class="red" id="call"><div class="in">
- <h2>Did we just call you?</h2>
- <div class="pan">
-  <div class="p"><div><h3>Who that was</h3><p>Mainfront. A few of us make the calls. I’m Jaxson, and I build the websites.</p></div></div>
-  <div class="p"><div><h3>Why we picked your shop</h3><p>We call shops with no website, or with one that could be doing more for them.</p></div></div>
-  <a class="slot" href="tel:+18259772662"><b>(825) 977-2662</b><span>Not sure it was us? Call and ask.</span></a>
-  <div class="p"><div><h3>What the sample costs</h3><p>Nothing. We build it, text you the link and you look at it on your phone. Say no and that’s the end of it.</p></div></div>
-  <div class="p"><div><h3>Already have a website?</h3><p>Leave it up. Open your site and our sample side by side, then keep the one you’d rather your customers see.</p></div></div>
- </div>
+<section class="just w" id="call"><h2>Did we just call you?</h2>
+<div><p class="big">That was Mainfront. A few of us make the calls. I’m Jaxson, and I build the websites.</p>
+<p>We call shops with no website, or with one that could be doing more for them. The sample costs nothing. Say no and that’s the end of it.</p>
+<a class="n" href="tel:+18259772662">(825) 977-2662</a><p>Not sure it was us? Call and ask.</p></div></section>
+
+<section class="sides w" id="services"><div class="hd"><h2>Two sides to every door.</h2></div>
+<div class="two">
+<div class="side"><div class="tx"><h3>Website design is the side they see.</h3><p>We put your name on something from your own trade, then pick the colours and lettering to go with it. A tire shop’s site shouldn’t pass for a salon’s.</p><a class="go" href="website-design/">How we design</a></div>
+<div class="names"><img src="s/n-tire.webp" width="980" height="490" alt="TireBiterz moulded into the sidewall of a snowy tire" loading="lazy"><img src="s/n-caliper.webp" width="1100" height="550" alt="Coldsnap Auto Repair cast into an orange brake caliper" loading="lazy"></div></div>
+<div class="edge" aria-hidden="true"></div>
+<div class="side"><div class="tx"><h3>Website development is the side that works.</h3><p>Numbers that dial. An open sign that knows your hours. A tool that writes the customer’s text for them. Try it.</p><a class="go" href="website-development/">How we build</a></div>
+<div class="tool" id="tool"><div class="tabs" role="tablist" aria-label="Pick a shop"></div><div class="flds" id="tool-p" role="tabpanel" style="display:grid;gap:1.15rem"></div><div class="bub" aria-live="polite"><p class="mt"></p><p>Nothing gets sent from here. On a real site it opens in the customer’s messages.</p></div></div></div>
 </div></section>
 
-<section class="one" id="work"><div class="in">
- <a class="w1" href="https://tirebiterz.ca/" aria-label="Open the TireBiterz Garage website"><picture><source media="(max-width:599px)" srcset="a/tb-m.webp" width="780" height="1120"><img src="a/tb-d.webp" alt="TireBiterz Garage website: a snowy winter tire with Tire Biterz on the sidewall, and the headline Used tires with plenty of bite left" loading="lazy" width="1792" height="1064"></picture></a>
- <div class="tx"><h2>First through the door.</h2>
-  <!-- Adam's review goes here, in his own words, once he sends it -->
-  <p>TireBiterz Garage is Adam’s used tire shop in Prince George, BC, and our first client. Customers pick their tire size on his site and it writes the text to him.</p>
-  <a class="b" href="https://tirebiterz.ca/">Open Adam’s site</a></div>
+<section class="first w" id="work"><a class="shot" href="https://tirebiterz.ca/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:640px)" srcset="s/tb-m.webp" width="1000" height="690"><img src="s/tb-d.webp" width="1800" height="1068" alt="" loading="lazy"></picture></a>
+<div class="tx"><h2>First through the door.</h2><p>TireBiterz Garage is Adam’s used tire shop in Prince George, BC, and our first client. Customers pick their tire size on his site and it writes the text to him.</p><a class="go" href="https://tirebiterz.ca/" target="_blank" rel="noopener">Open Adam’s site</a></div></section>
+
+<section class="hall"><div class="hd w"><h2>Try a few handles.</h2><p>These four are samples for shops we made up, so you can see what yours could do.</p></div>
+<div class="four"><a class="door" href="auto/"><span class="pic" data-door="COLDSNAP" data-long="s/long-auto.webp"><img src="s/door-auto.webp" width="900" height="1260" alt="The Coldsnap Auto Repair website on a phone, seen through an open red door" loading=lazy></span><span class="tx"><b>Coldsnap Auto Repair</b><span>Tap the noise your car makes and send it in.</span></span></a><a class="door" href="salon/"><span class="pic" data-door="PENNYLOOP" data-long="s/long-salon.webp"><img src="s/door-salon.webp" width="900" height="1260" alt="The Pennyloop website on a phone, seen through an open red door" loading=lazy></span><span class="tx"><b>Pennyloop</b><span>Try 12 shades on the same lock of hair.</span></span></a><a class="door" href="restaurant/"><span class="pic" data-door="TRIVETT’S" data-long="s/long-restaurant.webp"><img src="s/door-restaurant.webp" width="900" height="1260" alt="The Trivett’s website on a phone, seen through an open red door" loading=lazy></span><span class="tx"><b>Trivett’s</b><span>Build your order on a kitchen ticket.</span></span></a><a class="door" href="yard/"><span class="pic" data-door="FIRST PUSH" data-long="s/long-yard.webp"><img src="s/door-yard.webp" width="900" height="1260" alt="The First Push Snow &amp; Lawn website on a phone, seen through an open red door" loading=lazy></span><span class="tx"><b>First Push Snow &amp; Lawn</b><span>Pick your driveway and watch the snow clear.</span></span></a></div>
+<p class="all w"><a class="go" href="work/">See all 14 sites</a></p></section>
+
+<section class="why w"><h2>Why Mainfront</h2><ul>
+<li><b>You see it first.</b><p>We build the sample before any money changes hands. If you don’t like it, you owe nothing.</p></li>
+<li><b>Nobody else has one like it.</b><p>Every site starts from your trade and your shop. We don’t swap names on a template.</p></li>
+<li><b>It’s yours.</b><p>The web address is registered in your name. Your words, logo and photos stay yours.</p></li>
+<li><b>You talk to the builder.</b><p>I build every site myself. Ask for a change and you’re asking the person who makes it.</p></li></ul></section>
+
+<section class="states w" id="process"><h2>Shut, ajar, open.</h2>
+<div class="row">
+<div class="st"><div class="pic"><img src="s/state-shut.webp" width="900" height="1260" alt="" loading="lazy"></div><div class="tx"><h3>Tell us about the shop</h3><p>Call or text with its name. If you have photos, send those too.</p></div></div>
+<div class="st"><div class="pic"><img src="s/state-ajar.webp" width="900" height="1260" alt="" loading="lazy"></div><div class="tx"><h3>Look at the sample</h3><p>We text you a link, usually in a day or two. Open it on your phone and tell us what to change.</p></div></div>
+<div class="st"><div class="pic"><img src="s/state-open.webp" width="900" height="1260" alt="" loading="lazy"></div><div class="tx"><h3>Open it up</h3><p>Keep it and it goes live on your own web address. Pass and you owe nothing.</p></div></div>
 </div></section>
 
-<section class="st">
- <div class="in"><h2>Go window shopping.</h2><p>We built these samples to show four real shops what they could have. They’re not the shops’ official sites. Tap a window to go in.</p></div>
- <div class="walk" tabindex="0" aria-label="Sample websites"><div class="row"><img src="a/street.webp" alt="" loading="lazy" width="2720" height="1425">
-  <a class="shop" style="left:0.72%;width:24.26%" href="ziptie/"><span class="win" style="left:11.46%;top:22.46%;width:83.34%;height:53.65%"><img src="a/w-zip.webp" alt="ZipTie Tire sample website on a phone" loading="lazy"></span><span class="t"><b>ZipTie Tire</b>Tire shop. Type two sizes and see both drawn to scale.</span></a>
-  <a class="shop" style="left:24.98%;width:24.26%" href="https://jaxsonkks.github.io/demos/gl-garage-fort-sask/" target="_blank" rel="noopener"><span class="win" style="left:11.46%;top:22.46%;width:83.34%;height:53.65%"><img src="a/w-gl.webp" alt="GL Garage sample website on a phone" loading="lazy"></span><span class="t"><b>GL Garage</b>Auto repair. Fill in a repair order and text it to the shop.</span></a>
-  <a class="shop" style="left:49.24%;width:24.26%" href="https://jaxsonkks.github.io/demos/wakanda-hair-salon/" target="_blank" rel="noopener"><span class="win" style="left:11.47%;top:22.46%;width:83.34%;height:53.65%"><img src="a/w-wak.webp" alt="Wakanda sample website on a phone" loading="lazy"></span><span class="t"><b>Wakanda</b>Hair salon. Pick a colour and length, and it writes the text.</span></a>
-  <a class="shop" style="left:73.50%;width:24.26%" href="https://jaxsonkks.github.io/demos/tailor-joseph-lethbridge/" target="_blank" rel="noopener"><span class="win" style="left:11.47%;top:22.46%;width:83.34%;height:53.65%"><img src="a/w-tj.webp" alt="Tailor Joseph sample website on a phone" loading="lazy"></span><span class="t"><b>Tailor Joseph</b>Tailor. Fill out a ticket and it goes to Joseph’s phone.</span></a>
- </div></div>
+<section class="face w" id="price"><div class="in">
+<div class="a"><h2 class="sr">Pricing</h2><span class="num">$500</span><p class="big">One time, in Canadian dollars. Half to start, half when your site goes live. That’s the founding price for our first 3 clients.</p></div>
+<div class="b"><span class="num">$50</span><p class="big">A month, only if you want us to look after it. That covers two small changes a month, done within 3 business days.</p><a class="wh" href="pricing/">Compare the packages</a></div>
+</div></section>
+
+<section class="faq w" id="questions"><div><h2>Before you ask.</h2></div><div><details><summary>What do I have to do?</summary><p>Look at the sample and tell us what to change. Send photos if you want your own on there.</p></details><details><summary>How long does the sample take?</summary><p>Usually a day or two. We text you the link when it’s ready.</p></details><details><summary>What if I already have a website?</summary><p>Leave it up. Open your site and our sample side by side, then keep the one you’d rather your customers see.</p></details><details><summary>Who owns it?</summary><p>You do. The web address is registered in your name, and your words, logo and photos stay yours.</p></details><details><summary>Do I have to pay every month?</summary><p>No. The $50 a month is optional. If you skip it, we hand the site over and you run it yourself, including the hosting and the web address.</p></details><details><summary>What costs extra?</summary><p>Extra pages, a full redesign, photography, logo design, online ordering or booking, and paid ads. We’ll give you a price first.</p></details><details><summary>Will I show up on Google?</summary><p>We write the titles, descriptions and shop details Google reads, and we put the site on its own web address. Nobody can promise you a spot on the page, so we won’t.</p></details></div></section>
+
+<section class="yours" id="contact" data-nobar>
+<div class="scene" aria-hidden="true"><canvas></canvas></div>
+<div class="tx"><h2>Put your name on it.</h2>
+<p class="big">Call and tell us what your shop’s called. We’ll start on your free sample.</p>
+<a class="call" href="tel:+18259772662"><span>Call (825) 977-2662</span></a>
+<div><form><label class="l" for="shop">Or type it here and send it</label><input class="in1" id="shop" name="shop" maxlength="34" autocomplete="organization" autocapitalize="words" enterkeyhint="send" spellcheck="false" placeholder="Your shop’s name"><button class="bt">Text it to us</button></form><div class="msg" hidden role="status"><p class="mt"></p><div class="r"><a class="bt" data-em href="mailto:mainfront.ca@gmail.com">Email it</a><button class="bt" type="button" data-cp>Copy it</button></div><p>To text it, send it to <strong style="color:inherit">(825) 977-2662</strong>.</p></div></div></div>
 </section>
-
-<section class="pr" id="price"><div class="in">
- <div><div class="big">$500</div><p>Half to start, half when your site goes live. That’s the founding price for our first 3 clients.</p></div>
- <div class="two">
-  <div><h2>What you get</h2><p>A website built around your shop, with your services, hours, reviews and photos, on your own web address.</p></div>
-  <div><h2>$50 a month, if you want it</h2><p>We look after the site for you. That covers two small changes a month, like new hours, prices or photos, done within 3 business days. Cancel any time with 30 days’ notice.</p><p>Don’t want it? We hand the site over and you run it yourself.</p></div>
- </div>
-</div></section>
-
-<section class="sm"><div class="in">
- <h2>The small print, at normal size.</h2>
- <dl>
-  <div><dt>What do I have to do?</dt><dd>Look at the sample and tell us what to change. Send photos if you want your own on there.</dd></div>
-  <div><dt>Who owns it?</dt><dd>You do. The web address is registered in your name, and your words, logo and photos stay yours.</dd></div>
-  <div><dt>How long does the sample take?</dt><dd>Usually a day or two.</dd></div>
-  <div><dt>What costs extra?</dt><dd>Extra pages, a full redesign, photography, logo design, online ordering or booking, and paid ads. We’ll give you a price first.</dd></div>
- </dl>
-</div></section>
-
-<section class="end" id="contact"><div class="in">
- <h2 id="eh">Door’s open.</h2>
- <p id="ep">Text us your shop’s name and we’ll start on your sample.</p>
- <a class="num" href="tel:+18259772662">(825) 977-2662</a>
- <div class="act"><a class="b" data-sms href="sms:+18259772662">Text us</a><a class="b w" href="tel:+18259772662">Call</a><a class="b w" data-mail href="mailto:mainfront.ca@gmail.com">Email</a></div>
-</div></section>
 </main>
-<footer><div class="in"><span>© 2026 Mainfront</span><a href="mailto:mainfront.ca@gmail.com">mainfront.ca@gmail.com</a></div></footer>
-<nav class="bar" id="bar" aria-label="Contact"><a data-sms href="sms:+18259772662">Text us</a><a href="tel:+18259772662">Call</a></nav>
-<script>
-(function(){
-var $=function(i){return document.getElementById(i)},sign=$('sign'),box=sign.parentNode,inp=$('shop'),scene=$('scene'),door=$('door'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,FR=16,BLANK='Your shop',cur='',timers=[];
-var clean=function(s){return String(s||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').slice(0,34)};
-/* Real sign letters come in widths, so long names get narrower letters before they get smaller ones. */
-function fit(){var W=box.clientWidth*.93,H=box.clientHeight*.58,lo=62,hi=122,i,m;if(!W)return;sign.style.fontSize=H+'px';for(i=0;i<8;i++){m=(lo+hi)/2;sign.style.fontStretch=m+'%';if(sign.offsetWidth>W)hi=m;else lo=m}sign.style.fontStretch=lo+'%';if(sign.offsetWidth>W)sign.style.fontSize=H*W/sign.offsetWidth+'px'}
-function put(t,lit,from){t=t||BLANK;cur=t;sign.textContent='';for(var k=0;k<t.length;k++){var e=document.createElement('i');e.textContent=t[k];if(lit)e.className='on'+(!still&&from!=null&&k>=from?' hit':'');sign.appendChild(e)}fit()}
-function frame(n){if(n<1){door.style.opacity=0;return}n=Math.min(FR,n)-1;door.style.opacity=1;door.style.backgroundPosition=(n%8)/7*100+'% '+(n>7?100:0)+'%'}
-function swing(){if(still){frame(FR);return}var t0;requestAnimationFrame(function go(t){t0=t0||t;var x=Math.min(1,(t-t0)/1500),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;frame(Math.round(e*FR));if(x<1)requestAnimationFrame(go)})}
-function links(){var n=clean(inp.value).trim(),m=n?'Hi Jaxson, this is '+n+'. Can you build me a free sample website?':'Hi Jaxson, can you build me a free sample website? My shop is called ';
- document.querySelectorAll('[data-sms]').forEach(function(a){a.href='sms:+18259772662?&body='+encodeURIComponent(m)});
- var mail='mailto:mainfront.ca@gmail.com?subject='+encodeURIComponent(n?'Free sample for '+n:'Free sample website')+'&body='+encodeURIComponent(m);
- document.querySelectorAll('[data-mail]').forEach(function(a){a.href=mail});$('me').href=mail;$('mt').textContent='“'+m.trim()+'”';
- $('ep').textContent=n?'Text us and we’ll start on the sample for '+n+'.':'Text us your shop’s name and we’ll start on your sample.';return m}
-inp.addEventListener('input',function(){timers.forEach(clearTimeout);scene.classList.remove('off');if(door.style.opacity!=='1')frame(FR);var t=clean(inp.value).replace(/^ /,''),old=cur===BLANK?'':cur,i=0;while(i<t.length&&t[i]===old[i])i++;put(t,true,t?i:0);links()});
-$('f').addEventListener('submit',function(e){e.preventDefault();var n=clean(inp.value).trim();if(!n){inp.focus();return}var m=links();
- if(matchMedia('(pointer:coarse)').matches){location.href='sms:+18259772662?&body='+encodeURIComponent(m)}else $('msg').hidden=false});
-$('mc').addEventListener('click',function(){var b=this,m=links();function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy it'},1800)}
- if(navigator.clipboard)navigator.clipboard.writeText(m).then(ok,function(){b.textContent='Select it above'});else b.textContent='Select it above'});
-/* mainfront.ca/?shop=Joes+Tire puts that name on the sign */
-var q='';try{q=clean(new URLSearchParams(location.search).get('shop')).trim()}catch(e){}
-if(q)inp.value=q;links();
-function start(){
- if(still){put(q,true);scene.classList.remove('off');frame(FR);return}
- put(q,false);var L=sign.children,i;scene.classList.add('off');
- for(i=0;i<L.length;i++)(function(e,i){timers.push(setTimeout(function(){e.className='on hit'},420+i*85))})(L[i],i);
- var d=420+L.length*85+160;timers.push(setTimeout(function(){scene.classList.remove('off')},d),setTimeout(swing,d+650));
-}
-scene.classList.add('off');put(q,false);
-var go=0,run=function(){if(go++)return;start()};
-Promise.race([Promise.all([document.fonts?document.fonts.load('800 40px Archivo'):0,new Promise(function(r){var m=scene.querySelector('.lit img');if(m.complete)r();else{m.onload=r;m.onerror=r}})]),new Promise(function(r){setTimeout(r,2500)})]).then(run,run);
-if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit);
-if('IntersectionObserver'in window){var seen={};var ob=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting});$('bar').classList.toggle('up',!seen.top&&!seen.contact)});ob.observe($('top'));ob.observe($('contact'))}
-})();
-</script>
+<footer class="end w"><div class="cols">
+<div><a class="n" href="tel:+18259772662">(825) 977-2662</a><br><a data-sms href="sms:+18259772662">Text us</a><br><a data-mail href="mailto:mainfront.ca@gmail.com">mainfront.ca@gmail.com</a></div>
+<ul><li><a href="website-design/">Website design</a></li><li><a href="website-development/">Website development</a></li><li><a href="pricing/">Pricing</a></li></ul>
+<ul><li><a href="work/">Our work</a></li><li><a href="about/">About</a></li><li><a href="contact/">Contact</a></li></ul>
+<ul><li><a href="https://tirebiterz.ca/" target="_blank" rel="noopener">TireBiterz Garage</a></li><li><a href="auto/">Coldsnap Auto Repair</a></li><li><a href="salon/">Pennyloop</a></li><li><a href="restaurant/">Trivett’s</a></li><li><a href="barber/">Stubblejack Barbershop</a></li></ul></div>
+<a class="wm" href="./" aria-label="Mainfront, home"><svg viewBox="0 -12 824.8 124" role="img" aria-label="Mainfront"><path fill="currentColor" d="M9.2 100H27.7V25L53.9 100H69L95.1 25V100H113.7V0H88.2L61.6 75.8L34.6 0H9.2ZM128.1 100H148.6L159.7 74.2H195.3L206 100H226.4L184.4 0H169.8ZM166.4 56.4 177.1 26.1 187.8 56.4ZM292.8 100H311.3V27.3L353.1 100H373.8V0H355.3V72.8L313.9 0H292.8ZM398.3 100H416.9V59H447.7V41.3H416.9V17.7H449.2V0H398.3ZM468.7 100H487.2V61.7L513.5 100H536.3L509.3 63.1C527.3 58.6 535.4 47.6 535.4 32.1C535.4 21.9 531.7 13.3 524.8 7.4C518.3 1.9 511.2 0 497.5 0H468.7ZM487.2 47.8V17.7H495.5C513.1 17.7 516.7 23.7 516.7 32.6C516.7 43.2 510.6 47.8 496.3 47.8ZM547.4 50.1C547.4 78.9 570.7 101.8 600.1 101.8C629.2 101.8 651.6 79.2 651.6 49.9C651.6 21.4 628.8 -1.8 600.2 -1.8C570.4 -1.8 547.4 20.8 547.4 50.1ZM566.1 50.1C566.1 30.7 580.7 16.1 599.9 16.1C618.5 16.1 633 31 633 50.2C633 69.4 618.9 83.9 599.9 83.9C581 83.9 566.1 69 566.1 50.1ZM671.7 100H690.2V27.3L732 100H752.7V0H734.2V72.8L692.8 0H671.7ZM769 17.7H787.5V100H806V17.7H824.6V0H769Z"/><path class="dr" fill="#d3122f" d="M235.5 0 L275.5 -12 V112 L235.5 100Z"/></svg></a>
+<small><span>© 2026 Mainfront</span><span>Websites for shops across Canada</span></small></footer>
+<nav class="bar" aria-label="Call or text"><a href="tel:+18259772662">Call us</a><a data-sms href="sms:+18259772662">Text us</a></nav>
 </body>
 </html>
