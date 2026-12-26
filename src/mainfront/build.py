@@ -3,7 +3,7 @@
      python3 src/mainfront/build.py              writes the live files into mainfront/
      python3 src/mainfront/build.py --to DIR     writes a self-contained preview copy into DIR
 Pages are in pages/. The samples are in sites.json. Pictures come from assets.py."""
-import html, json, os, re, shutil, subprocess, sys
+import hashlib, html, json, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 PREVIEW = sys.argv[sys.argv.index('--to') + 1] if '--to' in sys.argv else None
 OUT = PREVIEW or ROOT + '/mainfront'
@@ -107,6 +107,9 @@ def page(slug):
 </body>
 </html>
 '''
+    if not PREVIEW:   # browsers keep these files for hours, so a changed file gets a new address
+        ver = lambda x: x.group(0) + '?v=' + hashlib.sha1(open(f'{OUT}/s/{x.group(1)}', 'rb').read()).hexdigest()[:8]
+        doc = re.sub(r'(?<=/)?\bs/((?:site|door)\.(?:css|js)|state-\w+\.webp)(?=")', ver, doc)
     f = f'{OUT}/index.html' if home else f'{OUT}/{slug}/index.html'; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w').write(doc)
 
 FAQ = json.load(open(HERE + '/faq.json'))
