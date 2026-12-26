@@ -8,7 +8,7 @@
 <meta name="description" content="Auto repair at 9231 National Place, Prince George. Open every day, Sunday too. Call 778-890-1836.">
 <meta name="theme-color" content="#0b0d11">
 <meta property="og:title" content="JSD Auto Service, Prince George">
-<meta property="og:description" content="Open every day. Sunday too.">
+<meta property="og:description" content="Broke down Sunday? We’re open. 9231 National Place.">
 <meta property="og:image" content="https://mainfront.ca/jsd/card.jpg">
 <meta property="og:url" content="https://mainfront.ca/jsd/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect width='32' height='9' fill='%23f04a1d'/%3E%3Ctext x='16' y='28' font-size='19' font-weight='900' font-family='Arial' text-anchor='middle'%3E7%3C/text%3E%3C/svg%3E">
@@ -41,7 +41,7 @@ picture{display:contents}
 .top{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:clamp(1rem,2.2vw,2rem);display:flex;justify-content:space-between;gap:1rem;align-items:baseline;font-weight:700;font-size:clamp(1.15rem,1.5vw,1.5rem)}
 .top b{font:400 clamp(1.7rem,2.5vw,2.7rem)/1 Anton,Impact,sans-serif}
 .up{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:calc(var(--bar) + clamp(1.2rem,3vw,3rem));display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;pointer-events:none} .up>*{pointer-events:auto}
-h1{font-size:min(11.6vw,27svh);line-height:1.02;letter-spacing:-.005em;white-space:nowrap;pointer-events:none!important}
+h1 .m{display:none} h1{font-size:min(10.2vw,27svh);line-height:1.02;letter-spacing:-.005em;white-space:nowrap;pointer-events:none!important}
 .sw{position:absolute;right:0;bottom:.4rem;max-width:min(21rem,38%);text-align:right}
 /* ---- what's it doing ---- */
 .ask{background:var(--w);padding:clamp(2.6rem,5.4vw,6rem) var(--pad) clamp(2.6rem,5.4vw,6rem);display:grid;grid-template-columns:minmax(0,1.75fr) minmax(19rem,1fr);gap:clamp(1.4rem,3vw,3.4rem);align-items:start}
@@ -89,7 +89,7 @@ footer{background:var(--k);color:#fff;padding:1.8rem var(--pad);display:flex;fle
  .shop{min-height:0} .shop>picture img{object-position:50% 40%}
  .floor{inset:36% 0 0}
  .top{font-size:1.1rem} .top span{text-align:right;max-width:10.5rem;line-height:1.15}
- .up{display:block} h1{font-size:14.3vw} .sw{position:static;max-width:none;text-align:left;margin-top:1rem}
+ .up{display:block} h1 .m{display:inline} h1{font-size:min(18.4vw,12.5svh)} .sw{position:static;max-width:none;text-align:left;margin-top:1rem}
  .ask{grid-template-columns:1fr;gap:1.2rem} .ask h2{font-size:15.4vw} .ts{grid-template-columns:1fr 1fr} .t span{font-size:1.32rem;white-space:nowrap} .pn{position:static;margin-top:.8rem;scroll-margin-top:1rem}
  .alt{display:block;min-height:0;padding-top:104vw} .alt>picture img{height:124vw;object-position:50% 50%} .alt::before{height:124.5vw;inset:0 0 auto;background:radial-gradient(66vw 58vw at 48% 47%,rgba(8,9,12,0) 45%,rgba(8,9,12,.5) 80%,rgba(8,9,12,.72)),linear-gradient(0deg,#08090c,rgba(8,9,12,0) 34%)} .alt blockquote{margin:0 var(--pad);padding-bottom:3.2rem;font-size:9.4vw} .mk{left:30%;top:7vw} .alt .tag{bottom:auto;top:0}
  .rig{min-height:0;padding-bottom:80vw;background:#a7a9ae} .rig>picture img{top:auto;height:116vw;object-position:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)} .rig div{width:auto} .rig h2{font-size:22vw}
@@ -98,7 +98,7 @@ footer{background:var(--k);color:#fff;padding:1.8rem var(--pad);display:flex;fle
  .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1.25fr 1.15fr;height:var(--bar);padding-bottom:env(safe-area-inset-bottom);background:var(--k);opacity:.999}
  .bar a{display:grid;place-items:center;text-decoration:none;font:400 1.45rem/1 Anton,Impact,sans-serif;color:#fff} .bar a:nth-child(2){background:var(--o);color:var(--k)}
 }
-@media(max-height:520px) and (min-width:560px){h1{font-size:min(10vw,24svh)}}
+@media(max-height:520px) and (min-width:560px){h1{font-size:min(9.6vw,22svh)} h1 .m{display:none} .shop{min-height:0}}
 </style>
 </head>
 <body>
@@ -107,7 +107,7 @@ footer{background:var(--k);color:#fff;padding:1.8rem var(--pad);display:flex;fle
   <picture><source media="(max-width:820px)" srcset="i/shop-m.webp"><img src="i/shop.webp" alt="Inside a repair shop: workbenches, shelves of oil and rows of tube lights" fetchpriority="high"></picture>
   <div class="floor"></div>
   <div class="top"><b>JSD Auto Service</b><span id="st">Open 7 days</span></div>
-  <div class="up"><h1>Open every day.<br>Sunday too.</h1>
+  <div class="up"><h1>Broke down <br class="m">Sunday?<br>We’re open.</h1>
   <div class="sw"><a class="btn" href="#ask">Tell us what’s wrong</a></div></div>
 </section>
 
