@@ -65,7 +65,7 @@ def page(slug):
                    'offers': [{'@type': 'Offer', 'name': 'Front Door', 'price': '500', 'priceCurrency': 'CAD'}]})
     if slug == 'work': ld.append({'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'name': s['name'], 'url': s['url'].replace('~', BASE)} for n, s in enumerate(SITES)]})
     js = (f'<script src="{r}s/door.js" defer></script>' if m.get('door') else '') + f'<script src="{r}s/site.js" defer></script>'
-    if home and not PREVIEW: js += '<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>'
+    if not PREVIEW: js += '<script src="https://jaxsonkks.github.io/demos/track.js" defer></script>'
     pre = f'<link rel="preload" href="{r}s/site-tirebiterz.webp" as="image">' if home else ''
     menu = ''.join(f'<li><a href="{link(s)}"{cur(s)}>{t}</a></li>' for s, t in [('home', 'Home')] + [(a, {'website-design': 'Website design', 'website-development': 'Development'}.get(a, b)) for a, b in NAV] + [('contact', 'Contact')])
     foot_s = ''.join(f'<li><a href="{out(BY[i]["url"])}"{ext(BY[i]["url"])}>{html.escape(BY[i]["name"], False)}</a></li>' for i in ('tirebiterz', 'auto', 'salon', 'restaurant', 'barber'))

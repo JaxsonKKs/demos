@@ -32,5 +32,6 @@ The count on the work page updates by itself.
 ## Things other tools rely on
 
 - `mainfront.ca/?shop=Joes+Tire` letters that name on the shut door and fills it into every text and email. `track.js` logs it as `shop--joes-tire`.
+- Every page loads `track.js`. Visits are logged as `site--mainfront--<page>`, contact taps as `tap--mainfront--<call|text|email|form>`, and shown under "Live sites" on the opens page.
 - The home page anchors `#work`, `#price`, `#call` and `#contact` still work.
 - The `mainfront/<name>/` sample folders aren't touched by the build.

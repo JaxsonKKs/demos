@@ -113,6 +113,23 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .me{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;margin-bottom:12px}
 .none{color:var(--mute);border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center}
 </style>
+<style>
+.ls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-bottom:12px}
+.site{background:var(--tile);border:1px solid var(--line);border-radius:18px;padding:16px}
+.site a{font-weight:700;font-size:17px;text-decoration:none}
+.site .v{display:flex;align-items:baseline;gap:9px;margin:10px 0 2px}
+.site .v b{font-size:46px;font-weight:900;font-stretch:125%;line-height:1;font-variant-numeric:tabular-nums}
+.site .v span,.site p{color:var(--mute);font-size:14px;margin:0}
+.site dl{display:grid;gap:0;margin:12px 0 0}
+.site dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.site dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.lsn{color:var(--mute);font-size:13px;margin:0 0 30px}.lsn a{color:var(--ink)}
+</style>
+<div class="sh"><h2 class="x">Live sites</h2><span>real visitors</span></div>
+<div class="bar" id="range"></div>
+<section class="ls" id="sites"></section>
+<p class="lsn">Counting since Dec 27, 2026. A visitor is one browser, so the same person on two devices counts twice. Bots and very quick bounces are left out. Mark your own phone on <a href="https://mainfront.ca/me">mainfront.ca</a> and <a href="https://tirebiterz.ca/me">tirebiterz.ca</a>, once each.</p>
+
 <div class="sh"><h2 class="x">Call next</h2><span>opened in the last 7 days</span></div>
 <section class="board" id="board"></section>
 <section class="odd" id="odd" hidden></section>
@@ -178,6 +195,25 @@ const plain=n=>n.toLowerCase().replace(/['\u2019]/g,"").replace(/&/g," and ").re
 /* Same shop already has a demo: borrow its phone number */
 const shopRow=s=>{const x=s.slice(6);return[s,shopName(s),"shop",(DEMOS.find(d=>d[3]&&(plain(d[1])===x||d[0]===x||(x.includes("-")&&d[0].startsWith(x+"-"))))||[])[3]||""]};
 let odd=[];
+/* Live sites: track.js logs site--<site>--<page> and tap--<site>--<kind>. A name link (shop--) is also a mainfront.ca visit. */
+const SITES=[["mainfront","mainfront.ca"],["tirebiterz","tirebiterz.ca"]];
+const KINDS=[["call","Tapped call"],["text","Tapped text"],["email","Tapped email"],["directions","Tapped directions"],["form","Filled in the form"]];
+const SINCE=Date.UTC(2026,11,27,6);
+const isSite=s=>/^(site|tap)--/.test(s);
+let siteEv=[],days=7;
+function renderSites(){
+  const ok=state==="live",from=days?Date.now()-days*DAY:0;
+  $("range").innerHTML=[[1,"24 hours"],[7,"7 days"],[30,"30 days"],[0,"All"]].map(([d,t])=>`<button class="chip" data-d="${d}" aria-pressed="${days===d}">${t}</button>`).join("");
+  $("sites").innerHTML=SITES.map(([id,host])=>{
+    const ev=siteEv.filter(e=>e.t>=from),views=ev.filter(e=>e.s.startsWith("site--"+id+"--")||(id==="mainfront"&&isShop(e.s)&&e.t>=SINCE)).sort((a,b)=>a.t-b.t);
+    /* a gap of 30+ minutes starts a new visit */
+    const seen={};let visits=0;for(const e of views){if(!seen[e.v]||e.t-seen[e.v]>HOUR/2)visits++;seen[e.v]=e.t}
+    const people=Object.keys(seen).length,phones=new Set(views.filter(e=>e.d==="phone").map(e=>e.v)).size;
+    const rows=KINDS.map(([k,t])=>[t,new Set(ev.filter(e=>e.s==="tap--"+id+"--"+k).map(e=>e.v)).size,k]).filter(([,n,k])=>n||k==="call"||k==="text");
+    const from1={};const first={};for(const e of views)if(!first[e.v]){first[e.v]=1;const h=(e.r||"").replace(/^www\./,"");if(h&&h!==host)from1[h]=(from1[h]||0)+1}
+    const top=Object.entries(from1).sort((a,b)=>b[1]-a[1])[0];
+    return `<div class="site"><a href="https://${host}" target="_blank" rel="noopener">${host}</a><div class="v"><b>${ok?people:"–"}</b><span>visitor${people===1?"":"s"}</span></div><p>${ok?`${visits} visit${visits===1?"":"s"}${people?` · ${phones} on a phone`:""}${top?` · most from ${esc(top[0])}`:""}`:"Waiting for data."}</p><dl>${rows.map(([t,n])=>`<div><dt>${t}</dt><dd>${ok?n:"–"}</dd></div>`).join("")}</dl></div>`}).join("");
+}
 let filter="all",events=[],q="",state="loading";
 
 function sampleEvents(){
@@ -189,6 +225,7 @@ function sampleEvents(){
 function flap(el,v){const s=String(v);el.innerHTML=[...s.padStart(2," ")].map(c=>`<i>${c===" "?"&nbsp;":esc(c)}</i>`).join("")}
 
 function render(){
+  renderSites();
   const now=Date.now(),by={};
   for(const e of events){const b=by[e.s]||(by[e.s]={n:0,dev:new Set(),last:0,lastDev:"",day:0,ts:[]});b.n++;b.dev.add(e.v);b.ts.push(e.t);if(e.t>b.last){b.last=e.t;b.lastDev=e.d}if(now-e.t<DAY)b.day++}
   const known=new Set(DEMOS.map(d=>d[0]));
@@ -276,8 +313,9 @@ async function load(){
       const r=await fetch(EP+"?k="+encodeURIComponent(KEY));const j=await r.json();
       if(j.error)throw new Error(j.error);
       const clean=(j.events||[]).filter(e=>e&&e.s&&e.t&&!TEAM.has(e.v)).map(e=>({...e,s:ALIAS[e.s]||e.s}));
+      siteEv=clean.filter(e=>isSite(e.s)||isShop(e.s));
       odd=clean.filter(e=>e.s==="home"||isBroken(e.s));
-      events=clean.filter(e=>e.s!=="home"&&!isBroken(e.s));state="live";
+      events=clean.filter(e=>e.s!=="home"&&!isBroken(e.s)&&!isSite(e.s));state="live";
       const known=new Set(DEMOS.map(d=>d[0]));for(const sl of new Set(events.map(e=>e.s)))if(!known.has(sl)&&!isShop(sl)&&/^[a-z0-9-]+$/.test(sl))lookup(sl);
       setStatus(true,"Live · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));
     }catch(e){state=events.length?"live":"error";setStatus(false,"Offline")}
@@ -286,6 +324,7 @@ async function load(){
 }
 
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;filter=c.dataset.f;render()});
+$("range").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;days=+c.dataset.d;renderSites()});
 $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
 $("refresh").addEventListener("click",load);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
