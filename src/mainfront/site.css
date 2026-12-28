@@ -91,14 +91,16 @@ button,input,select{font:inherit;color:inherit}
 /* two sides of the door */
 .sides{padding-block:var(--sec) 0}
 .sides .hd{margin-bottom:clamp(2rem,4.5vw,4.2rem)}
-.two{display:grid}
-.side{display:grid;align-content:space-between;gap:1.8rem}.side .tx{display:grid;gap:.9rem;justify-items:start;max-width:34rem}
+.two{display:grid}.two>*{min-width:0}
+.side{display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:1.8rem}.side .tx{display:grid;gap:.9rem;justify-items:start;max-width:34rem}
 .side h3{font-size:clamp(1.75rem,2.7vw,2.7rem);letter-spacing:-.032em;line-height:1.02;font-weight:590}
 .edge{background:linear-gradient(90deg,#7d0919,#d3122f 30%,#a70d24);position:relative}
 .edge::after{content:"";position:absolute;border-radius:50%;background:#0c0b0b;width:1.05rem;height:1.05rem;left:50%;top:48%;transform:translate(-50%,-50%)}
 @media (min-width:1020px){.two{grid-template-columns:1fr 1.15rem 1fr;gap:0 clamp(2rem,4vw,4.4rem)}}
 @media (max-width:1019px){.edge{height:.7rem;margin:2.8rem 0;background:linear-gradient(#d3122f,#8d0b1d)}.edge::after{width:.42rem;height:.42rem;left:auto;right:12%;top:50%}}
-.names{display:grid;gap:.5rem}.names img{width:100%;aspect-ratio:2.32;object-fit:cover}
+.names{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}.names img{width:100%;min-width:0;aspect-ratio:2.32;object-fit:cover}
+/* a picture that still won't load after two tries: keep its space, no broken icon */
+img.gone{background:#1a1818;color:transparent;opacity:0}
 
 /* the text writer */
 .tool{background:#1a1818;padding:clamp(1.15rem,2.2vw,2rem);display:grid;gap:1.15rem}

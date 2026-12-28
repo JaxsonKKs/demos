@@ -2,6 +2,12 @@
 var D=document,W=window,$=function(q,r){return(r||D).querySelector(q)},$$=function(q,r){return[].slice.call((r||D).querySelectorAll(q))},
  still=matchMedia('(prefers-reduced-motion:reduce)').matches,TEL='+18259772662',MAIL='mainfront.ca@gmail.com',
  S=D.documentElement.dataset.s||'s/',ease=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+/* ---- a picture that fails to load gets two more tries, then steps aside quietly ---- */
+function retry(i){if(!i||i.tagName!=='IMG'||!i.getAttribute('src')||i.src.indexOf('data:')===0)return;var n=+(i.dataset.tries||0);if(n>1){i.classList.add('gone');return}i.dataset.tries=n+1;
+ setTimeout(function(){var q='retry='+(n+1),fix=function(u){return u.replace(/[?&]retry=\d/,'').replace(/^(\S+)/,function(x){return x+(x.indexOf('?')<0?'?':'&')+q})};
+  if(i.parentNode&&i.parentNode.tagName==='PICTURE')$$('source',i.parentNode).forEach(function(s){if(s.srcset.indexOf(',')<0)s.srcset=fix(s.srcset)});i.src=fix(i.getAttribute('src'))},n?4000:800)}
+D.addEventListener('error',function(e){retry(e.target)},true);D.addEventListener('load',function(e){if(e.target.classList)e.target.classList.remove('gone')},true);
+$$('img').forEach(function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src'))retry(i)});
 /* ---- the shop's name: typed on the page, or sent in a link like mainfront.ca/?shop=Joes+Tire ---- */
 var clean=function(s){return String(s||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').slice(0,34)},shop='',fromLink=false;
 try{shop=clean(new URLSearchParams(location.search).get('shop')).trim();fromLink=!!shop;if(shop)sessionStorage.setItem('mf_shop',shop);else shop=clean(sessionStorage.getItem('mf_shop')).trim()}catch(e){}
