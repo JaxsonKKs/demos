@@ -107,6 +107,10 @@ def page(slug):
 </body>
 </html>
 '''
+    if not PREVIEW:   # the styles go inside the page: as a separate file, someone loading mid-launch could get the new page with the old styles, and keep them for hours
+        css = open(f'{OUT}/s/site.css').read().strip()
+        css = re.sub(r'url\((?!["\']?(?:data:|https?:|/|#))(["\']?)', lambda x: f'url({x.group(1)}{r}s/', css); assert '</style' not in css
+        doc = doc.replace(f'<link rel="stylesheet" href="{r}s/site.css">', f'<style>{css}</style>'); assert '<style>' in doc
     if not PREVIEW:   # browsers keep these files for hours, so a changed file gets a new address
         ver = lambda x: x.group(0) + '?v=' + hashlib.sha1(open(f'{OUT}/s/{x.group(1)}', 'rb').read()).hexdigest()[:8]
         doc = re.sub(r'(?<=/)?\bs/((?:site|door)\.(?:css|js)|state-\w+\.webp)(?=")', ver, doc)
