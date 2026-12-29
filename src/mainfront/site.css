@@ -140,6 +140,10 @@ img.gone{background:#1a1818;color:transparent;opacity:0}
 .first .tx{display:grid;gap:1.1rem;justify-items:start}.first .tx p{max-width:33rem}
 @media (min-width:1020px){.first{grid-template-columns:1.75fr 1fr;align-items:end}.first .shot{margin-left:calc(var(--gap)*-1)}}
 @media (max-width:1019px){.first .shot{margin-inline:calc(var(--gap)*-1)}}
+.said{margin:0;grid-column:1/-1;border-top:1px solid var(--line);padding-top:clamp(1.6rem,3vw,3rem);display:grid;gap:1.4rem}
+.said blockquote{margin:0;color:#fff;font-size:clamp(1.55rem,3vw,3rem);line-height:1.18;font-weight:560;letter-spacing:-.022em;text-wrap:pretty;max-width:24em}
+.said.full blockquote{font-size:clamp(1.2rem,1.7vw,1.6rem);line-height:1.42;font-weight:480;letter-spacing:-.01em;max-width:40em}
+.said figcaption{display:grid;gap:.15rem}.said figcaption b{font-weight:600}.said figcaption span{color:var(--soft)}
 
 /* why */
 .why{padding-top:var(--sec)}
