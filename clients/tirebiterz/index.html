@@ -9,8 +9,8 @@
 <meta name="google-site-verification" content="HQlbYAJjG6uHZKlxkIi6wdi0D8H9t17Os0gdS3MEtuk">
 <meta name="theme-color" content="#02040c">
 <meta property="og:title" content="TireBiterz Garage, Prince George">
-<meta property="og:description" content="Used tires with plenty of bite left. Call or text Adam at 250-572-6710.">
-<meta property="og:image" content="https://tirebiterz.ca/card.jpg">
+<meta property="og:description" content="Used tires with a lot of bite, plus mechanical work. Call or text Adam at 250-572-6710.">
+<meta property="og:image" content="https://tirebiterz.ca/card2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://tirebiterz.ca/">
@@ -21,7 +21,7 @@
 <link rel="preload" href="hubot.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" media="(max-width:760px)" imagesrcset="yard-p-800.webp 800w, yard-p.webp 1200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" media="(min-width:761px)" imagesrcset="yard-l-1600.webp 1600w, yard-l.webp 2400w" imagesizes="100vw" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["TireShop","AutoRepair"],"name":"TireBiterz Garage","alternateName":["Tire Biterz","Tire Biterz Garage","TireBiterz"],"url":"https://tirebiterz.ca/","image":"https://tirebiterz.ca/card.jpg","telephone":"+1-250-572-6710","address":{"@type":"PostalAddress","streetAddress":"Unit 4, 9208 National Pl","addressLocality":"Prince George","addressRegion":"BC","postalCode":"V2N 5T1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":53.83877,"longitude":-122.73465},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"21:00"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["TireShop","AutoRepair"],"name":"TireBiterz Garage","alternateName":["Tire Biterz","Tire Biterz Garage","TireBiterz"],"url":"https://tirebiterz.ca/","image":"https://tirebiterz.ca/card2.jpg","telephone":"+1-250-572-6710","address":{"@type":"PostalAddress","streetAddress":"Unit 4, 9208 National Pl","addressLocality":"Prince George","addressRegion":"BC","postalCode":"V2N 5T1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":53.83877,"longitude":-122.73465},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"21:00"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TireBiterz Garage","alternateName":["Tire Biterz","TireBiterz"],"url":"https://tirebiterz.ca/"}</script>
 <style>
 /* One object runs the whole page: a winter tire. It bites the snow in the first picture, wears your size on its
@@ -63,7 +63,7 @@ h1 span{display:block;white-space:nowrap}
 .alt{font-weight:650}
 
 /* everything below the first picture shares one centred column */
-.size,.does,.road,.tread,.late{--pad:max(clamp(1.25rem,5vw,5rem),calc((100vw - 76rem)/2))}
+.size,.road,.tread,.late{--pad:max(clamp(1.25rem,5vw,5rem),calc((100vw - 76rem)/2))}
 
 /* 2. your size, moulded in */
 .size{background:var(--rub);padding:clamp(3.5rem,8vw,6rem) 0 clamp(3.5rem,8vw,6.5rem);text-align:center;scroll-margin-top:0;overflow:hidden}
@@ -94,17 +94,28 @@ legend{padding:0 0 .4rem;font-weight:650;font-size:1rem}
 .sms .btn{flex:none}
 .tip{margin-top:1rem;color:var(--mute)}
 
-/* what the shop does: the same three bars as on Adam's card */
-.does{background:var(--night);padding:clamp(3.5rem,8vw,6.5rem) 0;overflow:hidden}
-.does h2,.does .lede{padding-inline:var(--pad)}
-.does .lede{max-width:none}
-.does ul{list-style:none;margin-top:clamp(1.8rem,3.5vw,3rem);display:grid;gap:clamp(.6rem,1vw,.9rem)}
-.does li a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.15rem 2rem;min-height:clamp(6rem,9vw,8rem);padding:1.1rem clamp(3.6rem,8vw,8rem) 1.1rem var(--pad);text-decoration:none;clip-path:polygon(0 0,100% 0,calc(100% - clamp(1.8rem,4vw,3.6rem)) 100%,0 100%)}
-.does li b{font-weight:900;font-stretch:125%;font-size:clamp(1.65rem,3.7vw,3.1rem);line-height:1.05;letter-spacing:-.018em}
-.does li span{font-weight:650;text-decoration:underline;text-underline-offset:.22em}
-.does li:nth-child(1){margin-right:clamp(0rem,4vw,9rem)}.does li:nth-child(2){margin-right:clamp(1.2rem,12vw,20rem)}.does li:nth-child(3){margin-right:clamp(2.4rem,20vw,31rem)}
-.does li:nth-child(1) a{background:#dfe7f3;color:var(--ink)}.does li:nth-child(2) a{background:var(--blue);color:#fff}.does li:nth-child(3) a{background:#1b2029;color:#fff}
-.does li a:hover span{text-decoration-thickness:.16em}
+/* mechanical: the bar off Adam's card, then tap what the vehicle is doing */
+.mech{--pad:max(clamp(1.25rem,5vw,5rem),calc((100vw - 76rem)/2));background:var(--night);padding:clamp(3.5rem,8vw,6.5rem) 0;overflow:hidden;scroll-margin-top:0}
+.slab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.15rem 2rem;min-height:clamp(6rem,9vw,8rem);padding:1.1rem clamp(3.6rem,8vw,8rem) 1.1rem var(--pad);clip-path:polygon(0 0,100% 0,calc(100% - clamp(1.8rem,4vw,3.6rem)) 100%,0 100%);text-decoration:none}
+.slab h2,.slab b{font-weight:900;font-stretch:125%;font-size:clamp(1.85rem,4.6vw,3.9rem);line-height:1.05;letter-spacing:-.018em}
+.slab.m{background:var(--blue);color:#fff;margin-right:clamp(0rem,4vw,9rem)}
+.slab.d{background:#dfe7f3;color:var(--ink);margin:clamp(3rem,6vw,5rem) clamp(1.2rem,12vw,20rem) 0 0}
+.slab.d b{font-size:clamp(1.65rem,3.7vw,3.1rem)}
+.slab.d span{font-weight:650;text-decoration:underline;text-underline-offset:.22em}
+.mech .w{padding-inline:var(--pad)}
+.mech .w>p.q{margin:clamp(1.6rem,3vw,2.4rem) 0 1.2rem;font-size:clamp(1.15rem,1.6vw,1.4rem);font-weight:560;max-width:42rem;text-wrap:balance}
+.ts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.55rem,1vw,.9rem)}
+.ts label{position:relative;display:block;aspect-ratio:36/25;overflow:hidden;cursor:pointer;border-radius:6px;background:#14171d}
+.ts img{width:100%;height:100%;object-fit:cover}
+.ts span{position:absolute;inset:auto 0 0;padding:3.2rem 1.1rem .85rem;background:linear-gradient(#02040c00,#02040ce6 72%);font-weight:850;font-stretch:115%;font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.1}
+.ts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.ts label:has(input:checked){outline:4px solid #fff;outline-offset:-4px}
+.ts label:has(input:checked) span{background:var(--blue);padding-top:.85rem}
+.ts label:has(input:focus-visible){outline:4px solid #7fa8ff;outline-offset:2px}
+.mech .sms{max-width:46rem;margin-top:1.6rem}
+.btn.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;min-height:0;padding:.95rem 1.4rem}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+@media(max-width:760px){.ts{grid-template-columns:1fr 1fr}.ts span{padding:2.4rem .8rem .7rem}.btn.ghost{padding:.85rem 1.2rem}}
 
 /* 3. the road */
 .road{overflow:clip;background:var(--snow);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,370px);column-gap:clamp(1rem,4vw,4rem);padding-left:var(--pad);padding-right:max(clamp(0rem,4vw,5rem),calc((100vw - 76rem)/2 - 3rem))}
@@ -175,7 +186,8 @@ footer .end{width:100%;height:clamp(17rem,42vw,43rem);object-fit:cover;object-po
 @media(max-width:760px){
  html{scroll-padding-bottom:5.5rem}
  body{padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
- .hero{min-height:max(calc(100svh - 4rem),48.5rem);display:block}
+ .hero{min-height:max(calc(100svh - 4rem),51.5rem);display:block}
+ .alt{display:none}
  .shot{inset:auto 0 0 0;height:min(141.6667vw,calc(100% - 9rem))}
  .shot img{object-position:50% 100%}
  .in{width:auto;padding:1.15rem 1.25rem 0;gap:1.5rem}
@@ -221,10 +233,11 @@ footer .end{width:100%;height:clamp(17rem,42vw,43rem);object-fit:cover;object-po
   <div class="in">
     <img class="logo" src="tb-logo.webp" width="900" height="190" alt="TireBiterz Garage">
     <div>
-      <h1><span>Used tires</span> <span>with plenty</span> <span>of bite left.</span></h1>
-      <p class="lede">Good used tires in Prince George, plus mechanical work and detailing. Most nights Adam’s there till 9.</p>
+      <h1><span>Used tires</span> <span>with a lot</span> <span>of bite.</span></h1>
+      <p class="lede">Good used tires and mechanical work in Prince George, plus detailing. Most nights Adam’s there till 9.</p>
       <div class="go">
         <a class="call" href="tel:+12505726710"><b>250-572-6710</b><span id="status">Monday to Saturday from 9 am</span></a>
+        <a class="btn ghost" href="#mechanical">Need a mechanic?</a>
         <a class="alt" href="#size">Or text him your size</a>
       </div>
     </div>
@@ -259,14 +272,21 @@ footer .end{width:100%;height:clamp(17rem,42vw,43rem);object-fit:cover;object-po
   </div>
 </section>
 
-<section class="does" id="services">
-  <h2>More than tires.</h2>
-  <p class="lede">Adam does mechanical work and detailing too. Tap one and tell him what you need.</p>
-  <ul>
-    <li><a href="sms:+12505726710?&amp;body=Hi%20Adam%2C%20I%20need%20some%20mechanical%20work%20done.%20It%27s%20a%20"><b>Auto mechanical</b><span>Text Adam about it</span></a></li>
-    <li><a href="sms:+12505726710?&amp;body=Hi%20Adam%2C%20I%27d%20like%20to%20get%20my%20vehicle%20detailed.%20It%27s%20a%20"><b>Auto detail</b><span>Text Adam about it</span></a></li>
-    <li><a href="#size"><b>Auto treadz</b><span>Pick your size</span></a></li>
-  </ul>
+<section class="mech" id="mechanical">
+  <div class="slab m"><h2>Auto mechanical</h2></div>
+  <div class="w">
+    <p class="q">Adam fixes more than tires. Tap what yours is doing and he gets it in a text.</p>
+    <div class="ts" role="radiogroup" aria-label="What is your vehicle doing?">
+      <label><input type="radio" name="y" value="my brakes don’t feel right" checked><img src="m-brake.webp" width="720" height="610" loading="lazy" alt="A brake disc and caliper with the wheel off"><span>Brakes</span></label>
+      <label><input type="radio" name="y" value="I’ve got a warning light on"><img src="m-light.webp" width="720" height="610" loading="lazy" alt="A warning lit up orange on a dash"><span>Warning light</span></label>
+      <label><input type="radio" name="y" value="my vehicle won’t start"><img src="m-start.webp" width="720" height="610" loading="lazy" alt="A battery terminal with its cable clamped on"><span>Won’t start</span></label>
+      <label><input type="radio" name="y" value="my vehicle is making a noise"><img src="m-noise.webp" width="720" height="610" loading="lazy" alt="The top of an engine opened up"><span>Making a noise</span></label>
+      <label><input type="radio" name="y" value="my vehicle is leaking something"><img src="m-leak.webp" width="720" height="610" loading="lazy" alt="A car up on a hoist"><span>Leaking</span></label>
+      <label><input type="radio" name="y" value="I need something looked at"><img src="m-else.webp" width="720" height="610" loading="lazy" alt="Hands turning a wrench under a hood"><span>Something else</span></label>
+    </div>
+    <div class="sms"><p class="bub" id="mmsg" aria-live="polite"></p><a class="btn" id="msend" href="sms:+12505726710">Text this to Adam</a></div>
+  </div>
+  <a class="slab d" href="sms:+12505726710?&amp;body=Hi%20Adam%2C%20I%27d%20like%20to%20get%20my%20vehicle%20detailed.%20It%27s%20a%20"><b>Auto detail</b><span>Text Adam about it</span></a>
 </section>
 
 <section class="road">
@@ -406,6 +426,14 @@ footer .end{width:100%;height:clamp(17rem,42vw,43rem);object-fit:cover;object-po
     send.addEventListener('click',function(e){if(touch||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText(msg).then(function(){send.textContent='Copied. Text it to 250-572-6710';},function(){location.href=send.href;});});
     ['w','a','r'].forEach(function(i){$(i).addEventListener('change',run)});
     [].forEach.call(document.querySelectorAll('.seg input'),function(i){i.addEventListener('change',run)});run();
+  });
+
+  /* Mechanical: tap the problem, it writes the text */
+  part(function(){
+    var b=$('msend'),m='',touch=matchMedia('(pointer:coarse)').matches;
+    function run(){m='Hi Adam, '+document.querySelector('input[name=y]:checked').value+'. When can I bring it in? It’s a ';$('mmsg').textContent=m+'…';b.href='sms:'+TEL+'?&body='+encodeURIComponent(m);b.textContent=touch?'Text this to Adam':'Copy this text';}
+    b.addEventListener('click',function(e){if(touch||!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText(m).then(function(){b.textContent='Copied. Text it to 250-572-6710';},function(){location.href=b.href;});});
+    [].forEach.call(document.querySelectorAll('.ts input'),function(i){i.addEventListener('change',run)});run();
   });
 
   /* The tire rolls down the page as you scroll. One pitch of its tread is 12 frames, and it turns exactly
