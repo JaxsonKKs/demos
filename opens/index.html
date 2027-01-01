@@ -45,73 +45,13 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 <div class="wrap">
 
 <style>
-.hero{position:relative;border-radius:22px;overflow:hidden;background:var(--tile);border:1px solid var(--line);margin-bottom:14px}
-.hero.hot{background:radial-gradient(120% 90% at 100% 0%,#3a0f12 0%,#1a0a0c 45%,#121214 100%);border-color:#4a1518}
-.hero .in{position:relative;z-index:0;padding:22px 22px 22px}
-.door{position:absolute;right:-48px;bottom:-60px;width:200px;height:260px;opacity:.05;pointer-events:none}
-.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--red2);background:#E5383B1f;border-radius:999px;padding:5px 11px 5px 9px}
-.hero h1{font-size:clamp(38px,10vw,76px);margin:14px 0 10px;max-width:14ch;overflow-wrap:break-word}
-.hero .what{font-size:clamp(16px,3.6vw,19px);color:#d8d8d4;margin:0 0 20px;max-width:46ch}
-.hero .what b{color:var(--ink)}
-.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border-radius:16px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-stretch:112%;font-size:19px;box-shadow:0 10px 30px -10px #E5383Bcc}
-.big:active{transform:scale(.98)}
-.hero .sub2{display:flex;gap:8px;margin-top:10px}
-.hero .sub2 a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid #ffffff22;text-decoration:none;font-weight:600;font-size:15px;color:#e8e8e4}
-.calm h1{color:var(--ink)}
-.calm .kick{color:var(--mute);background:#ffffff0d}
-.setup{margin-top:4px;color:#cfcfca;font-size:15px}
-.setup ol{margin:10px 0 0;padding-left:20px}.setup li{margin:4px 0}
-.sample{font-size:12px;color:var(--mute);margin:0 0 14px 4px}
-</style>
-<section class="hero" id="hero"></section>
-<p class="sample" id="sampleNote" hidden>Sample data (made up) — previewing the layout.</p>
-
-<style>
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.st{background:var(--tile);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px}
-.flap{display:flex;gap:3px;margin-bottom:8px}
-.flap i{position:relative;font-style:normal;display:grid;place-items:center;width:clamp(28px,7vw,40px);height:clamp(38px,9.5vw,54px);background:linear-gradient(#202024 50%,#19191c 50%);border-radius:6px;font-weight:900;font-stretch:112%;font-size:clamp(22px,5.6vw,32px);font-variant-numeric:tabular-nums}
-.flap i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0A0A0B}
-.st.r .flap i{color:var(--red2)}
-.st span{display:block;font-size:13px;color:var(--mute);line-height:1.3}
-</style>
-<section class="stats">
-  <div class="st r"><div class="flap" id="fHot"></div><span>looking in the last 24 h</span></div>
-  <div class="st"><div class="flap" id="fWeek"></div><span>opens this week</span></div>
-  <div class="st"><div class="flap" id="fNever"></div><span>demos never opened</span></div>
-</section>
-
-<style>
-.chart{background:var(--tile);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;margin-bottom:28px}
-.chart h2{font-size:15px;font-weight:700;margin:0 0 12px;display:flex;justify-content:space-between;gap:8px}
-.chart h2 span{color:var(--mute);font-weight:400}
-.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;align-items:end;height:90px}
-.bars div{position:relative;background:var(--tile2);border-radius:5px 5px 2px 2px;min-height:4px}
-.bars div.on{background:var(--red)}
-.bars div.today{background:var(--red2)}
-.bars div b{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:var(--ink)}
-.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin-top:6px;font-size:11px;color:var(--dim);text-align:center}
-</style>
-<section class="chart"><h2>Opens, last 14 days <span id="cTot"></span></h2><div class="bars" id="bars"></div><div class="days" id="days"></div></section>
-
-<style>
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
-.sh h2{font-size:clamp(26px,6vw,34px);margin:0}
-.sh span{color:var(--mute);font-size:14px}
-.board{display:grid;gap:8px;margin-bottom:30px}
-.lead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 14px}
-.heat{width:12px;height:42px;border-radius:6px;background:var(--dim)}
-.heat.h3{background:var(--red);box-shadow:0 0 14px #E5383B88}.heat.h2{background:#E5383B99}.heat.h1{background:#E5383B44}
-.lead b{display:block;font-size:17px;font-weight:700;line-height:1.25}
-.lead small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
-.lead small em{font-style:normal;color:var(--red2);font-weight:600}
-.cb{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--red);color:#fff;text-decoration:none;flex:none}
-.cb.o{background:none;border:1px solid var(--line);color:var(--ink)}
-.cb.x0{background:none;border:1px dashed var(--line);color:var(--dim)}
-.odd{border:1px solid #4a1518;background:var(--hot);border-radius:16px;padding:14px 16px;margin:-16px 0 30px;font-size:15px}
-.odd p{margin:0}.odd p+p{margin-top:10px}.odd b{overflow-wrap:anywhere}.odd small{display:block;color:var(--mute);font-size:14px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 0 16px}
+.sh h1{font-size:clamp(34px,9vw,60px);margin:0}
+.bar{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 10px;padding:0 18px 4px;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--tile);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;color:var(--mute);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .me{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;margin-bottom:12px}
-.none{color:var(--mute);border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center}
 </style>
 <style>
 .ls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-bottom:12px}
@@ -126,78 +66,34 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .pd{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;font-variant-numeric:tabular-nums}.pd caption{text-align:left;font-weight:700;padding-bottom:6px}.pd th,.pd td{padding:6px 0;text-align:right;border-top:1px solid rgba(255,255,255,.12);color:var(--mute);font-weight:400}.pd th:first-child{text-align:left}.pd td.y{color:var(--ink);font-weight:700}.pd0{margin-top:12px}
 .lsn{color:var(--mute);font-size:13px;margin:0 0 30px}.lsn a{color:var(--ink)}
 </style>
-<div class="sh"><h2 class="x">Live sites</h2><span>real visitors</span></div>
+<div class="sh"><h1 class="x">Live sites</h1></div>
 <div class="bar" id="range"></div>
 <section class="ls" id="sites"></section>
-<p class="lsn">Counting since Dec 27, 2026. A visitor is one browser, so the same person on two devices counts twice. Bots and very quick bounces are left out. Mark your own phone on <a href="https://mainfront.ca/me">mainfront.ca</a> and <a href="https://tirebiterz.ca/me">tirebiterz.ca</a>, once each.</p>
-
-<div class="sh"><h2 class="x">Call next</h2><span>opened in the last 7 days</span></div>
-<section class="board" id="board"></section>
-<section class="odd" id="odd" hidden></section>
-
-<style>
-.bar{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 10px;padding:0 18px 4px;scrollbar-width:none}
-.bar::-webkit-scrollbar{display:none}
-.chip{flex:none;background:var(--tile);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;color:var(--mute);font-weight:600;font-size:15px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip b{font-weight:800;margin-left:4px}
-.search{width:100%;background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:0 16px;min-height:50px;font-size:16px;margin-bottom:12px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line)}
-.row a.nm{font-weight:600;text-decoration:none;font-size:16px;line-height:1.3}
-.row a.nm:hover{text-decoration:underline}
-.row small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
-.dots{display:flex;gap:2px;margin-top:7px}
-.dots i{width:7px;height:7px;border-radius:2px;background:var(--tile2)}.dots i.on{background:var(--red)}
-.cnt{font-weight:900;font-stretch:125%;font-size:26px;text-align:right;min-width:2ch;font-variant-numeric:tabular-nums}
-.cnt.z{color:var(--dim)}
-</style>
-<div class="sh"><h2 class="x">Every demo</h2><span id="allCount"></span></div>
-<input class="search" id="q" type="search" placeholder="Search a business" aria-label="Search a business" autocomplete="off">
-<div class="bar" id="chips"></div>
-<section id="list"></section>
+<p class="lsn">Counting since Dec 27, 2026. A visitor is one browser, so the same person on two devices counts twice. Bots and very quick bounces are left out.</p>
 
 <style>
 footer{margin-top:34px;color:var(--mute);font-size:13px;line-height:1.6}
 </style>
-<footer><a class="me" href="https://mainfront.ca/me">This is me: don't count this browser</a>Tap it once in every browser you use, including the ones inside Messages, Gmail and Claude. Each one keeps its own memory, and Safari can forget after a week or so. Opens = page loads; devices = different browsers. Refreshes every minute.</footer>
+<footer><a class="me" href="https://tirebiterz.ca/me">Don't count me on tirebiterz.ca</a><a class="me" href="https://mainfront.ca/me">Don't count me on mainfront.ca</a>Tap each one once in every browser you use, including the ones inside Messages, Gmail and Claude. Each one keeps its own memory, and Safari can forget after a week or so. Refreshes every minute.</footer>
 </div>
 
 <script src="../track.js"></script>
 <script>
 {
-const DEMOS=[["10-downing-fort-sask","10 Downing Street Restaurant & Bar","real","7809015429"],["barber-care","Barber C.A.R.E.","real","7809203217"],["bay-two-auto","Bay Two Auto Service","concept",""],["better-care-carpet-cleaners-regina","Better Care Carpet Cleaners","real","3069491605"],["birchline-landscaping","Birchline Landscaping","concept",""],["bistro-di-madre-piccola","Bistro Di Madre Piccola","real","7805725545"],["brindle-burger","Brindle Burger Co.","concept",""],["bumper-plate-barbell","Bumper Plate Barbell Club","concept",""],["chicago-deep-dish-wetaskiwin","Chicago Deep Dish Pizza","real","7803528171"],["clubhouse-diner","The Club House Diner","real","7805894004"],["cobblestone-cafe","Cobblestone Cafe","real","7806210203"],["cookshack-bbq","The Cookshack BBQ","real","7809552261"],["copper-flux-plumbing","Copper & Flux Plumbing & Heating","concept",""],["crave-appetite-devon","Crave Appetite","real","7809874018"],["crumb-street-bakehouse","Crumb Street Bakehouse","concept",""],["eden-small-engine-repair","Eden Small Engine Repair","real","7808620355"],["five-0-beaumont","Five-0 Bar & Grill","real","7809290970"],["fresh-grill-kitchen","Fresh Grill Kitchen","real","7809685965"],["georges-small-engine-repair","George's Small Engine Repair","real","7808924507"],["gl-garage-fort-sask","GL Garage","real","7809137493"],["highway-45-restaurant","Highway 45 Restaurant","real","7807963313"],["hong-sandys-wetaskiwin","Hong & Sandy's","real","7803525098"],["jukebox-diner-leduc","The Jukebox Diner","real","8254745853"],["juniper-hair-studio","Juniper Hair Studio","concept",""],["khals-steakhouse","Khal's Steakhouse & Lounge","real","7805425451"],["mainfront","Mainfront portfolio","portfolio",""],["mike-cutz","Mike Cutz","real","7808070893"],["mobile-small-engine-repair-edmonton","Mobile Small Engine Repair Edmonton","real","7808620355"],["mountain-pizza-whitecourt","Mountain Pizza & Steak House","real","7807783600"],["panel-line-electric","Panel Line Electric","concept",""],["pressed-stem-flowers","Pressed & Stem Flowers","concept",""],["quiet-room-massage","Quiet Room Massage Therapy","concept",""],["rainbow-palace","Rainbow Palace","real","7809628388"],["ravenwolf-brewing","RavenWolf Brewing Co.","real","5876015541"],["red-chili-leaf","Red Chili Leaf","real","7809480015"],["saigon-delights","Saigon Delights","real","7809296828"],["sakai-sushi-bar","Sakai Sushi Bar","real","5872862888"],["stony-barber-shop","Stony Barber Shop","real","7809680836"],["swatch-nail-studio","Swatch Nail Studio","concept",""],["tailor-joseph-lethbridge","Tailor Joseph","real","5872576375"],["taste-of-china-devon","Taste of China","real","7809879100"],["the-oasis","The Oasis","real","7808922214"],["twin-dragon-restaurant","Twin Dragon","real","7805423737"],["twin-otter-pub","The Twin Otter","real","7809776420"],["unicorn-cafe-wetaskiwin","Unicorn Cafe","real","6475232503"],["wakanda-hair-salon","Wakanda Hair Salon & Beauty Supply","real","4039036045"],["white-bull-cafe","The White Bull Café","real","7805425695"],["zambellis-leduc","Zambelli's Restaurant","real","7809809669"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmtPh=p=>p?`(${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)}`:"";
 const HOUR=36e5,DAY=864e5;
-const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return"just now";if(m<60)return m+" min ago";const h=Math.round(m/60);if(h<24)return h+(h===1?" hour ago":" hours ago");const d=Math.round(h/24);return d===1?"yesterday":d+" days ago"};
-const pretty=s=>s.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());
-const PHONE='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
-const DOOR='<svg class="door" viewBox="0 0 100 130" aria-hidden="true"><path d="M10 130V6h80v124" fill="none" stroke="#fff" stroke-width="9"/><circle cx="70" cy="72" r="6" fill="#fff"/></svg>';
-const startOfDay=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
-
 try{localStorage.setItem("mf_me","1")}catch(e){}
-const KEY=location.hash.slice(1);
-const SAMPLE=/[?&]sample=1/.test(location.search);
-const EP=window.MF_ENDPOINT||"";
+const KEY=location.hash.slice(1),EP=window.MF_ENDPOINT||"";
 /* Team devices seen before Dec 16 (their views are not owners). New team devices are skipped by track.js. */
 const TEAM=new Set(["e9mw6ufe",
   /* Jaxson's own browsers, cleared Dec 22: Barber C.A.R.E., MaintainEV, ZipTie x2, short-link tests, tracker test */
   "2n2q1qq1","bthnqxuk","glrz5x3d","oaa4zdk4","fymcvjin","trackertest"]);
-/* Short links that belong to a demo already in the list */
-const ALIAS={"ziptie":"ziptie-tire-lethbridge"};
-const SHORT=new Set();
-const urlOf=s=>isShop(s)?"https://mainfront.ca/?me=1&shop="+encodeURIComponent(shopName(s)):SHORT.has(s)?"https://mainfront.ca/"+encodeURIComponent(s):"../"+encodeURIComponent(s)+"/";
-const isBroken=s=>s.startsWith("broken--");
-/* mainfront.ca/?shop=Name links are logged as shop--name */
+/* Live sites only. The demo board came off on Jan 1 2027 (its numbers mixed in our own opens); it is in this file's history.
+   track.js logs site--<site>--<page> and tap--<site>--<kind>. A name link (shop--) is also a mainfront.ca visit. */
+const SITES=[["tirebiterz","tirebiterz.ca"],["mainfront","mainfront.ca"]];
 const isShop=s=>s.startsWith("shop--");
-const shopName=s=>pretty(s.slice(6)).replace(/\bAnd\b/g,"and");
-const plain=n=>n.toLowerCase().replace(/['\u2019]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
-/* Same shop already has a demo: borrow its phone number */
-const shopRow=s=>{const x=s.slice(6);return[s,shopName(s),"shop",(DEMOS.find(d=>d[3]&&(plain(d[1])===x||d[0]===x||(x.includes("-")&&d[0].startsWith(x+"-"))))||[])[3]||""]};
-let odd=[];
-/* Live sites: track.js logs site--<site>--<page> and tap--<site>--<kind>. A name link (shop--) is also a mainfront.ca visit. */
-const SITES=[["mainfront","mainfront.ca"],["tirebiterz","tirebiterz.ca"]];
+let state="loading";
 const KINDS=[["call","Tapped call"],["text","Tapped text"],["email","Tapped email"],["directions","Tapped directions"],["form","Filled in the form"]];
 const SINCE=Date.UTC(2026,11,27,6);
 const isSite=s=>/^(site|tap)--/.test(s);
@@ -226,123 +122,23 @@ function perDay(id,ev){
   const c=n=>n?`<td class="y">${n}</td>`:"<td>0</td>";
   return `<table class="pd"><caption>Button taps per day</caption><thead><tr><th scope="col">Day</th>${K.map(([,t])=>`<th scope="col">${t}</th>`).join("")}</tr></thead><tbody>${list.map(t=>`<tr><th scope="row">${new Date(t).toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric"})}</th>${K.map(([k])=>c((by[t]||{})[k])).join("")}</tr>`).join("")}</tbody></table>`;
 }
-let filter="all",events=[],q="",state="loading";
-
-function sampleEvents(){
-  const n=Date.now(),H=HOUR,pick=["eden-small-engine-repair","the-oasis","stony-barber-shop","mike-cutz","cookshack-bbq","saigon-delights","sakai-sushi-bar"];
-  return [[0,.2,"a1","phone"],[0,3,"a1","phone"],[0,26,"a2","computer"],[1,1.5,"b1","phone"],[2,30,"c1","computer"],[3,70,"d1","phone"],[3,71,"d1","phone"],[4,10,"e1","phone"],[5,120,"f1","phone"],[6,200,"g1","computer"],[1,96,"b1","phone"],[0,170,"a1","phone"],[5,250,"f1","phone"]]
-    .map(([i,h,v,d])=>({s:pick[i],t:n-h*H,v,d}));
-}
-
-function flap(el,v){const s=String(v);el.innerHTML=[...s.padStart(2," ")].map(c=>`<i>${c===" "?"&nbsp;":esc(c)}</i>`).join("")}
-
-function render(){
-  renderSites();
-  const now=Date.now(),by={};
-  for(const e of events){const b=by[e.s]||(by[e.s]={n:0,dev:new Set(),last:0,lastDev:"",day:0,ts:[]});b.n++;b.dev.add(e.v);b.ts.push(e.t);if(e.t>b.last){b.last=e.t;b.lastDev=e.d}if(now-e.t<DAY)b.day++}
-  const known=new Set(DEMOS.map(d=>d[0]));
-  const all=DEMOS.concat(Object.keys(by).filter(s=>!known.has(s)).map(s=>isShop(s)?shopRow(s):[s,pretty(s),"real",""]));
-  const real=all.filter(d=>d[2]==="real");
-  const lead=all.filter(d=>d[2]==="real"||d[2]==="shop");
-  const recent=lead.filter(d=>by[d[0]]&&now-by[d[0]].last<7*DAY).sort((a,b)=>by[b[0]].last-by[a[0]].last);
-  const hot24=recent.filter(d=>now-by[d[0]].last<DAY);
-  const ok=state==="live"||state==="sample";
-  flap($("fHot"),ok?hot24.length:"–");
-  flap($("fWeek"),ok?events.filter(e=>now-e.t<7*DAY).length:"–");
-  flap($("fNever"),ok?real.filter(d=>!by[d[0]]).length:"–");
-
-  // hero
-  const h=$("hero");
-  if(state==="nosetup"||state==="nokey"||state==="error"){
-    h.className="hero calm";
-    h.innerHTML=`<div class="in">${DOOR}<span class="kick" style="position:relative">${state==="error"?"Can't reach the logger":"Not connected yet"}</span><h1 class="x">${state==="nokey"?"Missing your key.":"Almost live."}</h1><div class="setup">${state==="nokey"?"Open this page from the button in your Owner Hub — the private key rides in the link.":state==="error"?"The Google Sheet logger didn't answer. Tap refresh in a minute.":"Every demo already carries the tracker. It goes live the moment the Google Sheet logger exists:<ol><li>Sit at your computer with Chrome open.</li><li>Tell Claude <b>“finish the tracker.”</b></li><li>Tap <b>Allow</b> on Google's screen. Done.</li></ol>"}</div></div>`;
-  }else if(!ok){h.className="hero calm";h.innerHTML=`<div class="in">${DOOR}<span class="kick" style="position:relative">Loading</span><h1 class="x">Checking who's looking…</h1></div>`}
-  else if(hot24.length){
-    const d=hot24[0],b=by[d[0]],mins=(now-b.last)/6e4;
-    h.className="hero hot";
-    h.innerHTML=`<div class="in">${DOOR}<span class="kick" style="position:relative"><span class="pulse on"></span>${mins<60?"Opened in the last hour":"Opened today"}</span><h1 class="x">${esc(d[1])}</h1><p class="what">Opened ${isShop(d[0])?"the link with their name on the sign":"their demo"} <b>${ago(b.last)}</b> on a ${esc(b.lastDev||"device")}. ${b.n>1?`That's <b>${b.n} opens</b>${b.dev.size>1?` from <b>${b.dev.size} devices</b> — someone's showing it around`:""}.`:"First open."} Call while it's fresh.</p>${d[3]?`<a class="big" href="tel:+1${d[3]}">${PHONE}Call ${fmtPh(d[3])}</a>`:`<div class="none">${isShop(d[0])?"No number comes with a name link. Look them up on your Call desk.":"No number on this demo."}</div>`}<div class="sub2"><a href="${urlOf(d[0])}" target="_blank" rel="noopener">${isShop(d[0])?"See what they saw":"See their demo"}</a>${hot24.length>1?`<a href="#board">+${hot24.length-1} more today</a>`:""}</div></div>`;
-  }else{
-    h.className="hero calm";
-    const last=recent[0];
-    h.innerHTML=`<div class="in">${DOOR}<span class="kick" style="position:relative">Quiet</span><h1 class="x">Nobody's looking today.</h1><p class="what">${last?`Last open: <b>${esc(last[1])}</b>, ${ago(by[last[0]].last)}.`:"No demo has been opened yet."} Quiet board = send more demos.</p></div>`;
-  }
-
-  // chart
-  const t0=startOfDay(now)-13*DAY,cnt=Array(14).fill(0);
-  for(const e of events){const i=Math.floor((startOfDay(e.t)-t0)/DAY);if(i>=0&&i<14)cnt[i]++}
-  const mx=Math.max(1,...cnt);
-  $("bars").innerHTML=cnt.map((c,i)=>`<div class="${c?(i===13?"today":"on"):""}" style="height:${Math.max(4,c/mx*100)}%">${c?`<b>${c}</b>`:""}</div>`).join("");
-  $("days").innerHTML=cnt.map((c,i)=>{const d=new Date(t0+i*DAY+HOUR*12);return `<span>${i===13?"Tdy":"SMTWTFS"[d.getDay()]}</span>`}).join("");
-  $("cTot").textContent=ok?cnt.reduce((a,b)=>a+b,0)+" total":"";
-
-  // board
-  const heat=t=>now-t<HOUR?"h3":now-t<DAY?"h2":"h1";
-  const cb=(p,c="")=>p?`<a class="cb ${c}" href="tel:+1${p}" aria-label="Call ${fmtPh(p)}">${PHONE}</a>`:`<span class="cb x0" title="No number">–</span>`;
-  $("board").innerHTML=recent.length?recent.map(d=>{const b=by[d[0]];return `<div class="lead"><span class="heat ${heat(b.last)}"></span><div><b>${esc(d[1])}</b><small><em>${ago(b.last)}</em>${isShop(d[0])?" · name link":""} · ${b.n} open${b.n>1?"s":""} · ${b.dev.size} device${b.dev.size>1?"s":""}${d[3]?` · ${fmtPh(d[3])}`:""}</small></div>${cb(d[3])}</div>`}).join(""):`<div class="none">${ok?"Nothing opened in the last 7 days.":"Waiting for data."}</div>`;
-
-  // dead links, and short-link opens logged before Dec 22 without a business name
-  const og={};for(const e of odd){const g=og[e.s]||(og[e.s]={n:0,dev:new Set(),last:0});g.n++;g.dev.add(e.v);g.last=Math.max(g.last,e.t)}
-  const meta=g=>`${ago(g.last)} · ${g.n} open${g.n>1?"s":""} · ${g.dev.size} device${g.dev.size>1?"s":""}`;
-  const oh=Object.entries(og).filter(([,g])=>now-g.last<7*DAY).sort((a,b)=>b[1].last-a[1].last).map(([s,g])=>isBroken(s)?`<p><b>Broken link: /${esc(s.slice(8).replace(/--/g,"/"))}</b><small>${meta(g)}. Someone hit a dead address. Fix it or resend the right link.</small></p>`:`<p><b>Short link, business not recorded</b><small>${meta(g)}. A mainfront.ca demo link, opened before the tracker could tell them apart.</small></p>`).join("");
-  $("odd").innerHTML=oh;$("odd").hidden=!oh;
-
-  // list
-  const counts={all:all.filter(d=>d[2]!=="concept").length,opened:lead.filter(d=>by[d[0]]).length,shop:all.filter(d=>d[2]==="shop").length,never:real.filter(d=>!by[d[0]]).length,concept:all.filter(d=>d[2]==="concept").length};
-  const labels={all:"All",opened:"Opened",shop:"Name links",never:"Never opened",concept:"Concepts"};
-  $("chips").innerHTML=Object.keys(labels).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${labels[k]}<b>${counts[k]}</b></button>`).join("");
-  let rows=all.filter(d=>filter==="concept"||filter==="shop"?d[2]===filter:d[2]!=="concept");
-  if(filter==="opened")rows=rows.filter(d=>by[d[0]]);
-  if(filter==="never")rows=rows.filter(d=>!by[d[0]]&&d[2]==="real");
-  if(q)rows=rows.filter(d=>d[1].toLowerCase().includes(q));
-  rows.sort((a,b)=>((by[b[0]]||{}).last||0)-((by[a[0]]||{}).last||0)||a[1].localeCompare(b[1]));
-  $("allCount").textContent=rows.length+" shown";
-  $("list").innerHTML=rows.map(d=>{const b=by[d[0]];let dots="";if(b){const set=new Set(b.ts.map(t=>Math.floor((startOfDay(t)-t0)/DAY)));dots=`<span class="dots">${Array.from({length:14},(_,i)=>`<i class="${set.has(i)?"on":""}"></i>`).join("")}</span>`}
-    return `<div class="row"><div><a class="nm" href="${urlOf(d[0])}" target="_blank" rel="noopener">${esc(d[1])}</a><small>${b?`${isShop(d[0])?"name link · ":""}${ago(b.last)} · ${b.dev.size} device${b.dev.size>1?"s":""}`:d[2]==="concept"?"concept":"not opened yet"}</small>${dots}</div><span class="cnt ${b?"":"z"}">${b?b.n:0}</span>${d[2]!=="concept"?cb(d[3],"o"):"<span></span>"}</div>`}).join("")||`<div class="none">${filter==="shop"?"Nobody has opened a name link yet.":"No demos match."}</div>`;
-}
-
-const looked={};
-async function lookup(slug){
-  if(looked[slug])return;looked[slug]=1;
-  try{let r=await fetch("../"+encodeURIComponent(slug)+"/");
-    if(!r.ok){r=await fetch("../mainfront/"+encodeURIComponent(slug)+"/");if(!r.ok)return;SHORT.add(slug)}
-    const h=await r.text();
-    const t=(h.match(/<title>([^<]*)/)||[])[1];const name=t?new DOMParser().parseFromString(t,"text/html").documentElement.textContent.split(/ [·|] | \(concept/)[0]:pretty(slug);
-    const nums=(h.match(/\+?1?[ (]*\d{3}[) .-]*\d{3}[ .-]?\d{4}/g)||[]).map(n=>n.replace(/\D/g,"").slice(-10)).filter(n=>n.length===10&&n!=="8259772662"&&n.slice(3,6)!=="555");
-    const cnt={};for(const n of nums)cnt[n]=(cnt[n]||0)+1;const ph=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||"";
-    DEMOS.push([slug,name,/concept demo/.test(t||"")?"concept":"real",ph]);render();
-  }catch(e){}
-}
-
 function setStatus(on,text){$("dot").className="pulse"+(on?" on":"");$("status").textContent=text}
-
 async function load(){
   const rb=$("refresh");rb.classList.add("spin");
-  if(SAMPLE){events=sampleEvents();state="sample";$("sampleNote").hidden=false;setStatus(true,"Sample");}
-  else if(!EP){state="nosetup";setStatus(false,"Not connected")}
-  else if(!KEY){state="nokey";setStatus(false,"No key")}
-  else{
-    try{
-      const r=await fetch(EP+"?k="+encodeURIComponent(KEY));const j=await r.json();
-      if(j.error)throw new Error(j.error);
-      const clean=(j.events||[]).filter(e=>e&&e.s&&e.t&&!TEAM.has(e.v)).map(e=>({...e,s:ALIAS[e.s]||e.s}));
-      siteEv=clean.filter(e=>isSite(e.s)||isShop(e.s));
-      odd=clean.filter(e=>e.s==="home"||isBroken(e.s));
-      events=clean.filter(e=>e.s!=="home"&&!isBroken(e.s)&&!isSite(e.s));state="live";
-      const known=new Set(DEMOS.map(d=>d[0]));for(const sl of new Set(events.map(e=>e.s)))if(!known.has(sl)&&!isShop(sl)&&/^[a-z0-9-]+$/.test(sl))lookup(sl);
-      setStatus(true,"Live · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));
-    }catch(e){state=events.length?"live":"error";setStatus(false,"Offline")}
-  }
-  render();setTimeout(()=>rb.classList.remove("spin"),400);
+  if(!EP||!KEY){state="nokey";setStatus(false,KEY?"Not connected":"Open this from your Owner Hub")}
+  else try{
+    const r=await fetch(EP+"?k="+encodeURIComponent(KEY)),j=await r.json();
+    if(j.error)throw new Error(j.error);
+    siteEv=(j.events||[]).filter(e=>e&&e.s&&e.t&&!TEAM.has(e.v)&&(isSite(e.s)||isShop(e.s)));
+    state="live";setStatus(true,"Live · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));
+  }catch(e){setStatus(false,"Offline")}
+  renderSites();setTimeout(()=>rb.classList.remove("spin"),400);
 }
-
-$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;filter=c.dataset.f;render()});
 $("range").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;days=+c.dataset.d;renderSites()});
-$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
 $("refresh").addEventListener("click",load);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
-load();
+renderSites();load();
 setInterval(()=>{if(!document.hidden)load()},60000);
-setInterval(()=>{if(!document.hidden&&state!=="loading")render()},30000);
 }
 </script>
 </body>
